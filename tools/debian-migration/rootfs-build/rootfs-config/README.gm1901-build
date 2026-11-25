@@ -1,0 +1,66 @@
+GM1901 Debian STAGE 1 image -- build notes (offline build artifact)
+====================================================================
+
+Produced by tools/debian-migration/build-debian-rootfs.sh from:
+  deb.debian.org  trixie (arm64) minimal package set
+  build/m2-dp2p/staging/lib/modules/7.0.0-sm8150-panel   (825 modules)
+  artifacts/debian-migration/firmware/lib-firmware      (91 entries, 87.05 MB)
+
+Contents
+--------
+  * systemd (PID 1), systemd-sysv, udev, dbus
+  * openssh-server (enabled) + the owner's SSH PUBLIC key for user 'pmos';
+    SSH is PUBLIC-KEY ONLY: /etc/ssh/sshd_config.d/10-gm1901-stage1.conf sets
+    PasswordAuthentication no, KbdInteractiveAuthentication no, PermitRootLogin no
+  * NetworkManager (enabled) + wpasupplicant/iw (WCN3990 firmware included)
+  * bluez + bluez-tools
+  * /lib/modules/7.0.0-sm8150-panel : verified M2 tree, *.ko.zst decompressed,
+    metadata regenerated with depmod (825 modules, vermagic
+    "7.0.0-sm8150-panel SMP preempt mod_unload aarch64")
+  * /lib/firmware : verified tree (83 files + 8 symlinks = 91 entries:
+    ath10k/WCN3990, qca, qcom/sm8150/oneplus7, regulatory.db + .p7s),
+    SHA256SUMS-verified 91/91
+  * chrony, rsync, zstd, less, nano, file, kmod, iproute2, iputils-ping,
+    procps, ca-certificates, locales, sudo, python3-minimal, e2fsprogs, tzdata,
+    usbutils, pciutils
+  * NO Xorg, NO XFCE, NO display manager, NO AnyDesk, NO browser
+  * NO Debian kernel (linux-image-*), NO flash-kernel, NO u-boot-tools,
+    NO initramfs-tools, NO Debian firmware-* packages
+
+Accounts / security / first boot
+--------------------------------
+  * user 'pmos' UID 10000 GID 10000, home /home/pmos, shell /bin/bash,
+    groups sudo,audio,video,render,plugdev,netdev,bluetooth,input
+  * password: none stored anywhere; pmos and root are locked at build time
+  * sudo: NORMAL password-required sudo (pmos is in the sudo group).
+    There is NO NOPASSWD rule anywhere in the image.
+  * SET THE PMOS PASSWORD OFFLINE BEFORE GATE 1 (interactive helper; the
+    password never touches the repo):
+        docker run --rm -it --privileged --platform linux/arm64 \
+          -v C:\AI\phone-to-desk\build\debian-rootfs:/work \
+          -v C:\AI\phone-to-desk\tools\debian-migration\rootfs-build:/tools:ro \
+          debian:trixie bash /tools/set-owner-password.sh
+    Later rotation inside the image:
+        sudo /usr/local/sbin/gm1901-firstboot-setup
+  * root console recovery: set a root password offline, e.g.
+        sudo losetup -f --show debian-root1.img
+        sudo mount /dev/loopN /mnt/debian
+        sudo chroot /mnt/debian passwd root
+        sudo umount /mnt/debian && sudo losetup -d /dev/loopN
+  * console: PLAIN getty on tty1 (STAGE 1 installs NO autologin/getty
+    override); serial-getty@ttyMSM0 is enabled as a PLAIN getty (login needs
+    the password set above)
+  * systemd default target: multi-user.target (no X server in STAGE 1)
+  * /etc/machine-id empty -> generated on first boot
+  * fresh SSH host keys are generated on first boot (none shipped).  Use a
+    SEPARATE known_hosts for this Debian test, e.g.
+    .sshwork/known_hosts.debian-test, never the pinned pmOS file.
+
+Boot layout
+-----------
+  /dev/sda19 -> loop0 -> loop0p2 -> debian-root1.img -> loop1 == /
+  fstab: "/dev/loop1 / ext4 defaults 0 1" + devtmpfs/proc/sysfs/devpts/tmpfs
+
+STAGE 2 (desktop, later, separate artifact) -- plan only, not installed here:
+  Xorg + XFCE as a separate debian-root-stage3.img built from the same staged
+  rootfs; AnyDesk is STAGE 4 and never enters this image.

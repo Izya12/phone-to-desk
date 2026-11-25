@@ -1,0 +1,1 @@
+for t in perl gcc cc make node python3 busybox sha256sum fallocate truncate; do if command -v $t >/dev/null 2>&1; then echo "$t=YES"; else echo "$t=NO"; fi; done

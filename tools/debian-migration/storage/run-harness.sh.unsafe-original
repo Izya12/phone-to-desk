@@ -1,0 +1,34 @@
+#!/bin/sh
+
+# =============================================================================
+# EMERGENCY SAFETY QUARANTINE - 2026-11-22 (owner directive, binding)
+# This script previously performed GLOBAL loop-device cleanup, e.g.
+#     for d in /dev/loop[0-9]*; do losetup -d "$d"; done
+# Inside a privileged Docker container that shares the Docker Desktop Linux
+# kernel, that detaches loop devices owned by UNRELATED containers - notably
+# the Debian rootfs builder - and can corrupt an in-progress build.
+# It MUST be rewritten with strict resource-ownership tracking before it may
+# run again: record exactly the loop devices and backing files this test
+# creates, detach only those, unmount only its own mounts, use cleanup traps on
+# success AND failure, preserve every unrelated loop device, record before/after
+# loop state, and fail if an unrelated resource was modified.
+# =============================================================================
+if [ "${GM1901_LOOP_SAFETY_REVIEWED:-0}" != "1" ]; then
+    echo "REFUSING TO RUN: global loop cleanup has not yet been replaced by ownership tracking." >&2
+    echo "Read the quarantine header; set GM1901_LOOP_SAFETY_REVIEWED=1 only after the rewrite." >&2
+    exit 78
+fi
+# Detach every loop device in the shared Docker VM kernel (harness hygiene) and
+# then run the offline wrapper test matrix. Usage:
+#   docker run --rm --privileged --platform linux/arm64 -v "HOST:/w" alpine:3.20 \
+#       sh /w/tools/debian-migration/storage/run-harness.sh
+set -u
+apk add --no-cache e2fsprogs sfdisk cpio zstd util-linux >/dev/null 2>&1
+i=0
+for d in /dev/loop[0-9]*; do
+	[ -b "$d" ] || continue
+	losetup -d "$d" 2>/dev/null && i=$((i + 1))
+done
+echo "loop devices detached before the run: $i"
+echo "loops still attached: $(losetup -a 2>/dev/null | wc -l)"
+exec sh /w/tools/debian-migration/storage/test-wrapper.sh

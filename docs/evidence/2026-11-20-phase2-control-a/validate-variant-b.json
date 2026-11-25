@@ -1,0 +1,353 @@
+{
+  "purpose": "offline validation of Variant B symbol-rename discriminator",
+  "artifacts": {
+    "boot_image": "artifacts/device/2026-11-20-slot-b/boot_b.img",
+    "boot_image_sha256": "09f1d4fec6f877059a54046e15235589ba013604069d38da4ff0baed4d2c612d",
+    "dtbo": "artifacts/device/2026-11-20-slot-b/dtbo_b.img",
+    "dtb_offset": 68755456,
+    "dtb_size": 10134168,
+    "original_container_sha256": "f3afd969891fa461afe3bf61711863e6be3ba462d47e93794af1455b03253572",
+    "modified_container_sha256": "5b75d22f5413656cf07cc59e756e5ef101fa547fc85c174b63c2b5fdc83abf4e",
+    "original_fdt4_sha256": "d50ab42d01544bc8b5631c8e2f25c051871e2f6562d5705887e3d19e6259eff9",
+    "modified_fdt4_sha256": "db8dc9966a7aa2b84969dfdec3e25b5eed98f16ee328f99973b14ca84266d1a6",
+    "selected_fdt_index": 4,
+    "selected_fdt_offset_in_container": 2029588
+  },
+  "structure_original": {
+    "container_size": 10134168,
+    "fdt_count": 20,
+    "covered_bytes": 10134168,
+    "full_coverage": true,
+    "fdts": [
+      {
+        "index": 0,
+        "offset": 0,
+        "totalsize": 508502,
+        "valid": true,
+        "nodes": 3433
+      },
+      {
+        "index": 1,
+        "offset": 508502,
+        "totalsize": 506288,
+        "valid": true,
+        "nodes": 3415
+      },
+      {
+        "index": 2,
+        "offset": 1014790,
+        "totalsize": 508506,
+        "valid": true,
+        "nodes": 3433
+      },
+      {
+        "index": 3,
+        "offset": 1523296,
+        "totalsize": 506292,
+        "valid": true,
+        "nodes": 3415
+      },
+      {
+        "index": 4,
+        "offset": 2029588,
+        "totalsize": 507375,
+        "valid": true,
+        "nodes": 3420
+      },
+      {
+        "index": 5,
+        "offset": 2536963,
+        "totalsize": 505161,
+        "valid": true,
+        "nodes": 3402
+      },
+      {
+        "index": 6,
+        "offset": 3042124,
+        "totalsize": 507379,
+        "valid": true,
+        "nodes": 3420
+      },
+      {
+        "index": 7,
+        "offset": 3549503,
+        "totalsize": 505165,
+        "valid": true,
+        "nodes": 3402
+      },
+      {
+        "index": 8,
+        "offset": 4054668,
+        "totalsize": 507730,
+        "valid": true,
+        "nodes": 3424
+      },
+      {
+        "index": 9,
+        "offset": 4562398,
+        "totalsize": 505516,
+        "valid": true,
+        "nodes": 3406
+      },
+      {
+        "index": 10,
+        "offset": 5067914,
+        "totalsize": 507734,
+        "valid": true,
+        "nodes": 3424
+      },
+      {
+        "index": 11,
+        "offset": 5575648,
+        "totalsize": 505520,
+        "valid": true,
+        "nodes": 3406
+      },
+      {
+        "index": 12,
+        "offset": 6081168,
+        "totalsize": 507730,
+        "valid": true,
+        "nodes": 3424
+      },
+      {
+        "index": 13,
+        "offset": 6588898,
+        "totalsize": 505516,
+        "valid": true,
+        "nodes": 3406
+      },
+      {
+        "index": 14,
+        "offset": 7094414,
+        "totalsize": 507734,
+        "valid": true,
+        "nodes": 3424
+      },
+      {
+        "index": 15,
+        "offset": 7602148,
+        "totalsize": 505520,
+        "valid": true,
+        "nodes": 3406
+      },
+      {
+        "index": 16,
+        "offset": 8107668,
+        "totalsize": 507730,
+        "valid": true,
+        "nodes": 3424
+      },
+      {
+        "index": 17,
+        "offset": 8615398,
+        "totalsize": 505516,
+        "valid": true,
+        "nodes": 3406
+      },
+      {
+        "index": 18,
+        "offset": 9120914,
+        "totalsize": 507734,
+        "valid": true,
+        "nodes": 3424
+      },
+      {
+        "index": 19,
+        "offset": 9628648,
+        "totalsize": 505520,
+        "valid": true,
+        "nodes": 3406
+      }
+    ],
+    "all_valid": true
+  },
+  "structure_modified": {
+    "container_size": 10134168,
+    "fdt_count": 20,
+    "covered_bytes": 10134168,
+    "full_coverage": true,
+    "all_valid": true,
+    "totalsizes_unchanged": true,
+    "fdt4_valid": true,
+    "fdt4_symbols_count": 1626,
+    "fdt4_has_old_label": false,
+    "fdt4_has_new_label": true
+  },
+  "rename_safety": {
+    "label": "CPU0",
+    "new_label": "CPUQ",
+    "string_offset_in_fdt": 482319,
+    "string_offset_in_container": 2511907,
+    "occurrences_in_strings_block": 1,
+    "properties_using_that_string": 1,
+    "property_owner_paths": [
+      "/__symbols__"
+    ],
+    "property_names_using_that_string": [
+      "CPU0"
+    ],
+    "inline_node_names_equal_to_label": [],
+    "label_present_in_base_symbols": true,
+    "new_label_present_in_strings": false,
+    "safe_single_reference": true
+  },
+  "container_byte_diffs": [
+    {
+      "offset": 2511910,
+      "length": 1,
+      "original_hex": "30",
+      "modified_hex": "51"
+    }
+  ],
+  "overlay_original": {
+    "base_sha256": "d50ab42d01544bc8b5631c8e2f25c051871e2f6562d5705887e3d19e6259eff9",
+    "overlay_sha256": "88372529dfdb24a374f9e8a2173679fe4c4821d117b97c063781208c248a45e6",
+    "base_valid": true,
+    "overlay_valid": true,
+    "base_nodes": 3420,
+    "overlay_nodes": 1473,
+    "base_max_phandle": 1564,
+    "phandles_shifted": 335,
+    "local_refs_patched": 421,
+    "fixups": {
+      "labels_total": 237,
+      "labels_resolved": 237,
+      "entries_total": 714,
+      "entries_patched": 714,
+      "missing_labels": [],
+      "bad_entries": []
+    },
+    "success": true,
+    "stage": "complete",
+    "merge": {
+      "fragments": 132,
+      "fragments_applied": 132,
+      "props_merged": 6659,
+      "nodes_created": 798,
+      "nodes_existing": 38,
+      "nodes_after": 4218,
+      "nodes_before": 3420
+    },
+    "targets_total": 132,
+    "targets_sample": [
+      {
+        "fragment": "/fragment@0",
+        "target": "/soc/qcom,spmi@c440000"
+      },
+      {
+        "fragment": "/fragment@1",
+        "target": "/soc/thermal-zones"
+      },
+      {
+        "fragment": "/fragment@2",
+        "target": "/soc/qcom,spmi@c440000"
+      },
+      {
+        "fragment": "/fragment@3",
+        "target": "/soc/thermal-zones"
+      },
+      {
+        "fragment": "/fragment@4",
+        "target": "/soc/qcom,spmi@c440000"
+      },
+      {
+        "fragment": "/fragment@5",
+        "target": "/soc/thermal-zones"
+      }
+    ]
+  },
+  "overlay_modified": {
+    "labels_total": 237,
+    "labels_resolvable_before_apply": 236,
+    "missing_labels": [
+      "CPU0"
+    ],
+    "strict_apply": {
+      "base_sha256": "db8dc9966a7aa2b84969dfdec3e25b5eed98f16ee328f99973b14ca84266d1a6",
+      "overlay_sha256": "88372529dfdb24a374f9e8a2173679fe4c4821d117b97c063781208c248a45e6",
+      "base_valid": true,
+      "overlay_valid": true,
+      "base_nodes": 3420,
+      "overlay_nodes": 1473,
+      "base_max_phandle": 1564,
+      "phandles_shifted": 335,
+      "local_refs_patched": 421,
+      "success": false,
+      "stage": "fixup_phandles",
+      "error": "label 'CPU0': base /__symbols__ has no such symbol",
+      "error_code": 1,
+      "label": "CPU0",
+      "stats": {
+        "labels_total": 237,
+        "labels_resolved": 0,
+        "entries_total": 5,
+        "entries_patched": 0,
+        "missing_labels": [
+          "CPU0"
+        ],
+        "bad_entries": []
+      }
+    }
+  },
+  "dtbo_entries_referencing_label": [
+    {
+      "index": 0,
+      "uses_label": true,
+      "size": 326288
+    },
+    {
+      "index": 1,
+      "uses_label": true,
+      "size": 313871
+    },
+    {
+      "index": 2,
+      "uses_label": true,
+      "size": 321956
+    },
+    {
+      "index": 3,
+      "uses_label": true,
+      "size": 321952
+    },
+    {
+      "index": 4,
+      "uses_label": true,
+      "size": 322237
+    },
+    {
+      "index": 5,
+      "uses_label": true,
+      "size": 319765
+    },
+    {
+      "index": 6,
+      "uses_label": true,
+      "size": 320050
+    },
+    {
+      "index": 7,
+      "uses_label": true,
+      "size": 322301
+    },
+    {
+      "index": 8,
+      "uses_label": true,
+      "size": 322297
+    },
+    {
+      "index": 9,
+      "uses_label": true,
+      "size": 322582
+    }
+  ],
+  "conclusions": {
+    "stock_overlay_applies_to_original": true,
+    "modified_dtb_is_structurally_valid": true,
+    "rename_is_single_reference": true,
+    "modified_overlay_fails_at_expected_stage": true,
+    "failure_is_caused_by_missing_label": true,
+    "all_conclusions_met": true
+  }
+}

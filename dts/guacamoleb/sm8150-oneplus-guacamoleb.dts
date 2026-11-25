@@ -1,0 +1,22 @@
+// SPDX-License-Identifier: BSD-3-Clause
+/*
+ * OnePlus 7 (guacamoleb / GM1901) combined device tree for native Linux.
+ *
+ * Source of record for the next slot-A image: the verified working DTB
+ * (mainline 7.0 + panel/touch/UFS/BT/USB-C-DP edits, sha256 recorded in
+ * docs/bringup-journal.md) expressed as source, extended with the
+ * audio / sensors / modem / camera subsystem nodes.
+ *
+ * base-working.dtsi is the decompiled working DTB (semantically identical
+ * to the installed one). New subsystems are added by path references only,
+ * so the verified display / touch / storage / wireless nodes stay untouched.
+ */
+
+/dts-v1/;
+
+/include/ "base-working.dtsi"
+
+/include/ "audio.dtsi"
+/include/ "sensors.dtsi"
+/include/ "modem.dtsi"
+/include/ "camera.dtsi"

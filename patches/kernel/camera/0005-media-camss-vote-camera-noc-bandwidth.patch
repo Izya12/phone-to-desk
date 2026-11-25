@@ -1,0 +1,45 @@
+From d6785844ccf493167d2510f7f53adfc99a93e765 Mon Sep 17 00:00:00 2001
+From: camera-recon <camera@local>
+Date: Wed, 25 Nov 2026 22:06:15 +0500
+Subject: [PATCH] media: camss: vote camera NoC bandwidth on sm8150
+
+---
+ drivers/media/platform/qcom/camss/camss.c | 20 ++++++++++++++++++++
+ 1 file changed, 20 insertions(+)
+
+diff --git a/drivers/media/platform/qcom/camss/camss.c b/drivers/media/platform/qcom/camss/camss.c
+index 1c8e163..3025e5c 100644
+--- a/drivers/media/platform/qcom/camss/camss.c
++++ b/drivers/media/platform/qcom/camss/camss.c
+@@ -5448,8 +5448,28 @@ static const struct camss_resources sm6150_resources = {
+ 	.vfe_num = ARRAY_SIZE(vfe_res_sm6150),
+ };
+ 
++static const struct resources_icc icc_res_8150[] = {
++	{
++		.name = "cam_ahb",
++		.icc_bw_tbl.avg = 38400,
++		.icc_bw_tbl.peak = 76800,
++	},
++	{
++		.name = "cam_hf_0_mnoc",
++		.icc_bw_tbl.avg = 2097152,
++		.icc_bw_tbl.peak = 2097152,
++	},
++	{
++		.name = "cam_sf_0_mnoc",
++		.icc_bw_tbl.avg = 0,
++		.icc_bw_tbl.peak = 2097152,
++	},
++};
++
+ static const struct camss_resources sm8150_resources = {
+ 	.version = CAMSS_8150,
++	.icc_res = icc_res_8150,
++	.icc_path_num = ARRAY_SIZE(icc_res_8150),
+ 	.pd_name = "top",
+ 	.csiphy_res = csiphy_res_8150,
+ 	.csid_res = csid_res_8150,
+-- 
+2.56.1.windows.1
+

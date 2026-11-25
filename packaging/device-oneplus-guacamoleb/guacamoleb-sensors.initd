@@ -1,0 +1,32 @@
+#!/sbin/openrc-run
+# Gate service for the SLPI SSC sensor stack (accelerometer, ambient light).
+#
+# Ordering: dbus must exist (iio-sensor-proxy publishes net.hadess.SensorProxy),
+# localmount must have populated /dev/disk/by-partlabel for the registry import.
+# The service deliberately does NOT declare "before display-manager": our Sxmo/
+# sway helpers retry until the proxy is ready, so blocking the session is not
+# needed. It is non-fatal for boot (a failure is logged and shown by rc-status).
+#
+# Do not restart this service or hexagonrpcd-sdsp after the first attach: the
+# SSC sensor PD is created once and cannot be recreated without a reboot.
+
+description="Bring up the SLPI SSC sensors and iio-sensor-proxy (guacamoleb)"
+
+depend() {
+	need localmount
+	after dbus
+}
+
+start() {
+	ebegin "guacamoleb SLPI sensor chain"
+	/usr/libexec/guacamoleb-sensor-chain
+	eend $? "see /var/log/guacamoleb-sensors.log"
+}
+
+stop() {
+	# Never stop the DSP file server here: stopping it leaves the sensor PD
+	# inert until reboot. iio-sensor-proxy may be stopped, it recovers.
+	ebegin "Stopping iio-sensor-proxy (hexagonrpcd-sdsp is left running)"
+	rc-service iio-sensor-proxy stop >/dev/null 2>&1
+	eend 0
+}

@@ -1,0 +1,440 @@
+/*
+ * audio.dtsi - Audio subsystem for OnePlus 7 (guacamoleb / GM1901, SM8150)
+ *
+ * Included by sm8150-oneplus-guacamoleb.dts after base-working.dtsi.  This is a
+ * PLAIN DTS FRAGMENT: it is compiled with bare dtc (no cpp), so there are no
+ * #include lines and all DT binding constants are spelled as numbers with a
+ * comment naming the symbolic value.  It only extends nodes that already exist
+ * in base-working.dtsi, by absolute path (&{/...}), plus new leaf nodes below
+ * those paths.
+ *
+ * Wiring summary (evidence: vendor OxygenOS source tree project 18857,
+ * arch/arm64/boot/dts/18857/sm8150-oem.dtsi, lines 125-297 "dujie@MM.Audio";
+ * OxygenOS DTBO fragment 77/92/93/94 captured from this unit in
+ * artifacts/displayport/20261121-1640/stock-dtbo1.txt; working sibling port
+ * guacamole_nura dts/base_guacamole_working.dts):
+ *
+ *   - WCD9340 codec on SLIMbus (slim@1, codec@1,0), IRQ GPIO123, reset GPIO143,
+ *     1.8 V supplies, 9.6 MHz extclk. Used for the internal microphone and the
+ *     headset jack; it does NOT drive the loudspeakers.
+ *   - Two NXP TFA9874 speaker amplifiers on i2c@890000 (QUP0 SE4),
+ *     right/top = 0x34, left/bottom = 0x35, fed by QUATERNARY_MI2S_RX
+ *     (data on SD1, S24_LE, 48 kHz, 3.072 MHz BCLK).
+ *   - ADSP (remoteproc@17300000) runs the QDSP6 audio services (q6afe ASM/ADM);
+ *     it needs adsp.mdt + adsp.bNN in /lib/firmware/qcom/sm8150/oneplus7/.
+ *
+ * Status: UNTESTED on GM1901.  Every property below is either:
+ *   OBSERVED  - read from this unit's stock DTBO/FDT capture
+ *   UPSTREAM  - from the vendor board source or mainline sm8150 dtsi/board dts
+ *   INFERRED  - copied from the working guacamole (7 Pro) mainline port
+ */
+
+/* ------------------------------------------------------------------------ */
+/* Pinctrl: quaternary MI2S bus + WCD934x interrupt line                    */
+/* ------------------------------------------------------------------------ */
+
+/*
+ * QUATERNARY MI2S pins.  UPSTREAM guacamole_nura base_guacamole_working.dts
+ * "quat-mi2s-*-state" (gpio137..140, function qua_mi2s); the SM8150 pinctrl
+ * driver names this function "qua_mi2s" (pinctrl-sm8150.c, funcs[qua_mi2s]).
+ * UPSTREAM vendor sm8150-oem.dtsi also uses the quat_mi2s_* states for the
+ * speaker path.  OBSERVED DTBO fragment@94 sets quat MI2S rx-lines=2,
+ * tx-lines=1 (i.e. data on SD1).
+ */
+&{/soc@0/pinctrl@3100000} {
+	quat_mi2s_active: quat-mi2s-active-state {
+		pins = "gpio137", "gpio138";
+		function = "qua_mi2s";
+		drive-strength = <8>;
+		bias-disable;
+		output-high;
+	};
+
+	quat_mi2s_sd0_active: quat-mi2s-sd0-active-state {
+		pins = "gpio139";
+		function = "qua_mi2s";
+		drive-strength = <8>;
+		bias-disable;
+	};
+
+	quat_mi2s_sd1_active: quat-mi2s-sd1-active-state {
+		pins = "gpio140";
+		function = "qua_mi2s";
+		drive-strength = <8>;
+		bias-disable;
+	};
+
+	/*
+	 * WCD934x interrupt: OBSERVED DTBO fragment@74 wcd9xxx-irq
+	 * qcom,gpio-connect = <&tlmm 123 0>; UPSTREAM mainline
+	 * sm8150-wcd9340.dtsi wcd_intr_default (gpio123, pull-down, input).
+	 */
+	wcd_intr_default: wcd-intr-default-state {
+		pins = "gpio123";
+		function = "gpio";
+		drive-strength = <2>;
+		bias-pull-down;
+		input-enable;
+	};
+};
+
+/* ------------------------------------------------------------------------ */
+/* Speaker amplifiers: two TFA9874 on i2c4 (QUP0 SE4, i2c@890000)           */
+/* ------------------------------------------------------------------------ */
+
+/*
+ * UPSTREAM/OBSERVED: vendor sm8150-oem.dtsi &qupv3_se4_i2c carries
+ * tfa98xx_right@34 (reset GPIO37) and tfa98xx_left@35 (reset GPIO100); the
+ * DTBO oplus,audio-drv node names them "tfa98xx.0-0034"/"tfa98xx.0-0035" and
+ * sets oplus,speaker-pa = "nxp", oplus,speaker-i2s-id = <3> (quaternary MI2S).
+ * INFERRED: the mainline port on guacamole puts the same two amps on
+ * i2c@890000 with compatible "nxp,tfa9874" and #sound-dai-cells = <0>.
+ * NOTE: mainline has no vendor tfa98xx driver; kernel patch 0001 adds the
+ * reference TFA9874 driver.  The vendor reset-gpio properties are NOT set
+ * here because no mainline driver claims them (see docs/audio/hardware-plan.md
+ * for the "amplifier not detected" contingency).
+ */
+&{/soc@0/geniqup@8c0000} {
+	/* QUP0 wrapper is disabled in the working DTB; enable it for SE4 I2C. */
+	status = "okay";
+};
+
+&{/soc@0/geniqup@8c0000/i2c@890000} {
+	status = "okay";
+	clock-frequency = <100000>;		/* 100 kHz, INFERRED (guacamole port) */
+
+	speaker_top: audio-codec@34 {
+		compatible = "nxp,tfa9874";
+		reg = <0x34>;			/* OBSERVED (right/top) */
+		#sound-dai-cells = <0>;
+	};
+
+	speaker_bottom: audio-codec@35 {
+		compatible = "nxp,tfa9874";
+		reg = <0x35>;			/* OBSERVED (left/bottom) */
+		#sound-dai-cells = <0>;
+	};
+};
+
+/* ------------------------------------------------------------------------ */
+/* WCD9340 codec on SLIMbus (microphone + headset jack)                    */
+/* ------------------------------------------------------------------------ */
+
+/*
+ * UPSTREAM: mainline arch/arm64/boot/dts/qcom/sm8150-wcd9340.dtsi (slim@1
+ * with ifd@0,0 and codec@1,0, both "slim217,250") and
+ * drivers/mfd/wcd934x.c (SLIM_MANF_ID_QCOM / SLIM_PROD_CODE_WCD9340), which
+ * needs the "vdd-buck"/"vdd-buck-sido"/"vdd-tx"/"vdd-rx"/"vdd-io" supplies and
+ * the optional "reset" GPIO.  OBSERVED: DTBO fragment@74 gives IRQ on
+ * GPIO123 and reset ("qcom,cdc-rst-n-gpio") on GPIO143.
+ * INFERRED: supply wiring from the guacamole mainline port - all five rails to
+ * the 1.8 V PM8150 S4 fixed regulator already present as /pm8150-s4.
+ * Clock: RPMH_LN_BB_CLK2 (= 2 in dt-bindings/clock/qcom,rpmh.h), 9.6 MHz.
+ */
+&{/soc@0/slim-ngd@171c0000} {
+	status = "okay";
+
+	slim@1 {
+		reg = <1>;
+		#address-cells = <2>;
+		#size-cells = <0>;
+
+		wcd9340_ifd: ifd@0,0 {
+			compatible = "slim217,250";
+			reg = <0 0>;
+		};
+
+		wcd9340: codec@1,0 {
+			compatible = "slim217,250";
+			reg = <1 0>;
+			slim-ifc-dev = <&wcd9340_ifd>;
+
+			#sound-dai-cells = <1>;
+
+			/* 4 = IRQ_TYPE_LEVEL_HIGH (mainline dtsi) */
+			interrupts-extended = <&{/soc@0/pinctrl@3100000} 123 4>;
+			interrupt-controller;
+			#interrupt-cells = <1>;
+
+			clock-names = "extclk";
+			/* 2 = RPMH_LN_BB_CLK2 */
+			clocks = <&{/soc@0/rsc@18200000/clock-controller} 2>;
+
+			#clock-cells = <0>;
+			clock-frequency = <9600000>;
+			clock-output-names = "mclk";
+
+			pinctrl-names = "default";
+			pinctrl-0 = <&wcd_intr_default>;
+
+			/* 0x8f = 143 (OBSERVED DTBO fragment@74); active high */
+			reset-gpios = <&{/soc@0/pinctrl@3100000} 143 0>;
+
+			/*
+			 * OBSERVED vendor pahu_codec rails: buck-sido 1.8 V,
+			 * px 1.8 V, mic-bias 3.3 V, pa 3.3 V, ldo-rxtx 2.0 V.
+			 * INFERRED: the mainline mfd driver takes five generic
+			 * rails; the working guacamole port feeds all five from
+			 * the 1.8 V S4 rail, which is what is done here.
+			 */
+			vdd-buck-supply = <&{/pm8150-s4}>;
+			vdd-buck-sido-supply = <&{/pm8150-s4}>;
+			vdd-tx-supply = <&{/pm8150-s4}>;
+			vdd-rx-supply = <&{/pm8150-s4}>;
+			vdd-io-supply = <&{/pm8150-s4}>;
+
+			/*
+			 * 1800000 uV = 1.8 V.  UPSTREAM mainline sm8150-wcd9340.dtsi
+			 * and the working guacamole port use 1.8 V on all four
+			 * biases; the vendor guacamoleb source uses 2700 mV for
+			 * biases 1/2/4 (see docs/audio/recon.md open question).
+			 */
+			qcom,micbias1-microvolt = <1800000>;
+			qcom,micbias2-microvolt = <1800000>;
+			qcom,micbias3-microvolt = <1800000>;
+			qcom,micbias4-microvolt = <1800000>;
+
+			#address-cells = <1>;
+			#size-cells = <1>;
+		};
+	};
+};
+
+/*
+ * The upstream node also carries wcdgpio (qcom,wcd9340-gpio) and swm
+ * (qcom,soundwire-v1.3.0) children.  They are omitted here: this board has no
+ * WSA881x SoundWire amplifiers (OBSERVED DTBO fragment@78 sets
+ * qcom,wsa-max-devs = <0>; vendor sm8150-oem.dtsi disables all four wsa881x
+ * nodes), and the SoundWire controller is not needed for WCD934x audio.
+ */
+
+/* ------------------------------------------------------------------------ */
+/* ADSP remoteproc + QDSP6 audio services                                   */
+/* ------------------------------------------------------------------------ */
+
+/*
+ * UPSTREAM: mainline sm8150.dtsi already has the adsp PAS node, the APR
+ * glink channel and the q6core/q6afe/q6asm/q6adm services; the working
+ * guacamole port only enables it and sets the firmware name.
+ * Firmware: adsp.mdt + adsp.bNN from OxygenOS must be installed under
+ * /lib/firmware/qcom/sm8150/oneplus7/ - it is NOT on the current rootfs
+ * (blocker, see docs/audio/recon.md).
+ */
+&{/soc@0/remoteproc@17300000} {
+	status = "okay";
+	firmware-name = "qcom/sm8150/oneplus7/adsp.mdt";
+};
+
+/*
+ * 22 = QUATERNARY_MI2S_RX (dt-bindings/sound/qcom,q6dsp-lpass-ports.h);
+ * qcom,sd-lines = <1> selects data line SD1 (OBSERVED DTBO fragment@94
+ * rx-lines = 2 -> bit1 = SD1; matches guacamole port "data on SD1").
+ */
+&{/soc@0/remoteproc@17300000/glink-edge/apr/apr-service@4/dais} {
+	dai@22 {
+		reg = <22>;			/* QUATERNARY_MI2S_RX */
+		qcom,sd-lines = <1>;		/* SD1 */
+	};
+};
+
+/*
+ * Front-end DAIs for QDSP6.  reg values 0..5 are
+ * MSM_FRONTEND_DAI_MULTIMEDIA1..6 (dt-bindings/sound/qcom,q6asm.h).
+ * UPSTREAM/OBSERVED: the base DT has an empty q6asm "dais" node, and
+ * q6asm-dai.c fails probe with -EINVAL ("No dais found in DT") unless at least
+ * one dai@N child exists (it is what the guacamole port fixed as probe -22).
+ * Linux numerically: 0 = MultiMedia1 (playback), 1 = MultiMedia2 (capture).
+ */
+&{/soc@0/remoteproc@17300000/glink-edge/apr/apr-service@7/dais} {
+	dai@0 {
+		reg = <0>;			/* MultiMedia1 */
+	};
+
+	dai@1 {
+		reg = <1>;			/* MultiMedia2 */
+	};
+
+	dai@2 {
+		reg = <2>;			/* MultiMedia3 */
+	};
+
+	dai@3 {
+		reg = <3>;			/* MultiMedia4 */
+	};
+
+	dai@4 {
+		reg = <4>;			/* MultiMedia5 */
+	};
+
+	dai@5 {
+		reg = <5>;			/* MultiMedia6 */
+	};
+};
+
+/* ------------------------------------------------------------------------ */
+/* Sound card (qcom,sm8150-sndcard -> sound/soc/qcom/sm8150.c)              */
+/* ------------------------------------------------------------------------ */
+
+/*
+ * UPSTREAM: sound/soc/qcom/sm8150.c matches "qcom,sm8150-sndcard", parses
+ * "model" as the ALSA card name and builds the DAI links from the child nodes
+ * (sound/soc/qcom/common.c qcom_snd_parse_of()).
+ * INFERRED: topology (link names, DAIs, TFA codecs) is the verified guacamole
+ * layout; microphone bias routing is the vendor guacamoleb table
+ * (sm8150-oem.dtsi qcom,audio-routing).  No headphone jack playback route:
+ * the OnePlus 7 has no 3.5 mm jack.
+ */
+&{/sound} {
+	compatible = "qcom,sm8150-sndcard";
+	model = "OnePlus 7";		/* becomes the ALSA card name */
+	status = "okay";
+
+	pinctrl-names = "default";
+	pinctrl-0 = <&quat_mi2s_active &quat_mi2s_sd0_active &quat_mi2s_sd1_active>;
+
+	/*
+	 * OBSERVED vendor routing (sm8150-oem.dtsi): AMIC1 -> MIC BIAS1,
+	 * AMIC2 -> MIC BIAS2 (headset), AMIC3 -> MIC BIAS4 (ANC right),
+	 * AMIC4 -> MIC BIAS1 (ANC left), AMIC5 -> MIC BIAS1 (handset mic).
+	 * Mainline has no "Handset Mic"/"Analog Mic" sink widgets, so only the
+	 * pad-to-bias half is expressible (same approach as sdm845-oneplus and
+	 * the hotdog port).
+	 */
+	audio-routing = "RX_BIAS", "MCLK",
+			"AMIC1", "MIC BIAS1",
+			"AMIC2", "MIC BIAS2",
+			"AMIC3", "MIC BIAS4",
+			"AMIC4", "MIC BIAS1",
+			"AMIC5", "MIC BIAS1";
+
+	/* Front ends: playback PCM 0..5 / capture PCM 0..5. */
+	mm1-dai-link {
+		link-name = "MultiMedia1";
+		cpu {
+			sound-dai = <&{/soc@0/remoteproc@17300000/glink-edge/apr/apr-service@7/dais} 0>;
+		};
+	};
+
+	mm2-dai-link {
+		link-name = "MultiMedia2";
+		cpu {
+			sound-dai = <&{/soc@0/remoteproc@17300000/glink-edge/apr/apr-service@7/dais} 1>;
+		};
+	};
+
+	mm3-dai-link {
+		link-name = "MultiMedia3";
+		cpu {
+			sound-dai = <&{/soc@0/remoteproc@17300000/glink-edge/apr/apr-service@7/dais} 2>;
+		};
+	};
+
+	mm4-dai-link {
+		link-name = "MultiMedia4";
+		cpu {
+			sound-dai = <&{/soc@0/remoteproc@17300000/glink-edge/apr/apr-service@7/dais} 3>;
+		};
+	};
+
+	mm5-dai-link {
+		link-name = "MultiMedia5";
+		cpu {
+			sound-dai = <&{/soc@0/remoteproc@17300000/glink-edge/apr/apr-service@7/dais} 4>;
+		};
+	};
+
+	mm6-dai-link {
+		link-name = "MultiMedia6";
+		cpu {
+			sound-dai = <&{/soc@0/remoteproc@17300000/glink-edge/apr/apr-service@7/dais} 5>;
+		};
+	};
+
+	/*
+	 * Internal loudspeakers: QUATERNARY_MI2S_RX (id 22) -> both TFA9874.
+	 * The machine driver fixes the BE format to 48 kHz / 2 ch / S24_LE and
+	 * drives a 3.072 MHz bit clock (sm8150_snd_startup()).
+	 */
+	speaker-dai-link {
+		link-name = "Speaker Playback";
+		cpu {
+			sound-dai = <&{/soc@0/remoteproc@17300000/glink-edge/apr/apr-service@4/dais} 22>;
+		};
+
+		platform {
+			sound-dai = <&{/soc@0/remoteproc@17300000/glink-edge/apr/apr-service@8/routing}>;
+		};
+
+		codec {
+			sound-dai = <&speaker_top>, <&speaker_bottom>;
+		};
+	};
+
+	/*
+	 * WCD934x SLIMbus back ends.  q6afe DAI ids: 2 = SLIMBUS_0_RX,
+	 * 3 = SLIMBUS_0_TX, 4 = SLIMBUS_1_RX, 5 = SLIMBUS_1_TX
+	 * (dt-bindings/sound/qcom,q6dsp-lpass-ports.h).  WCD934x codec DAI
+	 * indices: 0 = AIF1_PB, 1 = AIF1_CAP, 2 = AIF2_PB, 3 = AIF2_CAP
+	 * (qcom,wcd934x.h).  Playback 1 is only linked for completeness (the
+	 * loudspeakers are on MI2S); capture 1 is the internal microphone.
+	 */
+	slim-dai-link {
+		link-name = "SLIM Playback 1";
+		cpu {
+			sound-dai = <&{/soc@0/remoteproc@17300000/glink-edge/apr/apr-service@4/dais} 2>;
+		};
+
+		platform {
+			sound-dai = <&{/soc@0/remoteproc@17300000/glink-edge/apr/apr-service@8/routing}>;
+		};
+
+		codec {
+			sound-dai = <&wcd9340 0>;
+		};
+	};
+
+	slimcap-dai-link {
+		link-name = "SLIM Capture 1";
+		cpu {
+			sound-dai = <&{/soc@0/remoteproc@17300000/glink-edge/apr/apr-service@4/dais} 3>;
+		};
+
+		platform {
+			sound-dai = <&{/soc@0/remoteproc@17300000/glink-edge/apr/apr-service@8/routing}>;
+		};
+
+		codec {
+			sound-dai = <&wcd9340 1>;
+		};
+	};
+
+	slim2-dai-link {
+		link-name = "SLIM Playback 2";
+		cpu {
+			sound-dai = <&{/soc@0/remoteproc@17300000/glink-edge/apr/apr-service@4/dais} 4>;
+		};
+
+		platform {
+			sound-dai = <&{/soc@0/remoteproc@17300000/glink-edge/apr/apr-service@8/routing}>;
+		};
+
+		codec {
+			sound-dai = <&wcd9340 2>;
+		};
+	};
+
+	slimcap2-dai-link {
+		link-name = "SLIM Capture 2";
+		cpu {
+			sound-dai = <&{/soc@0/remoteproc@17300000/glink-edge/apr/apr-service@4/dais} 5>;
+		};
+
+		platform {
+			sound-dai = <&{/soc@0/remoteproc@17300000/glink-edge/apr/apr-service@8/routing}>;
+		};
+
+		codec {
+			sound-dai = <&wcd9340 3>;
+		};
+	};
+};

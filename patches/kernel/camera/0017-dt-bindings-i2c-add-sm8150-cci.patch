@@ -1,0 +1,32 @@
+From bf9e23d4eb0b086060d2481f0b871f5c498de969 Mon Sep 17 00:00:00 2001
+From: camera-recon <camera@local>
+Date: Wed, 25 Nov 2026 22:23:10 +0500
+Subject: [PATCH] dt-bindings: i2c: add SM8150 CCI compatible
+
+---
+ Documentation/devicetree/bindings/i2c/qcom,i2c-cci.yaml | 2 ++
+ 1 file changed, 2 insertions(+)
+
+diff --git a/Documentation/devicetree/bindings/i2c/qcom,i2c-cci.yaml b/Documentation/devicetree/bindings/i2c/qcom,i2c-cci.yaml
+index 399a094..71c96ac 100644
+--- a/Documentation/devicetree/bindings/i2c/qcom,i2c-cci.yaml
++++ b/Documentation/devicetree/bindings/i2c/qcom,i2c-cci.yaml
+@@ -34,6 +34,7 @@ properties:
+               - qcom,sc8280xp-cci
+               - qcom,sdm670-cci
+               - qcom,sdm845-cci
++              - qcom,sm8150-cci
+               - qcom,sm6350-cci
+               - qcom,sm8250-cci
+               - qcom,sm8450-cci
+@@ -192,6 +193,7 @@ allOf:
+           contains:
+             enum:
+               - qcom,sdm845-cci
++              - qcom,sm8150-cci
+               - qcom,sm6350-cci
+     then:
+       properties:
+-- 
+2.56.1.windows.1
+

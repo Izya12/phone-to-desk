@@ -1,0 +1,33 @@
+# STAGE 2 — OPTIONAL diagnostics (not required for operation).
+#
+# Runs right after rmtfs starts the modem and records the state that matters for
+# first-boot triage in the journal:
+#   * /sys/class/remoteproc/remoteproc0/{name,firmware,state}
+#   * /sys/bus/auxiliary/devices/qcom_common.pd-mapper.0/driver   (servreg bound)
+#   * /dev/qcom_rmtfs_mem* and /dev/disk/by-partlabel/{modemst1,modemst2,fsg,fsc}
+#   * QRTR kernel protocol presence (/proc/net/protocols QIPCRTR)
+#   * the wlan0 / hci0 bring-up markers
+#
+# Never fatal: it is only WantedBy=multi-user.target and it exits 0 even when
+# items are missing (it reports, it does not gate anything).
+#
+# Install to: /etc/systemd/system/qcom-modem-status.service
+# Enable:     systemctl enable qcom-modem-status.service     (recommended)
+
+[Unit]
+Description=Report Qualcomm remoteproc / PD-mapper / modem status (diagnostics)
+Documentation=file:/usr/local/libexec/qcom-modem-status.sh
+After=rmtfs.service
+Wants=rmtfs.service
+
+[Service]
+Type=oneshot
+ExecStart=/usr/local/libexec/qcom-modem-status.sh
+# The modem boot takes ~1-2 s after rproc start; the script polls up to 20 s.
+TimeoutStartSec=40
+Restart=no
+StandardOutput=journal
+StandardError=journal
+
+[Install]
+WantedBy=multi-user.target

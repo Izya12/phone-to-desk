@@ -1,0 +1,232 @@
+{
+  "image": "artifacts/pmos/2026-11-20-diag/control-a-diagtest.img",
+  "image_size": 78893056,
+  "image_sha256": "4b7c2b53ae8281492ce2900bf1ce19d9fd284f96a7d65a5e8ce24f37f57ddae5",
+  "stock": "artifacts/device/2026-11-20-slot-b/boot_b.img",
+  "stock_pre_avb_sha256": "921435c42cad3deed56355bc4aba51dbb586de866803a7c2e9e01793c46c038c",
+  "stock_partition_sha256": "09f1d4fec6f877059a54046e15235589ba013604069d38da4ff0baed4d2c612d",
+  "cmdline": "androidboot.hardware=qcom androidboot.memcg=1 androidboot.usbcontroller=a600000.dwc3 androidboot.vbmeta.avb_version=1.0 loop.max_part=7 lpm_levels.sleep_disabled=1 msm_rtb.filter=0x237 service_locator.enable=1 swiotlb=2048 androidboot.boot_devices=soc/1d84000.ufshc androidboot.diagtest=1",
+  "cmdline_len": 288,
+  "expected_property": "ro.boot.diagtest=1",
+  "loads": {
+    "kernel_addr": "0x8000",
+    "ramdisk_addr": "0x1000000",
+    "second_addr": "0x0",
+    "tags_addr": "0x100",
+    "dtb_addr": "0x1f00000",
+    "page_size": 4096,
+    "header_version": 2,
+    "os_version": "0x1e000194"
+  },
+  "checks_total": 24,
+  "checks_failed": [],
+  "all_checks_passed": true,
+  "checks": [
+    {
+      "check": "size_equals_stock_original_image_size",
+      "ok": true,
+      "detail": {
+        "image": 78893056,
+        "stock_original_image_size": 78893056
+      }
+    },
+    {
+      "check": "size_equals_stock_pre_avb_content",
+      "ok": true,
+      "detail": {
+        "image": 78893056,
+        "stock_pre_avb": 78893056
+      }
+    },
+    {
+      "check": "content_end_is_page_aligned",
+      "ok": true,
+      "detail": {
+        "content_end": 78893056,
+        "size": 78893056
+      }
+    },
+    {
+      "check": "header_fields_identical_except_cmdline",
+      "ok": true,
+      "detail": {
+        "differing_fields": {}
+      }
+    },
+    {
+      "check": "cmdline_is_stock_plus_token",
+      "ok": true,
+      "detail": {
+        "image": "androidboot.hardware=qcom androidboot.memcg=1 androidboot.usbcontroller=a600000.dwc3 androidboot.vbmeta.avb_version=1.0 loop.max_part=7 lpm_levels.sleep_disabled=1 msm_rtb.filter=0x237 service_locator.enable=1 swiotlb=2048 androidboot.boot_devices=soc/1d84000.ufshc androidboot.diagtest=1",
+        "expected": "androidboot.hardware=qcom androidboot.memcg=1 androidboot.usbcontroller=a600000.dwc3 androidboot.vbmeta.avb_version=1.0 loop.max_part=7 lpm_levels.sleep_disabled=1 msm_rtb.filter=0x237 service_locator.enable=1 swiotlb=2048 androidboot.boot_devices=soc/1d84000.ufshc androidboot.diagtest=1"
+      }
+    },
+    {
+      "check": "cmdline_fits_512_byte_header_field",
+      "ok": true,
+      "detail": {
+        "length": 288,
+        "limit": 511
+      }
+    },
+    {
+      "check": "cmdline_field_zero_after_nul",
+      "ok": true,
+      "detail": {
+        "extra_bytes_all_zero": true
+      }
+    },
+    {
+      "check": "extra_cmdline_untouched_zero",
+      "ok": true,
+      "detail": {
+        "all_zero": true
+      }
+    },
+    {
+      "check": "id_field_preserved",
+      "ok": true,
+      "detail": {
+        "id_hex": "d8beceae87bfb28d4a1b704937740ffb41403c65000000000000000000000000"
+      }
+    },
+    {
+      "check": "name_field_preserved",
+      "ok": true,
+      "detail": {
+        "name": "00000000000000000000000000000000"
+      }
+    },
+    {
+      "check": "section_identical_kernel",
+      "ok": true,
+      "detail": {
+        "size": 50057924,
+        "sha256": "5df9970d345e25dcae5941a277b92aae57e74d74567dbff01b416f4eddc4cb15",
+        "stock_sha256": "5df9970d345e25dcae5941a277b92aae57e74d74567dbff01b416f4eddc4cb15"
+      }
+    },
+    {
+      "check": "section_identical_ramdisk",
+      "ok": true,
+      "detail": {
+        "size": 18688215,
+        "sha256": "e84e9c95fd10cad8e5d51da9fee32e980863425055c6c1f249250fb304c95dcb",
+        "stock_sha256": "e84e9c95fd10cad8e5d51da9fee32e980863425055c6c1f249250fb304c95dcb"
+      }
+    },
+    {
+      "check": "section_identical_second",
+      "ok": true,
+      "detail": {
+        "size": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "stock_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "check": "section_identical_recovery_dtbo",
+      "ok": true,
+      "detail": {
+        "size": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "stock_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "check": "section_identical_dtb",
+      "ok": true,
+      "detail": {
+        "size": 10134168,
+        "sha256": "f3afd969891fa461afe3bf61711863e6be3ba462d47e93794af1455b03253572",
+        "stock_sha256": "f3afd969891fa461afe3bf61711863e6be3ba462d47e93794af1455b03253572"
+      }
+    },
+    {
+      "check": "dtb_container_is_20_concatenated_fdts",
+      "ok": true,
+      "detail": {
+        "count": 20,
+        "sum_totalsize": 10134168,
+        "container_size": 10134168
+      }
+    },
+    {
+      "check": "fdt4_selection_keys_stock",
+      "ok": true,
+      "detail": {
+        "msm_id": "0000015300020000",
+        "board_id": "0000000800000000",
+        "dtsi_no": "000049a9",
+        "pcb_range": "0000000000000037"
+      }
+    },
+    {
+      "check": "fdt4_symbols_node_has_1626_labels",
+      "ok": true,
+      "detail": {
+        "symbols": 1626
+      }
+    },
+    {
+      "check": "exactly_one_change_run_at_expected_offset",
+      "ok": true,
+      "detail": {
+        "runs": [
+          {
+            "offset": 329,
+            "length": 23,
+            "stock_hex": "0000000000000000000000000000000000000000000000",
+            "image_hex": "20616e64726f6964626f6f742e64696167746573743d31"
+          }
+        ]
+      }
+    },
+    {
+      "check": "token_bytes_at_expected_offset",
+      "ok": true,
+      "detail": {
+        "bytes_hex": "20616e64726f6964626f6f742e64696167746573743d31"
+      }
+    },
+    {
+      "check": "all_padding_zero",
+      "ok": true,
+      "detail": {
+        "kernel": 3388,
+        "ramdisk": 1833,
+        "dtb": 3432,
+        "header_page": 2436
+      }
+    },
+    {
+      "check": "no_avb_footer_in_image",
+      "ok": true,
+      "detail": {
+        "last_64_bytes_prefix": "00000000"
+      }
+    },
+    {
+      "check": "stock_has_avb_footer_at_end",
+      "ok": true,
+      "detail": {
+        "offset": 100663232,
+        "original_image_size": 78893056
+      }
+    },
+    {
+      "check": "load_addresses_match_stock",
+      "ok": true,
+      "detail": {
+        "kernel_addr": "0x8000",
+        "ramdisk_addr": "0x1000000",
+        "second_addr": "0x0",
+        "tags_addr": "0x100",
+        "dtb_addr": "0x1f00000",
+        "page_size": 4096,
+        "header_version": 2,
+        "os_version": "0x1e000194"
+      }
+    }
+  ]
+}

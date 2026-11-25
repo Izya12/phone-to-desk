@@ -1,0 +1,72 @@
+// SPDX-License-Identifier: BSD-3-Clause
+/*
+ * Modem / cellular-data subsystem — OnePlus 7 (guacamoleb / GM1901), SM8150.
+ *
+ * Included after base-working.dtsi, so every referenced node already exists;
+ * only properties that are absent or wrong in the verified working DTB are
+ * added. Path references are used because base-working.dtsi is decompiled and
+ * carries numeric phandles, not labels.
+ *
+ * Scope of this fragment (evidence: docs/modem/recon.md):
+ *   - IPA data path: enable ipa@1e00000 and give it the firmware-loader
+ *     contract the 7.0 driver implements for SM8150.
+ *   - MPSS remoteproc, glink, SMP2P and rmtfs-mem need NO change: the working
+ *     DTB already has them and uses them (that is how wlanmdsp/wlan_pd boots
+ *     today). They are asserted below only by comments, not redeclared, so a
+ *     future base change cannot be silently masked.
+ */
+
+/* ------------------------------------------------------------------ */
+/* IPA v4.1 data path (rmnet_ipa0)                                    */
+/* ------------------------------------------------------------------ */
+/* base-working.dtsi already has (from mainline sm8150.dtsi):
+ *   /soc@0/ipa@1e00000: compatible "qcom,sm8150-ipa",
+ *     reg = ipa-reg 0x1e40000+0x7000, ipa-shared 0x1e47000+0x2800,
+ *           gsi 0x1e04000+0x28000
+ *     iommus = <&apps_smmu 0x520>, <&apps_smmu 0x521>
+ *     interrupts = SPI 311 (ipa), SPI 432 (gsi), ipa_smp2p_in 0/1
+ *     interconnects memory/imem/config, clocks RPMH_IPA_CLK, smem-states
+ *     status = "disabled"
+ *   /reserved-memory/memory@98700000 = 0x98b00000 + 0x10000 (ipa_fw_mem)
+ *
+ * The 7.0 driver (drivers/net/ipa/ipa_main.c) already matches
+ * "qcom,sm8150-ipa" -> ipa_data_v4_1, and ipa_data-v4.1.c / ipa_reg-v4.1.c
+ * are present in the 7.0 tree, so IPA v4.1 is not a kernel gap any more.
+ * What remains is exactly these four properties, the same set the in-tree
+ * SM8150 user (sm8150-xiaomi-raphael.dts) sets:
+ *   qcom,gsi-loader = "self"    AP (Trust Zone/PAS id 15) loads ipa_fws
+ *   memory-region               the reserved region above
+ *   firmware-name               single-file ipa_fws.mbn for this handset
+ * The modem firmware is OOS11 and, like OxygenOS, expects the AP to load the
+ * IPA firmware; "modem" was proven wrong on the sibling 7T Pro (the modem
+ * never raises ipa-setup-ready), see docs/modem/recon.md §3.
+ */
+&{/soc@0/ipa@1e00000} {
+	status = "okay";
+
+	qcom,gsi-loader = "self";
+	memory-region = <&{/reserved-memory/memory@98700000}>;
+	firmware-name = "qcom/sm8150/oneplus7/ipa_fws.mbn";
+};
+
+/*
+ * NOT changed here, and deliberately so:
+ *
+ * /soc@0/remoteproc@4080000 — "qcom,sm8150-mpss-pas", status okay,
+ *   firmware-name "qcom/sm8150/oneplus7/modem.mdt", memory-region mpss_mem
+ *   (0x8dc00000 + 0x9600000, 150 MiB), cx/mss power domains, qcom,qmp,
+ *   modem SMP2P interrupts, glink-edge. This is the current Wi-Fi path.
+ *   mainline's qcom_q6v5_pas mpss_resource_init already matches the stock
+ *   OEM node exactly (pas-id 4, smem 421, sysmon "modem", ssctl 0x12);
+ *   no qcom,smem-dump or qcom,halt-regs are needed by the PAS loader.
+ *
+ * /smp2p-mpss — has ipa-ap-to-modem / ipa-modem-to-ap ("ipa" entries),
+ *   "master-kernel"/"slave-kernel"; required by both MPSS and IPA.
+ *
+ * /reserved-memory/memory@98700000 (ipa_fw, 64 KiB) and memory@98710000
+ *   (ipa_gsi, 0x5000) — present; only ipa_fw_mem is referenced above.
+ *
+ * /soc@0/remoteproc@4080000/glink-edge and QRTR — the glink subdevice is
+ *   created by qcom_q6v5_pas probe from this node; net/qrtr/qrtr-smd binds
+ *   the rpmsg channel "IPCRTR". No DT addition is required for QRTR/QMI.
+ */

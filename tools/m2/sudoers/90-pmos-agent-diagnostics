@@ -1,0 +1,18 @@
+# Restricted agent diagnostics for user pmos (prepared 2026-11-22).
+#
+# Purpose: allow ONE reviewed, root-owned, read-only pstore export helper to be
+# run without an interactive password, so unattended crash forensics does not
+# block on sudo prompts.
+#
+# Boundary:
+#   * only /usr/local/sbin/pstore-export-ro is granted;
+#   * the trailing "" means the command must be run with NO arguments
+#     (sudo/sudo-rs "no arguments allowed" marker);
+#   * no shell, interpreter, editor, package manager, service manager,
+#     wildcard, directory, environment override or filesystem-modifying command
+#     is granted anywhere in this file.
+#
+# Installation must be approved by the owner; review with:
+#   visudo -c -f /etc/sudoers.d/90-pmos-agent-diagnostics
+#   visudo -c
+pmos ALL=(root) NOPASSWD: /usr/local/sbin/pstore-export-ro ""

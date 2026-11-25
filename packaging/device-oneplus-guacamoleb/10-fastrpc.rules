@@ -1,0 +1,8 @@
+# FastRPC misc devices belong to the fastrpc user/group (created by the
+# hexagonrpcd package's pre-install). hexagonrpcd runs as fastrpc:fastrpc and
+# must be able to open /dev/fastrpc-sdsp (SLPI sensor PD) and
+# /dev/fastrpc-adsp (audio DSP, used by other components).
+#
+# Same rule as the reference port's hexagonrpcd aport; shipped here as well so
+# the device package is self-sufficient.
+SUBSYSTEM=="misc", KERNEL=="fastrpc-*", OWNER="fastrpc", GROUP="fastrpc", MODE="600"

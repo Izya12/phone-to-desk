@@ -1,0 +1,38 @@
+# STAGE 2 — mandatory before the modem is allowed to boot.
+#
+# Guarantees that the Qualcomm Protection Domain mapper is loaded *before*
+# rmtfs starts the modem remoteproc, and gives the boot log a single obvious
+# line to grep when the QRTR/PD-map stack is broken.
+#
+# Not fatal by design: it is only WantedBy=multi-user.target, nothing Requires
+# it, so a failure cannot block the first boot or the recovery SSH path.
+#
+# Why a unit at all, if modules-load.d already loads the module?
+#   The kernel creates the pd-mapper auxiliary device inside the remoteproc
+#   *prepare* callback (drivers/remoteproc/qcom_common.c:pdm_notify_prepare()),
+#   which only runs when rmtfs writes "start" to the rproc state.  If the module
+#   were missing at that instant, the servreg QMI service would not be published
+#   until the module was loaded later — after the firmware already asked for its
+#   PD maps.  modules-load.d normally wins this race by seconds; this unit is the
+#   guard + self-heal + explicit ordering anchor for rmtfs.service.
+#
+# Install to: /etc/systemd/system/qcom-pd-mapper-check.service
+# Enable:     systemctl enable qcom-pd-mapper-check.service
+
+[Unit]
+Description=Verify Qualcomm PD mapper module is loaded (QRTR servreg server)
+Documentation=file:/usr/local/libexec/qcom-pd-mapper-check.sh
+After=systemd-modules-load.service
+Before=rmtfs.service
+# No Wants=systemd-modules-load.service here on purpose: if modules-load.d is
+# broken we still want this unit to log it and try the modprobe fallback.
+
+[Service]
+Type=oneshot
+RemainAfterExit=yes
+ExecStart=/usr/local/libexec/qcom-pd-mapper-check.sh
+TimeoutStartSec=20
+Restart=no
+
+[Install]
+WantedBy=multi-user.target

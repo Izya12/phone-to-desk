@@ -1,0 +1,10 @@
+#!/bin/sh
+# ~/.xfce-session — run one XFCE session under a private D-Bus (STAGE 3)
+#
+# Install to /home/pmos/.xfce-session (owner pmos, mode 0755).
+# Byte-for-byte equivalent of the file observed on the reference pmOS image
+# (/home/pmos/.xfce-session, 2026-11-22 11:11 UTC).
+#
+# stdin is /dev/null so the session can never take a SIGTTIN stop from the tty
+# (this is the exact workaround that made the XFCE session survive on this unit).
+exec dbus-run-session -- xfce4-session </dev/null

@@ -1,0 +1,10 @@
+# Let the Sxmo session user write the panel backlight for auto-brightness.
+#
+# The backlight is /sys/class/backlight/ae94000.dsi.0 (OBSERVED via the M2
+# journal; max_brightness 1023). sway/wlroots has no backlight API, so the
+# session helper guacamoleb-autobrightness writes this node directly. Without
+# this rule only root can write it.
+#
+# Group `video` is the conventional choice and is already used for camera/DRM
+# nodes; add the Sxmo user to it:  adduser <user> video
+ACTION=="add", SUBSYSTEM=="backlight", KERNEL=="ae94000.dsi.0", RUN+="/bin/chgrp video /sys/%p/brightness", RUN+="/bin/chmod 0664 /sys/%p/brightness"

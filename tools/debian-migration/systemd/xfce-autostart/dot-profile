@@ -1,0 +1,39 @@
+# ~/.profile — pmOS-equivalent XFCE console autostart (STAGE 3)
+#
+# Install to /home/pmos/.profile (owner pmos, mode 0644).
+# Reference: the identical pattern was put in place on the pmOS image on
+# 2026-11-22 11:11 UTC and exercised on tty1 at 11:15 UTC (observed process
+# chain: login -- pmos -> -ash -> /bin/sh /usr/sbin/startx -- :0 -nolisten tcp
+# vt1 -> xinit ~/.xinitrc -> xterm -e ~/.xfce-session -> dbus-run-session -- xfce4-session).
+#
+# XFCE autostart on the local console only (tty1). SSH/pty logins are unaffected
+# because the tty check fails.
+#
+# Escape hatches (keep them!):
+#   * create ~/.xfce-autostart-disabled  -> console login drops to a shell
+#   * Ctrl+Alt+F2                        -> another getty while X runs on tty1
+#   * a failed X start also creates the marker and drops to a shell, so the
+#     getty cannot respawn-loop forever.
+#
+# NOTE for Debian: make sure the login shell reads this file.  dash and bash do
+# read ~/.profile for login shells (bash only when ~/.bash_profile and
+# ~/.bash_login are absent).  Do not add a ~/.bash_profile that shadows it.
+
+case "$(tty 2>/dev/null)" in
+    /dev/tty1)
+        if [ -n "${DISPLAY:-}" ]; then
+            :   # already inside a graphical session
+        elif [ -e "$HOME/.xfce-autostart-disabled" ]; then
+            echo "XFCE autostart disabled ($HOME/.xfce-autostart-disabled present)."
+            echo "Remove that file and run 'startx' to enable it again."
+            exec /bin/sh -i
+        else
+            echo "Starting XFCE on tty1 (autostart)..."
+            if ! startx -- :0 -nolisten tcp vt1; then
+                echo "XFCE autostart failed; creating $HOME/.xfce-autostart-disabled" >&2
+                : > "$HOME/.xfce-autostart-disabled"
+                exec /bin/sh -i
+            fi
+        fi
+        ;;
+esac

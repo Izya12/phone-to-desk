@@ -1,0 +1,4 @@
+# Debian 13 "trixie" -- arm64. Keep this file in sync with the build manifest.
+deb http://deb.debian.org/debian trixie main
+deb http://deb.debian.org/debian trixie-updates main
+deb http://deb.debian.org/debian-security trixie-security main

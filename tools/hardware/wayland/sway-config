@@ -1,0 +1,11 @@
+# Minimal sway config for GM1901 (OnePlus 7, SM8150, Adreno 640).
+#
+# The packaged default is included first; only what this rootfs cannot satisfy
+# is overridden:
+#   * no swaybg binary -> no wallpaper command (sway fills the output itself)
+#   * no Xwayland binary -> X apps are unavailable until it is installed
+# The terminal opens automatically so a fresh session is immediately usable on
+# the touch panel.
+include /etc/sway/config
+
+exec foot

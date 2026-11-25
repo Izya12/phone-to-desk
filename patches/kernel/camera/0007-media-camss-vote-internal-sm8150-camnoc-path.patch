@@ -1,0 +1,28 @@
+From d6e55d1225293400ae9153a303f2a5f6f7638c4f Mon Sep 17 00:00:00 2001
+From: camera-recon <camera@local>
+Date: Wed, 25 Nov 2026 22:06:16 +0500
+Subject: [PATCH] media: camss: vote the internal sm8150 CAMNOC path
+
+---
+ drivers/media/platform/qcom/camss/camss.c | 5 +++++
+ 1 file changed, 5 insertions(+)
+
+diff --git a/drivers/media/platform/qcom/camss/camss.c b/drivers/media/platform/qcom/camss/camss.c
+index 3025e5c..c8066b8 100644
+--- a/drivers/media/platform/qcom/camss/camss.c
++++ b/drivers/media/platform/qcom/camss/camss.c
+@@ -5464,6 +5464,11 @@ static const struct resources_icc icc_res_8150[] = {
+ 		.icc_bw_tbl.avg = 0,
+ 		.icc_bw_tbl.peak = 2097152,
+ 	},
++	{
++		.name = "cam_hf_0_camnoc",
++		.icc_bw_tbl.avg = 2097152,
++		.icc_bw_tbl.peak = 2097152,
++	},
+ };
+ 
+ static const struct camss_resources sm8150_resources = {
+-- 
+2.56.1.windows.1
+

@@ -1,0 +1,20 @@
+#!/bin/sh
+# OpenRC runlevel wiring for device-oneplus-guacamoleb.
+#
+# Sensors: the gate service is in the default runlevel; the two services it
+# manages are deliberately NOT (the proxy must not enumerate before the SSC PD
+# exists, and hexagonrpcd must be started exactly once per boot).
+rc-update add guacamoleb-sensors default 2>/dev/null || true
+rc-update del iio-sensor-proxy default 2>/dev/null || true
+rc-update del hexagonrpcd-sdsp default 2>/dev/null || true
+rc-update del iio-sensor-proxy boot 2>/dev/null || true
+rc-update del hexagonrpcd-sdsp boot 2>/dev/null || true
+
+# Modem: read-only preflight only. ModemManager is intentionally NOT enabled
+# here; enable it manually after the modem path has been observed good:
+#   rc-update add modemmanager default
+# (see README.md, "Modem / cellular data"). The preflight runs after rmtfs and
+# tqftpserv and never fails the boot.
+rc-update add guacamoleb-radio default 2>/dev/null || true
+
+exit 0

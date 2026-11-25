@@ -1,0 +1,24 @@
+#!/usr/sbin/nft -f
+# STAGE 2 (optional) — allow the DHCP server on the USB recovery link.
+# Copy of the ruleset snippet observed on the reference pmOS image
+# (/etc/nftables.d/10_dhcp.nft, mtime 2026-11-04, root:root 0644).
+#
+# Install to: /etc/nftables.d/10_dhcp.nft
+#
+# Why it matters: if a default-drop input policy is adopted in stage 2, the PC's
+# DHCP request on usb0 (udp/67) would be dropped and the recovery link would go
+# dark.  The pmOS image shipped this snippet for exactly that reason.
+
+table inet filter {
+	chain input {
+
+		# Allow DHCP server on usb*
+		iifname "usb*" udp dport bootps accept comment "accept incoming DHCP on usb*"
+
+		# Allow DHCP server on wlan* for hotspot
+		iifname "wlan*" udp dport bootps accept comment "accept incoming DHCP on wlan*"
+
+		# Allow DHCP server on p2p-wlan* for WiFi Display
+		iifname "p2p-wlan*" udp dport bootps accept comment "accept incoming DHCP on p2p-wlan*"
+	}
+}

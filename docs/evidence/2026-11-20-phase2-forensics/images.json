@@ -1,0 +1,5458 @@
+[
+  {
+    "path": "artifacts/device/2026-11-20-slot-b/boot_a.img",
+    "size": 100663296,
+    "sha256": "d90e1de43a0b3d201a0fa0c12ee1016827acb3fa963cd0ae2582c6f7851d5b70",
+    "magic": "ANDROID!",
+    "kernel_size": 47958724,
+    "kernel_addr": "0x8000",
+    "ramdisk_size": 18688043,
+    "ramdisk_addr": "0x1000000",
+    "second_size": 0,
+    "second_addr": "0x0",
+    "tags_addr": "0x100",
+    "page_size": 4096,
+    "header_version": 2,
+    "os_version_raw": "0x1e000194",
+    "os_version": "15.0.0 (0025-04)",
+    "name": "",
+    "cmdline": "androidboot.hardware=qcom androidboot.memcg=1 androidboot.usbcontroller=a600000.dwc3 androidboot.vbmeta.avb_version=1.0 loop.max_part=7 lpm_levels.sleep_disabled=1 msm_rtb.filter=0x237 service_locator.enable=1 swiotlb=2048 androidboot.boot_devices=soc/1d84000.ufshc",
+    "id_field": "\ufffdo\u001fY\ufffd\u0015\\r\ufffd\ufffd\ufffd\ufffd\ufffd>\ufffd\ufffd.\ufffd!h",
+    "recovery_dtbo_size": 0,
+    "header_size": 1660,
+    "dtb_size": 10134168,
+    "dtb_addr": "0x1f00000",
+    "kernel_offset": 4096,
+    "kernel_sha256": "b79f84685c79b54176c4f8c03ed3e3be127eddffc662d816b57ce57f63a4f790",
+    "kernel_magic_hex": "554e434f",
+    "ramdisk_offset": 47964160,
+    "ramdisk_sha256": "c7d29742a5474cf84427cded1a02834663d47732301692e620b9924fb447c0d0",
+    "dtb_offset": 66654208,
+    "dtb_sha256": "f3afd969891fa461afe3bf61711863e6be3ba462d47e93794af1455b03253572",
+    "dtb_fdt_count": 20,
+    "dtb_fdt": [
+      {
+        "totalsize": 508502,
+        "version": 17,
+        "last_comp_version": 16,
+        "has_symbols": false,
+        "has_fixups": false,
+        "has_local_fixups": false,
+        "top_nodes": [
+          "/"
+        ],
+        "model": "Qualcomm Technologies, Inc. SM8150 v2 SoC",
+        "compatible": [
+          "qcom,sm8150"
+        ],
+        "compatible_raw_hex": "71636f6d2c736d3831353000",
+        "msm_id": [
+          339,
+          131072
+        ],
+        "board_id": [
+          8,
+          0
+        ],
+        "pmic_id": null,
+        "msm_name": "SM8150 V2",
+        "dtsi_no": [
+          18821
+        ],
+        "pcb_range": [
+          0,
+          55
+        ],
+        "root_prop_names": [
+          "#address-cells",
+          "#size-cells",
+          "compatible",
+          "interrupt-parent",
+          "model",
+          "oplus,dtsi_no",
+          "oplus,pcb_range",
+          "qcom,board-id",
+          "qcom,msm-id",
+          "qcom,msm-name",
+          "qcom,pmic-name"
+        ],
+        "node_count": 3433,
+        "index": 0,
+        "file_offset": 66654208
+      },
+      {
+        "totalsize": 506288,
+        "version": 17,
+        "last_comp_version": 16,
+        "has_symbols": false,
+        "has_fixups": false,
+        "has_local_fixups": false,
+        "top_nodes": [
+          "/"
+        ],
+        "model": "Qualcomm Technologies, Inc. SM8150 v1 SoC",
+        "compatible": [
+          "qcom,sm8150"
+        ],
+        "compatible_raw_hex": "71636f6d2c736d3831353000",
+        "msm_id": [
+          339,
+          65536
+        ],
+        "board_id": [
+          8,
+          0
+        ],
+        "pmic_id": null,
+        "msm_name": "SM8150 V1",
+        "dtsi_no": [
+          18821
+        ],
+        "pcb_range": [
+          0,
+          55
+        ],
+        "root_prop_names": [
+          "#address-cells",
+          "#size-cells",
+          "compatible",
+          "interrupt-parent",
+          "model",
+          "oplus,dtsi_no",
+          "oplus,pcb_range",
+          "qcom,board-id",
+          "qcom,msm-id",
+          "qcom,msm-name",
+          "qcom,pmic-name"
+        ],
+        "node_count": 3415,
+        "index": 1,
+        "file_offset": 67162710
+      },
+      {
+        "totalsize": 508506,
+        "version": 17,
+        "last_comp_version": 16,
+        "has_symbols": false,
+        "has_fixups": false,
+        "has_local_fixups": false,
+        "top_nodes": [
+          "/"
+        ],
+        "model": "Qualcomm Technologies, Inc. SM8150P v2 SoC",
+        "compatible": [
+          "qcom,sm8150p"
+        ],
+        "compatible_raw_hex": "71636f6d2c736d383135307000",
+        "msm_id": [
+          361,
+          131072
+        ],
+        "board_id": [
+          8,
+          0
+        ],
+        "pmic_id": null,
+        "msm_name": "SM8150P v2",
+        "dtsi_no": [
+          18821
+        ],
+        "pcb_range": [
+          0,
+          55
+        ],
+        "root_prop_names": [
+          "#address-cells",
+          "#size-cells",
+          "compatible",
+          "interrupt-parent",
+          "model",
+          "oplus,dtsi_no",
+          "oplus,pcb_range",
+          "qcom,board-id",
+          "qcom,msm-id",
+          "qcom,msm-name",
+          "qcom,pmic-name"
+        ],
+        "node_count": 3433,
+        "index": 2,
+        "file_offset": 67668998
+      },
+      {
+        "totalsize": 506292,
+        "version": 17,
+        "last_comp_version": 16,
+        "has_symbols": false,
+        "has_fixups": false,
+        "has_local_fixups": false,
+        "top_nodes": [
+          "/"
+        ],
+        "model": "Qualcomm Technologies, Inc. SM8150P v1 SoC",
+        "compatible": [
+          "qcom,sm8150p"
+        ],
+        "compatible_raw_hex": "71636f6d2c736d383135307000",
+        "msm_id": [
+          361,
+          65536
+        ],
+        "board_id": [
+          8,
+          0
+        ],
+        "pmic_id": null,
+        "msm_name": "SM8150P v1",
+        "dtsi_no": [
+          18821
+        ],
+        "pcb_range": [
+          0,
+          55
+        ],
+        "root_prop_names": [
+          "#address-cells",
+          "#size-cells",
+          "compatible",
+          "interrupt-parent",
+          "model",
+          "oplus,dtsi_no",
+          "oplus,pcb_range",
+          "qcom,board-id",
+          "qcom,msm-id",
+          "qcom,msm-name",
+          "qcom,pmic-name"
+        ],
+        "node_count": 3415,
+        "index": 3,
+        "file_offset": 68177504
+      },
+      {
+        "totalsize": 507375,
+        "version": 17,
+        "last_comp_version": 16,
+        "has_symbols": false,
+        "has_fixups": false,
+        "has_local_fixups": false,
+        "top_nodes": [
+          "/"
+        ],
+        "model": "Qualcomm Technologies, Inc. SM8150 v2 SoC",
+        "compatible": [
+          "qcom,sm8150"
+        ],
+        "compatible_raw_hex": "71636f6d2c736d3831353000",
+        "msm_id": [
+          339,
+          131072
+        ],
+        "board_id": [
+          8,
+          0
+        ],
+        "pmic_id": null,
+        "msm_name": "SM8150 V2",
+        "dtsi_no": [
+          18857
+        ],
+        "pcb_range": [
+          0,
+          55
+        ],
+        "root_prop_names": [
+          "#address-cells",
+          "#size-cells",
+          "compatible",
+          "interrupt-parent",
+          "model",
+          "oplus,dtsi_no",
+          "oplus,pcb_range",
+          "qcom,board-id",
+          "qcom,msm-id",
+          "qcom,msm-name",
+          "qcom,pmic-name"
+        ],
+        "node_count": 3420,
+        "index": 4,
+        "file_offset": 68683796
+      },
+      {
+        "totalsize": 505161,
+        "version": 17,
+        "last_comp_version": 16,
+        "has_symbols": false,
+        "has_fixups": false,
+        "has_local_fixups": false,
+        "top_nodes": [
+          "/"
+        ],
+        "model": "Qualcomm Technologies, Inc. SM8150 v1 SoC",
+        "compatible": [
+          "qcom,sm8150"
+        ],
+        "compatible_raw_hex": "71636f6d2c736d3831353000",
+        "msm_id": [
+          339,
+          65536
+        ],
+        "board_id": [
+          8,
+          0
+        ],
+        "pmic_id": null,
+        "msm_name": "SM8150 V1",
+        "dtsi_no": [
+          18857
+        ],
+        "pcb_range": [
+          0,
+          55
+        ],
+        "root_prop_names": [
+          "#address-cells",
+          "#size-cells",
+          "compatible",
+          "interrupt-parent",
+          "model",
+          "oplus,dtsi_no",
+          "oplus,pcb_range",
+          "qcom,board-id",
+          "qcom,msm-id",
+          "qcom,msm-name",
+          "qcom,pmic-name"
+        ],
+        "node_count": 3402,
+        "index": 5,
+        "file_offset": 69191171
+      },
+      {
+        "totalsize": 507379,
+        "version": 17,
+        "last_comp_version": 16,
+        "has_symbols": false,
+        "has_fixups": false,
+        "has_local_fixups": false,
+        "top_nodes": [
+          "/"
+        ],
+        "model": "Qualcomm Technologies, Inc. SM8150P v2 SoC",
+        "compatible": [
+          "qcom,sm8150p"
+        ],
+        "compatible_raw_hex": "71636f6d2c736d383135307000",
+        "msm_id": [
+          361,
+          131072
+        ],
+        "board_id": [
+          8,
+          0
+        ],
+        "pmic_id": null,
+        "msm_name": "SM8150P v2",
+        "dtsi_no": [
+          18857
+        ],
+        "pcb_range": [
+          0,
+          55
+        ],
+        "root_prop_names": [
+          "#address-cells",
+          "#size-cells",
+          "compatible",
+          "interrupt-parent",
+          "model",
+          "oplus,dtsi_no",
+          "oplus,pcb_range",
+          "qcom,board-id",
+          "qcom,msm-id",
+          "qcom,msm-name",
+          "qcom,pmic-name"
+        ],
+        "node_count": 3420,
+        "index": 6,
+        "file_offset": 69696332
+      },
+      {
+        "totalsize": 505165,
+        "version": 17,
+        "last_comp_version": 16,
+        "has_symbols": false,
+        "has_fixups": false,
+        "has_local_fixups": false,
+        "top_nodes": [
+          "/"
+        ],
+        "model": "Qualcomm Technologies, Inc. SM8150P v1 SoC",
+        "compatible": [
+          "qcom,sm8150p"
+        ],
+        "compatible_raw_hex": "71636f6d2c736d383135307000",
+        "msm_id": [
+          361,
+          65536
+        ],
+        "board_id": [
+          8,
+          0
+        ],
+        "pmic_id": null,
+        "msm_name": "SM8150P v1",
+        "dtsi_no": [
+          18857
+        ],
+        "pcb_range": [
+          0,
+          55
+        ],
+        "root_prop_names": [
+          "#address-cells",
+          "#size-cells",
+          "compatible",
+          "interrupt-parent",
+          "model",
+          "oplus,dtsi_no",
+          "oplus,pcb_range",
+          "qcom,board-id",
+          "qcom,msm-id",
+          "qcom,msm-name",
+          "qcom,pmic-name"
+        ],
+        "node_count": 3402,
+        "index": 7,
+        "file_offset": 70203711
+      },
+      {
+        "totalsize": 507730,
+        "version": 17,
+        "last_comp_version": 16,
+        "has_symbols": false,
+        "has_fixups": false,
+        "has_local_fixups": false,
+        "top_nodes": [
+          "/"
+        ],
+        "model": "Qualcomm Technologies, Inc. SM8150 v2 SoC",
+        "compatible": [
+          "qcom,sm8150"
+        ],
+        "compatible_raw_hex": "71636f6d2c736d3831353000",
+        "msm_id": [
+          339,
+          131072
+        ],
+        "board_id": [
+          8,
+          0
+        ],
+        "pmic_id": null,
+        "msm_name": "SM8150 V2",
+        "dtsi_no": [
+          18865
+        ],
+        "pcb_range": [
+          0,
+          55
+        ],
+        "root_prop_names": [
+          "#address-cells",
+          "#size-cells",
+          "compatible",
+          "interrupt-parent",
+          "model",
+          "oplus,dtsi_no",
+          "oplus,pcb_range",
+          "qcom,board-id",
+          "qcom,msm-id",
+          "qcom,msm-name",
+          "qcom,pmic-name"
+        ],
+        "node_count": 3424,
+        "index": 8,
+        "file_offset": 70708876
+      },
+      {
+        "totalsize": 505516,
+        "version": 17,
+        "last_comp_version": 16,
+        "has_symbols": false,
+        "has_fixups": false,
+        "has_local_fixups": false,
+        "top_nodes": [
+          "/"
+        ],
+        "model": "Qualcomm Technologies, Inc. SM8150 v1 SoC",
+        "compatible": [
+          "qcom,sm8150"
+        ],
+        "compatible_raw_hex": "71636f6d2c736d3831353000",
+        "msm_id": [
+          339,
+          65536
+        ],
+        "board_id": [
+          8,
+          0
+        ],
+        "pmic_id": null,
+        "msm_name": "SM8150 V1",
+        "dtsi_no": [
+          18865
+        ],
+        "pcb_range": [
+          0,
+          55
+        ],
+        "root_prop_names": [
+          "#address-cells",
+          "#size-cells",
+          "compatible",
+          "interrupt-parent",
+          "model",
+          "oplus,dtsi_no",
+          "oplus,pcb_range",
+          "qcom,board-id",
+          "qcom,msm-id",
+          "qcom,msm-name",
+          "qcom,pmic-name"
+        ],
+        "node_count": 3406,
+        "index": 9,
+        "file_offset": 71216606
+      },
+      {
+        "totalsize": 507734,
+        "version": 17,
+        "last_comp_version": 16,
+        "has_symbols": false,
+        "has_fixups": false,
+        "has_local_fixups": false,
+        "top_nodes": [
+          "/"
+        ],
+        "model": "Qualcomm Technologies, Inc. SM8150P v2 SoC",
+        "compatible": [
+          "qcom,sm8150p"
+        ],
+        "compatible_raw_hex": "71636f6d2c736d383135307000",
+        "msm_id": [
+          361,
+          131072
+        ],
+        "board_id": [
+          8,
+          0
+        ],
+        "pmic_id": null,
+        "msm_name": "SM8150P v2",
+        "dtsi_no": [
+          18865
+        ],
+        "pcb_range": [
+          0,
+          55
+        ],
+        "root_prop_names": [
+          "#address-cells",
+          "#size-cells",
+          "compatible",
+          "interrupt-parent",
+          "model",
+          "oplus,dtsi_no",
+          "oplus,pcb_range",
+          "qcom,board-id",
+          "qcom,msm-id",
+          "qcom,msm-name",
+          "qcom,pmic-name"
+        ],
+        "node_count": 3424,
+        "index": 10,
+        "file_offset": 71722122
+      },
+      {
+        "totalsize": 505520,
+        "version": 17,
+        "last_comp_version": 16,
+        "has_symbols": false,
+        "has_fixups": false,
+        "has_local_fixups": false,
+        "top_nodes": [
+          "/"
+        ],
+        "model": "Qualcomm Technologies, Inc. SM8150P v1 SoC",
+        "compatible": [
+          "qcom,sm8150p"
+        ],
+        "compatible_raw_hex": "71636f6d2c736d383135307000",
+        "msm_id": [
+          361,
+          65536
+        ],
+        "board_id": [
+          8,
+          0
+        ],
+        "pmic_id": null,
+        "msm_name": "SM8150P v1",
+        "dtsi_no": [
+          18865
+        ],
+        "pcb_range": [
+          0,
+          55
+        ],
+        "root_prop_names": [
+          "#address-cells",
+          "#size-cells",
+          "compatible",
+          "interrupt-parent",
+          "model",
+          "oplus,dtsi_no",
+          "oplus,pcb_range",
+          "qcom,board-id",
+          "qcom,msm-id",
+          "qcom,msm-name",
+          "qcom,pmic-name"
+        ],
+        "node_count": 3406,
+        "index": 11,
+        "file_offset": 72229856
+      },
+      {
+        "totalsize": 507730,
+        "version": 17,
+        "last_comp_version": 16,
+        "has_symbols": false,
+        "has_fixups": false,
+        "has_local_fixups": false,
+        "top_nodes": [
+          "/"
+        ],
+        "model": "Qualcomm Technologies, Inc. SM8150 v2 SoC",
+        "compatible": [
+          "qcom,sm8150"
+        ],
+        "compatible_raw_hex": "71636f6d2c736d3831353000",
+        "msm_id": [
+          339,
+          131072
+        ],
+        "board_id": [
+          8,
+          0
+        ],
+        "pmic_id": null,
+        "msm_name": "SM8150 V2",
+        "dtsi_no": [
+          19801
+        ],
+        "pcb_range": [
+          0,
+          55
+        ],
+        "root_prop_names": [
+          "#address-cells",
+          "#size-cells",
+          "compatible",
+          "interrupt-parent",
+          "model",
+          "oplus,dtsi_no",
+          "oplus,pcb_range",
+          "qcom,board-id",
+          "qcom,msm-id",
+          "qcom,msm-name",
+          "qcom,pmic-name"
+        ],
+        "node_count": 3424,
+        "index": 12,
+        "file_offset": 72735376
+      },
+      {
+        "totalsize": 505516,
+        "version": 17,
+        "last_comp_version": 16,
+        "has_symbols": false,
+        "has_fixups": false,
+        "has_local_fixups": false,
+        "top_nodes": [
+          "/"
+        ],
+        "model": "Qualcomm Technologies, Inc. SM8150 v1 SoC",
+        "compatible": [
+          "qcom,sm8150"
+        ],
+        "compatible_raw_hex": "71636f6d2c736d3831353000",
+        "msm_id": [
+          339,
+          65536
+        ],
+        "board_id": [
+          8,
+          0
+        ],
+        "pmic_id": null,
+        "msm_name": "SM8150 V1",
+        "dtsi_no": [
+          19801
+        ],
+        "pcb_range": [
+          0,
+          55
+        ],
+        "root_prop_names": [
+          "#address-cells",
+          "#size-cells",
+          "compatible",
+          "interrupt-parent",
+          "model",
+          "oplus,dtsi_no",
+          "oplus,pcb_range",
+          "qcom,board-id",
+          "qcom,msm-id",
+          "qcom,msm-name",
+          "qcom,pmic-name"
+        ],
+        "node_count": 3406,
+        "index": 13,
+        "file_offset": 73243106
+      },
+      {
+        "totalsize": 507734,
+        "version": 17,
+        "last_comp_version": 16,
+        "has_symbols": false,
+        "has_fixups": false,
+        "has_local_fixups": false,
+        "top_nodes": [
+          "/"
+        ],
+        "model": "Qualcomm Technologies, Inc. SM8150P v2 SoC",
+        "compatible": [
+          "qcom,sm8150p"
+        ],
+        "compatible_raw_hex": "71636f6d2c736d383135307000",
+        "msm_id": [
+          361,
+          131072
+        ],
+        "board_id": [
+          8,
+          0
+        ],
+        "pmic_id": null,
+        "msm_name": "SM8150P v2",
+        "dtsi_no": [
+          19801
+        ],
+        "pcb_range": [
+          0,
+          55
+        ],
+        "root_prop_names": [
+          "#address-cells",
+          "#size-cells",
+          "compatible",
+          "interrupt-parent",
+          "model",
+          "oplus,dtsi_no",
+          "oplus,pcb_range",
+          "qcom,board-id",
+          "qcom,msm-id",
+          "qcom,msm-name",
+          "qcom,pmic-name"
+        ],
+        "node_count": 3424,
+        "index": 14,
+        "file_offset": 73748622
+      },
+      {
+        "totalsize": 505520,
+        "version": 17,
+        "last_comp_version": 16,
+        "has_symbols": false,
+        "has_fixups": false,
+        "has_local_fixups": false,
+        "top_nodes": [
+          "/"
+        ],
+        "model": "Qualcomm Technologies, Inc. SM8150P v1 SoC",
+        "compatible": [
+          "qcom,sm8150p"
+        ],
+        "compatible_raw_hex": "71636f6d2c736d383135307000",
+        "msm_id": [
+          361,
+          65536
+        ],
+        "board_id": [
+          8,
+          0
+        ],
+        "pmic_id": null,
+        "msm_name": "SM8150P v1",
+        "dtsi_no": [
+          19801
+        ],
+        "pcb_range": [
+          0,
+          55
+        ],
+        "root_prop_names": [
+          "#address-cells",
+          "#size-cells",
+          "compatible",
+          "interrupt-parent",
+          "model",
+          "oplus,dtsi_no",
+          "oplus,pcb_range",
+          "qcom,board-id",
+          "qcom,msm-id",
+          "qcom,msm-name",
+          "qcom,pmic-name"
+        ],
+        "node_count": 3406,
+        "index": 15,
+        "file_offset": 74256356
+      },
+      {
+        "totalsize": 507730,
+        "version": 17,
+        "last_comp_version": 16,
+        "has_symbols": false,
+        "has_fixups": false,
+        "has_local_fixups": false,
+        "top_nodes": [
+          "/"
+        ],
+        "model": "Qualcomm Technologies, Inc. SM8150 v2 SoC",
+        "compatible": [
+          "qcom,sm8150"
+        ],
+        "compatible_raw_hex": "71636f6d2c736d3831353000",
+        "msm_id": [
+          339,
+          131072
+        ],
+        "board_id": [
+          8,
+          0
+        ],
+        "pmic_id": null,
+        "msm_name": "SM8150 V2",
+        "dtsi_no": [
+          19863
+        ],
+        "pcb_range": [
+          0,
+          55
+        ],
+        "root_prop_names": [
+          "#address-cells",
+          "#size-cells",
+          "compatible",
+          "interrupt-parent",
+          "model",
+          "oplus,dtsi_no",
+          "oplus,pcb_range",
+          "qcom,board-id",
+          "qcom,msm-id",
+          "qcom,msm-name",
+          "qcom,pmic-name"
+        ],
+        "node_count": 3424,
+        "index": 16,
+        "file_offset": 74761876
+      },
+      {
+        "totalsize": 505516,
+        "version": 17,
+        "last_comp_version": 16,
+        "has_symbols": false,
+        "has_fixups": false,
+        "has_local_fixups": false,
+        "top_nodes": [
+          "/"
+        ],
+        "model": "Qualcomm Technologies, Inc. SM8150 v1 SoC",
+        "compatible": [
+          "qcom,sm8150"
+        ],
+        "compatible_raw_hex": "71636f6d2c736d3831353000",
+        "msm_id": [
+          339,
+          65536
+        ],
+        "board_id": [
+          8,
+          0
+        ],
+        "pmic_id": null,
+        "msm_name": "SM8150 V1",
+        "dtsi_no": [
+          19863
+        ],
+        "pcb_range": [
+          0,
+          55
+        ],
+        "root_prop_names": [
+          "#address-cells",
+          "#size-cells",
+          "compatible",
+          "interrupt-parent",
+          "model",
+          "oplus,dtsi_no",
+          "oplus,pcb_range",
+          "qcom,board-id",
+          "qcom,msm-id",
+          "qcom,msm-name",
+          "qcom,pmic-name"
+        ],
+        "node_count": 3406,
+        "index": 17,
+        "file_offset": 75269606
+      },
+      {
+        "totalsize": 507734,
+        "version": 17,
+        "last_comp_version": 16,
+        "has_symbols": false,
+        "has_fixups": false,
+        "has_local_fixups": false,
+        "top_nodes": [
+          "/"
+        ],
+        "model": "Qualcomm Technologies, Inc. SM8150P v2 SoC",
+        "compatible": [
+          "qcom,sm8150p"
+        ],
+        "compatible_raw_hex": "71636f6d2c736d383135307000",
+        "msm_id": [
+          361,
+          131072
+        ],
+        "board_id": [
+          8,
+          0
+        ],
+        "pmic_id": null,
+        "msm_name": "SM8150P v2",
+        "dtsi_no": [
+          19863
+        ],
+        "pcb_range": [
+          0,
+          55
+        ],
+        "root_prop_names": [
+          "#address-cells",
+          "#size-cells",
+          "compatible",
+          "interrupt-parent",
+          "model",
+          "oplus,dtsi_no",
+          "oplus,pcb_range",
+          "qcom,board-id",
+          "qcom,msm-id",
+          "qcom,msm-name",
+          "qcom,pmic-name"
+        ],
+        "node_count": 3424,
+        "index": 18,
+        "file_offset": 75775122
+      },
+      {
+        "totalsize": 505520,
+        "version": 17,
+        "last_comp_version": 16,
+        "has_symbols": false,
+        "has_fixups": false,
+        "has_local_fixups": false,
+        "top_nodes": [
+          "/"
+        ],
+        "model": "Qualcomm Technologies, Inc. SM8150P v1 SoC",
+        "compatible": [
+          "qcom,sm8150p"
+        ],
+        "compatible_raw_hex": "71636f6d2c736d383135307000",
+        "msm_id": [
+          361,
+          65536
+        ],
+        "board_id": [
+          8,
+          0
+        ],
+        "pmic_id": null,
+        "msm_name": "SM8150P v1",
+        "dtsi_no": [
+          19863
+        ],
+        "pcb_range": [
+          0,
+          55
+        ],
+        "root_prop_names": [
+          "#address-cells",
+          "#size-cells",
+          "compatible",
+          "interrupt-parent",
+          "model",
+          "oplus,dtsi_no",
+          "oplus,pcb_range",
+          "qcom,board-id",
+          "qcom,msm-id",
+          "qcom,msm-name",
+          "qcom,pmic-name"
+        ],
+        "node_count": 3406,
+        "index": 19,
+        "file_offset": 76282856
+      }
+    ],
+    "avb_footer": {
+      "offset": 100663232,
+      "version_major": 1,
+      "version_minor": 0,
+      "original_image_size": 76791808,
+      "vbmeta_offset": 76791808,
+      "vbmeta_size": 704
+    }
+  },
+  {
+    "path": "artifacts/device/2026-11-20-slot-b/boot_b.img",
+    "size": 100663296,
+    "sha256": "09f1d4fec6f877059a54046e15235589ba013604069d38da4ff0baed4d2c612d",
+    "magic": "ANDROID!",
+    "kernel_size": 50057924,
+    "kernel_addr": "0x8000",
+    "ramdisk_size": 18688215,
+    "ramdisk_addr": "0x1000000",
+    "second_size": 0,
+    "second_addr": "0x0",
+    "tags_addr": "0x100",
+    "page_size": 4096,
+    "header_version": 2,
+    "os_version_raw": "0x1e000194",
+    "os_version": "15.0.0 (0025-04)",
+    "name": "",
+    "cmdline": "androidboot.hardware=qcom androidboot.memcg=1 androidboot.usbcontroller=a600000.dwc3 androidboot.vbmeta.avb_version=1.0 loop.max_part=7 lpm_levels.sleep_disabled=1 msm_rtb.filter=0x237 service_locator.enable=1 swiotlb=2048 androidboot.boot_devices=soc/1d84000.ufshc",
+    "id_field": "\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffdJ\u001bpI7t\u000f\ufffdA@<e",
+    "recovery_dtbo_size": 0,
+    "header_size": 1660,
+    "dtb_size": 10134168,
+    "dtb_addr": "0x1f00000",
+    "kernel_offset": 4096,
+    "kernel_sha256": "5df9970d345e25dcae5941a277b92aae57e74d74567dbff01b416f4eddc4cb15",
+    "kernel_magic_hex": "554e434f",
+    "ramdisk_offset": 50065408,
+    "ramdisk_sha256": "e84e9c95fd10cad8e5d51da9fee32e980863425055c6c1f249250fb304c95dcb",
+    "dtb_offset": 68755456,
+    "dtb_sha256": "f3afd969891fa461afe3bf61711863e6be3ba462d47e93794af1455b03253572",
+    "dtb_fdt_count": 20,
+    "dtb_fdt": [
+      {
+        "totalsize": 508502,
+        "version": 17,
+        "last_comp_version": 16,
+        "has_symbols": false,
+        "has_fixups": false,
+        "has_local_fixups": false,
+        "top_nodes": [
+          "/"
+        ],
+        "model": "Qualcomm Technologies, Inc. SM8150 v2 SoC",
+        "compatible": [
+          "qcom,sm8150"
+        ],
+        "compatible_raw_hex": "71636f6d2c736d3831353000",
+        "msm_id": [
+          339,
+          131072
+        ],
+        "board_id": [
+          8,
+          0
+        ],
+        "pmic_id": null,
+        "msm_name": "SM8150 V2",
+        "dtsi_no": [
+          18821
+        ],
+        "pcb_range": [
+          0,
+          55
+        ],
+        "root_prop_names": [
+          "#address-cells",
+          "#size-cells",
+          "compatible",
+          "interrupt-parent",
+          "model",
+          "oplus,dtsi_no",
+          "oplus,pcb_range",
+          "qcom,board-id",
+          "qcom,msm-id",
+          "qcom,msm-name",
+          "qcom,pmic-name"
+        ],
+        "node_count": 3433,
+        "index": 0,
+        "file_offset": 68755456
+      },
+      {
+        "totalsize": 506288,
+        "version": 17,
+        "last_comp_version": 16,
+        "has_symbols": false,
+        "has_fixups": false,
+        "has_local_fixups": false,
+        "top_nodes": [
+          "/"
+        ],
+        "model": "Qualcomm Technologies, Inc. SM8150 v1 SoC",
+        "compatible": [
+          "qcom,sm8150"
+        ],
+        "compatible_raw_hex": "71636f6d2c736d3831353000",
+        "msm_id": [
+          339,
+          65536
+        ],
+        "board_id": [
+          8,
+          0
+        ],
+        "pmic_id": null,
+        "msm_name": "SM8150 V1",
+        "dtsi_no": [
+          18821
+        ],
+        "pcb_range": [
+          0,
+          55
+        ],
+        "root_prop_names": [
+          "#address-cells",
+          "#size-cells",
+          "compatible",
+          "interrupt-parent",
+          "model",
+          "oplus,dtsi_no",
+          "oplus,pcb_range",
+          "qcom,board-id",
+          "qcom,msm-id",
+          "qcom,msm-name",
+          "qcom,pmic-name"
+        ],
+        "node_count": 3415,
+        "index": 1,
+        "file_offset": 69263958
+      },
+      {
+        "totalsize": 508506,
+        "version": 17,
+        "last_comp_version": 16,
+        "has_symbols": false,
+        "has_fixups": false,
+        "has_local_fixups": false,
+        "top_nodes": [
+          "/"
+        ],
+        "model": "Qualcomm Technologies, Inc. SM8150P v2 SoC",
+        "compatible": [
+          "qcom,sm8150p"
+        ],
+        "compatible_raw_hex": "71636f6d2c736d383135307000",
+        "msm_id": [
+          361,
+          131072
+        ],
+        "board_id": [
+          8,
+          0
+        ],
+        "pmic_id": null,
+        "msm_name": "SM8150P v2",
+        "dtsi_no": [
+          18821
+        ],
+        "pcb_range": [
+          0,
+          55
+        ],
+        "root_prop_names": [
+          "#address-cells",
+          "#size-cells",
+          "compatible",
+          "interrupt-parent",
+          "model",
+          "oplus,dtsi_no",
+          "oplus,pcb_range",
+          "qcom,board-id",
+          "qcom,msm-id",
+          "qcom,msm-name",
+          "qcom,pmic-name"
+        ],
+        "node_count": 3433,
+        "index": 2,
+        "file_offset": 69770246
+      },
+      {
+        "totalsize": 506292,
+        "version": 17,
+        "last_comp_version": 16,
+        "has_symbols": false,
+        "has_fixups": false,
+        "has_local_fixups": false,
+        "top_nodes": [
+          "/"
+        ],
+        "model": "Qualcomm Technologies, Inc. SM8150P v1 SoC",
+        "compatible": [
+          "qcom,sm8150p"
+        ],
+        "compatible_raw_hex": "71636f6d2c736d383135307000",
+        "msm_id": [
+          361,
+          65536
+        ],
+        "board_id": [
+          8,
+          0
+        ],
+        "pmic_id": null,
+        "msm_name": "SM8150P v1",
+        "dtsi_no": [
+          18821
+        ],
+        "pcb_range": [
+          0,
+          55
+        ],
+        "root_prop_names": [
+          "#address-cells",
+          "#size-cells",
+          "compatible",
+          "interrupt-parent",
+          "model",
+          "oplus,dtsi_no",
+          "oplus,pcb_range",
+          "qcom,board-id",
+          "qcom,msm-id",
+          "qcom,msm-name",
+          "qcom,pmic-name"
+        ],
+        "node_count": 3415,
+        "index": 3,
+        "file_offset": 70278752
+      },
+      {
+        "totalsize": 507375,
+        "version": 17,
+        "last_comp_version": 16,
+        "has_symbols": false,
+        "has_fixups": false,
+        "has_local_fixups": false,
+        "top_nodes": [
+          "/"
+        ],
+        "model": "Qualcomm Technologies, Inc. SM8150 v2 SoC",
+        "compatible": [
+          "qcom,sm8150"
+        ],
+        "compatible_raw_hex": "71636f6d2c736d3831353000",
+        "msm_id": [
+          339,
+          131072
+        ],
+        "board_id": [
+          8,
+          0
+        ],
+        "pmic_id": null,
+        "msm_name": "SM8150 V2",
+        "dtsi_no": [
+          18857
+        ],
+        "pcb_range": [
+          0,
+          55
+        ],
+        "root_prop_names": [
+          "#address-cells",
+          "#size-cells",
+          "compatible",
+          "interrupt-parent",
+          "model",
+          "oplus,dtsi_no",
+          "oplus,pcb_range",
+          "qcom,board-id",
+          "qcom,msm-id",
+          "qcom,msm-name",
+          "qcom,pmic-name"
+        ],
+        "node_count": 3420,
+        "index": 4,
+        "file_offset": 70785044
+      },
+      {
+        "totalsize": 505161,
+        "version": 17,
+        "last_comp_version": 16,
+        "has_symbols": false,
+        "has_fixups": false,
+        "has_local_fixups": false,
+        "top_nodes": [
+          "/"
+        ],
+        "model": "Qualcomm Technologies, Inc. SM8150 v1 SoC",
+        "compatible": [
+          "qcom,sm8150"
+        ],
+        "compatible_raw_hex": "71636f6d2c736d3831353000",
+        "msm_id": [
+          339,
+          65536
+        ],
+        "board_id": [
+          8,
+          0
+        ],
+        "pmic_id": null,
+        "msm_name": "SM8150 V1",
+        "dtsi_no": [
+          18857
+        ],
+        "pcb_range": [
+          0,
+          55
+        ],
+        "root_prop_names": [
+          "#address-cells",
+          "#size-cells",
+          "compatible",
+          "interrupt-parent",
+          "model",
+          "oplus,dtsi_no",
+          "oplus,pcb_range",
+          "qcom,board-id",
+          "qcom,msm-id",
+          "qcom,msm-name",
+          "qcom,pmic-name"
+        ],
+        "node_count": 3402,
+        "index": 5,
+        "file_offset": 71292419
+      },
+      {
+        "totalsize": 507379,
+        "version": 17,
+        "last_comp_version": 16,
+        "has_symbols": false,
+        "has_fixups": false,
+        "has_local_fixups": false,
+        "top_nodes": [
+          "/"
+        ],
+        "model": "Qualcomm Technologies, Inc. SM8150P v2 SoC",
+        "compatible": [
+          "qcom,sm8150p"
+        ],
+        "compatible_raw_hex": "71636f6d2c736d383135307000",
+        "msm_id": [
+          361,
+          131072
+        ],
+        "board_id": [
+          8,
+          0
+        ],
+        "pmic_id": null,
+        "msm_name": "SM8150P v2",
+        "dtsi_no": [
+          18857
+        ],
+        "pcb_range": [
+          0,
+          55
+        ],
+        "root_prop_names": [
+          "#address-cells",
+          "#size-cells",
+          "compatible",
+          "interrupt-parent",
+          "model",
+          "oplus,dtsi_no",
+          "oplus,pcb_range",
+          "qcom,board-id",
+          "qcom,msm-id",
+          "qcom,msm-name",
+          "qcom,pmic-name"
+        ],
+        "node_count": 3420,
+        "index": 6,
+        "file_offset": 71797580
+      },
+      {
+        "totalsize": 505165,
+        "version": 17,
+        "last_comp_version": 16,
+        "has_symbols": false,
+        "has_fixups": false,
+        "has_local_fixups": false,
+        "top_nodes": [
+          "/"
+        ],
+        "model": "Qualcomm Technologies, Inc. SM8150P v1 SoC",
+        "compatible": [
+          "qcom,sm8150p"
+        ],
+        "compatible_raw_hex": "71636f6d2c736d383135307000",
+        "msm_id": [
+          361,
+          65536
+        ],
+        "board_id": [
+          8,
+          0
+        ],
+        "pmic_id": null,
+        "msm_name": "SM8150P v1",
+        "dtsi_no": [
+          18857
+        ],
+        "pcb_range": [
+          0,
+          55
+        ],
+        "root_prop_names": [
+          "#address-cells",
+          "#size-cells",
+          "compatible",
+          "interrupt-parent",
+          "model",
+          "oplus,dtsi_no",
+          "oplus,pcb_range",
+          "qcom,board-id",
+          "qcom,msm-id",
+          "qcom,msm-name",
+          "qcom,pmic-name"
+        ],
+        "node_count": 3402,
+        "index": 7,
+        "file_offset": 72304959
+      },
+      {
+        "totalsize": 507730,
+        "version": 17,
+        "last_comp_version": 16,
+        "has_symbols": false,
+        "has_fixups": false,
+        "has_local_fixups": false,
+        "top_nodes": [
+          "/"
+        ],
+        "model": "Qualcomm Technologies, Inc. SM8150 v2 SoC",
+        "compatible": [
+          "qcom,sm8150"
+        ],
+        "compatible_raw_hex": "71636f6d2c736d3831353000",
+        "msm_id": [
+          339,
+          131072
+        ],
+        "board_id": [
+          8,
+          0
+        ],
+        "pmic_id": null,
+        "msm_name": "SM8150 V2",
+        "dtsi_no": [
+          18865
+        ],
+        "pcb_range": [
+          0,
+          55
+        ],
+        "root_prop_names": [
+          "#address-cells",
+          "#size-cells",
+          "compatible",
+          "interrupt-parent",
+          "model",
+          "oplus,dtsi_no",
+          "oplus,pcb_range",
+          "qcom,board-id",
+          "qcom,msm-id",
+          "qcom,msm-name",
+          "qcom,pmic-name"
+        ],
+        "node_count": 3424,
+        "index": 8,
+        "file_offset": 72810124
+      },
+      {
+        "totalsize": 505516,
+        "version": 17,
+        "last_comp_version": 16,
+        "has_symbols": false,
+        "has_fixups": false,
+        "has_local_fixups": false,
+        "top_nodes": [
+          "/"
+        ],
+        "model": "Qualcomm Technologies, Inc. SM8150 v1 SoC",
+        "compatible": [
+          "qcom,sm8150"
+        ],
+        "compatible_raw_hex": "71636f6d2c736d3831353000",
+        "msm_id": [
+          339,
+          65536
+        ],
+        "board_id": [
+          8,
+          0
+        ],
+        "pmic_id": null,
+        "msm_name": "SM8150 V1",
+        "dtsi_no": [
+          18865
+        ],
+        "pcb_range": [
+          0,
+          55
+        ],
+        "root_prop_names": [
+          "#address-cells",
+          "#size-cells",
+          "compatible",
+          "interrupt-parent",
+          "model",
+          "oplus,dtsi_no",
+          "oplus,pcb_range",
+          "qcom,board-id",
+          "qcom,msm-id",
+          "qcom,msm-name",
+          "qcom,pmic-name"
+        ],
+        "node_count": 3406,
+        "index": 9,
+        "file_offset": 73317854
+      },
+      {
+        "totalsize": 507734,
+        "version": 17,
+        "last_comp_version": 16,
+        "has_symbols": false,
+        "has_fixups": false,
+        "has_local_fixups": false,
+        "top_nodes": [
+          "/"
+        ],
+        "model": "Qualcomm Technologies, Inc. SM8150P v2 SoC",
+        "compatible": [
+          "qcom,sm8150p"
+        ],
+        "compatible_raw_hex": "71636f6d2c736d383135307000",
+        "msm_id": [
+          361,
+          131072
+        ],
+        "board_id": [
+          8,
+          0
+        ],
+        "pmic_id": null,
+        "msm_name": "SM8150P v2",
+        "dtsi_no": [
+          18865
+        ],
+        "pcb_range": [
+          0,
+          55
+        ],
+        "root_prop_names": [
+          "#address-cells",
+          "#size-cells",
+          "compatible",
+          "interrupt-parent",
+          "model",
+          "oplus,dtsi_no",
+          "oplus,pcb_range",
+          "qcom,board-id",
+          "qcom,msm-id",
+          "qcom,msm-name",
+          "qcom,pmic-name"
+        ],
+        "node_count": 3424,
+        "index": 10,
+        "file_offset": 73823370
+      },
+      {
+        "totalsize": 505520,
+        "version": 17,
+        "last_comp_version": 16,
+        "has_symbols": false,
+        "has_fixups": false,
+        "has_local_fixups": false,
+        "top_nodes": [
+          "/"
+        ],
+        "model": "Qualcomm Technologies, Inc. SM8150P v1 SoC",
+        "compatible": [
+          "qcom,sm8150p"
+        ],
+        "compatible_raw_hex": "71636f6d2c736d383135307000",
+        "msm_id": [
+          361,
+          65536
+        ],
+        "board_id": [
+          8,
+          0
+        ],
+        "pmic_id": null,
+        "msm_name": "SM8150P v1",
+        "dtsi_no": [
+          18865
+        ],
+        "pcb_range": [
+          0,
+          55
+        ],
+        "root_prop_names": [
+          "#address-cells",
+          "#size-cells",
+          "compatible",
+          "interrupt-parent",
+          "model",
+          "oplus,dtsi_no",
+          "oplus,pcb_range",
+          "qcom,board-id",
+          "qcom,msm-id",
+          "qcom,msm-name",
+          "qcom,pmic-name"
+        ],
+        "node_count": 3406,
+        "index": 11,
+        "file_offset": 74331104
+      },
+      {
+        "totalsize": 507730,
+        "version": 17,
+        "last_comp_version": 16,
+        "has_symbols": false,
+        "has_fixups": false,
+        "has_local_fixups": false,
+        "top_nodes": [
+          "/"
+        ],
+        "model": "Qualcomm Technologies, Inc. SM8150 v2 SoC",
+        "compatible": [
+          "qcom,sm8150"
+        ],
+        "compatible_raw_hex": "71636f6d2c736d3831353000",
+        "msm_id": [
+          339,
+          131072
+        ],
+        "board_id": [
+          8,
+          0
+        ],
+        "pmic_id": null,
+        "msm_name": "SM8150 V2",
+        "dtsi_no": [
+          19801
+        ],
+        "pcb_range": [
+          0,
+          55
+        ],
+        "root_prop_names": [
+          "#address-cells",
+          "#size-cells",
+          "compatible",
+          "interrupt-parent",
+          "model",
+          "oplus,dtsi_no",
+          "oplus,pcb_range",
+          "qcom,board-id",
+          "qcom,msm-id",
+          "qcom,msm-name",
+          "qcom,pmic-name"
+        ],
+        "node_count": 3424,
+        "index": 12,
+        "file_offset": 74836624
+      },
+      {
+        "totalsize": 505516,
+        "version": 17,
+        "last_comp_version": 16,
+        "has_symbols": false,
+        "has_fixups": false,
+        "has_local_fixups": false,
+        "top_nodes": [
+          "/"
+        ],
+        "model": "Qualcomm Technologies, Inc. SM8150 v1 SoC",
+        "compatible": [
+          "qcom,sm8150"
+        ],
+        "compatible_raw_hex": "71636f6d2c736d3831353000",
+        "msm_id": [
+          339,
+          65536
+        ],
+        "board_id": [
+          8,
+          0
+        ],
+        "pmic_id": null,
+        "msm_name": "SM8150 V1",
+        "dtsi_no": [
+          19801
+        ],
+        "pcb_range": [
+          0,
+          55
+        ],
+        "root_prop_names": [
+          "#address-cells",
+          "#size-cells",
+          "compatible",
+          "interrupt-parent",
+          "model",
+          "oplus,dtsi_no",
+          "oplus,pcb_range",
+          "qcom,board-id",
+          "qcom,msm-id",
+          "qcom,msm-name",
+          "qcom,pmic-name"
+        ],
+        "node_count": 3406,
+        "index": 13,
+        "file_offset": 75344354
+      },
+      {
+        "totalsize": 507734,
+        "version": 17,
+        "last_comp_version": 16,
+        "has_symbols": false,
+        "has_fixups": false,
+        "has_local_fixups": false,
+        "top_nodes": [
+          "/"
+        ],
+        "model": "Qualcomm Technologies, Inc. SM8150P v2 SoC",
+        "compatible": [
+          "qcom,sm8150p"
+        ],
+        "compatible_raw_hex": "71636f6d2c736d383135307000",
+        "msm_id": [
+          361,
+          131072
+        ],
+        "board_id": [
+          8,
+          0
+        ],
+        "pmic_id": null,
+        "msm_name": "SM8150P v2",
+        "dtsi_no": [
+          19801
+        ],
+        "pcb_range": [
+          0,
+          55
+        ],
+        "root_prop_names": [
+          "#address-cells",
+          "#size-cells",
+          "compatible",
+          "interrupt-parent",
+          "model",
+          "oplus,dtsi_no",
+          "oplus,pcb_range",
+          "qcom,board-id",
+          "qcom,msm-id",
+          "qcom,msm-name",
+          "qcom,pmic-name"
+        ],
+        "node_count": 3424,
+        "index": 14,
+        "file_offset": 75849870
+      },
+      {
+        "totalsize": 505520,
+        "version": 17,
+        "last_comp_version": 16,
+        "has_symbols": false,
+        "has_fixups": false,
+        "has_local_fixups": false,
+        "top_nodes": [
+          "/"
+        ],
+        "model": "Qualcomm Technologies, Inc. SM8150P v1 SoC",
+        "compatible": [
+          "qcom,sm8150p"
+        ],
+        "compatible_raw_hex": "71636f6d2c736d383135307000",
+        "msm_id": [
+          361,
+          65536
+        ],
+        "board_id": [
+          8,
+          0
+        ],
+        "pmic_id": null,
+        "msm_name": "SM8150P v1",
+        "dtsi_no": [
+          19801
+        ],
+        "pcb_range": [
+          0,
+          55
+        ],
+        "root_prop_names": [
+          "#address-cells",
+          "#size-cells",
+          "compatible",
+          "interrupt-parent",
+          "model",
+          "oplus,dtsi_no",
+          "oplus,pcb_range",
+          "qcom,board-id",
+          "qcom,msm-id",
+          "qcom,msm-name",
+          "qcom,pmic-name"
+        ],
+        "node_count": 3406,
+        "index": 15,
+        "file_offset": 76357604
+      },
+      {
+        "totalsize": 507730,
+        "version": 17,
+        "last_comp_version": 16,
+        "has_symbols": false,
+        "has_fixups": false,
+        "has_local_fixups": false,
+        "top_nodes": [
+          "/"
+        ],
+        "model": "Qualcomm Technologies, Inc. SM8150 v2 SoC",
+        "compatible": [
+          "qcom,sm8150"
+        ],
+        "compatible_raw_hex": "71636f6d2c736d3831353000",
+        "msm_id": [
+          339,
+          131072
+        ],
+        "board_id": [
+          8,
+          0
+        ],
+        "pmic_id": null,
+        "msm_name": "SM8150 V2",
+        "dtsi_no": [
+          19863
+        ],
+        "pcb_range": [
+          0,
+          55
+        ],
+        "root_prop_names": [
+          "#address-cells",
+          "#size-cells",
+          "compatible",
+          "interrupt-parent",
+          "model",
+          "oplus,dtsi_no",
+          "oplus,pcb_range",
+          "qcom,board-id",
+          "qcom,msm-id",
+          "qcom,msm-name",
+          "qcom,pmic-name"
+        ],
+        "node_count": 3424,
+        "index": 16,
+        "file_offset": 76863124
+      },
+      {
+        "totalsize": 505516,
+        "version": 17,
+        "last_comp_version": 16,
+        "has_symbols": false,
+        "has_fixups": false,
+        "has_local_fixups": false,
+        "top_nodes": [
+          "/"
+        ],
+        "model": "Qualcomm Technologies, Inc. SM8150 v1 SoC",
+        "compatible": [
+          "qcom,sm8150"
+        ],
+        "compatible_raw_hex": "71636f6d2c736d3831353000",
+        "msm_id": [
+          339,
+          65536
+        ],
+        "board_id": [
+          8,
+          0
+        ],
+        "pmic_id": null,
+        "msm_name": "SM8150 V1",
+        "dtsi_no": [
+          19863
+        ],
+        "pcb_range": [
+          0,
+          55
+        ],
+        "root_prop_names": [
+          "#address-cells",
+          "#size-cells",
+          "compatible",
+          "interrupt-parent",
+          "model",
+          "oplus,dtsi_no",
+          "oplus,pcb_range",
+          "qcom,board-id",
+          "qcom,msm-id",
+          "qcom,msm-name",
+          "qcom,pmic-name"
+        ],
+        "node_count": 3406,
+        "index": 17,
+        "file_offset": 77370854
+      },
+      {
+        "totalsize": 507734,
+        "version": 17,
+        "last_comp_version": 16,
+        "has_symbols": false,
+        "has_fixups": false,
+        "has_local_fixups": false,
+        "top_nodes": [
+          "/"
+        ],
+        "model": "Qualcomm Technologies, Inc. SM8150P v2 SoC",
+        "compatible": [
+          "qcom,sm8150p"
+        ],
+        "compatible_raw_hex": "71636f6d2c736d383135307000",
+        "msm_id": [
+          361,
+          131072
+        ],
+        "board_id": [
+          8,
+          0
+        ],
+        "pmic_id": null,
+        "msm_name": "SM8150P v2",
+        "dtsi_no": [
+          19863
+        ],
+        "pcb_range": [
+          0,
+          55
+        ],
+        "root_prop_names": [
+          "#address-cells",
+          "#size-cells",
+          "compatible",
+          "interrupt-parent",
+          "model",
+          "oplus,dtsi_no",
+          "oplus,pcb_range",
+          "qcom,board-id",
+          "qcom,msm-id",
+          "qcom,msm-name",
+          "qcom,pmic-name"
+        ],
+        "node_count": 3424,
+        "index": 18,
+        "file_offset": 77876370
+      },
+      {
+        "totalsize": 505520,
+        "version": 17,
+        "last_comp_version": 16,
+        "has_symbols": false,
+        "has_fixups": false,
+        "has_local_fixups": false,
+        "top_nodes": [
+          "/"
+        ],
+        "model": "Qualcomm Technologies, Inc. SM8150P v1 SoC",
+        "compatible": [
+          "qcom,sm8150p"
+        ],
+        "compatible_raw_hex": "71636f6d2c736d383135307000",
+        "msm_id": [
+          361,
+          65536
+        ],
+        "board_id": [
+          8,
+          0
+        ],
+        "pmic_id": null,
+        "msm_name": "SM8150P v1",
+        "dtsi_no": [
+          19863
+        ],
+        "pcb_range": [
+          0,
+          55
+        ],
+        "root_prop_names": [
+          "#address-cells",
+          "#size-cells",
+          "compatible",
+          "interrupt-parent",
+          "model",
+          "oplus,dtsi_no",
+          "oplus,pcb_range",
+          "qcom,board-id",
+          "qcom,msm-id",
+          "qcom,msm-name",
+          "qcom,pmic-name"
+        ],
+        "node_count": 3406,
+        "index": 19,
+        "file_offset": 78384104
+      }
+    ],
+    "avb_footer": {
+      "offset": 100663232,
+      "version_major": 1,
+      "version_minor": 0,
+      "original_image_size": 78893056,
+      "vbmeta_offset": 78893056,
+      "vbmeta_size": 704
+    }
+  },
+  {
+    "path": "artifacts/lineageos/lineage-24.0-20261115/boot.img",
+    "size": 100663296,
+    "sha256": "4e4bfc6117cf3121e0d7b5cd15dfd43f4d286529df6687e573167fd9b2767cca",
+    "magic": "ANDROID!",
+    "kernel_size": 49111064,
+    "kernel_addr": "0x8000",
+    "ramdisk_size": 18968243,
+    "ramdisk_addr": "0x1000000",
+    "second_size": 0,
+    "second_addr": "0x0",
+    "tags_addr": "0x100",
+    "page_size": 4096,
+    "header_version": 2,
+    "os_version_raw": "0x220001ab",
+    "os_version": "17.0.0 (0026-11)",
+    "name": "",
+    "cmdline": "androidboot.hardware=qcom androidboot.memcg=1 androidboot.usbcontroller=a600000.dwc3 loop.max_part=7 lpm_levels.sleep_disabled=1 msm_rtb.filter=0x237 service_locator.enable=1 swiotlb=2048 androidboot.boot_devices=soc/1d84000.ufshc",
+    "id_field": "\bh\ufffd#Oy\ufffd\ufffd.\ufffd\u000b\ufffdM9\ufffd\ufffdF\ufffd\ufffd\ufffd",
+    "recovery_dtbo_size": 0,
+    "header_size": 1660,
+    "dtb_size": 9053968,
+    "dtb_addr": "0x1f00000",
+    "kernel_offset": 4096,
+    "kernel_sha256": "54f42e7f5ac236ea396b4babddd28daa5ff80d7b4054f483067d07bf03822238",
+    "kernel_magic_hex": "00009614",
+    "ramdisk_offset": 49119232,
+    "ramdisk_sha256": "a01c6e24b73151a7aaa22a587b5337aebe236e696b4f2f5db55f420c7029c2ef",
+    "dtb_offset": 68087808,
+    "dtb_sha256": "1900289f5a521fd660c6175093523171b7a47d09ccd524a12eff742c1655b030",
+    "dtb_fdt_count": 20,
+    "dtb_fdt": [
+      {
+        "totalsize": 454498,
+        "version": 17,
+        "last_comp_version": 16,
+        "has_symbols": false,
+        "has_fixups": false,
+        "has_local_fixups": false,
+        "top_nodes": [
+          "/"
+        ],
+        "model": "Qualcomm Technologies, Inc. SM8150 v2 SoC",
+        "compatible": [
+          "qcom,sm8150"
+        ],
+        "compatible_raw_hex": "71636f6d2c736d3831353000",
+        "msm_id": [
+          339,
+          131072
+        ],
+        "board_id": [
+          8,
+          0
+        ],
+        "pmic_id": null,
+        "msm_name": "SM8150 V2",
+        "dtsi_no": [
+          18821
+        ],
+        "pcb_range": [
+          0,
+          55
+        ],
+        "root_prop_names": [
+          "#address-cells",
+          "#size-cells",
+          "compatible",
+          "interrupt-parent",
+          "model",
+          "oplus,dtsi_no",
+          "oplus,pcb_range",
+          "qcom,board-id",
+          "qcom,msm-id",
+          "qcom,msm-name",
+          "qcom,pmic-name"
+        ],
+        "node_count": 2996,
+        "index": 0,
+        "file_offset": 68087808
+      },
+      {
+        "totalsize": 452272,
+        "version": 17,
+        "last_comp_version": 16,
+        "has_symbols": false,
+        "has_fixups": false,
+        "has_local_fixups": false,
+        "top_nodes": [
+          "/"
+        ],
+        "model": "Qualcomm Technologies, Inc. SM8150 v1 SoC",
+        "compatible": [
+          "qcom,sm8150"
+        ],
+        "compatible_raw_hex": "71636f6d2c736d3831353000",
+        "msm_id": [
+          339,
+          65536
+        ],
+        "board_id": [
+          8,
+          0
+        ],
+        "pmic_id": null,
+        "msm_name": "SM8150 V1",
+        "dtsi_no": [
+          18821
+        ],
+        "pcb_range": [
+          0,
+          55
+        ],
+        "root_prop_names": [
+          "#address-cells",
+          "#size-cells",
+          "compatible",
+          "interrupt-parent",
+          "model",
+          "oplus,dtsi_no",
+          "oplus,pcb_range",
+          "qcom,board-id",
+          "qcom,msm-id",
+          "qcom,msm-name",
+          "qcom,pmic-name"
+        ],
+        "node_count": 2978,
+        "index": 1,
+        "file_offset": 68542306
+      },
+      {
+        "totalsize": 454502,
+        "version": 17,
+        "last_comp_version": 16,
+        "has_symbols": false,
+        "has_fixups": false,
+        "has_local_fixups": false,
+        "top_nodes": [
+          "/"
+        ],
+        "model": "Qualcomm Technologies, Inc. SM8150P v2 SoC",
+        "compatible": [
+          "qcom,sm8150p"
+        ],
+        "compatible_raw_hex": "71636f6d2c736d383135307000",
+        "msm_id": [
+          361,
+          131072
+        ],
+        "board_id": [
+          8,
+          0
+        ],
+        "pmic_id": null,
+        "msm_name": "SM8150P v2",
+        "dtsi_no": [
+          18821
+        ],
+        "pcb_range": [
+          0,
+          55
+        ],
+        "root_prop_names": [
+          "#address-cells",
+          "#size-cells",
+          "compatible",
+          "interrupt-parent",
+          "model",
+          "oplus,dtsi_no",
+          "oplus,pcb_range",
+          "qcom,board-id",
+          "qcom,msm-id",
+          "qcom,msm-name",
+          "qcom,pmic-name"
+        ],
+        "node_count": 2996,
+        "index": 2,
+        "file_offset": 68994578
+      },
+      {
+        "totalsize": 452276,
+        "version": 17,
+        "last_comp_version": 16,
+        "has_symbols": false,
+        "has_fixups": false,
+        "has_local_fixups": false,
+        "top_nodes": [
+          "/"
+        ],
+        "model": "Qualcomm Technologies, Inc. SM8150P v1 SoC",
+        "compatible": [
+          "qcom,sm8150p"
+        ],
+        "compatible_raw_hex": "71636f6d2c736d383135307000",
+        "msm_id": [
+          361,
+          65536
+        ],
+        "board_id": [
+          8,
+          0
+        ],
+        "pmic_id": null,
+        "msm_name": "SM8150P v1",
+        "dtsi_no": [
+          18821
+        ],
+        "pcb_range": [
+          0,
+          55
+        ],
+        "root_prop_names": [
+          "#address-cells",
+          "#size-cells",
+          "compatible",
+          "interrupt-parent",
+          "model",
+          "oplus,dtsi_no",
+          "oplus,pcb_range",
+          "qcom,board-id",
+          "qcom,msm-id",
+          "qcom,msm-name",
+          "qcom,pmic-name"
+        ],
+        "node_count": 2978,
+        "index": 3,
+        "file_offset": 69449080
+      },
+      {
+        "totalsize": 453371,
+        "version": 17,
+        "last_comp_version": 16,
+        "has_symbols": false,
+        "has_fixups": false,
+        "has_local_fixups": false,
+        "top_nodes": [
+          "/"
+        ],
+        "model": "Qualcomm Technologies, Inc. SM8150 v2 SoC",
+        "compatible": [
+          "qcom,sm8150"
+        ],
+        "compatible_raw_hex": "71636f6d2c736d3831353000",
+        "msm_id": [
+          339,
+          131072
+        ],
+        "board_id": [
+          8,
+          0
+        ],
+        "pmic_id": null,
+        "msm_name": "SM8150 V2",
+        "dtsi_no": [
+          18857
+        ],
+        "pcb_range": [
+          0,
+          55
+        ],
+        "root_prop_names": [
+          "#address-cells",
+          "#size-cells",
+          "compatible",
+          "interrupt-parent",
+          "model",
+          "oplus,dtsi_no",
+          "oplus,pcb_range",
+          "qcom,board-id",
+          "qcom,msm-id",
+          "qcom,msm-name",
+          "qcom,pmic-name"
+        ],
+        "node_count": 2983,
+        "index": 4,
+        "file_offset": 69901356
+      },
+      {
+        "totalsize": 451145,
+        "version": 17,
+        "last_comp_version": 16,
+        "has_symbols": false,
+        "has_fixups": false,
+        "has_local_fixups": false,
+        "top_nodes": [
+          "/"
+        ],
+        "model": "Qualcomm Technologies, Inc. SM8150 v1 SoC",
+        "compatible": [
+          "qcom,sm8150"
+        ],
+        "compatible_raw_hex": "71636f6d2c736d3831353000",
+        "msm_id": [
+          339,
+          65536
+        ],
+        "board_id": [
+          8,
+          0
+        ],
+        "pmic_id": null,
+        "msm_name": "SM8150 V1",
+        "dtsi_no": [
+          18857
+        ],
+        "pcb_range": [
+          0,
+          55
+        ],
+        "root_prop_names": [
+          "#address-cells",
+          "#size-cells",
+          "compatible",
+          "interrupt-parent",
+          "model",
+          "oplus,dtsi_no",
+          "oplus,pcb_range",
+          "qcom,board-id",
+          "qcom,msm-id",
+          "qcom,msm-name",
+          "qcom,pmic-name"
+        ],
+        "node_count": 2965,
+        "index": 5,
+        "file_offset": 70354727
+      },
+      {
+        "totalsize": 453375,
+        "version": 17,
+        "last_comp_version": 16,
+        "has_symbols": false,
+        "has_fixups": false,
+        "has_local_fixups": false,
+        "top_nodes": [
+          "/"
+        ],
+        "model": "Qualcomm Technologies, Inc. SM8150P v2 SoC",
+        "compatible": [
+          "qcom,sm8150p"
+        ],
+        "compatible_raw_hex": "71636f6d2c736d383135307000",
+        "msm_id": [
+          361,
+          131072
+        ],
+        "board_id": [
+          8,
+          0
+        ],
+        "pmic_id": null,
+        "msm_name": "SM8150P v2",
+        "dtsi_no": [
+          18857
+        ],
+        "pcb_range": [
+          0,
+          55
+        ],
+        "root_prop_names": [
+          "#address-cells",
+          "#size-cells",
+          "compatible",
+          "interrupt-parent",
+          "model",
+          "oplus,dtsi_no",
+          "oplus,pcb_range",
+          "qcom,board-id",
+          "qcom,msm-id",
+          "qcom,msm-name",
+          "qcom,pmic-name"
+        ],
+        "node_count": 2983,
+        "index": 6,
+        "file_offset": 70805872
+      },
+      {
+        "totalsize": 451149,
+        "version": 17,
+        "last_comp_version": 16,
+        "has_symbols": false,
+        "has_fixups": false,
+        "has_local_fixups": false,
+        "top_nodes": [
+          "/"
+        ],
+        "model": "Qualcomm Technologies, Inc. SM8150P v1 SoC",
+        "compatible": [
+          "qcom,sm8150p"
+        ],
+        "compatible_raw_hex": "71636f6d2c736d383135307000",
+        "msm_id": [
+          361,
+          65536
+        ],
+        "board_id": [
+          8,
+          0
+        ],
+        "pmic_id": null,
+        "msm_name": "SM8150P v1",
+        "dtsi_no": [
+          18857
+        ],
+        "pcb_range": [
+          0,
+          55
+        ],
+        "root_prop_names": [
+          "#address-cells",
+          "#size-cells",
+          "compatible",
+          "interrupt-parent",
+          "model",
+          "oplus,dtsi_no",
+          "oplus,pcb_range",
+          "qcom,board-id",
+          "qcom,msm-id",
+          "qcom,msm-name",
+          "qcom,pmic-name"
+        ],
+        "node_count": 2965,
+        "index": 7,
+        "file_offset": 71259247
+      },
+      {
+        "totalsize": 453726,
+        "version": 17,
+        "last_comp_version": 16,
+        "has_symbols": false,
+        "has_fixups": false,
+        "has_local_fixups": false,
+        "top_nodes": [
+          "/"
+        ],
+        "model": "Qualcomm Technologies, Inc. SM8150 v2 SoC",
+        "compatible": [
+          "qcom,sm8150"
+        ],
+        "compatible_raw_hex": "71636f6d2c736d3831353000",
+        "msm_id": [
+          339,
+          131072
+        ],
+        "board_id": [
+          8,
+          0
+        ],
+        "pmic_id": null,
+        "msm_name": "SM8150 V2",
+        "dtsi_no": [
+          18865
+        ],
+        "pcb_range": [
+          0,
+          55
+        ],
+        "root_prop_names": [
+          "#address-cells",
+          "#size-cells",
+          "compatible",
+          "interrupt-parent",
+          "model",
+          "oplus,dtsi_no",
+          "oplus,pcb_range",
+          "qcom,board-id",
+          "qcom,msm-id",
+          "qcom,msm-name",
+          "qcom,pmic-name"
+        ],
+        "node_count": 2987,
+        "index": 8,
+        "file_offset": 71710396
+      },
+      {
+        "totalsize": 451500,
+        "version": 17,
+        "last_comp_version": 16,
+        "has_symbols": false,
+        "has_fixups": false,
+        "has_local_fixups": false,
+        "top_nodes": [
+          "/"
+        ],
+        "model": "Qualcomm Technologies, Inc. SM8150 v1 SoC",
+        "compatible": [
+          "qcom,sm8150"
+        ],
+        "compatible_raw_hex": "71636f6d2c736d3831353000",
+        "msm_id": [
+          339,
+          65536
+        ],
+        "board_id": [
+          8,
+          0
+        ],
+        "pmic_id": null,
+        "msm_name": "SM8150 V1",
+        "dtsi_no": [
+          18865
+        ],
+        "pcb_range": [
+          0,
+          55
+        ],
+        "root_prop_names": [
+          "#address-cells",
+          "#size-cells",
+          "compatible",
+          "interrupt-parent",
+          "model",
+          "oplus,dtsi_no",
+          "oplus,pcb_range",
+          "qcom,board-id",
+          "qcom,msm-id",
+          "qcom,msm-name",
+          "qcom,pmic-name"
+        ],
+        "node_count": 2969,
+        "index": 9,
+        "file_offset": 72164122
+      },
+      {
+        "totalsize": 453730,
+        "version": 17,
+        "last_comp_version": 16,
+        "has_symbols": false,
+        "has_fixups": false,
+        "has_local_fixups": false,
+        "top_nodes": [
+          "/"
+        ],
+        "model": "Qualcomm Technologies, Inc. SM8150P v2 SoC",
+        "compatible": [
+          "qcom,sm8150p"
+        ],
+        "compatible_raw_hex": "71636f6d2c736d383135307000",
+        "msm_id": [
+          361,
+          131072
+        ],
+        "board_id": [
+          8,
+          0
+        ],
+        "pmic_id": null,
+        "msm_name": "SM8150P v2",
+        "dtsi_no": [
+          18865
+        ],
+        "pcb_range": [
+          0,
+          55
+        ],
+        "root_prop_names": [
+          "#address-cells",
+          "#size-cells",
+          "compatible",
+          "interrupt-parent",
+          "model",
+          "oplus,dtsi_no",
+          "oplus,pcb_range",
+          "qcom,board-id",
+          "qcom,msm-id",
+          "qcom,msm-name",
+          "qcom,pmic-name"
+        ],
+        "node_count": 2987,
+        "index": 10,
+        "file_offset": 72615622
+      },
+      {
+        "totalsize": 451504,
+        "version": 17,
+        "last_comp_version": 16,
+        "has_symbols": false,
+        "has_fixups": false,
+        "has_local_fixups": false,
+        "top_nodes": [
+          "/"
+        ],
+        "model": "Qualcomm Technologies, Inc. SM8150P v1 SoC",
+        "compatible": [
+          "qcom,sm8150p"
+        ],
+        "compatible_raw_hex": "71636f6d2c736d383135307000",
+        "msm_id": [
+          361,
+          65536
+        ],
+        "board_id": [
+          8,
+          0
+        ],
+        "pmic_id": null,
+        "msm_name": "SM8150P v1",
+        "dtsi_no": [
+          18865
+        ],
+        "pcb_range": [
+          0,
+          55
+        ],
+        "root_prop_names": [
+          "#address-cells",
+          "#size-cells",
+          "compatible",
+          "interrupt-parent",
+          "model",
+          "oplus,dtsi_no",
+          "oplus,pcb_range",
+          "qcom,board-id",
+          "qcom,msm-id",
+          "qcom,msm-name",
+          "qcom,pmic-name"
+        ],
+        "node_count": 2969,
+        "index": 11,
+        "file_offset": 73069352
+      },
+      {
+        "totalsize": 453726,
+        "version": 17,
+        "last_comp_version": 16,
+        "has_symbols": false,
+        "has_fixups": false,
+        "has_local_fixups": false,
+        "top_nodes": [
+          "/"
+        ],
+        "model": "Qualcomm Technologies, Inc. SM8150 v2 SoC",
+        "compatible": [
+          "qcom,sm8150"
+        ],
+        "compatible_raw_hex": "71636f6d2c736d3831353000",
+        "msm_id": [
+          339,
+          131072
+        ],
+        "board_id": [
+          8,
+          0
+        ],
+        "pmic_id": null,
+        "msm_name": "SM8150 V2",
+        "dtsi_no": [
+          19801
+        ],
+        "pcb_range": [
+          0,
+          55
+        ],
+        "root_prop_names": [
+          "#address-cells",
+          "#size-cells",
+          "compatible",
+          "interrupt-parent",
+          "model",
+          "oplus,dtsi_no",
+          "oplus,pcb_range",
+          "qcom,board-id",
+          "qcom,msm-id",
+          "qcom,msm-name",
+          "qcom,pmic-name"
+        ],
+        "node_count": 2987,
+        "index": 12,
+        "file_offset": 73520856
+      },
+      {
+        "totalsize": 451500,
+        "version": 17,
+        "last_comp_version": 16,
+        "has_symbols": false,
+        "has_fixups": false,
+        "has_local_fixups": false,
+        "top_nodes": [
+          "/"
+        ],
+        "model": "Qualcomm Technologies, Inc. SM8150 v1 SoC",
+        "compatible": [
+          "qcom,sm8150"
+        ],
+        "compatible_raw_hex": "71636f6d2c736d3831353000",
+        "msm_id": [
+          339,
+          65536
+        ],
+        "board_id": [
+          8,
+          0
+        ],
+        "pmic_id": null,
+        "msm_name": "SM8150 V1",
+        "dtsi_no": [
+          19801
+        ],
+        "pcb_range": [
+          0,
+          55
+        ],
+        "root_prop_names": [
+          "#address-cells",
+          "#size-cells",
+          "compatible",
+          "interrupt-parent",
+          "model",
+          "oplus,dtsi_no",
+          "oplus,pcb_range",
+          "qcom,board-id",
+          "qcom,msm-id",
+          "qcom,msm-name",
+          "qcom,pmic-name"
+        ],
+        "node_count": 2969,
+        "index": 13,
+        "file_offset": 73974582
+      },
+      {
+        "totalsize": 453730,
+        "version": 17,
+        "last_comp_version": 16,
+        "has_symbols": false,
+        "has_fixups": false,
+        "has_local_fixups": false,
+        "top_nodes": [
+          "/"
+        ],
+        "model": "Qualcomm Technologies, Inc. SM8150P v2 SoC",
+        "compatible": [
+          "qcom,sm8150p"
+        ],
+        "compatible_raw_hex": "71636f6d2c736d383135307000",
+        "msm_id": [
+          361,
+          131072
+        ],
+        "board_id": [
+          8,
+          0
+        ],
+        "pmic_id": null,
+        "msm_name": "SM8150P v2",
+        "dtsi_no": [
+          19801
+        ],
+        "pcb_range": [
+          0,
+          55
+        ],
+        "root_prop_names": [
+          "#address-cells",
+          "#size-cells",
+          "compatible",
+          "interrupt-parent",
+          "model",
+          "oplus,dtsi_no",
+          "oplus,pcb_range",
+          "qcom,board-id",
+          "qcom,msm-id",
+          "qcom,msm-name",
+          "qcom,pmic-name"
+        ],
+        "node_count": 2987,
+        "index": 14,
+        "file_offset": 74426082
+      },
+      {
+        "totalsize": 451504,
+        "version": 17,
+        "last_comp_version": 16,
+        "has_symbols": false,
+        "has_fixups": false,
+        "has_local_fixups": false,
+        "top_nodes": [
+          "/"
+        ],
+        "model": "Qualcomm Technologies, Inc. SM8150P v1 SoC",
+        "compatible": [
+          "qcom,sm8150p"
+        ],
+        "compatible_raw_hex": "71636f6d2c736d383135307000",
+        "msm_id": [
+          361,
+          65536
+        ],
+        "board_id": [
+          8,
+          0
+        ],
+        "pmic_id": null,
+        "msm_name": "SM8150P v1",
+        "dtsi_no": [
+          19801
+        ],
+        "pcb_range": [
+          0,
+          55
+        ],
+        "root_prop_names": [
+          "#address-cells",
+          "#size-cells",
+          "compatible",
+          "interrupt-parent",
+          "model",
+          "oplus,dtsi_no",
+          "oplus,pcb_range",
+          "qcom,board-id",
+          "qcom,msm-id",
+          "qcom,msm-name",
+          "qcom,pmic-name"
+        ],
+        "node_count": 2969,
+        "index": 15,
+        "file_offset": 74879812
+      },
+      {
+        "totalsize": 453726,
+        "version": 17,
+        "last_comp_version": 16,
+        "has_symbols": false,
+        "has_fixups": false,
+        "has_local_fixups": false,
+        "top_nodes": [
+          "/"
+        ],
+        "model": "Qualcomm Technologies, Inc. SM8150 v2 SoC",
+        "compatible": [
+          "qcom,sm8150"
+        ],
+        "compatible_raw_hex": "71636f6d2c736d3831353000",
+        "msm_id": [
+          339,
+          131072
+        ],
+        "board_id": [
+          8,
+          0
+        ],
+        "pmic_id": null,
+        "msm_name": "SM8150 V2",
+        "dtsi_no": [
+          19863
+        ],
+        "pcb_range": [
+          0,
+          55
+        ],
+        "root_prop_names": [
+          "#address-cells",
+          "#size-cells",
+          "compatible",
+          "interrupt-parent",
+          "model",
+          "oplus,dtsi_no",
+          "oplus,pcb_range",
+          "qcom,board-id",
+          "qcom,msm-id",
+          "qcom,msm-name",
+          "qcom,pmic-name"
+        ],
+        "node_count": 2987,
+        "index": 16,
+        "file_offset": 75331316
+      },
+      {
+        "totalsize": 451500,
+        "version": 17,
+        "last_comp_version": 16,
+        "has_symbols": false,
+        "has_fixups": false,
+        "has_local_fixups": false,
+        "top_nodes": [
+          "/"
+        ],
+        "model": "Qualcomm Technologies, Inc. SM8150 v1 SoC",
+        "compatible": [
+          "qcom,sm8150"
+        ],
+        "compatible_raw_hex": "71636f6d2c736d3831353000",
+        "msm_id": [
+          339,
+          65536
+        ],
+        "board_id": [
+          8,
+          0
+        ],
+        "pmic_id": null,
+        "msm_name": "SM8150 V1",
+        "dtsi_no": [
+          19863
+        ],
+        "pcb_range": [
+          0,
+          55
+        ],
+        "root_prop_names": [
+          "#address-cells",
+          "#size-cells",
+          "compatible",
+          "interrupt-parent",
+          "model",
+          "oplus,dtsi_no",
+          "oplus,pcb_range",
+          "qcom,board-id",
+          "qcom,msm-id",
+          "qcom,msm-name",
+          "qcom,pmic-name"
+        ],
+        "node_count": 2969,
+        "index": 17,
+        "file_offset": 75785042
+      },
+      {
+        "totalsize": 453730,
+        "version": 17,
+        "last_comp_version": 16,
+        "has_symbols": false,
+        "has_fixups": false,
+        "has_local_fixups": false,
+        "top_nodes": [
+          "/"
+        ],
+        "model": "Qualcomm Technologies, Inc. SM8150P v2 SoC",
+        "compatible": [
+          "qcom,sm8150p"
+        ],
+        "compatible_raw_hex": "71636f6d2c736d383135307000",
+        "msm_id": [
+          361,
+          131072
+        ],
+        "board_id": [
+          8,
+          0
+        ],
+        "pmic_id": null,
+        "msm_name": "SM8150P v2",
+        "dtsi_no": [
+          19863
+        ],
+        "pcb_range": [
+          0,
+          55
+        ],
+        "root_prop_names": [
+          "#address-cells",
+          "#size-cells",
+          "compatible",
+          "interrupt-parent",
+          "model",
+          "oplus,dtsi_no",
+          "oplus,pcb_range",
+          "qcom,board-id",
+          "qcom,msm-id",
+          "qcom,msm-name",
+          "qcom,pmic-name"
+        ],
+        "node_count": 2987,
+        "index": 18,
+        "file_offset": 76236542
+      },
+      {
+        "totalsize": 451504,
+        "version": 17,
+        "last_comp_version": 16,
+        "has_symbols": false,
+        "has_fixups": false,
+        "has_local_fixups": false,
+        "top_nodes": [
+          "/"
+        ],
+        "model": "Qualcomm Technologies, Inc. SM8150P v1 SoC",
+        "compatible": [
+          "qcom,sm8150p"
+        ],
+        "compatible_raw_hex": "71636f6d2c736d383135307000",
+        "msm_id": [
+          361,
+          65536
+        ],
+        "board_id": [
+          8,
+          0
+        ],
+        "pmic_id": null,
+        "msm_name": "SM8150P v1",
+        "dtsi_no": [
+          19863
+        ],
+        "pcb_range": [
+          0,
+          55
+        ],
+        "root_prop_names": [
+          "#address-cells",
+          "#size-cells",
+          "compatible",
+          "interrupt-parent",
+          "model",
+          "oplus,dtsi_no",
+          "oplus,pcb_range",
+          "qcom,board-id",
+          "qcom,msm-id",
+          "qcom,msm-name",
+          "qcom,pmic-name"
+        ],
+        "node_count": 2969,
+        "index": 19,
+        "file_offset": 76690272
+      }
+    ],
+    "avb_footer": {
+      "offset": 100663232,
+      "version_major": 1,
+      "version_minor": 0,
+      "original_image_size": 77144064,
+      "vbmeta_offset": 77144064,
+      "vbmeta_size": 704
+    }
+  },
+  {
+    "path": "artifacts/pmos/2026-11-20/boot.img",
+    "size": 27566080,
+    "sha256": "148b90de267293f264f2f382f03d8dca159fdb086d8b4fd7afa2d9b0c9ae9969",
+    "magic": "ANDROID!",
+    "kernel_size": 17096278,
+    "kernel_addr": "0x8000",
+    "ramdisk_size": 10464295,
+    "ramdisk_addr": "0x1000000",
+    "second_size": 0,
+    "second_addr": "0xf00000",
+    "tags_addr": "0x100",
+    "page_size": 4096,
+    "header_version": 0,
+    "os_version_raw": "0x0",
+    "os_version": "0.0.0 (0000-00)",
+    "name": "",
+    "cmdline": "quiet splash plymouth.ignore-serial-consoles plymouth.prefer-fbcon pmos_boot_uuid=b8d55970-f338-48c0-8cb0-7e06962d80b6 pmos_root_uuid=c6e3db73-83ac-4b8f-a781-c66348b93960 pmos_rootfsopts=defaults",
+    "id_field": "\ufffd\ufffd;\ufffd*}#P\ufffd8TV\u0015{\ufffdt\ufffd\ufffd3?",
+    "kernel_offset": 4096,
+    "kernel_sha256": "cbbb868d6a471ec952692bbd2d4c5a06332a422a1f12518f109c77e41f93cd4e",
+    "kernel_magic_hex": "1f8b0800",
+    "ramdisk_offset": 17100800,
+    "ramdisk_sha256": "6559c500f4be01171ba17be20697acca366f86e6ef2fee20df9ec950059d7efe",
+    "avb_footer": null
+  },
+  {
+    "path": "artifacts/pmos/2026-11-20-diag/oneplus7-gm1901-test-ram.img",
+    "size": 18636800,
+    "sha256": "6e242a24ff1160992c4e3f0d275516338ebf3b62e8a68f057ee0be265c9c11a4",
+    "magic": "ANDROID!",
+    "kernel_size": 17096278,
+    "kernel_addr": "0x8000",
+    "ramdisk_size": 1533219,
+    "ramdisk_addr": "0x1000000",
+    "second_size": 0,
+    "second_addr": "0xf00000",
+    "tags_addr": "0x100",
+    "page_size": 4096,
+    "header_version": 0,
+    "os_version_raw": "0x0",
+    "os_version": "0.0.0 (0000-00)",
+    "name": "gm1901-diag",
+    "cmdline": "console=tty0 loglevel=7 rdinit=/init panic=10 diag=1",
+    "id_field": "f78292db848b26338ce10baa042889c1",
+    "kernel_offset": 4096,
+    "kernel_sha256": "cbbb868d6a471ec952692bbd2d4c5a06332a422a1f12518f109c77e41f93cd4e",
+    "kernel_magic_hex": "1f8b0800",
+    "ramdisk_offset": 17100800,
+    "ramdisk_sha256": "240f247e7a5ee6b7dee11c0c5acd44aa2907cecc67406c4f024ddb1a6a3297f7",
+    "avb_footer": null
+  },
+  {
+    "path": "artifacts/pmos/2026-11-20-diag/oneplus7-gm1901-test-ram-v2hdr.img",
+    "size": 18636800,
+    "sha256": "04a8d4206a04f1d7d910dd40a93f70923298e6061ced9d6f60a1260c5238ec11",
+    "magic": "ANDROID!",
+    "kernel_size": 16998250,
+    "kernel_addr": "0x8000",
+    "ramdisk_size": 1533219,
+    "ramdisk_addr": "0x1000000",
+    "second_size": 0,
+    "second_addr": "0x0",
+    "tags_addr": "0x100",
+    "page_size": 4096,
+    "header_version": 2,
+    "os_version_raw": "0x0",
+    "os_version": "0.0.0 (0000-00)",
+    "name": "",
+    "cmdline": "console=tty0 loglevel=7 rdinit=/init panic=10 diag=1",
+    "id_field": "\ufffd\ufffd\ufffd\u007f\ufffd!\u0014<\ufffd\ufffdt\ufffd\ufffd?\ufffd\ufffd\f\ufffd\ufffdi",
+    "recovery_dtbo_size": 0,
+    "header_size": 1660,
+    "dtb_size": 98028,
+    "dtb_addr": "0x1f00000",
+    "kernel_offset": 4096,
+    "kernel_sha256": "367414e34093ae98f528e4fdc6ea84509147663f57e4d20b6ebdb6a49ece5546",
+    "kernel_magic_hex": "1f8b0800",
+    "ramdisk_offset": 17002496,
+    "ramdisk_sha256": "240f247e7a5ee6b7dee11c0c5acd44aa2907cecc67406c4f024ddb1a6a3297f7",
+    "dtb_offset": 18538496,
+    "dtb_sha256": "8bcbe47d60a2f07299cb891699c492d01a80c73bbe34acc0d342ffef85f55e6a",
+    "dtb_fdt_count": 1,
+    "dtb_fdt": [
+      {
+        "totalsize": 98028,
+        "version": 17,
+        "last_comp_version": 16,
+        "has_symbols": false,
+        "has_fixups": false,
+        "has_local_fixups": false,
+        "top_nodes": [
+          "/"
+        ],
+        "model": "OnePlus 7",
+        "compatible": [
+          "oneplus,guacamoleb",
+          "oneplus,oneplus7",
+          "qcom,sm8150"
+        ],
+        "compatible_raw_hex": "6f6e65706c75732c67756163616d6f6c6562006f6e65706c75732c6f6e65706c7573370071636f6d2c736d3831353000",
+        "msm_id": [
+          339,
+          131072
+        ],
+        "board_id": [
+          0,
+          0
+        ],
+        "pmic_id": null,
+        "msm_name": null,
+        "dtsi_no": null,
+        "pcb_range": null,
+        "root_prop_names": [
+          "#address-cells",
+          "#size-cells",
+          "compatible",
+          "interrupt-parent",
+          "model",
+          "qcom,board-id",
+          "qcom,msm-id"
+        ],
+        "node_count": 856,
+        "index": 0,
+        "file_offset": 18538496
+      }
+    ],
+    "avb_footer": null
+  },
+  {
+    "path": "artifacts/pmos/2026-11-20-diag/oneplus7-gm1901-test-ram-v3hdr-osver.img",
+    "size": 18636800,
+    "sha256": "684ffdeb9d8e224228c712ff3771f2e84b3b696c50a3bfa82f07cab1115d18e1",
+    "magic": "ANDROID!",
+    "kernel_size": 16998250,
+    "kernel_addr": "0x8000",
+    "ramdisk_size": 1533219,
+    "ramdisk_addr": "0x1000000",
+    "second_size": 0,
+    "second_addr": "0x0",
+    "tags_addr": "0x100",
+    "page_size": 4096,
+    "header_version": 2,
+    "os_version_raw": "0x1e000194",
+    "os_version": "15.0.0 (0025-04)",
+    "name": "",
+    "cmdline": "console=tty0 loglevel=7 rdinit=/init panic=10 diag=1",
+    "id_field": "\ufffd\ufffd\ufffd\u007f\ufffd!\u0014<\ufffd\ufffdt\ufffd\ufffd?\ufffd\ufffd\f\ufffd\ufffdi",
+    "recovery_dtbo_size": 0,
+    "header_size": 1660,
+    "dtb_size": 98028,
+    "dtb_addr": "0x1f00000",
+    "kernel_offset": 4096,
+    "kernel_sha256": "367414e34093ae98f528e4fdc6ea84509147663f57e4d20b6ebdb6a49ece5546",
+    "kernel_magic_hex": "1f8b0800",
+    "ramdisk_offset": 17002496,
+    "ramdisk_sha256": "240f247e7a5ee6b7dee11c0c5acd44aa2907cecc67406c4f024ddb1a6a3297f7",
+    "dtb_offset": 18538496,
+    "dtb_sha256": "8bcbe47d60a2f07299cb891699c492d01a80c73bbe34acc0d342ffef85f55e6a",
+    "dtb_fdt_count": 1,
+    "dtb_fdt": [
+      {
+        "totalsize": 98028,
+        "version": 17,
+        "last_comp_version": 16,
+        "has_symbols": false,
+        "has_fixups": false,
+        "has_local_fixups": false,
+        "top_nodes": [
+          "/"
+        ],
+        "model": "OnePlus 7",
+        "compatible": [
+          "oneplus,guacamoleb",
+          "oneplus,oneplus7",
+          "qcom,sm8150"
+        ],
+        "compatible_raw_hex": "6f6e65706c75732c67756163616d6f6c6562006f6e65706c75732c6f6e65706c7573370071636f6d2c736d3831353000",
+        "msm_id": [
+          339,
+          131072
+        ],
+        "board_id": [
+          0,
+          0
+        ],
+        "pmic_id": null,
+        "msm_name": null,
+        "dtsi_no": null,
+        "pcb_range": null,
+        "root_prop_names": [
+          "#address-cells",
+          "#size-cells",
+          "compatible",
+          "interrupt-parent",
+          "model",
+          "qcom,board-id",
+          "qcom,msm-id"
+        ],
+        "node_count": 856,
+        "index": 0,
+        "file_offset": 18538496
+      }
+    ],
+    "avb_footer": null
+  },
+  {
+    "path": "artifacts/pmos/2026-11-20-diag/oneplus7-gm1901-test-ram-v4hdr-board8.img",
+    "size": 18636800,
+    "sha256": "226bcf11bf4ee3c9523f5ddd56103a8dc1e963a805835d482de61ae39c21ce29",
+    "magic": "ANDROID!",
+    "kernel_size": 16998250,
+    "kernel_addr": "0x8000",
+    "ramdisk_size": 1533219,
+    "ramdisk_addr": "0x1000000",
+    "second_size": 0,
+    "second_addr": "0x0",
+    "tags_addr": "0x100",
+    "page_size": 4096,
+    "header_version": 2,
+    "os_version_raw": "0x1e000194",
+    "os_version": "15.0.0 (0025-04)",
+    "name": "",
+    "cmdline": "console=tty0 loglevel=7 rdinit=/init panic=10 diag=1",
+    "id_field": "\ufffd\ufffd\u0005\ufffd\ufffd\ufffd\ufffd\ufffdk\ufffd\ufffd\ufffd\ufffd\ufffd\u007f\ufffd\ufffd\ufffdz\ufffd",
+    "recovery_dtbo_size": 0,
+    "header_size": 1660,
+    "dtb_size": 98028,
+    "dtb_addr": "0x1f00000",
+    "kernel_offset": 4096,
+    "kernel_sha256": "367414e34093ae98f528e4fdc6ea84509147663f57e4d20b6ebdb6a49ece5546",
+    "kernel_magic_hex": "1f8b0800",
+    "ramdisk_offset": 17002496,
+    "ramdisk_sha256": "240f247e7a5ee6b7dee11c0c5acd44aa2907cecc67406c4f024ddb1a6a3297f7",
+    "dtb_offset": 18538496,
+    "dtb_sha256": "9285aada004072ab1a0c12fc0e2fae7c11a6b13b4c93c119b64c6e5a4a64b0ce",
+    "dtb_fdt_count": 1,
+    "dtb_fdt": [
+      {
+        "totalsize": 98028,
+        "version": 17,
+        "last_comp_version": 16,
+        "has_symbols": false,
+        "has_fixups": false,
+        "has_local_fixups": false,
+        "top_nodes": [
+          "/"
+        ],
+        "model": "OnePlus 7",
+        "compatible": [
+          "oneplus,guacamoleb",
+          "oneplus,oneplus7",
+          "qcom,sm8150"
+        ],
+        "compatible_raw_hex": "6f6e65706c75732c67756163616d6f6c6562006f6e65706c75732c6f6e65706c7573370071636f6d2c736d3831353000",
+        "msm_id": [
+          339,
+          131072
+        ],
+        "board_id": [
+          8,
+          0
+        ],
+        "pmic_id": null,
+        "msm_name": null,
+        "dtsi_no": null,
+        "pcb_range": null,
+        "root_prop_names": [
+          "#address-cells",
+          "#size-cells",
+          "compatible",
+          "interrupt-parent",
+          "model",
+          "qcom,board-id",
+          "qcom,msm-id"
+        ],
+        "node_count": 856,
+        "index": 0,
+        "file_offset": 18538496
+      }
+    ],
+    "avb_footer": null
+  },
+  {
+    "path": "artifacts/pmos/2026-11-20-diag/oneplus7-gm1901-test-ram-v5hdr-compat.img",
+    "size": 18636800,
+    "sha256": "c6095bd19643ad4b0ad938bdc3de66207b889afb35c82bd97cd159cf8265010b",
+    "magic": "ANDROID!",
+    "kernel_size": 16998250,
+    "kernel_addr": "0x8000",
+    "ramdisk_size": 1533219,
+    "ramdisk_addr": "0x1000000",
+    "second_size": 0,
+    "second_addr": "0x0",
+    "tags_addr": "0x100",
+    "page_size": 4096,
+    "header_version": 2,
+    "os_version_raw": "0x1e000194",
+    "os_version": "15.0.0 (0025-04)",
+    "name": "",
+    "cmdline": "console=tty0 loglevel=7 rdinit=/init panic=10 diag=1",
+    "id_field": "\ufffd\u0017\ufffd\ufffdM\ufffd\ufffd\ufffd\ufffd\u000f\ufffd41\u0012a\u0016,\ufffdN\u001b",
+    "recovery_dtbo_size": 0,
+    "header_size": 1660,
+    "dtb_size": 98028,
+    "dtb_addr": "0x1f00000",
+    "kernel_offset": 4096,
+    "kernel_sha256": "367414e34093ae98f528e4fdc6ea84509147663f57e4d20b6ebdb6a49ece5546",
+    "kernel_magic_hex": "1f8b0800",
+    "ramdisk_offset": 17002496,
+    "ramdisk_sha256": "240f247e7a5ee6b7dee11c0c5acd44aa2907cecc67406c4f024ddb1a6a3297f7",
+    "dtb_offset": 18538496,
+    "dtb_sha256": "9349e36ec73988acafa52d20b44902ee0e45afe03ab7ab0c767e6e05a4da9952",
+    "dtb_fdt_count": 1,
+    "dtb_fdt": [
+      {
+        "totalsize": 98028,
+        "version": 17,
+        "last_comp_version": 16,
+        "has_symbols": false,
+        "has_fixups": false,
+        "has_local_fixups": false,
+        "top_nodes": [
+          "/"
+        ],
+        "model": "OnePlus 7",
+        "compatible": [
+          "qcom,sm8150",
+          "oneplus,guacamoleb",
+          "oneplus,oneplus7"
+        ],
+        "compatible_raw_hex": "71636f6d2c736d38313530006f6e65706c75732c67756163616d6f6c6562006f6e65706c75732c6f6e65706c75733700",
+        "msm_id": [
+          339,
+          131072
+        ],
+        "board_id": [
+          8,
+          0
+        ],
+        "pmic_id": null,
+        "msm_name": null,
+        "dtsi_no": null,
+        "pcb_range": null,
+        "root_prop_names": [
+          "#address-cells",
+          "#size-cells",
+          "compatible",
+          "interrupt-parent",
+          "model",
+          "qcom,board-id",
+          "qcom,msm-id"
+        ],
+        "node_count": 856,
+        "index": 0,
+        "file_offset": 18538496
+      }
+    ],
+    "avb_footer": null
+  },
+  {
+    "path": "artifacts/pmos/2026-11-20-diag/oneplus7-gm1901-test-ram-v6hdr-stockdtb.img",
+    "size": 28676096,
+    "sha256": "556b3dd78e087eed0f5b20572c8b9b83ecbcde897e7008e8366cc94d59fec44b",
+    "magic": "ANDROID!",
+    "kernel_size": 16998250,
+    "kernel_addr": "0x8000",
+    "ramdisk_size": 1533219,
+    "ramdisk_addr": "0x1000000",
+    "second_size": 0,
+    "second_addr": "0x0",
+    "tags_addr": "0x100",
+    "page_size": 4096,
+    "header_version": 2,
+    "os_version_raw": "0x1e000194",
+    "os_version": "15.0.0 (0025-04)",
+    "name": "",
+    "cmdline": "console=tty0 loglevel=7 rdinit=/init panic=10 diag=1",
+    "id_field": "\ufffd\ufffd^0\ufffd\ufffd\u001aId\ufffd\ufffd\ufffdp\ufffd<\ufffd\u0004\u0014\ufffd\ufffd",
+    "recovery_dtbo_size": 0,
+    "header_size": 1660,
+    "dtb_size": 10134168,
+    "dtb_addr": "0x1f00000",
+    "kernel_offset": 4096,
+    "kernel_sha256": "367414e34093ae98f528e4fdc6ea84509147663f57e4d20b6ebdb6a49ece5546",
+    "kernel_magic_hex": "1f8b0800",
+    "ramdisk_offset": 17002496,
+    "ramdisk_sha256": "240f247e7a5ee6b7dee11c0c5acd44aa2907cecc67406c4f024ddb1a6a3297f7",
+    "dtb_offset": 18538496,
+    "dtb_sha256": "f3afd969891fa461afe3bf61711863e6be3ba462d47e93794af1455b03253572",
+    "dtb_fdt_count": 20,
+    "dtb_fdt": [
+      {
+        "totalsize": 508502,
+        "version": 17,
+        "last_comp_version": 16,
+        "has_symbols": false,
+        "has_fixups": false,
+        "has_local_fixups": false,
+        "top_nodes": [
+          "/"
+        ],
+        "model": "Qualcomm Technologies, Inc. SM8150 v2 SoC",
+        "compatible": [
+          "qcom,sm8150"
+        ],
+        "compatible_raw_hex": "71636f6d2c736d3831353000",
+        "msm_id": [
+          339,
+          131072
+        ],
+        "board_id": [
+          8,
+          0
+        ],
+        "pmic_id": null,
+        "msm_name": "SM8150 V2",
+        "dtsi_no": [
+          18821
+        ],
+        "pcb_range": [
+          0,
+          55
+        ],
+        "root_prop_names": [
+          "#address-cells",
+          "#size-cells",
+          "compatible",
+          "interrupt-parent",
+          "model",
+          "oplus,dtsi_no",
+          "oplus,pcb_range",
+          "qcom,board-id",
+          "qcom,msm-id",
+          "qcom,msm-name",
+          "qcom,pmic-name"
+        ],
+        "node_count": 3433,
+        "index": 0,
+        "file_offset": 18538496
+      },
+      {
+        "totalsize": 506288,
+        "version": 17,
+        "last_comp_version": 16,
+        "has_symbols": false,
+        "has_fixups": false,
+        "has_local_fixups": false,
+        "top_nodes": [
+          "/"
+        ],
+        "model": "Qualcomm Technologies, Inc. SM8150 v1 SoC",
+        "compatible": [
+          "qcom,sm8150"
+        ],
+        "compatible_raw_hex": "71636f6d2c736d3831353000",
+        "msm_id": [
+          339,
+          65536
+        ],
+        "board_id": [
+          8,
+          0
+        ],
+        "pmic_id": null,
+        "msm_name": "SM8150 V1",
+        "dtsi_no": [
+          18821
+        ],
+        "pcb_range": [
+          0,
+          55
+        ],
+        "root_prop_names": [
+          "#address-cells",
+          "#size-cells",
+          "compatible",
+          "interrupt-parent",
+          "model",
+          "oplus,dtsi_no",
+          "oplus,pcb_range",
+          "qcom,board-id",
+          "qcom,msm-id",
+          "qcom,msm-name",
+          "qcom,pmic-name"
+        ],
+        "node_count": 3415,
+        "index": 1,
+        "file_offset": 19046998
+      },
+      {
+        "totalsize": 508506,
+        "version": 17,
+        "last_comp_version": 16,
+        "has_symbols": false,
+        "has_fixups": false,
+        "has_local_fixups": false,
+        "top_nodes": [
+          "/"
+        ],
+        "model": "Qualcomm Technologies, Inc. SM8150P v2 SoC",
+        "compatible": [
+          "qcom,sm8150p"
+        ],
+        "compatible_raw_hex": "71636f6d2c736d383135307000",
+        "msm_id": [
+          361,
+          131072
+        ],
+        "board_id": [
+          8,
+          0
+        ],
+        "pmic_id": null,
+        "msm_name": "SM8150P v2",
+        "dtsi_no": [
+          18821
+        ],
+        "pcb_range": [
+          0,
+          55
+        ],
+        "root_prop_names": [
+          "#address-cells",
+          "#size-cells",
+          "compatible",
+          "interrupt-parent",
+          "model",
+          "oplus,dtsi_no",
+          "oplus,pcb_range",
+          "qcom,board-id",
+          "qcom,msm-id",
+          "qcom,msm-name",
+          "qcom,pmic-name"
+        ],
+        "node_count": 3433,
+        "index": 2,
+        "file_offset": 19553286
+      },
+      {
+        "totalsize": 506292,
+        "version": 17,
+        "last_comp_version": 16,
+        "has_symbols": false,
+        "has_fixups": false,
+        "has_local_fixups": false,
+        "top_nodes": [
+          "/"
+        ],
+        "model": "Qualcomm Technologies, Inc. SM8150P v1 SoC",
+        "compatible": [
+          "qcom,sm8150p"
+        ],
+        "compatible_raw_hex": "71636f6d2c736d383135307000",
+        "msm_id": [
+          361,
+          65536
+        ],
+        "board_id": [
+          8,
+          0
+        ],
+        "pmic_id": null,
+        "msm_name": "SM8150P v1",
+        "dtsi_no": [
+          18821
+        ],
+        "pcb_range": [
+          0,
+          55
+        ],
+        "root_prop_names": [
+          "#address-cells",
+          "#size-cells",
+          "compatible",
+          "interrupt-parent",
+          "model",
+          "oplus,dtsi_no",
+          "oplus,pcb_range",
+          "qcom,board-id",
+          "qcom,msm-id",
+          "qcom,msm-name",
+          "qcom,pmic-name"
+        ],
+        "node_count": 3415,
+        "index": 3,
+        "file_offset": 20061792
+      },
+      {
+        "totalsize": 507375,
+        "version": 17,
+        "last_comp_version": 16,
+        "has_symbols": false,
+        "has_fixups": false,
+        "has_local_fixups": false,
+        "top_nodes": [
+          "/"
+        ],
+        "model": "Qualcomm Technologies, Inc. SM8150 v2 SoC",
+        "compatible": [
+          "qcom,sm8150"
+        ],
+        "compatible_raw_hex": "71636f6d2c736d3831353000",
+        "msm_id": [
+          339,
+          131072
+        ],
+        "board_id": [
+          8,
+          0
+        ],
+        "pmic_id": null,
+        "msm_name": "SM8150 V2",
+        "dtsi_no": [
+          18857
+        ],
+        "pcb_range": [
+          0,
+          55
+        ],
+        "root_prop_names": [
+          "#address-cells",
+          "#size-cells",
+          "compatible",
+          "interrupt-parent",
+          "model",
+          "oplus,dtsi_no",
+          "oplus,pcb_range",
+          "qcom,board-id",
+          "qcom,msm-id",
+          "qcom,msm-name",
+          "qcom,pmic-name"
+        ],
+        "node_count": 3420,
+        "index": 4,
+        "file_offset": 20568084
+      },
+      {
+        "totalsize": 505161,
+        "version": 17,
+        "last_comp_version": 16,
+        "has_symbols": false,
+        "has_fixups": false,
+        "has_local_fixups": false,
+        "top_nodes": [
+          "/"
+        ],
+        "model": "Qualcomm Technologies, Inc. SM8150 v1 SoC",
+        "compatible": [
+          "qcom,sm8150"
+        ],
+        "compatible_raw_hex": "71636f6d2c736d3831353000",
+        "msm_id": [
+          339,
+          65536
+        ],
+        "board_id": [
+          8,
+          0
+        ],
+        "pmic_id": null,
+        "msm_name": "SM8150 V1",
+        "dtsi_no": [
+          18857
+        ],
+        "pcb_range": [
+          0,
+          55
+        ],
+        "root_prop_names": [
+          "#address-cells",
+          "#size-cells",
+          "compatible",
+          "interrupt-parent",
+          "model",
+          "oplus,dtsi_no",
+          "oplus,pcb_range",
+          "qcom,board-id",
+          "qcom,msm-id",
+          "qcom,msm-name",
+          "qcom,pmic-name"
+        ],
+        "node_count": 3402,
+        "index": 5,
+        "file_offset": 21075459
+      },
+      {
+        "totalsize": 507379,
+        "version": 17,
+        "last_comp_version": 16,
+        "has_symbols": false,
+        "has_fixups": false,
+        "has_local_fixups": false,
+        "top_nodes": [
+          "/"
+        ],
+        "model": "Qualcomm Technologies, Inc. SM8150P v2 SoC",
+        "compatible": [
+          "qcom,sm8150p"
+        ],
+        "compatible_raw_hex": "71636f6d2c736d383135307000",
+        "msm_id": [
+          361,
+          131072
+        ],
+        "board_id": [
+          8,
+          0
+        ],
+        "pmic_id": null,
+        "msm_name": "SM8150P v2",
+        "dtsi_no": [
+          18857
+        ],
+        "pcb_range": [
+          0,
+          55
+        ],
+        "root_prop_names": [
+          "#address-cells",
+          "#size-cells",
+          "compatible",
+          "interrupt-parent",
+          "model",
+          "oplus,dtsi_no",
+          "oplus,pcb_range",
+          "qcom,board-id",
+          "qcom,msm-id",
+          "qcom,msm-name",
+          "qcom,pmic-name"
+        ],
+        "node_count": 3420,
+        "index": 6,
+        "file_offset": 21580620
+      },
+      {
+        "totalsize": 505165,
+        "version": 17,
+        "last_comp_version": 16,
+        "has_symbols": false,
+        "has_fixups": false,
+        "has_local_fixups": false,
+        "top_nodes": [
+          "/"
+        ],
+        "model": "Qualcomm Technologies, Inc. SM8150P v1 SoC",
+        "compatible": [
+          "qcom,sm8150p"
+        ],
+        "compatible_raw_hex": "71636f6d2c736d383135307000",
+        "msm_id": [
+          361,
+          65536
+        ],
+        "board_id": [
+          8,
+          0
+        ],
+        "pmic_id": null,
+        "msm_name": "SM8150P v1",
+        "dtsi_no": [
+          18857
+        ],
+        "pcb_range": [
+          0,
+          55
+        ],
+        "root_prop_names": [
+          "#address-cells",
+          "#size-cells",
+          "compatible",
+          "interrupt-parent",
+          "model",
+          "oplus,dtsi_no",
+          "oplus,pcb_range",
+          "qcom,board-id",
+          "qcom,msm-id",
+          "qcom,msm-name",
+          "qcom,pmic-name"
+        ],
+        "node_count": 3402,
+        "index": 7,
+        "file_offset": 22087999
+      },
+      {
+        "totalsize": 507730,
+        "version": 17,
+        "last_comp_version": 16,
+        "has_symbols": false,
+        "has_fixups": false,
+        "has_local_fixups": false,
+        "top_nodes": [
+          "/"
+        ],
+        "model": "Qualcomm Technologies, Inc. SM8150 v2 SoC",
+        "compatible": [
+          "qcom,sm8150"
+        ],
+        "compatible_raw_hex": "71636f6d2c736d3831353000",
+        "msm_id": [
+          339,
+          131072
+        ],
+        "board_id": [
+          8,
+          0
+        ],
+        "pmic_id": null,
+        "msm_name": "SM8150 V2",
+        "dtsi_no": [
+          18865
+        ],
+        "pcb_range": [
+          0,
+          55
+        ],
+        "root_prop_names": [
+          "#address-cells",
+          "#size-cells",
+          "compatible",
+          "interrupt-parent",
+          "model",
+          "oplus,dtsi_no",
+          "oplus,pcb_range",
+          "qcom,board-id",
+          "qcom,msm-id",
+          "qcom,msm-name",
+          "qcom,pmic-name"
+        ],
+        "node_count": 3424,
+        "index": 8,
+        "file_offset": 22593164
+      },
+      {
+        "totalsize": 505516,
+        "version": 17,
+        "last_comp_version": 16,
+        "has_symbols": false,
+        "has_fixups": false,
+        "has_local_fixups": false,
+        "top_nodes": [
+          "/"
+        ],
+        "model": "Qualcomm Technologies, Inc. SM8150 v1 SoC",
+        "compatible": [
+          "qcom,sm8150"
+        ],
+        "compatible_raw_hex": "71636f6d2c736d3831353000",
+        "msm_id": [
+          339,
+          65536
+        ],
+        "board_id": [
+          8,
+          0
+        ],
+        "pmic_id": null,
+        "msm_name": "SM8150 V1",
+        "dtsi_no": [
+          18865
+        ],
+        "pcb_range": [
+          0,
+          55
+        ],
+        "root_prop_names": [
+          "#address-cells",
+          "#size-cells",
+          "compatible",
+          "interrupt-parent",
+          "model",
+          "oplus,dtsi_no",
+          "oplus,pcb_range",
+          "qcom,board-id",
+          "qcom,msm-id",
+          "qcom,msm-name",
+          "qcom,pmic-name"
+        ],
+        "node_count": 3406,
+        "index": 9,
+        "file_offset": 23100894
+      },
+      {
+        "totalsize": 507734,
+        "version": 17,
+        "last_comp_version": 16,
+        "has_symbols": false,
+        "has_fixups": false,
+        "has_local_fixups": false,
+        "top_nodes": [
+          "/"
+        ],
+        "model": "Qualcomm Technologies, Inc. SM8150P v2 SoC",
+        "compatible": [
+          "qcom,sm8150p"
+        ],
+        "compatible_raw_hex": "71636f6d2c736d383135307000",
+        "msm_id": [
+          361,
+          131072
+        ],
+        "board_id": [
+          8,
+          0
+        ],
+        "pmic_id": null,
+        "msm_name": "SM8150P v2",
+        "dtsi_no": [
+          18865
+        ],
+        "pcb_range": [
+          0,
+          55
+        ],
+        "root_prop_names": [
+          "#address-cells",
+          "#size-cells",
+          "compatible",
+          "interrupt-parent",
+          "model",
+          "oplus,dtsi_no",
+          "oplus,pcb_range",
+          "qcom,board-id",
+          "qcom,msm-id",
+          "qcom,msm-name",
+          "qcom,pmic-name"
+        ],
+        "node_count": 3424,
+        "index": 10,
+        "file_offset": 23606410
+      },
+      {
+        "totalsize": 505520,
+        "version": 17,
+        "last_comp_version": 16,
+        "has_symbols": false,
+        "has_fixups": false,
+        "has_local_fixups": false,
+        "top_nodes": [
+          "/"
+        ],
+        "model": "Qualcomm Technologies, Inc. SM8150P v1 SoC",
+        "compatible": [
+          "qcom,sm8150p"
+        ],
+        "compatible_raw_hex": "71636f6d2c736d383135307000",
+        "msm_id": [
+          361,
+          65536
+        ],
+        "board_id": [
+          8,
+          0
+        ],
+        "pmic_id": null,
+        "msm_name": "SM8150P v1",
+        "dtsi_no": [
+          18865
+        ],
+        "pcb_range": [
+          0,
+          55
+        ],
+        "root_prop_names": [
+          "#address-cells",
+          "#size-cells",
+          "compatible",
+          "interrupt-parent",
+          "model",
+          "oplus,dtsi_no",
+          "oplus,pcb_range",
+          "qcom,board-id",
+          "qcom,msm-id",
+          "qcom,msm-name",
+          "qcom,pmic-name"
+        ],
+        "node_count": 3406,
+        "index": 11,
+        "file_offset": 24114144
+      },
+      {
+        "totalsize": 507730,
+        "version": 17,
+        "last_comp_version": 16,
+        "has_symbols": false,
+        "has_fixups": false,
+        "has_local_fixups": false,
+        "top_nodes": [
+          "/"
+        ],
+        "model": "Qualcomm Technologies, Inc. SM8150 v2 SoC",
+        "compatible": [
+          "qcom,sm8150"
+        ],
+        "compatible_raw_hex": "71636f6d2c736d3831353000",
+        "msm_id": [
+          339,
+          131072
+        ],
+        "board_id": [
+          8,
+          0
+        ],
+        "pmic_id": null,
+        "msm_name": "SM8150 V2",
+        "dtsi_no": [
+          19801
+        ],
+        "pcb_range": [
+          0,
+          55
+        ],
+        "root_prop_names": [
+          "#address-cells",
+          "#size-cells",
+          "compatible",
+          "interrupt-parent",
+          "model",
+          "oplus,dtsi_no",
+          "oplus,pcb_range",
+          "qcom,board-id",
+          "qcom,msm-id",
+          "qcom,msm-name",
+          "qcom,pmic-name"
+        ],
+        "node_count": 3424,
+        "index": 12,
+        "file_offset": 24619664
+      },
+      {
+        "totalsize": 505516,
+        "version": 17,
+        "last_comp_version": 16,
+        "has_symbols": false,
+        "has_fixups": false,
+        "has_local_fixups": false,
+        "top_nodes": [
+          "/"
+        ],
+        "model": "Qualcomm Technologies, Inc. SM8150 v1 SoC",
+        "compatible": [
+          "qcom,sm8150"
+        ],
+        "compatible_raw_hex": "71636f6d2c736d3831353000",
+        "msm_id": [
+          339,
+          65536
+        ],
+        "board_id": [
+          8,
+          0
+        ],
+        "pmic_id": null,
+        "msm_name": "SM8150 V1",
+        "dtsi_no": [
+          19801
+        ],
+        "pcb_range": [
+          0,
+          55
+        ],
+        "root_prop_names": [
+          "#address-cells",
+          "#size-cells",
+          "compatible",
+          "interrupt-parent",
+          "model",
+          "oplus,dtsi_no",
+          "oplus,pcb_range",
+          "qcom,board-id",
+          "qcom,msm-id",
+          "qcom,msm-name",
+          "qcom,pmic-name"
+        ],
+        "node_count": 3406,
+        "index": 13,
+        "file_offset": 25127394
+      },
+      {
+        "totalsize": 507734,
+        "version": 17,
+        "last_comp_version": 16,
+        "has_symbols": false,
+        "has_fixups": false,
+        "has_local_fixups": false,
+        "top_nodes": [
+          "/"
+        ],
+        "model": "Qualcomm Technologies, Inc. SM8150P v2 SoC",
+        "compatible": [
+          "qcom,sm8150p"
+        ],
+        "compatible_raw_hex": "71636f6d2c736d383135307000",
+        "msm_id": [
+          361,
+          131072
+        ],
+        "board_id": [
+          8,
+          0
+        ],
+        "pmic_id": null,
+        "msm_name": "SM8150P v2",
+        "dtsi_no": [
+          19801
+        ],
+        "pcb_range": [
+          0,
+          55
+        ],
+        "root_prop_names": [
+          "#address-cells",
+          "#size-cells",
+          "compatible",
+          "interrupt-parent",
+          "model",
+          "oplus,dtsi_no",
+          "oplus,pcb_range",
+          "qcom,board-id",
+          "qcom,msm-id",
+          "qcom,msm-name",
+          "qcom,pmic-name"
+        ],
+        "node_count": 3424,
+        "index": 14,
+        "file_offset": 25632910
+      },
+      {
+        "totalsize": 505520,
+        "version": 17,
+        "last_comp_version": 16,
+        "has_symbols": false,
+        "has_fixups": false,
+        "has_local_fixups": false,
+        "top_nodes": [
+          "/"
+        ],
+        "model": "Qualcomm Technologies, Inc. SM8150P v1 SoC",
+        "compatible": [
+          "qcom,sm8150p"
+        ],
+        "compatible_raw_hex": "71636f6d2c736d383135307000",
+        "msm_id": [
+          361,
+          65536
+        ],
+        "board_id": [
+          8,
+          0
+        ],
+        "pmic_id": null,
+        "msm_name": "SM8150P v1",
+        "dtsi_no": [
+          19801
+        ],
+        "pcb_range": [
+          0,
+          55
+        ],
+        "root_prop_names": [
+          "#address-cells",
+          "#size-cells",
+          "compatible",
+          "interrupt-parent",
+          "model",
+          "oplus,dtsi_no",
+          "oplus,pcb_range",
+          "qcom,board-id",
+          "qcom,msm-id",
+          "qcom,msm-name",
+          "qcom,pmic-name"
+        ],
+        "node_count": 3406,
+        "index": 15,
+        "file_offset": 26140644
+      },
+      {
+        "totalsize": 507730,
+        "version": 17,
+        "last_comp_version": 16,
+        "has_symbols": false,
+        "has_fixups": false,
+        "has_local_fixups": false,
+        "top_nodes": [
+          "/"
+        ],
+        "model": "Qualcomm Technologies, Inc. SM8150 v2 SoC",
+        "compatible": [
+          "qcom,sm8150"
+        ],
+        "compatible_raw_hex": "71636f6d2c736d3831353000",
+        "msm_id": [
+          339,
+          131072
+        ],
+        "board_id": [
+          8,
+          0
+        ],
+        "pmic_id": null,
+        "msm_name": "SM8150 V2",
+        "dtsi_no": [
+          19863
+        ],
+        "pcb_range": [
+          0,
+          55
+        ],
+        "root_prop_names": [
+          "#address-cells",
+          "#size-cells",
+          "compatible",
+          "interrupt-parent",
+          "model",
+          "oplus,dtsi_no",
+          "oplus,pcb_range",
+          "qcom,board-id",
+          "qcom,msm-id",
+          "qcom,msm-name",
+          "qcom,pmic-name"
+        ],
+        "node_count": 3424,
+        "index": 16,
+        "file_offset": 26646164
+      },
+      {
+        "totalsize": 505516,
+        "version": 17,
+        "last_comp_version": 16,
+        "has_symbols": false,
+        "has_fixups": false,
+        "has_local_fixups": false,
+        "top_nodes": [
+          "/"
+        ],
+        "model": "Qualcomm Technologies, Inc. SM8150 v1 SoC",
+        "compatible": [
+          "qcom,sm8150"
+        ],
+        "compatible_raw_hex": "71636f6d2c736d3831353000",
+        "msm_id": [
+          339,
+          65536
+        ],
+        "board_id": [
+          8,
+          0
+        ],
+        "pmic_id": null,
+        "msm_name": "SM8150 V1",
+        "dtsi_no": [
+          19863
+        ],
+        "pcb_range": [
+          0,
+          55
+        ],
+        "root_prop_names": [
+          "#address-cells",
+          "#size-cells",
+          "compatible",
+          "interrupt-parent",
+          "model",
+          "oplus,dtsi_no",
+          "oplus,pcb_range",
+          "qcom,board-id",
+          "qcom,msm-id",
+          "qcom,msm-name",
+          "qcom,pmic-name"
+        ],
+        "node_count": 3406,
+        "index": 17,
+        "file_offset": 27153894
+      },
+      {
+        "totalsize": 507734,
+        "version": 17,
+        "last_comp_version": 16,
+        "has_symbols": false,
+        "has_fixups": false,
+        "has_local_fixups": false,
+        "top_nodes": [
+          "/"
+        ],
+        "model": "Qualcomm Technologies, Inc. SM8150P v2 SoC",
+        "compatible": [
+          "qcom,sm8150p"
+        ],
+        "compatible_raw_hex": "71636f6d2c736d383135307000",
+        "msm_id": [
+          361,
+          131072
+        ],
+        "board_id": [
+          8,
+          0
+        ],
+        "pmic_id": null,
+        "msm_name": "SM8150P v2",
+        "dtsi_no": [
+          19863
+        ],
+        "pcb_range": [
+          0,
+          55
+        ],
+        "root_prop_names": [
+          "#address-cells",
+          "#size-cells",
+          "compatible",
+          "interrupt-parent",
+          "model",
+          "oplus,dtsi_no",
+          "oplus,pcb_range",
+          "qcom,board-id",
+          "qcom,msm-id",
+          "qcom,msm-name",
+          "qcom,pmic-name"
+        ],
+        "node_count": 3424,
+        "index": 18,
+        "file_offset": 27659410
+      },
+      {
+        "totalsize": 505520,
+        "version": 17,
+        "last_comp_version": 16,
+        "has_symbols": false,
+        "has_fixups": false,
+        "has_local_fixups": false,
+        "top_nodes": [
+          "/"
+        ],
+        "model": "Qualcomm Technologies, Inc. SM8150P v1 SoC",
+        "compatible": [
+          "qcom,sm8150p"
+        ],
+        "compatible_raw_hex": "71636f6d2c736d383135307000",
+        "msm_id": [
+          361,
+          65536
+        ],
+        "board_id": [
+          8,
+          0
+        ],
+        "pmic_id": null,
+        "msm_name": "SM8150P v1",
+        "dtsi_no": [
+          19863
+        ],
+        "pcb_range": [
+          0,
+          55
+        ],
+        "root_prop_names": [
+          "#address-cells",
+          "#size-cells",
+          "compatible",
+          "interrupt-parent",
+          "model",
+          "oplus,dtsi_no",
+          "oplus,pcb_range",
+          "qcom,board-id",
+          "qcom,msm-id",
+          "qcom,msm-name",
+          "qcom,pmic-name"
+        ],
+        "node_count": 3406,
+        "index": 19,
+        "file_offset": 28167144
+      }
+    ],
+    "avb_footer": null
+  },
+  {
+    "path": "artifacts/pmos/2026-11-20-diag/disc-stock-repack-modcmdline.img",
+    "size": 78893056,
+    "sha256": "57220555e8532fe7be8c559706e4c415e840975df50ad8e57211cbbc25869159",
+    "magic": "ANDROID!",
+    "kernel_size": 50057924,
+    "kernel_addr": "0x8000",
+    "ramdisk_size": 18688215,
+    "ramdisk_addr": "0x1000000",
+    "second_size": 0,
+    "second_addr": "0x0",
+    "tags_addr": "0x100",
+    "page_size": 4096,
+    "header_version": 2,
+    "os_version_raw": "0x1e000194",
+    "os_version": "15.0.0 (0025-04)",
+    "name": "",
+    "cmdline": "androidboot.hardware=qcom androidboot.memcg=1 androidboot.usbcontroller=a600000.dwc3 androidboot.vbmeta.avb_version=1.0 loop.max_part=7 lpm_levels.sleep_disabled=1 msm_rtb.filter=0x237 service_locator.enable=1 swiotlb=2048 androidboot.boot_devices=soc/1d84000.ufshc diagtest=1",
+    "id_field": "\ufffdX\ufffd\ufffd\ufffd8\ufffd\ufffd\ufffd\u0012 \ufffdC<\ufffd\ufffd3\ufffdf\ufffd",
+    "recovery_dtbo_size": 0,
+    "header_size": 1660,
+    "dtb_size": 10134168,
+    "dtb_addr": "0x1f00000",
+    "kernel_offset": 4096,
+    "kernel_sha256": "5df9970d345e25dcae5941a277b92aae57e74d74567dbff01b416f4eddc4cb15",
+    "kernel_magic_hex": "554e434f",
+    "ramdisk_offset": 50065408,
+    "ramdisk_sha256": "e84e9c95fd10cad8e5d51da9fee32e980863425055c6c1f249250fb304c95dcb",
+    "dtb_offset": 68755456,
+    "dtb_sha256": "f3afd969891fa461afe3bf61711863e6be3ba462d47e93794af1455b03253572",
+    "dtb_fdt_count": 20,
+    "dtb_fdt": [
+      {
+        "totalsize": 508502,
+        "version": 17,
+        "last_comp_version": 16,
+        "has_symbols": false,
+        "has_fixups": false,
+        "has_local_fixups": false,
+        "top_nodes": [
+          "/"
+        ],
+        "model": "Qualcomm Technologies, Inc. SM8150 v2 SoC",
+        "compatible": [
+          "qcom,sm8150"
+        ],
+        "compatible_raw_hex": "71636f6d2c736d3831353000",
+        "msm_id": [
+          339,
+          131072
+        ],
+        "board_id": [
+          8,
+          0
+        ],
+        "pmic_id": null,
+        "msm_name": "SM8150 V2",
+        "dtsi_no": [
+          18821
+        ],
+        "pcb_range": [
+          0,
+          55
+        ],
+        "root_prop_names": [
+          "#address-cells",
+          "#size-cells",
+          "compatible",
+          "interrupt-parent",
+          "model",
+          "oplus,dtsi_no",
+          "oplus,pcb_range",
+          "qcom,board-id",
+          "qcom,msm-id",
+          "qcom,msm-name",
+          "qcom,pmic-name"
+        ],
+        "node_count": 3433,
+        "index": 0,
+        "file_offset": 68755456
+      },
+      {
+        "totalsize": 506288,
+        "version": 17,
+        "last_comp_version": 16,
+        "has_symbols": false,
+        "has_fixups": false,
+        "has_local_fixups": false,
+        "top_nodes": [
+          "/"
+        ],
+        "model": "Qualcomm Technologies, Inc. SM8150 v1 SoC",
+        "compatible": [
+          "qcom,sm8150"
+        ],
+        "compatible_raw_hex": "71636f6d2c736d3831353000",
+        "msm_id": [
+          339,
+          65536
+        ],
+        "board_id": [
+          8,
+          0
+        ],
+        "pmic_id": null,
+        "msm_name": "SM8150 V1",
+        "dtsi_no": [
+          18821
+        ],
+        "pcb_range": [
+          0,
+          55
+        ],
+        "root_prop_names": [
+          "#address-cells",
+          "#size-cells",
+          "compatible",
+          "interrupt-parent",
+          "model",
+          "oplus,dtsi_no",
+          "oplus,pcb_range",
+          "qcom,board-id",
+          "qcom,msm-id",
+          "qcom,msm-name",
+          "qcom,pmic-name"
+        ],
+        "node_count": 3415,
+        "index": 1,
+        "file_offset": 69263958
+      },
+      {
+        "totalsize": 508506,
+        "version": 17,
+        "last_comp_version": 16,
+        "has_symbols": false,
+        "has_fixups": false,
+        "has_local_fixups": false,
+        "top_nodes": [
+          "/"
+        ],
+        "model": "Qualcomm Technologies, Inc. SM8150P v2 SoC",
+        "compatible": [
+          "qcom,sm8150p"
+        ],
+        "compatible_raw_hex": "71636f6d2c736d383135307000",
+        "msm_id": [
+          361,
+          131072
+        ],
+        "board_id": [
+          8,
+          0
+        ],
+        "pmic_id": null,
+        "msm_name": "SM8150P v2",
+        "dtsi_no": [
+          18821
+        ],
+        "pcb_range": [
+          0,
+          55
+        ],
+        "root_prop_names": [
+          "#address-cells",
+          "#size-cells",
+          "compatible",
+          "interrupt-parent",
+          "model",
+          "oplus,dtsi_no",
+          "oplus,pcb_range",
+          "qcom,board-id",
+          "qcom,msm-id",
+          "qcom,msm-name",
+          "qcom,pmic-name"
+        ],
+        "node_count": 3433,
+        "index": 2,
+        "file_offset": 69770246
+      },
+      {
+        "totalsize": 506292,
+        "version": 17,
+        "last_comp_version": 16,
+        "has_symbols": false,
+        "has_fixups": false,
+        "has_local_fixups": false,
+        "top_nodes": [
+          "/"
+        ],
+        "model": "Qualcomm Technologies, Inc. SM8150P v1 SoC",
+        "compatible": [
+          "qcom,sm8150p"
+        ],
+        "compatible_raw_hex": "71636f6d2c736d383135307000",
+        "msm_id": [
+          361,
+          65536
+        ],
+        "board_id": [
+          8,
+          0
+        ],
+        "pmic_id": null,
+        "msm_name": "SM8150P v1",
+        "dtsi_no": [
+          18821
+        ],
+        "pcb_range": [
+          0,
+          55
+        ],
+        "root_prop_names": [
+          "#address-cells",
+          "#size-cells",
+          "compatible",
+          "interrupt-parent",
+          "model",
+          "oplus,dtsi_no",
+          "oplus,pcb_range",
+          "qcom,board-id",
+          "qcom,msm-id",
+          "qcom,msm-name",
+          "qcom,pmic-name"
+        ],
+        "node_count": 3415,
+        "index": 3,
+        "file_offset": 70278752
+      },
+      {
+        "totalsize": 507375,
+        "version": 17,
+        "last_comp_version": 16,
+        "has_symbols": false,
+        "has_fixups": false,
+        "has_local_fixups": false,
+        "top_nodes": [
+          "/"
+        ],
+        "model": "Qualcomm Technologies, Inc. SM8150 v2 SoC",
+        "compatible": [
+          "qcom,sm8150"
+        ],
+        "compatible_raw_hex": "71636f6d2c736d3831353000",
+        "msm_id": [
+          339,
+          131072
+        ],
+        "board_id": [
+          8,
+          0
+        ],
+        "pmic_id": null,
+        "msm_name": "SM8150 V2",
+        "dtsi_no": [
+          18857
+        ],
+        "pcb_range": [
+          0,
+          55
+        ],
+        "root_prop_names": [
+          "#address-cells",
+          "#size-cells",
+          "compatible",
+          "interrupt-parent",
+          "model",
+          "oplus,dtsi_no",
+          "oplus,pcb_range",
+          "qcom,board-id",
+          "qcom,msm-id",
+          "qcom,msm-name",
+          "qcom,pmic-name"
+        ],
+        "node_count": 3420,
+        "index": 4,
+        "file_offset": 70785044
+      },
+      {
+        "totalsize": 505161,
+        "version": 17,
+        "last_comp_version": 16,
+        "has_symbols": false,
+        "has_fixups": false,
+        "has_local_fixups": false,
+        "top_nodes": [
+          "/"
+        ],
+        "model": "Qualcomm Technologies, Inc. SM8150 v1 SoC",
+        "compatible": [
+          "qcom,sm8150"
+        ],
+        "compatible_raw_hex": "71636f6d2c736d3831353000",
+        "msm_id": [
+          339,
+          65536
+        ],
+        "board_id": [
+          8,
+          0
+        ],
+        "pmic_id": null,
+        "msm_name": "SM8150 V1",
+        "dtsi_no": [
+          18857
+        ],
+        "pcb_range": [
+          0,
+          55
+        ],
+        "root_prop_names": [
+          "#address-cells",
+          "#size-cells",
+          "compatible",
+          "interrupt-parent",
+          "model",
+          "oplus,dtsi_no",
+          "oplus,pcb_range",
+          "qcom,board-id",
+          "qcom,msm-id",
+          "qcom,msm-name",
+          "qcom,pmic-name"
+        ],
+        "node_count": 3402,
+        "index": 5,
+        "file_offset": 71292419
+      },
+      {
+        "totalsize": 507379,
+        "version": 17,
+        "last_comp_version": 16,
+        "has_symbols": false,
+        "has_fixups": false,
+        "has_local_fixups": false,
+        "top_nodes": [
+          "/"
+        ],
+        "model": "Qualcomm Technologies, Inc. SM8150P v2 SoC",
+        "compatible": [
+          "qcom,sm8150p"
+        ],
+        "compatible_raw_hex": "71636f6d2c736d383135307000",
+        "msm_id": [
+          361,
+          131072
+        ],
+        "board_id": [
+          8,
+          0
+        ],
+        "pmic_id": null,
+        "msm_name": "SM8150P v2",
+        "dtsi_no": [
+          18857
+        ],
+        "pcb_range": [
+          0,
+          55
+        ],
+        "root_prop_names": [
+          "#address-cells",
+          "#size-cells",
+          "compatible",
+          "interrupt-parent",
+          "model",
+          "oplus,dtsi_no",
+          "oplus,pcb_range",
+          "qcom,board-id",
+          "qcom,msm-id",
+          "qcom,msm-name",
+          "qcom,pmic-name"
+        ],
+        "node_count": 3420,
+        "index": 6,
+        "file_offset": 71797580
+      },
+      {
+        "totalsize": 505165,
+        "version": 17,
+        "last_comp_version": 16,
+        "has_symbols": false,
+        "has_fixups": false,
+        "has_local_fixups": false,
+        "top_nodes": [
+          "/"
+        ],
+        "model": "Qualcomm Technologies, Inc. SM8150P v1 SoC",
+        "compatible": [
+          "qcom,sm8150p"
+        ],
+        "compatible_raw_hex": "71636f6d2c736d383135307000",
+        "msm_id": [
+          361,
+          65536
+        ],
+        "board_id": [
+          8,
+          0
+        ],
+        "pmic_id": null,
+        "msm_name": "SM8150P v1",
+        "dtsi_no": [
+          18857
+        ],
+        "pcb_range": [
+          0,
+          55
+        ],
+        "root_prop_names": [
+          "#address-cells",
+          "#size-cells",
+          "compatible",
+          "interrupt-parent",
+          "model",
+          "oplus,dtsi_no",
+          "oplus,pcb_range",
+          "qcom,board-id",
+          "qcom,msm-id",
+          "qcom,msm-name",
+          "qcom,pmic-name"
+        ],
+        "node_count": 3402,
+        "index": 7,
+        "file_offset": 72304959
+      },
+      {
+        "totalsize": 507730,
+        "version": 17,
+        "last_comp_version": 16,
+        "has_symbols": false,
+        "has_fixups": false,
+        "has_local_fixups": false,
+        "top_nodes": [
+          "/"
+        ],
+        "model": "Qualcomm Technologies, Inc. SM8150 v2 SoC",
+        "compatible": [
+          "qcom,sm8150"
+        ],
+        "compatible_raw_hex": "71636f6d2c736d3831353000",
+        "msm_id": [
+          339,
+          131072
+        ],
+        "board_id": [
+          8,
+          0
+        ],
+        "pmic_id": null,
+        "msm_name": "SM8150 V2",
+        "dtsi_no": [
+          18865
+        ],
+        "pcb_range": [
+          0,
+          55
+        ],
+        "root_prop_names": [
+          "#address-cells",
+          "#size-cells",
+          "compatible",
+          "interrupt-parent",
+          "model",
+          "oplus,dtsi_no",
+          "oplus,pcb_range",
+          "qcom,board-id",
+          "qcom,msm-id",
+          "qcom,msm-name",
+          "qcom,pmic-name"
+        ],
+        "node_count": 3424,
+        "index": 8,
+        "file_offset": 72810124
+      },
+      {
+        "totalsize": 505516,
+        "version": 17,
+        "last_comp_version": 16,
+        "has_symbols": false,
+        "has_fixups": false,
+        "has_local_fixups": false,
+        "top_nodes": [
+          "/"
+        ],
+        "model": "Qualcomm Technologies, Inc. SM8150 v1 SoC",
+        "compatible": [
+          "qcom,sm8150"
+        ],
+        "compatible_raw_hex": "71636f6d2c736d3831353000",
+        "msm_id": [
+          339,
+          65536
+        ],
+        "board_id": [
+          8,
+          0
+        ],
+        "pmic_id": null,
+        "msm_name": "SM8150 V1",
+        "dtsi_no": [
+          18865
+        ],
+        "pcb_range": [
+          0,
+          55
+        ],
+        "root_prop_names": [
+          "#address-cells",
+          "#size-cells",
+          "compatible",
+          "interrupt-parent",
+          "model",
+          "oplus,dtsi_no",
+          "oplus,pcb_range",
+          "qcom,board-id",
+          "qcom,msm-id",
+          "qcom,msm-name",
+          "qcom,pmic-name"
+        ],
+        "node_count": 3406,
+        "index": 9,
+        "file_offset": 73317854
+      },
+      {
+        "totalsize": 507734,
+        "version": 17,
+        "last_comp_version": 16,
+        "has_symbols": false,
+        "has_fixups": false,
+        "has_local_fixups": false,
+        "top_nodes": [
+          "/"
+        ],
+        "model": "Qualcomm Technologies, Inc. SM8150P v2 SoC",
+        "compatible": [
+          "qcom,sm8150p"
+        ],
+        "compatible_raw_hex": "71636f6d2c736d383135307000",
+        "msm_id": [
+          361,
+          131072
+        ],
+        "board_id": [
+          8,
+          0
+        ],
+        "pmic_id": null,
+        "msm_name": "SM8150P v2",
+        "dtsi_no": [
+          18865
+        ],
+        "pcb_range": [
+          0,
+          55
+        ],
+        "root_prop_names": [
+          "#address-cells",
+          "#size-cells",
+          "compatible",
+          "interrupt-parent",
+          "model",
+          "oplus,dtsi_no",
+          "oplus,pcb_range",
+          "qcom,board-id",
+          "qcom,msm-id",
+          "qcom,msm-name",
+          "qcom,pmic-name"
+        ],
+        "node_count": 3424,
+        "index": 10,
+        "file_offset": 73823370
+      },
+      {
+        "totalsize": 505520,
+        "version": 17,
+        "last_comp_version": 16,
+        "has_symbols": false,
+        "has_fixups": false,
+        "has_local_fixups": false,
+        "top_nodes": [
+          "/"
+        ],
+        "model": "Qualcomm Technologies, Inc. SM8150P v1 SoC",
+        "compatible": [
+          "qcom,sm8150p"
+        ],
+        "compatible_raw_hex": "71636f6d2c736d383135307000",
+        "msm_id": [
+          361,
+          65536
+        ],
+        "board_id": [
+          8,
+          0
+        ],
+        "pmic_id": null,
+        "msm_name": "SM8150P v1",
+        "dtsi_no": [
+          18865
+        ],
+        "pcb_range": [
+          0,
+          55
+        ],
+        "root_prop_names": [
+          "#address-cells",
+          "#size-cells",
+          "compatible",
+          "interrupt-parent",
+          "model",
+          "oplus,dtsi_no",
+          "oplus,pcb_range",
+          "qcom,board-id",
+          "qcom,msm-id",
+          "qcom,msm-name",
+          "qcom,pmic-name"
+        ],
+        "node_count": 3406,
+        "index": 11,
+        "file_offset": 74331104
+      },
+      {
+        "totalsize": 507730,
+        "version": 17,
+        "last_comp_version": 16,
+        "has_symbols": false,
+        "has_fixups": false,
+        "has_local_fixups": false,
+        "top_nodes": [
+          "/"
+        ],
+        "model": "Qualcomm Technologies, Inc. SM8150 v2 SoC",
+        "compatible": [
+          "qcom,sm8150"
+        ],
+        "compatible_raw_hex": "71636f6d2c736d3831353000",
+        "msm_id": [
+          339,
+          131072
+        ],
+        "board_id": [
+          8,
+          0
+        ],
+        "pmic_id": null,
+        "msm_name": "SM8150 V2",
+        "dtsi_no": [
+          19801
+        ],
+        "pcb_range": [
+          0,
+          55
+        ],
+        "root_prop_names": [
+          "#address-cells",
+          "#size-cells",
+          "compatible",
+          "interrupt-parent",
+          "model",
+          "oplus,dtsi_no",
+          "oplus,pcb_range",
+          "qcom,board-id",
+          "qcom,msm-id",
+          "qcom,msm-name",
+          "qcom,pmic-name"
+        ],
+        "node_count": 3424,
+        "index": 12,
+        "file_offset": 74836624
+      },
+      {
+        "totalsize": 505516,
+        "version": 17,
+        "last_comp_version": 16,
+        "has_symbols": false,
+        "has_fixups": false,
+        "has_local_fixups": false,
+        "top_nodes": [
+          "/"
+        ],
+        "model": "Qualcomm Technologies, Inc. SM8150 v1 SoC",
+        "compatible": [
+          "qcom,sm8150"
+        ],
+        "compatible_raw_hex": "71636f6d2c736d3831353000",
+        "msm_id": [
+          339,
+          65536
+        ],
+        "board_id": [
+          8,
+          0
+        ],
+        "pmic_id": null,
+        "msm_name": "SM8150 V1",
+        "dtsi_no": [
+          19801
+        ],
+        "pcb_range": [
+          0,
+          55
+        ],
+        "root_prop_names": [
+          "#address-cells",
+          "#size-cells",
+          "compatible",
+          "interrupt-parent",
+          "model",
+          "oplus,dtsi_no",
+          "oplus,pcb_range",
+          "qcom,board-id",
+          "qcom,msm-id",
+          "qcom,msm-name",
+          "qcom,pmic-name"
+        ],
+        "node_count": 3406,
+        "index": 13,
+        "file_offset": 75344354
+      },
+      {
+        "totalsize": 507734,
+        "version": 17,
+        "last_comp_version": 16,
+        "has_symbols": false,
+        "has_fixups": false,
+        "has_local_fixups": false,
+        "top_nodes": [
+          "/"
+        ],
+        "model": "Qualcomm Technologies, Inc. SM8150P v2 SoC",
+        "compatible": [
+          "qcom,sm8150p"
+        ],
+        "compatible_raw_hex": "71636f6d2c736d383135307000",
+        "msm_id": [
+          361,
+          131072
+        ],
+        "board_id": [
+          8,
+          0
+        ],
+        "pmic_id": null,
+        "msm_name": "SM8150P v2",
+        "dtsi_no": [
+          19801
+        ],
+        "pcb_range": [
+          0,
+          55
+        ],
+        "root_prop_names": [
+          "#address-cells",
+          "#size-cells",
+          "compatible",
+          "interrupt-parent",
+          "model",
+          "oplus,dtsi_no",
+          "oplus,pcb_range",
+          "qcom,board-id",
+          "qcom,msm-id",
+          "qcom,msm-name",
+          "qcom,pmic-name"
+        ],
+        "node_count": 3424,
+        "index": 14,
+        "file_offset": 75849870
+      },
+      {
+        "totalsize": 505520,
+        "version": 17,
+        "last_comp_version": 16,
+        "has_symbols": false,
+        "has_fixups": false,
+        "has_local_fixups": false,
+        "top_nodes": [
+          "/"
+        ],
+        "model": "Qualcomm Technologies, Inc. SM8150P v1 SoC",
+        "compatible": [
+          "qcom,sm8150p"
+        ],
+        "compatible_raw_hex": "71636f6d2c736d383135307000",
+        "msm_id": [
+          361,
+          65536
+        ],
+        "board_id": [
+          8,
+          0
+        ],
+        "pmic_id": null,
+        "msm_name": "SM8150P v1",
+        "dtsi_no": [
+          19801
+        ],
+        "pcb_range": [
+          0,
+          55
+        ],
+        "root_prop_names": [
+          "#address-cells",
+          "#size-cells",
+          "compatible",
+          "interrupt-parent",
+          "model",
+          "oplus,dtsi_no",
+          "oplus,pcb_range",
+          "qcom,board-id",
+          "qcom,msm-id",
+          "qcom,msm-name",
+          "qcom,pmic-name"
+        ],
+        "node_count": 3406,
+        "index": 15,
+        "file_offset": 76357604
+      },
+      {
+        "totalsize": 507730,
+        "version": 17,
+        "last_comp_version": 16,
+        "has_symbols": false,
+        "has_fixups": false,
+        "has_local_fixups": false,
+        "top_nodes": [
+          "/"
+        ],
+        "model": "Qualcomm Technologies, Inc. SM8150 v2 SoC",
+        "compatible": [
+          "qcom,sm8150"
+        ],
+        "compatible_raw_hex": "71636f6d2c736d3831353000",
+        "msm_id": [
+          339,
+          131072
+        ],
+        "board_id": [
+          8,
+          0
+        ],
+        "pmic_id": null,
+        "msm_name": "SM8150 V2",
+        "dtsi_no": [
+          19863
+        ],
+        "pcb_range": [
+          0,
+          55
+        ],
+        "root_prop_names": [
+          "#address-cells",
+          "#size-cells",
+          "compatible",
+          "interrupt-parent",
+          "model",
+          "oplus,dtsi_no",
+          "oplus,pcb_range",
+          "qcom,board-id",
+          "qcom,msm-id",
+          "qcom,msm-name",
+          "qcom,pmic-name"
+        ],
+        "node_count": 3424,
+        "index": 16,
+        "file_offset": 76863124
+      },
+      {
+        "totalsize": 505516,
+        "version": 17,
+        "last_comp_version": 16,
+        "has_symbols": false,
+        "has_fixups": false,
+        "has_local_fixups": false,
+        "top_nodes": [
+          "/"
+        ],
+        "model": "Qualcomm Technologies, Inc. SM8150 v1 SoC",
+        "compatible": [
+          "qcom,sm8150"
+        ],
+        "compatible_raw_hex": "71636f6d2c736d3831353000",
+        "msm_id": [
+          339,
+          65536
+        ],
+        "board_id": [
+          8,
+          0
+        ],
+        "pmic_id": null,
+        "msm_name": "SM8150 V1",
+        "dtsi_no": [
+          19863
+        ],
+        "pcb_range": [
+          0,
+          55
+        ],
+        "root_prop_names": [
+          "#address-cells",
+          "#size-cells",
+          "compatible",
+          "interrupt-parent",
+          "model",
+          "oplus,dtsi_no",
+          "oplus,pcb_range",
+          "qcom,board-id",
+          "qcom,msm-id",
+          "qcom,msm-name",
+          "qcom,pmic-name"
+        ],
+        "node_count": 3406,
+        "index": 17,
+        "file_offset": 77370854
+      },
+      {
+        "totalsize": 507734,
+        "version": 17,
+        "last_comp_version": 16,
+        "has_symbols": false,
+        "has_fixups": false,
+        "has_local_fixups": false,
+        "top_nodes": [
+          "/"
+        ],
+        "model": "Qualcomm Technologies, Inc. SM8150P v2 SoC",
+        "compatible": [
+          "qcom,sm8150p"
+        ],
+        "compatible_raw_hex": "71636f6d2c736d383135307000",
+        "msm_id": [
+          361,
+          131072
+        ],
+        "board_id": [
+          8,
+          0
+        ],
+        "pmic_id": null,
+        "msm_name": "SM8150P v2",
+        "dtsi_no": [
+          19863
+        ],
+        "pcb_range": [
+          0,
+          55
+        ],
+        "root_prop_names": [
+          "#address-cells",
+          "#size-cells",
+          "compatible",
+          "interrupt-parent",
+          "model",
+          "oplus,dtsi_no",
+          "oplus,pcb_range",
+          "qcom,board-id",
+          "qcom,msm-id",
+          "qcom,msm-name",
+          "qcom,pmic-name"
+        ],
+        "node_count": 3424,
+        "index": 18,
+        "file_offset": 77876370
+      },
+      {
+        "totalsize": 505520,
+        "version": 17,
+        "last_comp_version": 16,
+        "has_symbols": false,
+        "has_fixups": false,
+        "has_local_fixups": false,
+        "top_nodes": [
+          "/"
+        ],
+        "model": "Qualcomm Technologies, Inc. SM8150P v1 SoC",
+        "compatible": [
+          "qcom,sm8150p"
+        ],
+        "compatible_raw_hex": "71636f6d2c736d383135307000",
+        "msm_id": [
+          361,
+          65536
+        ],
+        "board_id": [
+          8,
+          0
+        ],
+        "pmic_id": null,
+        "msm_name": "SM8150P v1",
+        "dtsi_no": [
+          19863
+        ],
+        "pcb_range": [
+          0,
+          55
+        ],
+        "root_prop_names": [
+          "#address-cells",
+          "#size-cells",
+          "compatible",
+          "interrupt-parent",
+          "model",
+          "oplus,dtsi_no",
+          "oplus,pcb_range",
+          "qcom,board-id",
+          "qcom,msm-id",
+          "qcom,msm-name",
+          "qcom,pmic-name"
+        ],
+        "node_count": 3406,
+        "index": 19,
+        "file_offset": 78384104
+      }
+    ],
+    "avb_footer": null
+  }
+]

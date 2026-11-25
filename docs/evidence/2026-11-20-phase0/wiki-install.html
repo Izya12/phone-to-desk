@@ -1,0 +1,356 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+  <head>
+    <meta charset="utf-8">
+    <meta content='text/html; charset=utf-8' http-equiv='Content-Type'>
+    <meta http-equiv='X-UA-Compatible' content='IE=edge'>
+    <meta name='viewport' content='width=device-width, initial-scale=1.0, maximum-scale=1.0'>
+
+    <title>Install LineageOS on guacamoleb | LineageOS Wiki</title>
+    <link href="/assets/css/material-kit.css?v=1795121841" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css?family=Roboto:300,400,500,700|Material+Icons" rel="stylesheet">
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.3.1/jquery.slim.min.js" integrity="sha256-3edrmyuQ0w65f8gfBsqowzjJe2iM6n0nKciPUp8y+7E=" crossorigin="anonymous"></script>
+    <script src="/assets/js/main.min.js?v=1795121841"></script>
+    <script src="/assets/js/theme.js" type="text/javascript"></script>
+    <script src="/assets/js/buttons.js" type="text/javascript"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/anchor-js/3.2.2/anchor.min.js" integrity="sha256-WofcoLT8gToeaSmVRe28qpnlFxdBJH1n4K6Bk3YowvU=" crossorigin="anonymous"></script>
+
+    <link rel="apple-touch-icon" sizes="180x180" href="/images/favicons/apple-touch-icon.png">
+    <link rel="icon" type="image/png" href="/images/favicons/favicon-32x32.png" sizes="32x32">
+    <link rel="icon" type="image/png" href="/images/favicons/favicon-16x16.png" sizes="16x16">
+    <link rel="manifest" href="/images/favicons/manifest.json">
+    <link rel="mask-icon" href="/images/favicons/safari-pinned-tab.svg" color="#167c80">
+    <link rel="shortcut icon" href="/images/favicons/favicon.ico">
+    <meta name="msapplication-config" content="/images/favicons/browserconfig.xml">
+    <meta name="theme-color" content="#ffffff">
+  </head>
+  <body>
+
+    <nav class="navbar fixed-top navbar-expand-lg mb-0 rounded-0">
+  <div class="container">
+    <div class="navbar-translate">
+      <a class="navbar-brand font-weight-bold" href="/">LineageOS Wiki</a>
+      <button class="navbar-toggler" type="button" data-toggle="collapse" aria-expanded="false" aria-label="Toggle navigation">
+        <span class="sr-only">Toggle navigation</span>
+        <span class="navbar-toggler-icon"></span>
+        <span class="navbar-toggler-icon"></span>
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      </div>
+
+      <div class="collapse navbar-collapse">
+        <ul class="navbar-nav">
+          
+          <li class="nav-item active">
+            <a href="/devices/" class="nav-link" aria-current="page">Devices</a>
+          </li>
+          <li class="nav-item">
+            <a href="/contributing.html" class="nav-link">Contribute</a>
+          </li>
+          <li class="nav-item">
+            <a href="/faq.html" class="nav-link">FAQ</a>
+          </li>
+          <li class="nav-item">
+            <a href="/glossary/" class="nav-link">Glossary</a>
+          </li>
+          <li class="nav-item">
+            <a href="https://lineageos.org" class="nav-link">
+              lineageos.org
+              <i class="material-icons">open_in_new</i>
+            </a>
+          </li>
+        </ul>
+
+        <form class="form-inline" autocomplete="off">
+          <div id="search-container" class="form-group no-border">
+            <i class="material-icons">search</i>
+            <input id="search-input" type="text" class="form-control" placeholder="Search LineageOS Wiki">
+            <ul id="results-container"></ul>
+          </div>
+
+          <script src="/assets/js/search-ext.js" type="text/javascript"></script>
+          <script src="/assets/js/jekyll-search.js" type="text/javascript"></script>
+          <script type="text/javascript">
+              window.simpleJekyllSearch = new SimpleJekyllSearch({
+                  searchInput: document.getElementById('search-input'),
+                  resultsContainer: document.getElementById('results-container'),
+                  json: '/search.json',
+                  searchResultTemplate: '<li><a href="{url}">{title}</a></li>',
+                  noResultsText: '<li><a href="#">No results found.</a></li>',
+                  limit: 10,
+              })
+          </script>
+        </form>
+
+        <div class="navbar-appearance-row">
+          <button id="theme-toggle" class="btn btn-sm theme-toggle-button p-2" type="button" aria-label="Toggle theme" title="Toggle theme">
+            <p class="navbar-appearance-label">Use light theme</p>
+            <i class="material-icons theme-toggle-icon" aria-hidden="true">light_mode</i>
+          </button>
+        </div>
+      </div>
+    </div>
+  </nav>
+
+
+    <div class="main-content">
+
+      <div class="container page">
+  <a href=/devices/guacamoleb class="back-link"><span class="material-icons">keyboard_arrow_left</span> Back to the overview</a>
+    <h1 class="post-title-main">Install LineageOS on<br/>
+OnePlus 7</h1>
+    <span class="codename">guacamoleb</span>
+
+  
+<script src="/assets/js/pagination.js"></script>
+
+<div id="paginated-content">
+
+  <div class="alert alert-danger" role="alert"><div class="alert-icon"><i class="material-icons">warning</i></div><div class="alert-text"><b>Warning:</b> The provided instructions are for LineageOS 24.0. These will only work if you follow every section and step precisely. <br />
+Do <strong>not</strong> continue after something fails!</div></div>
+
+  <h2 id="basic-requirements">Basic requirements</h2>
+
+  <ol>
+    <li>Read through the instructions at least once before actually following them, so as to avoid any problems due to any missed steps!</li>
+    <li>Make sure your computer has <code class="language-plaintext highlighter-rouge">adb</code> and <code class="language-plaintext highlighter-rouge">fastboot</code>. Setup instructions can be found <a href="/adb_fastboot_guide.html#installing-adb-and-fastboot">here</a>.</li>
+    <li>Enable <a href="/adb_fastboot_guide.html#setting-up-adb">USB debugging</a> on your device.</li>
+    <li>Make sure that your model number is one of the following (exact match required!):
+      <ul>
+        <li>GM1900</li>
+        <li>GM1901</li>
+        <li>GM1903</li>
+        <li>GM1905</li>
+      </ul>
+    </li>
+    <li>Boot your device with the stock OS at least once and check every functionality.
+      <div class="alert alert-danger" role="alert"><div class="alert-icon"><i class="material-icons">warning</i></div><div class="alert-text"><b>Warning:</b> Make sure that you can send and receive SMS and place and receive calls (also via WiFi and LTE, if available), otherwise it won’t work on LineageOS either! Additionally, some devices require that VoLTE/VoWiFi be utilized once on stock to provision IMS.</div></div>
+    </li>
+    <li>Remove all Google accounts from your device to avoid “Factory reset protection”</li>
+    <li>LineageOS is provided as-is with no warranty. While we attempt to verify <a href="https://github.com/LineageOS/charter/blob/main/device-support-requirements.md">everything works</a> you are installing this at your own risk!</li>
+  </ol>
+
+  <div class="alert alert-danger" role="alert"><div class="alert-icon"><i class="material-icons">warning</i></div><div class="alert-text"><b>Warning:</b> Your device needs a specific <a href="https://wiki.lineageos.org/glossary#firmware" class="glossary">firmware</a> version before proceeding.<br />
+If your device is currently using a newer or older version than the required version, please up- or downgrade to the required version before proceeding with your LineageOS installation.
+<br /><br />
+The required version is <strong>Android 12</strong>, which may be lower than the LineageOS version you are about to install - this is not an error!<br />
+If there are multiple updates of that version (e.g. security updates), make sure to use the latest!
+<br /><br />
+If you need to upgrade or downgrade your device, please search online for guides.<br />
+We are unable to provide specific instructions here and on our support platforms.</div></div>
+
+  <h2 id="checking-the-correct-firmware">Checking the correct firmware</h2>
+
+  <p>Installation on your device requires a specific <a href="https://wiki.lineageos.org/glossary/#firmware" class="glossary">firmware</a> version to be installed before you continue.</p>
+  <ul>
+    <li>Firmware refers to a device-specific set of images that are included in, and updated by the stock OS</li>
+    <li>LineageOS builds for this device require an <strong>Android 12</strong> version of the <a href="https://wiki.lineageos.org/glossary/#stock-rom" class="glossary">stock OS</a> to be installed prior to following the installation guide</li>
+    <li>Please ensure that you are checking the <strong>Android</strong> version, and not the vendor OS version</li>
+    <li>Being on another custom ROM, including unofficial builds of the same version of LineageOS, does not ensure that this requirement has been fulfilled</li>
+    <li>Please re-read this section as many times as necessary to fully understand the requirements</li>
+  </ul>
+  <div class="alert alert-info" role="alert"><div class="alert-icon"><i class="material-icons">info_outline</i></div><div class="alert-text"><b>Note:</b> 
+If you are unsure what firmware version you are currently on, we strongly recommend returning to the corresponding stock OS before following the installation guide!</div></div>
+
+  <p>Failing to install the correct firmware version prior to installation may result in failure to install LineageOS, unexpected crashes post-installation,
+or permanent damage to your device!</p>
+
+  <h2 id="unlocking-the-bootloader">Unlocking the bootloader</h2>
+
+  <div class="alert alert-info" role="alert"><div class="alert-icon"><i class="material-icons">info_outline</i></div><div class="alert-text"><b>Note:</b> The steps below only need to be run once per device.</div></div>
+
+  <div class="alert alert-danger" role="alert"><div class="alert-icon"><i class="material-icons">warning</i></div><div class="alert-text"><b>Warning:</b> Unlocking the bootloader will erase all data on your device!
+Before proceeding, ensure the data you would like to retain is backed up to your PC and/or your Google account, or equivalent. Please note that OEM backup solutions like Samsung and Motorola backup may not be accessible from LineageOS once installed.</div></div>
+
+  <ol>
+    <li>Enable OEM unlock in the Developer options under device Settings, if present.</li>
+    <li>Connect the device to your PC via USB.</li>
+    <li>On the computer, open a command prompt (on Windows) or terminal (on Linux or macOS) window, and type:
+      <div class="language-plaintext highlighter-rouge"><div class="highlight"><pre class="highlight"><code>adb -d reboot bootloader
+</code></pre></div>      </div>
+
+      <p>You can also boot into fastboot mode via a key combination:</p>
+
+      <ul>
+        <li>With the device powered off, hold <kbd>Volume Up</kbd> + <kbd>Volume Down</kbd> + <kbd>Power</kbd>.</li>
+      </ul>
+    </li>
+    <li>Once the device is in fastboot mode, verify your PC finds it by typing:
+      <div class="language-plaintext highlighter-rouge"><div class="highlight"><pre class="highlight"><code>fastboot devices
+</code></pre></div>      </div>
+      <p>If you don’t get any output or an error:</p>
+      <ul>
+        <li>on Windows: make sure the device appears in the device manager without a triangle. Try other drivers until the command above works!</li>
+        <li>on Linux or macOS: If you see <code class="language-plaintext highlighter-rouge">no permissions fastboot</code> try running <code class="language-plaintext highlighter-rouge">fastboot</code> as root. When the output is empty, check your USB cable and port!</li>
+      </ul>
+    </li>
+    <li>Now type the following command to unlock the bootloader:
+      <div class="language-plaintext highlighter-rouge"><div class="highlight"><pre class="highlight"><code>fastboot oem unlock
+</code></pre></div>      </div>
+      <div class="alert alert-info" role="alert"><div class="alert-icon"><i class="material-icons">info_outline</i></div><div class="alert-text"><b>Note:</b> At this point, the device may display on-screen prompts which will require interaction to continue the process of unlocking the bootloader. Please take whatever actions the device asks you to in order to proceed.</div></div>
+    </li>
+    <li>If the device doesn’t automatically reboot, reboot it. It should now be unlocked.</li>
+    <li>Since the device resets completely, you will need to re-enable USB debugging to continue.</li>
+  </ol>
+
+  <h2 id="flashing-additional-partitions">Flashing additional partitions</h2>
+
+  <div class="alert alert-danger" role="alert"><div class="alert-icon"><i class="material-icons">warning</i></div><div class="alert-text"><b>Warning:</b> This platform requires additional partitions to be flashed for recovery to work properly, the process to do so is described below.</div></div>
+
+  <ol>
+    <li>Download the following files from <a href="https://download.lineageos.org/devices/guacamoleb">here</a>.
+      <ul>
+        <li>dtbo.img</li>
+        <li>vbmeta.img</li>
+      </ul>
+    </li>
+    <li>Power off the device, and boot it into bootloader mode:
+      <ul>
+        <li>With the device powered off, hold <kbd>Volume Up</kbd> + <kbd>Volume Down</kbd> + <kbd>Power</kbd>.</li>
+      </ul>
+    </li>
+    <li>Flash the downloaded image files to your device by typing:
+      <div class="language-plaintext highlighter-rouge"><div class="highlight"><pre class="highlight"><code>fastboot flash dtbo dtbo.img
+fastboot flash vbmeta vbmeta.img
+</code></pre></div>      </div>
+      <div class="alert alert-info" role="alert"><div class="alert-icon"><i class="material-icons">info_outline</i></div><div class="alert-text"><b>Note:</b> If you are facing an error similar to <code class="language-plaintext highlighter-rouge">No such file or directory</code> when executing any <code class="language-plaintext highlighter-rouge">fastboot flash</code> command,
+it is because fastboot doesn’t know where exactly your file is located. You can either pass the full path to it (e.g. <code class="language-plaintext highlighter-rouge">C:\Users\YourName\Downloads\somefile.img</code>)
+or simply type the first three parts of the command (e.g. <code class="language-plaintext highlighter-rouge">fastboot flash boot </code> (including a space at the end) and then drag &amp; drop the file into the console.</div></div>
+    </li>
+    <li>Reboot to bootloader mode:
+      <div class="language-plaintext highlighter-rouge"><div class="highlight"><pre class="highlight"><code>fastboot reboot bootloader
+</code></pre></div>      </div>
+    </li>
+  </ol>
+
+  <h2 id="installing-lineage-recovery-using-fastboot">Installing Lineage Recovery using <code class="language-plaintext highlighter-rouge">fastboot</code></h2>
+
+  <ol>
+    <li>Download <a href="https://download.lineageos.org/devices/guacamoleb">Lineage Recovery</a>. Simply download the latest recovery file, named <code class="language-plaintext highlighter-rouge">boot.img</code>.
+      <div class="alert alert-warning" role="alert"><div class="alert-icon"><i class="material-icons">warning</i></div><div class="alert-text"><b>Important:</b> Other recoveries may not work for installation or updates. We strongly recommend to use the one linked above!</div></div>
+    </li>
+    <li>Flash recovery onto your device:
+      <div class="language-plaintext highlighter-rouge"><div class="highlight"><pre class="highlight"><code>fastboot flash boot boot.img
+</code></pre></div>      </div>
+    </li>
+    <li>Now reboot into recovery to verify the installation.
+      <ul>
+        <li>Use the menu to navigate to and to select the <code class="language-plaintext highlighter-rouge">Recovery</code> option.</li>
+      </ul>
+      <div class="alert alert-info" role="alert"><div class="alert-icon"><i class="material-icons">info_outline</i></div><div class="alert-text"><b>Note:</b> Please note that on most devices you’ll need to use the <kbd>Volume Buttons</kbd> to cycle onscreen options and the <kbd>Power Button</kbd> to select (Mobile), or by short pressing the <kbd>Side Button</kbd> to cycle onscreen options and by long pressing the <kbd>Side Button</kbd> to select (Android TV).</div></div>
+
+      <div class="alert alert-info" role="alert"><div class="alert-icon"><i class="material-icons">info_outline</i></div><div class="alert-text"><b>Note:</b> 
+If your recovery does <strong>not</strong> show the LineageOS logo <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 24" style="height: 1rem; vertical-align: middle;" fill="currentColor">
+       <path d="M40,12a4,4,0,0,0-3,1.33l-.23-.09A29.62,29.62,0,0,0,32,11.81h0a8,8,0,0,0-16,0l-.22,0a29.53,29.53,0,0,0-4.6,1.39l-.23.09a4,4,0,1,0,.93,1.78h0a27.62,27.62,0,0,1,4.29-1.29,8,8,0,0,0,15.57,0,27.55,27.55,0,0,1,4.29,1.28h0A4,4,0,1,0,40,12ZM8,18a2,2,0,1,1,2-2A2,2,0,0,1,8,18Zm16,0a6,6,0,1,1,6-6A6,6,0,0,1,24,18Zm16,0a2,2,0,1,1,2-2A2,2,0,0,1,40,18ZM27,12a3,3,0,1,1-3-3A3,3,0,0,1,27,12Z"></path>
+     </svg>
+, you accidentally booted into the wrong recovery. Please start at the top of this section!</div></div>
+    </li>
+  </ol>
+
+  <h2 id="installing-lineageos-from-recovery">Installing LineageOS from recovery</h2>
+  <ol>
+    <li>Download the <a href="https://download.lineageos.org/devices/guacamoleb">LineageOS zip file</a> that you would like to install or <a href="/devices/guacamoleb/build">build</a> the package yourself.
+      <div class="alert alert-info" role="alert"><div class="alert-icon"><i class="material-icons">info_outline</i></div><div class="alert-text"><b>Note:</b> This page may contain additional files that are not mentioned in this guide. Please ignore these as they are unnecessary to the installation process.</div></div>
+    </li>
+    <li>Now select <strong>Factory Reset</strong>, then <strong>Format data / factory reset</strong> and continue with the formatting process. This will remove encryption and delete all files stored in the internal storage, as well as format your cache partition (if you have one).</li>
+    <li>Return to the main menu.</li>
+    <li>Sideload the LineageOS <code class="language-plaintext highlighter-rouge">.zip</code> package but <strong>do not reboot to system</strong> before you read/followed the rest of the instructions!
+      <ul>
+        <li>On the device, select “Apply update”, then “Apply from ADB” to begin sideload.</li>
+        <li>On the host machine, sideload the package using:
+          <div class="language-plaintext highlighter-rouge"><div class="highlight"><pre class="highlight"><code>adb -d sideload /path/to/zip
+</code></pre></div>          </div>
+        </li>
+      </ul>
+      <div class="alert alert-info" role="alert"><div class="alert-icon"><i class="material-icons">info_outline</i></div><div class="alert-text"><b>Note:</b> If signature verification fails, that means the image you are trying to flash is either corrupted, or not an official LineageOS image. Please redownload the image.</div></div>
+
+      <div class="alert alert-success" role="alert"><div class="alert-icon"><i class="material-icons">check</i></div><div class="alert-text"><b>Tip:</b> After the package is installed, recovery will inform you that reboot to recovery is required to install add-ons. In case you want to do that, please select “Yes,” otherwise “No”.</div></div>
+
+      <div class="alert alert-success" role="alert"><div class="alert-icon"><i class="material-icons">check</i></div><div class="alert-text"><b>Tip:</b> Normally, adb reports <code class="language-plaintext highlighter-rouge">Total xfer: 1.00x</code>, but in some cases, even if the process succeeds, the output may stop at 47% and show <code class="language-plaintext highlighter-rouge">adb: failed to read command: Success</code>.
+In other instances, it might display <code class="language-plaintext highlighter-rouge">adb: failed to read command: No error</code> or <code class="language-plaintext highlighter-rouge">adb: failed to read command: Undefined error: 0</code> which is also fine.</div></div>
+    </li>
+  </ol>
+
+  <h2 id="installing-add-ons">Installing Add-Ons</h2>
+
+  <div class="alert alert-info" role="alert"><div class="alert-icon"><i class="material-icons">info_outline</i></div><div class="alert-text"><b>Note:</b> If you don’t want to install any add-on (such as Google Apps), you can skip this whole section!</div></div>
+
+  <div class="alert alert-danger" role="alert"><div class="alert-icon"><i class="material-icons">warning</i></div><div class="alert-text"><b>Warning:</b> 
+If you want to install Google Apps add-on package (use the <code class="language-plaintext highlighter-rouge">arm64</code> architecture), you can download it from <a href="/gapps">here</a>.
+
+This add-on needs to be installed <strong>before</strong> booting into LineageOS for the first time!
+
+Alternatively, you can follow our instructions <a href="/microg/">here</a> to install and configure microG (a free and open-source alternative to the Google Apps).</div></div>
+
+  <ol>
+    <li>Click <code class="language-plaintext highlighter-rouge">Apply update</code>, then <code class="language-plaintext highlighter-rouge">Apply from ADB</code>, then run for each of those packages in sequence:
+      <div class="language-plaintext highlighter-rouge"><div class="highlight"><pre class="highlight"><code>adb -d sideload /path/to/zip
+</code></pre></div>      </div>
+      <p>When presented with a screen that says <code class="language-plaintext highlighter-rouge">Signature verification failed</code>, click <code class="language-plaintext highlighter-rouge">Yes</code>. It is expected as add-ons aren’t signed with LineageOS’s official key!</p>
+    </li>
+  </ol>
+
+  <h2 id="all-set">All set!</h2>
+
+  <p>Once you have installed everything successfully, you can now reboot your device into the OS for the first time!</p>
+  <ul>
+    <li>Click the back arrow in the top left of the screen, then “Reboot system now”.</li>
+  </ul>
+  <div class="alert alert-info" role="alert"><div class="alert-icon"><i class="material-icons">info_outline</i></div><div class="alert-text"><b>Note:</b> 
+The first boot usually takes no longer than 15 minutes, depending on the device.
+If it takes longer, you may have missed a step, otherwise feel free to <a href="#get-assistance">get assistance</a>.</div></div>
+
+  <p>If you are wondering about the next steps, continue, otherwise, enjoy your new LineageOS installation.</p>
+
+  <h2 id="what-next">What next?</h2>
+
+  <ul>
+    <li>If you are considering relocking your bootloader, see our <a href="https://wiki.lineageos.org/faq#canshould-i-relock-my-bootloader">FAQ</a> about it.</li>
+    <li>If your device is displaying a warning on every boot - there is nothing you can do about it but ignoring.</li>
+    <li>Please do not use any methods to deinstall system apps. We are already shipping only a minimal set of apps and doing so can break your system. You are warned!</li>
+    <li>We don’t support any methods for rooting and thus won’t provide support with it on any of our platforms</li>
+    <li>LineageOS is Android. It supports apps the same way as any other Android device, but apps might choose to exclude you from using them. Please go back to your <a href="/devices/guacamoleb#known-quirks">device’s quirks section</a> and read about “Device integrity”.</li>
+  </ul>
+
+</div>
+
+<p><button class="btn btn-primary" style="display: none" onclick="previousPage()" id="previous-page">Previous step</button>
+<button class="btn btn-primary" style="display: none" onclick="nextPage()" id="next-page">Next step</button></p>
+
+<h2 id="get-assistance">Get assistance</h2>
+
+<p>After you’ve double checked that you followed the steps precisely, didn’t skip any and still have questions or got stuck, feel free to ask on <a href="https://reddit.com/r/LineageOS">our subreddit</a>, on <a href="https://discord.gg/gD6DMtf">our Discord server</a>, or in
+<a href="https://web.libera.chat/gamja/?channel=#lineageos">#LineageOS on Libera.Chat</a>.</p>
+
+
+
+</div>
+
+
+    </div>
+
+    <footer class="footer mt-5 px-2 py-4 ">
+  <div class="container">
+    <div class="row">
+      <div class="col-md text-center text-md-left">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 24">
+          <path d="M40,12a4,4,0,0,0-3,1.33l-.23-.09A29.62,29.62,0,0,0,32,11.81h0a8,8,0,0,0-16,0l-.22,0a29.53,29.53,0,0,0-4.6,1.39l-.23.09a4,4,0,1,0,.93,1.78h0a27.62,27.62,0,0,1,4.29-1.29,8,8,0,0,0,15.57,0,27.55,27.55,0,0,1,4.29,1.28h0A4,4,0,1,0,40,12ZM8,18a2,2,0,1,1,2-2A2,2,0,0,1,8,18Zm16,0a6,6,0,1,1,6-6A6,6,0,0,1,24,18Zm16,0a2,2,0,1,1,2-2A2,2,0,0,1,40,18ZM27,12a3,3,0,1,1-3-3A3,3,0,0,1,27,12Z"></path>
+        </svg>
+        <p class="text-muted my-0"><b>&copy; 2016 - 2026 The LineageOS Project</b></p>
+      </div>
+      <div class="col-md">
+        <p class="text-center text-md-right text-muted">Licensed under <a href="https://creativecommons.org/licenses/by-sa/3.0/">CC BY-SA 3.0</a>.<br />
+         Site last generated: Nov 19, 2026</p>
+      </div>
+    </div>
+  </div>
+</footer>
+
+
+    <script>anchors.add().remove('h1');</script>
+
+  <script type="module" src="https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092" integrity="sha512-UKNk8GbxkABxKcXYuLkO16EleLGUkcvJWtpSNmExE0Too3ZaFAxTscNWEc1OdAv5/BikHawapSCaiD2XCmp+Bw==" data-cf-beacon='{"version":"2024.11.0","token":"6938b1e006d644fcb8b8169283dad7ee","spa":2}' crossorigin="anonymous"></script>
+</body>
+</html>
+

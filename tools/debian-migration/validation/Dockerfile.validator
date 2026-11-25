@@ -1,0 +1,57 @@
+# GATE 0 offline validator image — runs as linux/arm64 so that the aarch64
+# Debian rootfs can be chrooted natively (Docker Desktop binfmt/qemu emulates it
+# on the x86_64 Windows host; verified working 2026-11-22).
+#
+# Build (once, needs internet):
+#   docker build --platform linux/arm64 -t gm1901-debian-validator:trixie \
+#       -f tools/debian-migration/validation/Dockerfile.validator \
+#       tools/debian-migration/validation
+#
+# The image is only a *toolbox*: it never contains the Debian rootfs.  The
+# rootfs image is mounted read-only from the bind-mounted workspace.
+FROM --platform=linux/arm64 debian:trixie-slim
+
+ENV DEBIAN_FRONTEND=noninteractive
+ENV LANG=C.UTF-8
+
+RUN apt-get update -qq \
+ && apt-get install -y --no-install-recommends \
+      e2fsprogs \
+      util-linux \
+      mount \
+      kmod \
+      zstd \
+      xz-utils \
+      gzip \
+      bzip2 \
+      lz4 \
+      cpio \
+      tar \
+      coreutils \
+      findutils \
+      grep \
+      sed \
+      gawk \
+      file \
+      systemd \
+      dbus \
+      python3 \
+      python3-zstandard \
+      openssh-client \
+      ca-certificates \
+      procps \
+      less \
+ && rm -rf /var/lib/apt/lists/*
+
+# Sanity: the tools the harness depends on must be present at build time.
+RUN set -eux; \
+    for t in e2fsck tune2fs dumpe2fs blkid losetup mount umount findmnt \
+             tar sha256sum stat awk sed grep file python3 zstd systemd-analyze \
+             systemctl dpkg apt-get ssh; do \
+      command -v "$t" >/dev/null || { echo "missing tool: $t" >&2; exit 1; }; \
+    done; \
+    python3 -c 'import zstandard, sys; print("python zstandard", zstandard.__version__)'
+
+# The harness script is bind-mounted at run time; nothing is copied in.
+WORKDIR /work
+CMD ["/bin/bash"]

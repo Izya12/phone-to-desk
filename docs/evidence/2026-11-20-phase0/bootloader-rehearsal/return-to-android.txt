@@ -1,0 +1,19 @@
+## fastboot reboot
+Rebooting                                          OKAY [  0.002s]
+Finished. Total time: 0.002s
+## adb devices after reboot (16 s)
+List of devices attached
+37d5a1f7	device
+## sys.boot_completed=1 after 50 s
+## post-return state
+22.2-20250504-NIGHTLY-guacamoleb
+_b
+orange
+bootloader
+ 07:04:20 up 0 min,  0 users,  load average: 2.17, 0.59, 0.20
+## battery
+USB powered: true
+  status: 2
+  level: 40
+  temperature: 344
+  Capacity level: -1

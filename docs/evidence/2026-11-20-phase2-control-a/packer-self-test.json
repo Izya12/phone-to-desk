@@ -1,0 +1,44 @@
+{
+  "source": "artifacts/device/2026-11-20-slot-b/boot_b.img",
+  "source_size": 100663296,
+  "content_size": 78893056,
+  "rebuilt_sha256": "921435c42cad3deed56355bc4aba51dbb586de866803a7c2e9e01793c46c038c",
+  "rebuilt_size": 78893056,
+  "sections": {
+    "kernel": {
+      "size": 50057924,
+      "sha256": "5df9970d345e25dcae5941a277b92aae57e74d74567dbff01b416f4eddc4cb15"
+    },
+    "ramdisk": {
+      "size": 18688215,
+      "sha256": "e84e9c95fd10cad8e5d51da9fee32e980863425055c6c1f249250fb304c95dcb"
+    },
+    "second": {
+      "size": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "recovery_dtbo": {
+      "size": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "dtb": {
+      "size": 10134168,
+      "sha256": "f3afd969891fa461afe3bf61711863e6be3ba462d47e93794af1455b03253572"
+    }
+  },
+  "header": {
+    "kernel_addr": 32768,
+    "ramdisk_addr": 16777216,
+    "second_addr": 0,
+    "tags_addr": 256,
+    "page_size": 4096,
+    "header_version": 2,
+    "os_version": 503316884,
+    "header_size": 1660,
+    "dtb_size": 10134168,
+    "dtb_addr": 32505856,
+    "recovery_dtbo_size": 0
+  },
+  "self_test_identical": true,
+  "self_test_diff_runs": []
+}

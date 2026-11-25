@@ -1,0 +1,15 @@
+# SPDX-License-Identifier: CC0-1.0
+%YAML 1.1
+---
+version: 1
+# GM1901 note: the `Af:` entry is intentionally absent. Stock libcamera-ipa
+# fails to instantiate the simple pipeline with an Af algorithm it does not
+# implement, and this project's libcamera may not carry the contrast-AF patch.
+# Add `  - Af:` once libcamera with the AF patch is confirmed installed.
+algorithms:
+  - BlackLevel:
+      blackLevel: 4096
+  - Awb:
+  - Adjust:
+  - Agc:
+...

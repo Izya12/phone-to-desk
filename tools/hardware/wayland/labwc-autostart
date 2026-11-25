@@ -1,0 +1,4 @@
+# labwc autostart for GM1901 desktop mode.
+# Open a terminal so the session is immediately usable and visibly rendering,
+# and start a modest desktop background helper if one is available.
+foot &

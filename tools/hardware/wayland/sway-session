@@ -1,0 +1,17 @@
+#!/bin/sh
+# Wayland session for GM1901: sway (wlroots) on the local console.
+#
+# Everything sway prints goes to ~/.sway-session.log so a failed start can be
+# diagnosed over SSH afterwards. --unsupported-gpu is required because wlroots
+# only whitelists GPUs it recognises by PCI id, and msm/freedreno is not on
+# that list on every build.
+#
+# WLR_DRM_NO_ATOMIC forces wlroots onto the legacy DRM interface. The internal
+# DSI panel is a command-mode panel and atoms sent through the atomic path did
+# not produce a visible frame, so the legacy path is worth one controlled try.
+export XDG_CURRENT_DESKTOP=sway
+export XDG_SESSION_TYPE=wayland
+export MOZ_ENABLE_WAYLAND=1
+export QT_QPA_PLATFORM=wayland
+export WLR_DRM_NO_ATOMIC=1
+exec sway --unsupported-gpu 2> "$HOME/.sway-session.log"

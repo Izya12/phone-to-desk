@@ -1,0 +1,35 @@
+From: modem-recon <modem-recon@phone-to-desk.invalid>
+Subject: [RFC] net: ipa: fix the AP_MODEM_TX channel/endpoint for IPA v4.1
+
+ipa_data-v4.1.c maps AP_MODEM_TX (downstream IPA_CLIENT_APPS_WAN_PROD)
+to GSI channel 2 / IPA endpoint 3. That is the Q6 WAN producer pair
+(channel 0 / endpoint 3) with the endpoint number of MODEM_AP_TX, and it
+duplicates endpoint 3, so ENDP_INIT_* is programmed twice for the same
+endpoint and the AP uplink is attached to the wrong GSI channel.
+
+Downstream ipa3_ep_mapping[IPA_4_1] gives APPS_WAN_PROD = ep 2, chan 3
+(and Q6_WAN_PROD = ep 3, chan 0), which is also the mapping every other
+mainline IPA data file uses for this client (sdm845 v3.5.1: ch3/ep2).
+The other thirteen v4.1 endpoint rows match downstream exactly.
+
+Untested on hardware: SM8150 IPA v4.1 has no mainline cellular-data test
+behind it yet. This is the candidate fix if rmnet_ipa0 comes up but the
+uplink does not move traffic (see docs/modem/recon.md).
+
+Signed-off-by: modem-recon <modem-recon@phone-to-desk.invalid>
+---
+--- a/drivers/net/ipa/data/ipa_data-v4.1.c
++++ b/drivers/net/ipa/data/ipa_data-v4.1.c
+@@ -100,10 +100,10 @@
+ 		},
+ 	},
+ 	[IPA_ENDPOINT_AP_MODEM_TX] = { /* Downstream: IPA_CLIENT_APPS_WAN_PROD */
+ 		.ee_id		= GSI_EE_AP,
+-		.channel_id	= 2,
+-		.endpoint_id	= 3,
++		.channel_id	= 3,
++		.endpoint_id	= 2,
+ 		.toward_ipa	= true,
+ 		.channel = {
+ 			.tre_count	= 512,
+ 			.event_count	= 512,

@@ -1,0 +1,98 @@
+{
+  "all_images_match_aosp_v2": false,
+  "images": [
+    {
+      "path": "artifacts\\device\\2026-11-20-slot-b\\boot_b.img",
+      "size": 100663296,
+      "header_version": 2,
+      "page_size": 4096,
+      "header_size": 1660,
+      "sections": {
+        "kernel": 50057924,
+        "ramdisk": 18688215,
+        "second": 0,
+        "recovery_dtbo": 0,
+        "dtb": 10134168
+      },
+      "cmdline_len": 265,
+      "content_end": 78893056,
+      "stored_id_hex": "d8beceae87bfb28d4a1b704937740ffb41403c65000000000000000000000000",
+      "stored_id_sha1_part_hex": "d8beceae87bfb28d4a1b704937740ffb41403c65",
+      "stored_id_tail_hex": "000000000000000000000000",
+      "aosp_v2_expected_hex": "a658d0aacb38baf5ad1220a1433cc1de33f566da",
+      "aosp_v2_matches_stored": false,
+      "aosp_v2_expected_full32_hex": "a658d0aacb38baf5ad1220a1433cc1de33f566da000000000000000000000000",
+      "alternatives_sha1_hex": {
+        "v2_without_empty_recovery_slot": "406c1a9bf3102c0397fcc48a7d1251b762fe9bee",
+        "v2_with_recovery_bytes_and_size": "a658d0aacb38baf5ad1220a1433cc1de33f566da",
+        "v2_payloads_only_no_sizes": "cdde72ec801b6277649cd903922e8d5c4071b90a",
+        "v2_payloads_and_sizes_no_dtbo": "8444bf8e5b85c83dc09f12dd468e87cff9957b0b",
+        "v2_including_cmdline": "ddcc31f7d7f0caa7491454c8ef59526d1e8787ae",
+        "v1": "8444bf8e5b85c83dc09f12dd468e87cff9957b0b"
+      },
+      "alternative_matches": []
+    },
+    {
+      "path": "artifacts\\pmos\\2026-11-20-diag\\control-a-diagtest.img",
+      "size": 78893056,
+      "header_version": 2,
+      "page_size": 4096,
+      "header_size": 1660,
+      "sections": {
+        "kernel": 50057924,
+        "ramdisk": 18688215,
+        "second": 0,
+        "recovery_dtbo": 0,
+        "dtb": 10134168
+      },
+      "cmdline_len": 288,
+      "content_end": 78893056,
+      "stored_id_hex": "d8beceae87bfb28d4a1b704937740ffb41403c65000000000000000000000000",
+      "stored_id_sha1_part_hex": "d8beceae87bfb28d4a1b704937740ffb41403c65",
+      "stored_id_tail_hex": "000000000000000000000000",
+      "aosp_v2_expected_hex": "a658d0aacb38baf5ad1220a1433cc1de33f566da",
+      "aosp_v2_matches_stored": false,
+      "aosp_v2_expected_full32_hex": "a658d0aacb38baf5ad1220a1433cc1de33f566da000000000000000000000000",
+      "alternatives_sha1_hex": {
+        "v2_without_empty_recovery_slot": "406c1a9bf3102c0397fcc48a7d1251b762fe9bee",
+        "v2_with_recovery_bytes_and_size": "a658d0aacb38baf5ad1220a1433cc1de33f566da",
+        "v2_payloads_only_no_sizes": "cdde72ec801b6277649cd903922e8d5c4071b90a",
+        "v2_payloads_and_sizes_no_dtbo": "8444bf8e5b85c83dc09f12dd468e87cff9957b0b",
+        "v2_including_cmdline": "d06ddbdc3345528f9effaa7ff81b9614c1baea03",
+        "v1": "8444bf8e5b85c83dc09f12dd468e87cff9957b0b"
+      },
+      "alternative_matches": []
+    },
+    {
+      "path": "artifacts\\pmos\\2026-11-20-diag\\variant-b-cpuq.img",
+      "size": 78893056,
+      "header_version": 2,
+      "page_size": 4096,
+      "header_size": 1660,
+      "sections": {
+        "kernel": 50057924,
+        "ramdisk": 18688215,
+        "second": 0,
+        "recovery_dtbo": 0,
+        "dtb": 10134168
+      },
+      "cmdline_len": 288,
+      "content_end": 78893056,
+      "stored_id_hex": "d8beceae87bfb28d4a1b704937740ffb41403c65000000000000000000000000",
+      "stored_id_sha1_part_hex": "d8beceae87bfb28d4a1b704937740ffb41403c65",
+      "stored_id_tail_hex": "000000000000000000000000",
+      "aosp_v2_expected_hex": "5c98c5b58f40d600ad3b3a5aa2b33e01f792f894",
+      "aosp_v2_matches_stored": false,
+      "aosp_v2_expected_full32_hex": "5c98c5b58f40d600ad3b3a5aa2b33e01f792f894000000000000000000000000",
+      "alternatives_sha1_hex": {
+        "v2_without_empty_recovery_slot": "002d3091e4f5ad5961ae43db3f01d9f67f2902ad",
+        "v2_with_recovery_bytes_and_size": "5c98c5b58f40d600ad3b3a5aa2b33e01f792f894",
+        "v2_payloads_only_no_sizes": "2aab4290300c8d9f5ccd083ffbee8d35fe6d78df",
+        "v2_payloads_and_sizes_no_dtbo": "8444bf8e5b85c83dc09f12dd468e87cff9957b0b",
+        "v2_including_cmdline": "91b173840b570c35b44084afed69654cd0432572",
+        "v1": "8444bf8e5b85c83dc09f12dd468e87cff9957b0b"
+      },
+      "alternative_matches": []
+    }
+  ]
+}

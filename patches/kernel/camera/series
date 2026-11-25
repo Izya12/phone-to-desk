@@ -1,0 +1,26 @@
+# Camera subsystem patch series for Linux 7.0.0-sm8150
+# Order: CAMSS SM8150 backend -> C-PHY -> IPE/camnoc/opp -> sensors ->
+# actuator -> CCI dt-bindings.  All patches dry-run verified sequentially by
+# camera-recon against the 7.0.0 tree; see docs/cameras/recon.md.
+# 0001 camss: SM8150 resources; 0002 CSIPHY v1.1 generation;
+# 0003 VFE interrupt status; 0004 DMA range; 0005/0006/0007/0008 camnoc/QoS/
+# HF-AXI; 0009 C-PHY; 0010 stream-start unwind; 0011/0012 IMX586;
+# 0013 IMX471; 0014/0015 LC898217XC; 0016 VFE required-opp; 0017 CCI binding
+0001-media-camss-add-SM8150-support.patch
+0002-media-camss-sm8150-csiphy-generation.patch
+0003-media-camss-report-vfe-interrupt-status.patch
+0004-media-camss-keep-sm8150-dma-in-range.patch
+0005-media-camss-vote-camera-noc-bandwidth.patch
+0006-media-camss-program-sm8150-camnoc-qos.patch
+0007-media-camss-vote-internal-sm8150-camnoc-path.patch
+0008-media-camss-enable-sm8150-hf-axi-bridge.patch
+0009-media-qcom-camss-add-sm8150-cphy-support.patch
+0010-media-qcom-camss-unwind-failed-stream-starts.patch
+0011-media-i2c-add-sony-imx586-main-camera.patch
+0012-media-i2c-complete-imx586-userspace-metadata.patch
+0013-media-i2c-add-imx471-front-camera.patch
+0014-media-i2c-add-lc898217xc-lens-actuator.patch
+0015-media-lc898217xc-documented-ready-transaction.patch
+0016-media-qcom-camss-hold-vfe-required-opp.patch
+0017-dt-bindings-i2c-add-sm8150-cci.patch
+0018-media-camss-adapt-sm8150-tables-to-7.0-api.patch

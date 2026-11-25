@@ -1,0 +1,60 @@
+{
+  "source": "artifacts/device/2026-11-20-slot-b/boot_b.img",
+  "source_size": 100663296,
+  "content_size": 78893056,
+  "rebuilt_sha256": "921435c42cad3deed56355bc4aba51dbb586de866803a7c2e9e01793c46c038c",
+  "rebuilt_size": 78893056,
+  "sections": {
+    "kernel": {
+      "size": 50057924,
+      "sha256": "5df9970d345e25dcae5941a277b92aae57e74d74567dbff01b416f4eddc4cb15"
+    },
+    "ramdisk": {
+      "size": 18688215,
+      "sha256": "e84e9c95fd10cad8e5d51da9fee32e980863425055c6c1f249250fb304c95dcb"
+    },
+    "second": {
+      "size": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "recovery_dtbo": {
+      "size": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "dtb": {
+      "size": 10134168,
+      "sha256": "f3afd969891fa461afe3bf61711863e6be3ba462d47e93794af1455b03253572"
+    }
+  },
+  "header": {
+    "kernel_addr": 32768,
+    "ramdisk_addr": 16777216,
+    "second_addr": 0,
+    "tags_addr": 256,
+    "page_size": 4096,
+    "header_version": 2,
+    "os_version": 503316884,
+    "header_size": 1660,
+    "dtb_size": 10134168,
+    "dtb_addr": 32505856,
+    "recovery_dtbo_size": 0
+  },
+  "self_test_identical": true,
+  "self_test_diff_runs": [],
+  "out": "artifacts/pmos/2026-11-20-diag/control-a-diagtest.img",
+  "out_size": 78893056,
+  "out_sha256": "4b7c2b53ae8281492ce2900bf1ce19d9fd284f96a7d65a5e8ce24f37f57ddae5",
+  "cmdline": "androidboot.hardware=qcom androidboot.memcg=1 androidboot.usbcontroller=a600000.dwc3 androidboot.vbmeta.avb_version=1.0 loop.max_part=7 lpm_levels.sleep_disabled=1 msm_rtb.filter=0x237 service_locator.enable=1 swiotlb=2048 androidboot.boot_devices=soc/1d84000.ufshc androidboot.diagtest=1",
+  "cmdline_len": 288,
+  "cmdline_fits_512": true,
+  "diff_vs_stock_content_runs": [
+    {
+      "offset": 329,
+      "length": 23,
+      "a_hex": "0000000000000000000000000000000000000000000000",
+      "b_hex": "20616e64726f6964626f6f742e64696167746573743d31"
+    }
+  ],
+  "diff_vs_stock_content_count": 1,
+  "avb_footer_present": false
+}

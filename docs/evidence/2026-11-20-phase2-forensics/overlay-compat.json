@@ -1,0 +1,211 @@
+{
+  "unit_selection": {
+    "androidboot.dtb_idx": 4,
+    "androidboot.dtbo_idx": 1
+  },
+  "stock_base": {
+    "image": "artifacts/device/2026-11-20-slot-b/boot_b.img",
+    "fdt_index": 4,
+    "totalsize": 507375,
+    "has_symbols": true,
+    "symbols_count": 1626,
+    "symbol_paths_resolvable": 1626,
+    "symbol_targets_with_phandle": 1626,
+    "node_count": 3420
+  },
+  "mainline_base": {
+    "image": "artifacts/pmos/2026-11-20-diag/oneplus7-gm1901-test-ram-v2hdr.img",
+    "fdt_index": 0,
+    "totalsize": 98028,
+    "has_symbols": false,
+    "symbols_count": 0,
+    "node_count": 856
+  },
+  "selected_overlay": {
+    "dtbo": "artifacts/device/2026-11-20-slot-b/dtbo_b.img",
+    "entry": 1,
+    "msm_id": null,
+    "board_id": [
+      8,
+      0
+    ],
+    "dtsi_no": [
+      18857
+    ],
+    "pcb_range": [
+      12,
+      55
+    ],
+    "node_count": 1473,
+    "fragment_count": 193,
+    "top_level_fragment_count": 132,
+    "fixup_label_count": 237,
+    "fixup_entries_total": 714,
+    "fixup_entries_resolvable_in_overlay": 714,
+    "fragments_with_target_path": 0,
+    "fragments_with_phandle_target": 132
+  },
+  "resolution": {
+    "mechanism": "libfdt overlay_fixup_phandles: /__fixups__ label -> /__symbols__ path -> node phandle -> patch '<path>:<prop>:<offset>' entries",
+    "fixup_labels_total": 237,
+    "fixup_labels_found_in_stock_base": 237,
+    "fixup_labels_missing_in_stock_base": [],
+    "fixup_labels_found_in_mainline_base": 0,
+    "fixup_labels_unresolvable_in_mainline_base": 237,
+    "target_paths_total": 0,
+    "target_paths_found_in_stock_base": 0,
+    "target_paths_found_in_mainline_base": 0
+  },
+  "dtbo_entries_index": [
+    {
+      "index": 0,
+      "dtsi_no": [
+        18821
+      ],
+      "pcb_range": [
+        0,
+        55
+      ],
+      "board_id": [
+        8,
+        0
+      ],
+      "dt_size": 326288
+    },
+    {
+      "index": 1,
+      "dtsi_no": [
+        18857
+      ],
+      "pcb_range": [
+        12,
+        55
+      ],
+      "board_id": [
+        8,
+        0
+      ],
+      "dt_size": 313871
+    },
+    {
+      "index": 2,
+      "dtsi_no": [
+        18865
+      ],
+      "pcb_range": [
+        43,
+        55
+      ],
+      "board_id": [
+        8,
+        0
+      ],
+      "dt_size": 321956
+    },
+    {
+      "index": 3,
+      "dtsi_no": [
+        18865
+      ],
+      "pcb_range": [
+        12,
+        43
+      ],
+      "board_id": [
+        8,
+        0
+      ],
+      "dt_size": 321952
+    },
+    {
+      "index": 4,
+      "dtsi_no": [
+        18865
+      ],
+      "pcb_range": [
+        0,
+        12
+      ],
+      "board_id": [
+        8,
+        0
+      ],
+      "dt_size": 322237
+    },
+    {
+      "index": 5,
+      "dtsi_no": [
+        19801
+      ],
+      "pcb_range": [
+        12,
+        55
+      ],
+      "board_id": [
+        8,
+        0
+      ],
+      "dt_size": 319765
+    },
+    {
+      "index": 6,
+      "dtsi_no": [
+        19801
+      ],
+      "pcb_range": [
+        0,
+        12
+      ],
+      "board_id": [
+        8,
+        0
+      ],
+      "dt_size": 320050
+    },
+    {
+      "index": 7,
+      "dtsi_no": [
+        19863
+      ],
+      "pcb_range": [
+        43,
+        55
+      ],
+      "board_id": [
+        8,
+        0
+      ],
+      "dt_size": 322301
+    },
+    {
+      "index": 8,
+      "dtsi_no": [
+        19863
+      ],
+      "pcb_range": [
+        12,
+        43
+      ],
+      "board_id": [
+        8,
+        0
+      ],
+      "dt_size": 322297
+    },
+    {
+      "index": 9,
+      "dtsi_no": [
+        19863
+      ],
+      "pcb_range": [
+        0,
+        12
+      ],
+      "board_id": [
+        8,
+        0
+      ],
+      "dt_size": 322582
+    }
+  ]
+}

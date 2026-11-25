@@ -1,0 +1,64 @@
+Minimum libavb version:   1.0
+Header Block:             256 bytes
+Authentication Block:     576 bytes
+Auxiliary Block:          3008 bytes
+Public key (sha1):        2597c218aae470a130f61162feaae70afd97f011
+Algorithm:                SHA256_RSA4096
+Rollback Index:           0
+Flags:                    3
+Rollback Index Location:  0
+Release String:           'avbtool 1.4.0'
+Descriptors:
+    Prop: com.android.build.boot.os_version -> '17'
+    Prop: com.android.build.boot.fingerprint -> 'OnePlus/lineage_guacamoleb/guacamoleb:17/CP2A.260605.016/b380e7e5c7:userdebug/release-keys'
+    Prop: com.android.build.dtbo.fingerprint -> 'OnePlus/lineage_guacamoleb/guacamoleb:17/CP2A.260605.016/b380e7e5c7:userdebug/release-keys'
+    Prop: com.android.build.system.os_version -> '17'
+    Prop: com.android.build.system.fingerprint -> 'OnePlus/lineage_guacamoleb/guacamoleb:17/CP2A.260605.016/b380e7e5c7:userdebug/release-keys'
+    Prop: com.android.build.system.security_patch -> '2026-11-01'
+    Prop: com.android.build.vendor.os_version -> '17'
+    Prop: com.android.build.vendor.fingerprint -> 'OnePlus/lineage_guacamoleb/guacamoleb:17/CP2A.260605.016/b380e7e5c7:userdebug/release-keys'
+    Prop: com.android.build.vendor.security_patch -> '2022-12-05'
+    Hash descriptor:
+      Image Size:            77144064 bytes
+      Hash Algorithm:        sha256
+      Partition Name:        boot
+      Salt:                  54f42e7f5ac236ea396b4babddd28daa5ff80d7b4054f483067d07bf03822238
+      Digest:                d99f665dfc58f547078f614d0b330470bb0201b37ae9e2d5731ac7e8795985a5
+      Flags:                 0
+    Hash descriptor:
+      Image Size:            3215360 bytes
+      Hash Algorithm:        sha256
+      Partition Name:        dtbo
+      Salt:                  3f7d654815bb93fdfd3318b446fed8dd770abca21af568ce50761e1c717c8e8f
+      Digest:                2cf4d48b441a265cc78b9649e990dedfc842eb30fba7d09c7547da65d8b5aa19
+      Flags:                 0
+    Hashtree descriptor:
+      Version of dm-verity:  1
+      Image Size:            3583123456 bytes
+      Tree Offset:           3583123456
+      Tree Size:             28221440 bytes
+      Data Block Size:       4096 bytes
+      Hash Block Size:       4096 bytes
+      FEC num roots:         2
+      FEC offset:            3611344896
+      FEC size:              28549120 bytes
+      Hash Algorithm:        sha256
+      Partition Name:        system
+      Salt:                  456d5cd51738e54b15ca4974beab3684543b1c8ea353c088405709389c0d2ced
+      Root Digest:           029051c5927301a428b88053e6337eb59546681c2d4e3f2a37d4b475b9ac1d86
+      Flags:                 0
+    Hashtree descriptor:
+      Version of dm-verity:  1
+      Image Size:            1056714752 bytes
+      Tree Offset:           1056714752
+      Tree Size:             8327168 bytes
+      Data Block Size:       4096 bytes
+      Hash Block Size:       4096 bytes
+      FEC num roots:         2
+      FEC offset:            1065041920
+      FEC size:              8421376 bytes
+      Hash Algorithm:        sha256
+      Partition Name:        vendor
+      Salt:                  456d5cd51738e54b15ca4974beab3684543b1c8ea353c088405709389c0d2ced
+      Root Digest:           00587050277b47e2e47b169b603be98fa5b8ad07692f2fd2bb9c0c2a03fb6c54
+      Flags:                 0

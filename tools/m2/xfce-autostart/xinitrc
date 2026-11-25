@@ -1,0 +1,10 @@
+#!/bin/sh
+# ~/.xinitrc -- XFCE session launcher (pmOS on OnePlus 7 GM1901).
+#
+# The xterm wrapper is deliberate. On 2026-11-22 09:25 a plain `startxfce4`
+# session had every XFCE process stopped with SIGTTIN (background tty read:
+# xfce4-session had its own process group while xinit owned the tty). Running
+# xfce4-session inside an xterm pty with stdin=/dev/null was the proven-good
+# pattern (Gate 5, 09:32) and is kept here. Do not "simplify" this to a bare
+# startxfce4 without re-testing a login on tty1.
+exec /usr/sbin/xterm -geometry 100x28+0+0 -e /home/pmos/.xfce-session

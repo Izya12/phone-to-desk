@@ -1,0 +1,4 @@
+# FastRPC message buffers for the sensor protection domain.
+# Ported from guacamole_nura 0017 (which is hotdog-linux-bringup 0148 without
+# its per-invoke dev_info trace), rebased text only: 6.17 -> 7.0.0 context.
+0017-misc-fastrpc-allocate-sensors-messages-from-the-reserved-pool.patch

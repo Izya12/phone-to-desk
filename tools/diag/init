@@ -1,0 +1,144 @@
+#!/bin/busybox sh
+# GM1901 diagnostic initramfs (RAM only).
+#
+# Goals:
+#  * never mount, write, fsck or swap any block device (no internal partitions touched);
+#  * bring up a USB RNDIS network (device 172.16.42.1, PC 172.16.42.2);
+#  * start dropbear SSH (authorized key only) and a bounded event collector in tmpfs;
+#  * stay alive so the owner can inspect the system and export logs before reboot.
+#
+# QEMU test mode: cmdline contains "diag.qemu=1" -> use eth0 + DHCP instead of USB gadget.
+
+export PATH=/bin:/sbin:/usr/bin:/usr/sbin
+BB=/bin/busybox
+
+log() {
+    UP=$($BB cat /proc/uptime 2>/dev/null)
+    UP=${UP%%.*}
+    $BB echo "[diag ${UP:-?}] $*"
+}
+
+$BB mkdir -p /proc /sys /dev /tmp
+$BB mount -t proc proc /proc 2>/dev/null
+$BB mount -t sysfs sysfs /sys 2>/dev/null
+$BB mount -t devtmpfs devtmpfs /dev 2>/dev/null
+$BB mkdir -p /dev/pts /dev/shm
+$BB mount -t devpts devpts /dev/pts 2>/dev/null
+$BB mount -t tmpfs -o size=64m,mode=755 tmpfs /tmp 2>/dev/null
+$BB mkdir -p /tmp/collect
+$BB mount -t configfs configfs /sys/kernel/config 2>/dev/null
+
+$BB hostname gm1901-diag 2>/dev/null
+$BB echo 7 > /proc/sys/kernel/printk 2>/dev/null
+
+# Deliberately no fstab, no fsck, no blkid, no swapon, no mount of /dev/* block nodes.
+CMDLINE=$($BB cat /proc/cmdline 2>/dev/null)
+
+# ---------------------------------------------------------------- console log
+exec >/dev/console 2>&1
+$BB echo
+$BB echo "======================================================="
+$BB echo " GM1901 diagnostic initramfs (RAM only, no writes)"
+$BB echo "======================================================="
+$BB uname -a
+$BB echo "cmdline: $CMDLINE"
+
+# ------------------------------------------------------------------ usb gadget
+setup_rndis() {
+    CFG=/sys/kernel/config/usb_gadget/g1
+    [ -d /sys/kernel/config/usb_gadget ] || { log "configfs usb_gadget missing"; return 1; }
+    $BB mkdir -p "$CFG"
+    $BB echo 0x1d6b > "$CFG/idVendor"
+    $BB echo 0x0104 > "$CFG/idProduct"
+    $BB echo 0x0100 > "$CFG/bcdDevice"
+    $BB echo 0x0200 > "$CFG/bcdUSB"
+    $BB mkdir -p "$CFG/strings/0x409"
+    $BB echo "gm1901-diag"    > "$CFG/strings/0x409/serialnumber"
+    $BB echo "OnePlus"        > "$CFG/strings/0x409/manufacturer"
+    $BB echo "GM1901 diag"    > "$CFG/strings/0x409/product"
+    $BB mkdir -p "$CFG/configs/c.1/strings/0x409"
+    $BB echo "RNDIS"          > "$CFG/configs/c.1/strings/0x409/configuration"
+    $BB mkdir -p "$CFG/functions/rndis.usb0"
+    $BB echo "02:11:22:33:44:55" > "$CFG/functions/rndis.usb0/dev_addr"
+    $BB echo "02:11:22:33:44:66" > "$CFG/functions/rndis.usb0/host_addr"
+    [ -e "$CFG/configs/c.1/rndis.usb0" ] || $BB ln -s "$CFG/functions/rndis.usb0" "$CFG/configs/c.1/" 2>/dev/null
+    UDC=$($BB ls /sys/class/udc 2>/dev/null | $BB head -1)
+    log "UDC=$UDC"
+    [ -n "$UDC" ] && $BB echo "$UDC" > "$CFG/UDC"
+    return 0
+}
+
+bring_up_usb_net() {
+    setup_rndis || return 1
+    i=0
+    while [ $i -lt 40 ]; do
+        [ -e /sys/class/net/usb0 ] && break
+        $BB sleep 1
+        i=$((i+1))
+    done
+    [ -e /sys/class/net/usb0 ] || { log "usb0 did not appear"; return 1; }
+    $BB ip link set usb0 up
+    $BB ip addr add 172.16.42.1/24 dev usb0
+    log "usb0 up: $($BB ip addr show usb0 2>/dev/null)"
+    return 0
+}
+
+bring_up_qemu_net() {
+    i=0
+    while [ $i -lt 40 ]; do
+        [ -e /sys/class/net/eth0 ] && break
+        $BB sleep 1
+        i=$((i+1))
+    done
+    [ -e /sys/class/net/eth0 ] || { log "eth0 missing"; return 1; }
+    $BB ip link set eth0 up
+    $BB udhcpc -i eth0 -q -n -t 10 -s /bin/udhcpc.script >/dev/null 2>&1
+    log "eth0: $($BB ip addr show eth0 2>/dev/null)"
+    return 0
+}
+
+# ------------------------------------------------------------------- ssh setup
+start_ssh() {
+    $BB mkdir -p /etc/dropbear /root/.ssh
+    $BB chmod 700 /root/.ssh
+    [ -f /root/.ssh/authorized_keys ] && $BB chmod 600 /root/.ssh/authorized_keys
+    /usr/sbin/dropbear -R -F -E -s -K 60 -I 0 -p 22 -P /tmp/dropbear.pid &
+    log "dropbear started pid=$!"
+}
+
+# -------------------------------------------------------------------- collector
+start_collector() {
+    /bin/collect.sh &
+    log "collector started pid=$!"
+}
+
+case "$CMDLINE" in
+    *diag.qemu=1*)
+        log "QEMU mode"
+        bring_up_qemu_net || log "network setup failed"
+        ;;
+    *)
+        log "hardware mode"
+        bring_up_usb_net || log "usb networking setup failed"
+        ;;
+esac
+
+start_ssh
+start_collector
+
+# ---------------------------------------------------------------- console shell
+$BB echo
+$BB echo "SSH:  ssh -i <key> root@172.16.42.1        (hardware, RNDIS)"
+$BB echo "      ssh -i <key> -p 2222 root@127.0.0.1  (QEMU, hostfwd)"
+$BB echo "Logs: /tmp/collect/ (kmsg.log, snapshots.log)"
+$BB echo "No internal partition was mounted or written."
+$BB echo
+if [ -e /dev/tty0 ]; then
+    $BB setsid sh -c 'exec sh </dev/tty0 >/dev/tty0 2>&1' &
+fi
+
+# PID 1 loop: reap and stay alive (RAM logs are lost on reset by design)
+while true; do
+    $BB sleep 30
+    $BB cat /proc/uptime > /tmp/collect/uptime.txt 2>/dev/null
+done

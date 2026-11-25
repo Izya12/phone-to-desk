@@ -1,0 +1,92 @@
+#!/usr/bin/env python3
+"""Assemble a GM1901 candidate boot image: installed baseline + new kernel/DTB.
+
+The verified installed boot_a image (DP-2p, SHA-256 45055780…) is the baseline.
+Its legacy Android header (v0, page 4096, no second stage), cmdline and
+initramfs are preserved byte-for-byte; only the kernel payload is replaced by
+`Image.gz + new DTB` (the same layout the bootloader hands to the kernel).
+
+This tool never writes the device and never changes slot state. The resulting
+image is a CANDIDATE: flashing it requires a separate, explicit owner
+authorization (docs/m2-deployment-runbook.md gate rules).
+
+Usage:
+    build_subsystem_boot_image.py BASELINE_IMG IMAGE.gz DTB OUT_IMG
+"""
+
+import hashlib
+import struct
+import sys
+from pathlib import Path
+
+PAGE = 4096
+BASELINE_SHA = "45055780f4757f4d70e6d3a4e785891199a7e243b49c468c561b4f9968035df2"
+FDT_MAGIC = b"\xd0\x0d\xfe\xed"
+
+
+def sha(data: bytes) -> str:
+    return hashlib.sha256(data).hexdigest()
+
+
+def find_trailing_dtb(payload: bytes):
+    """Return (prefix_len, dtb) for an FDT blob ending exactly at payload end."""
+    pos = 0
+    while True:
+        idx = payload.find(FDT_MAGIC, pos)
+        if idx < 0:
+            raise SystemExit("no FDT blob found in baseline kernel payload")
+        total = struct.unpack_from(">I", payload, idx + 4)[0]
+        if total >= 8 and idx + total == len(payload):
+            return idx, payload[idx:]
+        pos = idx + 4
+
+
+def main(baseline: str, kernel_path: str, dtb_path: str, out_path: str) -> int:
+    base = Path(baseline).read_bytes()
+    base_hash = sha(base)
+    if base_hash != BASELINE_SHA:
+        raise SystemExit("baseline image SHA-256 mismatch: %s" % base_hash)
+    if base[:8] != b"ANDROID!":
+        raise SystemExit("not an Android boot image")
+
+    (ksize, kaddr, rsize, raddr, ssize, saddr, tags, page, version) = \
+        struct.unpack_from("<9I", base, 8)
+    if version != 0 or page != PAGE or ssize != 0:
+        raise SystemExit("unexpected boot header (need legacy v0/page4096/no second)")
+
+    kernel_payload = base[PAGE:PAGE + ksize]
+    prefix_len, old_dtb = find_trailing_dtb(kernel_payload)
+    if kernel_payload[:2] != b"\x1f\x8b":
+        raise SystemExit("baseline kernel prefix is not gzip")
+
+    new_kernel = Path(kernel_path).read_bytes()
+    new_dtb = Path(dtb_path).read_bytes()
+    if new_kernel[:2] != b"\x1f\x8b":
+        raise SystemExit("new kernel is not gzip (Image.gz)")
+    if not new_dtb.startswith(FDT_MAGIC):
+        raise SystemExit("new DTB has no FDT magic")
+    if struct.unpack_from(">I", new_dtb, 4)[0] != len(new_dtb):
+        raise SystemExit("new DTB totalsize != file size")
+
+    new_payload = new_kernel + new_dtb
+    header = bytearray(base[:PAGE])
+    struct.pack_into("<I", header, 8, len(new_payload))
+
+    out = bytes(header) + new_payload + base[PAGE + ksize:]
+    out_path = Path(out_path)
+    out_path.write_bytes(out)
+
+    print("baseline   %s (%d bytes, %s)" % (Path(baseline).name, len(base), base_hash[:16]))
+    print("old payload %d bytes (gzip prefix %d + dtb %d %s)"
+          % (len(kernel_payload), prefix_len, len(old_dtb), sha(old_dtb)[:16]))
+    print("new kernel  %d bytes %s" % (len(new_kernel), sha(new_kernel)[:16]))
+    print("new dtb     %d bytes %s" % (len(new_dtb), sha(new_dtb)[:16]))
+    print("output      %s (%d bytes)" % (out_path, len(out)))
+    print("output sha256 %s" % sha(out))
+    return 0
+
+
+if __name__ == "__main__":
+    if len(sys.argv) != 5:
+        raise SystemExit(__doc__)
+    sys.exit(main(*sys.argv[1:]))

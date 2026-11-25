@@ -1,0 +1,44 @@
+From f76b0998038366c7f0d8339f46a4cf572180e074 Mon Sep 17 00:00:00 2001
+From: camera-recon <camera@local>
+Date: Wed, 25 Nov 2026 22:07:56 +0500
+Subject: [PATCH] media: qcom: camss: hold the VFE required-opp only while the
+ domain is on
+
+---
+ drivers/media/platform/qcom/camss/camss.c | 20 ++++++++++++++++++++
+ 1 file changed, 20 insertions(+)
+
+diff --git a/drivers/media/platform/qcom/camss/camss.c b/drivers/media/platform/qcom/camss/camss.c
+index f56c186..3cc731d 100644
+--- a/drivers/media/platform/qcom/camss/camss.c
++++ b/drivers/media/platform/qcom/camss/camss.c
+@@ -5261,6 +5261,26 @@ static int camss_probe(struct platform_device *pdev)
+ 
+ 	pm_runtime_enable(dev);
+ 
++	/*
++	 * A required-opp vote on a VFE power domain is recorded when the
++	 * domain device is attached and is only parked by a runtime suspend
++	 * of that device. The domains are driven through device links, so
++	 * give each one a resume/suspend cycle now; otherwise an unused
++	 * domain holds the vote, and with it the parent rail, forever.
++	 */
++	for (int i = 0; i < camss->res->vfe_num; i++) {
++		struct device *genpd = camss->vfe[i].genpd;
++
++		if (!genpd)
++			continue;
++
++		ret = pm_runtime_resume_and_get(genpd);
++		if (ret)
++			dev_warn(dev, "vfe%d pm domain cycle failed: %d\n", i, ret);
++		else
++			pm_runtime_put_sync_suspend(genpd);
++	}
++
+ 	ret = camss_parse_ports(camss);
+ 	if (ret < 0)
+ 		goto err_v4l2_device_unregister;
+-- 
+2.56.1.windows.1
+

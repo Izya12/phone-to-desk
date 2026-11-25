@@ -1,0 +1,8 @@
+// SPDX-License-Identifier: BSD-3-Clause
+/* Scratch top level used only to syntax/compile-check drafts/modem.dtsi
+ * against the verified base DTB source. Not part of the deliverable image.
+ */
+/dts-v1/;
+
+/include/ "../guacamoleb/base-working.dtsi"
+/include/ "modem.dtsi"

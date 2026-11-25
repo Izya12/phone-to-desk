@@ -1,0 +1,289 @@
+{
+  "variant_b": {
+    "path": "artifacts/pmos/2026-11-20-diag/variant-b-cpuq.img",
+    "size": 78893056,
+    "sha256": "4aa91cd6c90f11b6c1c130629fd1b6eb44583506acc0d8dc43e94bb47aeb8c34"
+  },
+  "control_a": {
+    "path": "artifacts/pmos/2026-11-20-diag/control-a-diagtest.img",
+    "size": 78893056,
+    "sha256": "4b7c2b53ae8281492ce2900bf1ce19d9fd284f96a7d65a5e8ce24f37f57ddae5"
+  },
+  "change": {
+    "byte_offset": 71267366,
+    "from": "0x30",
+    "to": "0x51",
+    "meaning": "FDT #4 /__symbols__ label CPU0 -> CPUQ (last character)"
+  },
+  "boot_image_id": {
+    "variant_b_stored": "d8beceae87bfb28d4a1b704937740ffb41403c65",
+    "control_a_stored": "d8beceae87bfb28d4a1b704937740ffb41403c65",
+    "variant_b_aosp_v2_computed": "5c98c5b58f40d600ad3b3a5aa2b33e01f792f894",
+    "aosp_v2_matches_stored": false,
+    "note": "vendor/stale field; stock image is also non-AOSP-consistent and boots"
+  },
+  "cmdline": "androidboot.hardware=qcom androidboot.memcg=1 androidboot.usbcontroller=a600000.dwc3 androidboot.vbmeta.avb_version=1.0 loop.max_part=7 lpm_levels.sleep_disabled=1 msm_rtb.filter=0x237 service_locator.enable=1 swiotlb=2048 androidboot.boot_devices=soc/1d84000.ufshc androidboot.diagtest=1",
+  "loads": {
+    "kernel_addr": "0x8000",
+    "ramdisk_addr": "0x1000000",
+    "second_addr": "0x0",
+    "tags_addr": "0x100",
+    "dtb_addr": "0x1f00000"
+  },
+  "dtbo_application": {
+    "overlay": "artifacts/device/2026-11-20-slot-b/dtbo_b.img",
+    "entry": 1,
+    "control_a": {
+      "success": true,
+      "stage": "complete",
+      "fixups": {
+        "labels_total": 237,
+        "labels_resolved": 237,
+        "entries_total": 714,
+        "entries_patched": 714,
+        "missing_labels": [],
+        "bad_entries": []
+      },
+      "merge": {
+        "fragments": 132,
+        "fragments_applied": 132,
+        "props_merged": 6659,
+        "nodes_created": 798,
+        "nodes_existing": 38,
+        "nodes_after": 4218,
+        "nodes_before": 3420
+      },
+      "error": null,
+      "error_code": null
+    },
+    "variant_b": {
+      "success": false,
+      "stage": "fixup_phandles",
+      "fixups": null,
+      "error": "label 'CPU0': base /__symbols__ has no such symbol",
+      "error_code": 1
+    }
+  },
+  "checks_total": 23,
+  "checks_failed": [],
+  "all_checks_passed": true,
+  "checks": [
+    {
+      "check": "variant_b_identity",
+      "ok": true,
+      "detail": {
+        "sha256": "4aa91cd6c90f11b6c1c130629fd1b6eb44583506acc0d8dc43e94bb47aeb8c34",
+        "size": 78893056,
+        "expected_sha256": "4aa91cd6c90f11b6c1c130629fd1b6eb44583506acc0d8dc43e94bb47aeb8c34"
+      }
+    },
+    {
+      "check": "control_a_identity",
+      "ok": true,
+      "detail": {
+        "sha256": "4b7c2b53ae8281492ce2900bf1ce19d9fd284f96a7d65a5e8ce24f37f57ddae5"
+      }
+    },
+    {
+      "check": "content_end_page_aligned",
+      "ok": true,
+      "detail": {
+        "content_end": 78893056
+      }
+    },
+    {
+      "check": "header_and_cmdline_identical_to_control_a",
+      "ok": true,
+      "detail": {
+        "differing_fields": {},
+        "cmdline_len": 288
+      }
+    },
+    {
+      "check": "load_addresses_identical",
+      "ok": true,
+      "detail": {
+        "kernel_addr": "0x8000",
+        "ramdisk_addr": "0x1000000",
+        "second_addr": "0x0",
+        "tags_addr": "0x100",
+        "dtb_addr": "0x1f00000"
+      }
+    },
+    {
+      "check": "section_identical_kernel",
+      "ok": true,
+      "detail": {
+        "size": 50057924,
+        "sha256": "5df9970d345e25dcae5941a277b92aae57e74d74567dbff01b416f4eddc4cb15"
+      }
+    },
+    {
+      "check": "section_identical_ramdisk",
+      "ok": true,
+      "detail": {
+        "size": 18688215,
+        "sha256": "e84e9c95fd10cad8e5d51da9fee32e980863425055c6c1f249250fb304c95dcb"
+      }
+    },
+    {
+      "check": "section_identical_second",
+      "ok": true,
+      "detail": {
+        "size": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "check": "section_identical_recovery_dtbo",
+      "ok": true,
+      "detail": {
+        "size": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "check": "dtb_container_intact",
+      "ok": true,
+      "detail": {
+        "fdt_count": 20,
+        "covered": 10134168,
+        "size": 10134168
+      }
+    },
+    {
+      "check": "dtb_container_differs_by_one_byte_from_control_a",
+      "ok": true,
+      "detail": {
+        "diff": [
+          {
+            "offset": 2511910,
+            "length": 1,
+            "a_hex": "30",
+            "b_hex": "51"
+          }
+        ],
+        "dtb_section_offset": 68755456
+      }
+    },
+    {
+      "check": "fdt4_symbols_count_preserved",
+      "ok": true,
+      "detail": {
+        "variant_b": 1626,
+        "control_a": 1626
+      }
+    },
+    {
+      "check": "cpu0_renamed_to_cpuq",
+      "ok": true,
+      "detail": {
+        "variant_b": {
+          "CPU0": false,
+          "CPUQ": true
+        },
+        "control_a": {
+          "CPU0": true,
+          "CPUQ": false
+        }
+      }
+    },
+    {
+      "check": "only_one_byte_differs_from_control_a",
+      "ok": true,
+      "detail": {
+        "runs": [
+          {
+            "offset": 71267366,
+            "length": 1,
+            "a_hex": "30",
+            "b_hex": "51"
+          }
+        ]
+      }
+    },
+    {
+      "check": "diff_vs_stock_is_cmdline_plus_one_dtb_byte",
+      "ok": true,
+      "detail": {
+        "runs": [
+          {
+            "offset": 329,
+            "length": 23,
+            "a_hex": "0000000000000000000000000000000000000000000000",
+            "b_hex": "20616e64726f6964626f6f742e64696167746573743d31"
+          },
+          {
+            "offset": 71267366,
+            "length": 1,
+            "a_hex": "30",
+            "b_hex": "51"
+          }
+        ]
+      }
+    },
+    {
+      "check": "no_avb_footer",
+      "ok": true,
+      "detail": {
+        "last_64_prefix": "00000000"
+      }
+    },
+    {
+      "check": "id_field_unchanged_vs_control_a",
+      "ok": true,
+      "detail": {
+        "variant_b": "d8beceae87bfb28d4a1b704937740ffb41403c65",
+        "control_a": "d8beceae87bfb28d4a1b704937740ffb41403c65"
+      }
+    },
+    {
+      "check": "id_field_is_the_documented_vendor_value",
+      "ok": true,
+      "detail": {
+        "stored": "d8beceae87bfb28d4a1b704937740ffb41403c65"
+      }
+    },
+    {
+      "check": "aosp_v2_id_documented_for_variant_b",
+      "ok": true,
+      "detail": {
+        "aosp_v2_computed": "5c98c5b58f40d600ad3b3a5aa2b33e01f792f894"
+      }
+    },
+    {
+      "check": "id_field_not_aosp_consistent_as_documented",
+      "ok": true,
+      "detail": {
+        "stored": "d8beceae87bfb28d4a1b704937740ffb41403c65",
+        "aosp_v2_computed": "5c98c5b58f40d600ad3b3a5aa2b33e01f792f894",
+        "note": "vendor/stale field; stock image behaves the same way and boots"
+      }
+    },
+    {
+      "check": "overlay_applies_to_control_a_fdt4",
+      "ok": true,
+      "detail": {
+        "labels": 237,
+        "entries": 714,
+        "fragments": 132
+      }
+    },
+    {
+      "check": "overlay_fails_on_variant_b_fdt4_with_notfound",
+      "ok": true,
+      "detail": {
+        "error": "label 'CPU0': base /__symbols__ has no such symbol",
+        "stage": "fixup_phandles",
+        "error_code": 1
+      }
+    },
+    {
+      "check": "variant_b_missing_label_is_cpu0",
+      "ok": true,
+      "detail": {
+        "error": "label 'CPU0': base /__symbols__ has no such symbol"
+      }
+    }
+  ]
+}

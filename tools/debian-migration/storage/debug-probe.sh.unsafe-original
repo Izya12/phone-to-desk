@@ -1,0 +1,95 @@
+#!/bin/sh
+
+# =============================================================================
+# EMERGENCY SAFETY QUARANTINE - 2026-11-22 (owner directive, binding)
+# This script previously performed GLOBAL loop-device cleanup, e.g.
+#     for d in /dev/loop[0-9]*; do losetup -d "$d"; done
+# Inside a privileged Docker container that shares the Docker Desktop Linux
+# kernel, that detaches loop devices owned by UNRELATED containers - notably
+# the Debian rootfs builder - and can corrupt an in-progress build.
+# It MUST be rewritten with strict resource-ownership tracking before it may
+# run again: record exactly the loop devices and backing files this test
+# creates, detach only those, unmount only its own mounts, use cleanup traps on
+# success AND failure, preserve every unrelated loop device, record before/after
+# loop state, and fail if an unrelated resource was modified.
+# =============================================================================
+if [ "${GM1901_LOOP_SAFETY_REVIEWED:-0}" != "1" ]; then
+    echo "REFUSING TO RUN: global loop cleanup has not yet been replaced by ownership tracking." >&2
+    echo "Read the quarantine header; set GM1901_LOOP_SAFETY_REVIEWED=1 only after the rewrite." >&2
+    exit 78
+fi
+# Self-contained debug of the wrapper's chroot environment (single file, no
+# host-side quoting). Run:
+#   docker run --rm --privileged --platform linux/arm64 -v "HOST:/w" \
+#       alpine:3.20 sh /w/tools/debian-migration/storage/debug-probe.sh
+set -u
+apk add --no-cache util-linux e2fsprogs sfdisk cpio zstd >/dev/null 2>&1
+for d in /dev/loop[0-9]*; do [ -b "$d" ] && losetup -d "$d" 2>/dev/null; done
+
+T=/dbg2
+rm -rf "$T"; mkdir -p "$T/rdsrc"
+zstd -d -q -c /w/artifacts/debian-migration/storage/initramfs-debian.cpio.zst > "$T/ramdisk.cpio"
+cpio -idm --quiet -D "$T/rdsrc" < "$T/ramdisk.cpio"
+echo "== ramdisk loader =="
+ls -l "$T/rdsrc/lib/ld-musl-aarch64.so.1" "$T/rdsrc/usr/lib/ld-musl-aarch64.so.1" 2>&1 | head
+ls -l "$T/rdsrc/lib" | head -3
+
+truncate -s 48M "$T/userdata.img"
+printf 'label: gpt\nstart=2048, size=16384, type=L\nstart=18432, type=L\n' | sfdisk "$T/userdata.img" >/dev/null 2>&1
+OUTER=$(losetup -f)
+losetup -P "$OUTER" "$T/userdata.img"
+sleep 0.2
+B=$(basename "$OUTER")
+for p in /sys/class/block/"$B"p*; do
+	[ -e "$p/dev" ] || continue
+	n=$(basename "$p"); d=$(cat "$p/dev"); mj=${d%:*}; mn=${d#*:}
+	[ -b "/dev/$n" ] || mknod "/dev/$n" b "$mj" "$mn"
+done
+mkfs.ext2 -q -F "/dev/${B}p1"
+mkfs.ext4 -q -F "/dev/${B}p2"
+U1=$(blkid -o value -s UUID "/dev/${B}p1")
+U2=$(blkid -o value -s UUID "/dev/${B}p2")
+echo "== host: outer=$OUTER uuid1=$U1 uuid2=$U2"
+echo "== host losetup -a: $(losetup -a | tr '\n' '|')"
+
+mkdir -p "$T/rdsrc/tmp"
+cat > "$T/rdsrc/probe.sh" <<PROBEEOF
+#!/bin/busybox ash
+/bin/busybox mount -t proc proc /proc 2>/dev/null
+/bin/busybox mount -t sysfs sysfs /sys 2>/dev/null
+echo "PROBE: dev loop nodes = \$(/bin/busybox ls /dev | /bin/busybox grep -c '^loop')"
+echo "PROBE: /dev/loop-control = \$(/bin/busybox ls -l /dev/loop-control 2>&1)"
+echo "PROBE: ${OUTER} node = \$(/bin/busybox ls -l ${OUTER} 2>&1)"
+echo "PROBE: which losetup = \$(/bin/busybox which losetup 2>&1)"
+echo "PROBE: losetup -a = [\$(/usr/bin/losetup -a 2>&1)]"
+L=\$(/usr/bin/losetup -r -P --show -f ${OUTER} 2>&1); RC=\$?
+echo "PROBE: losetup -r -P --show -f rc=\$RC out=[\$L]"
+if [ -n "\$L" ] && [ "\$RC" = 0 ]; then
+  echo "PROBE: \${L}p1 = \$(/bin/busybox ls -l \${L}p1 2>&1)"
+  echo "PROBE: blkid \${L}p1 = \$(/usr/bin/blkid -o value -s UUID \${L}p1 2>&1)"
+  echo "PROBE: blkid \${L}p2 = \$(/usr/bin/blkid -o value -s UUID \${L}p2 2>&1)"
+  /usr/bin/losetup -d "\$L" 2>/dev/null
+fi
+echo "PROBE: after busybox --install -s:"
+/bin/busybox --install -s 2>/dev/null
+echo "PROBE: losetup now -> \$(/bin/busybox ls -l /usr/bin/losetup 2>&1)"
+echo "PROBE: blkid now   -> \$(/bin/busybox ls -l /usr/bin/blkid 2>&1)"
+echo "PROBE: mount now   -> \$(/bin/busybox ls -l /usr/bin/mount 2>&1)"
+PROBEEOF
+chmod 755 "$T/rdsrc/probe.sh"
+
+echo "== replace /init with a stub so the wrapper can hand back safely =="
+rm -f "$T/rdsrc/init"
+printf '#!/bin/busybox ash\necho STUB-INIT-REACHED\n' > "$T/rdsrc/init"
+chmod 755 "$T/rdsrc/init"
+
+echo "== reproduce the harness B3 case: forced outer with UUID validation =="
+env DEBIAN_CMDLINE="debian.boot=1 pmos_boot_uuid=$U1 pmos_root_uuid=$U2 debian.outer=$OUTER debian.image=/var/lib/debian/nope.img" \
+unshare -p -f -m /bin/sh -c '
+	mount -t devtmpfs dev "'"$T"'/rdsrc/dev" 2>/dev/null || mount --bind /dev "'"$T"'/rdsrc/dev"
+	echo "CHILD: losetup -a before chroot: $(/usr/bin/losetup -a 2>&1 | tr "\n" "|")"
+	echo "CHILD: loop nodes in tree dev: $(ls "'"$T"'/rdsrc/dev" 2>/dev/null | grep -c "^loop")"
+	chroot "'"$T"'/rdsrc" /init.debian
+' 2>&1 | head -30
+
+losetup -d "$OUTER" 2>/dev/null

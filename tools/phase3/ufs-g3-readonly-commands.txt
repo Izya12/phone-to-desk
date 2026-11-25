@@ -1,0 +1,11 @@
+# Safe read-only command list for the instrumented GM1901 G3 initramfs boot.
+echo __IDENTITY__; uname -a; cat /proc/sys/kernel/random/boot_id; cat /proc/uptime; cat /proc/cmdline; tr '\0' ' ' </proc/device-tree/model; echo
+echo __G3_PROPERTY__; if [ -r /proc/device-tree/soc@0/ufshc@1d84000/limit-hs-gear ]; then od -An -tx1 /proc/device-tree/soc@0/ufshc@1d84000/limit-hs-gear; else echo MISSING; fi
+echo __UFS_BINDING__; readlink /sys/bus/platform/devices/1d84000.ufshc/driver 2>/dev/null; ls -ld /sys/class/scsi_host/* 2>/dev/null; cat /sys/class/scsi_host/host0/state 2>/dev/null
+echo __SCSI__; ls -la /sys/class/scsi_device 2>/dev/null; ls -la /sys/bus/scsi/devices 2>/dev/null
+echo __BLOCKS__; cat /proc/partitions; ls -l /dev/sd* /dev/disk/by-partlabel/userdata 2>&1; for q in /sys/block/sd*/queue/logical_block_size; do [ -r "$q" ] && echo "$q $(cat "$q")"; done
+echo __MOUNTS__; cat /proc/mounts
+echo __TRACE_META__; trace=/sys/kernel/tracing/trace; [ -r "$trace" ] || trace=/sys/kernel/debug/tracing/trace; echo "$trace"; if [ -r "$trace" ]; then wc -l -c "$trace"; else echo TRACE_UNAVAILABLE; fi
+echo __PMOS_INIT__; cat /pmOS_init.log 2>/dev/null
+echo __DMESG__; dmesg
+echo __CAPTURE_DONE__

@@ -1,0 +1,88 @@
+#!/bin/sh
+# Sxmo/sway auto-rotate for the OnePlus 7 (GM1901).
+#
+# What it does: reads net.hadess.SensorProxy.AccelerometerOrientation (provided
+# by iio-sensor-proxy over libssc/SSC) and applies the matching transform to
+# the internal panel with `swaymsg output DSI-1 transform <t>`.
+#
+# Evidence basis:
+#   * The accelerometer reaches userspace only through the SLPI SSC path
+#     (no IIO, no input device): docs/sensors/recon.md.
+#   * sway/wlroots has no rotation sensor consumer; a session daemon is the
+#     integration point (docs/sensors/recon.md §6.3, Gate S5).
+#   * REFPORT proved the sensor+matrix path in Phosh, not this daemon. The
+#     orientation-to-transform table below is therefore UNTESTED on GM1901 and
+#     is the one thing to fix from Gate S5 evidence.
+#
+# Dependencies: sway (swaymsg), busctl (systemd) or gdbus (glib), optionally
+# `sxmo_hook_*` for logging. It is started from the Sxmo session
+# (sxmo_hook_start.sh), NOT from an OpenRC service: it must talk to the user's
+# sway socket.
+#
+# Safety: one transform change per 0.5 s at most; does nothing while the
+# property is unavailable; never touches DP-1 or scales.
+
+set -u
+
+LOG_TAG=guacamoleb-autorotate
+PANEL="${GUACAMOLEB_PANEL:-DSI-1}"
+MIN_INTERVAL_S=1
+
+log() { command -v logger >/dev/null 2>&1 && logger -t "$LOG_TAG" -- "$*"; }
+
+# iio-sensor-proxy AccelerometerOrientation -> sway transform.
+#   normal     : phone held upright, portrait
+#   left-up    : left edge raised / device rotated 90 deg counter-clockwise
+#   right-up   : right edge raised / device rotated 90 deg clockwise
+#   bottom-up  : upside down
+# Mapping rationale: sway `transform 90` rotates the output 90 deg clockwise,
+# which is what the content needs when the device is rotated 90 deg clockwise.
+# This is the first guess; Gate S5 must confirm all four positions and touch
+# agreement. Adjust only this table, not the polling logic.
+orientation_to_transform() {
+	case "$1" in
+		normal) echo normal ;;
+		left-up) echo 270 ;;
+		right-up) echo 90 ;;
+		bottom-up) echo 180 ;;
+		*) echo "" ;;
+	esac
+}
+
+prop() {
+	if command -v busctl >/dev/null 2>&1; then
+		busctl --system get-property net.hadess.SensorProxy \
+			/net/hadess/SensorProxy net.hadess.SensorProxy \
+			AccelerometerOrientation 2>/dev/null | awk '{print $2}'
+	elif command -v gdbus >/dev/null 2>&1; then
+		gdbus call --system --dest net.hadess.SensorProxy \
+			--object-path /net/hadess/SensorProxy \
+			--method org.freedesktop.DBus.Properties.Get \
+			net.hadess.SensorProxy AccelerometerOrientation 2>/dev/null |
+			sed -n "s/^('\(.*\)',)$/\1/p"
+	fi
+}
+
+command -v swaymsg >/dev/null 2>&1 || { log "swaymsg missing, exiting"; exit 0; }
+command -v busctl >/dev/null 2>&1 || command -v gdbus >/dev/null 2>&1 ||
+	{ log "neither busctl nor gdbus available, exiting"; exit 0; }
+
+last=normal
+last_change=0
+log "started for $PANEL (waiting for SensorProxy)"
+while :; do
+	now=$(date +%s)
+	o=$(prop)
+	if [ -n "$o" ]; then
+		t=$(orientation_to_transform "$o")
+		if [ -n "$t" ] && [ "$t" != "$last" ] &&
+		   [ $((now - last_change)) -ge "$MIN_INTERVAL_S" ]; then
+			if swaymsg output "$PANEL" transform "$t" >/dev/null 2>&1; then
+				log "orientation=$o -> transform=$t"
+				last=$t
+				last_change=$now
+			fi
+		fi
+	fi
+	sleep 0.5
+done

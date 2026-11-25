@@ -1,0 +1,658 @@
+#!/bin/sh
+
+# =============================================================================
+# EMERGENCY SAFETY QUARANTINE - 2026-11-22 (owner directive, binding)
+# This script previously performed GLOBAL loop-device cleanup, e.g.
+#     for d in /dev/loop[0-9]*; do losetup -d "$d"; done
+# Inside a privileged Docker container that shares the Docker Desktop Linux
+# kernel, that detaches loop devices owned by UNRELATED containers - notably
+# the Debian rootfs builder - and can corrupt an in-progress build.
+# It MUST be rewritten with strict resource-ownership tracking before it may
+# run again: record exactly the loop devices and backing files this test
+# creates, detach only those, unmount only its own mounts, use cleanup traps on
+# success AND failure, preserve every unrelated loop device, record before/after
+# loop state, and fail if an unrelated resource was modified.
+# =============================================================================
+if [ "${GM1901_LOOP_SAFETY_REVIEWED:-0}" != "1" ]; then
+    echo "REFUSING TO RUN: global loop cleanup has not yet been replaced by ownership tracking." >&2
+    echo "Read the quarantine header; set GM1901_LOOP_SAFETY_REVIEWED=1 only after the rewrite." >&2
+    exit 78
+fi
+# =============================================================================
+# test-wrapper.sh — OFFLINE failure-injection + rollback matrix for /init.debian
+#
+# Runs in a privileged **arm64** container so the exact shipped initramfs files
+# and aarch64 binaries are executed. No real device is touched; nothing here is
+# a hardware validation claim.
+#
+#   docker run --rm --privileged --platform linux/arm64 \
+#       -v "C:/AI/phone-to-desk:/w" alpine:3.20 \
+#       sh -c "apk add --no-cache e2fsprogs sfdisk cpio zstd util-linux >/dev/null; \
+#              sh /w/tools/debian-migration/storage/test-wrapper.sh"
+#
+# Every case asserts the expected outcome AND the actual kernel state
+# (/proc/mounts, `losetup -a`), never just return codes. Scratch images <= 48 MB.
+# =============================================================================
+set -u
+
+W=${W:-/w}
+STORAGE="$W/artifacts/debian-migration/storage"
+T=/test
+KR=$(uname -r)
+FAIL=0
+PASSED=0
+RESULTS="$T/results.txt"
+
+pass() { PASSED=$((PASSED + 1)); printf 'PASS  %s\n' "$*" | tee -a "$RESULTS"; }
+fail() { FAIL=$((FAIL + 1)); printf 'FAIL  %s\n' "$*" | tee -a "$RESULTS"; }
+casehdr() { printf '\n=== %s ===\n' "$*" | tee -a "$RESULTS"; }
+note() { printf '\n=== %s ===\n' "$*"; }
+assert_grep()     { grep -q "$2" "$1" 2>/dev/null && pass "$3" || fail "$3 [missing '$2']"; }
+assert_not_grep() { grep -q "$2" "$1" 2>/dev/null && fail "$3 [found '$2']" || pass "$3"; }
+
+cleanup_loops() {
+	local keep="${OUTER:-none}" left=""
+	for d in /dev/loop[0-9]*; do
+		[ -b "$d" ] || continue
+		[ "$d" = "$keep" ] && continue
+		losetup -d "$d" 2>/dev/null || left="$left $d"
+	done
+	[ -n "$left" ] && echo "NOTE container limitation: could not detach:$left (backed by devtmpfs of a dead mount namespace)"
+	return 0
+}
+
+# container /dev is a tmpfs: partition nodes created by the kernel afterwards
+# are not populated by Docker, so the harness creates them from sysfs.
+make_part_nodes() {
+	local p n d mj mn
+	for p in /sys/class/block/"$(basename "$1")"p*; do
+		[ -e "$p/dev" ] || continue
+		n=$(basename "$p")
+		[ -b "/dev/$n" ] && continue
+		d=$(cat "$p/dev")
+		mj=${d%:*}; mn=${d#*:}
+		mknod "/dev/$n" b "$mj" "$mn" 2>/dev/null
+	done
+}
+
+no_leftovers() {  # $1 label
+	local mnts loops note
+	mnts=$(grep -c " $T/" /proc/mounts 2>/dev/null || true)
+	[ "${mnts:-0}" = "0" ] && pass "$1: no leftover mounts" \
+		|| fail "$1: leftover mounts: $(grep " $T/" /proc/mounts)"
+	# loops backed by a real test image file must be gone; a loop whose backing
+	# file is a devtmpfs node of a dead container mount namespace cannot be
+	# detached and is a harness artefact, not a wrapper defect (noted, not failed)
+	loops=$(losetup -a 2>/dev/null | grep "$T/" | grep -v "^${OUTER}:" \
+		| grep -cE "\($T/[A-Za-z0-9._-]+\.img\)" || true)
+	note=$(losetup -a 2>/dev/null | grep "$T/" | grep -v "^${OUTER}:" \
+		| grep -vE "\($T/[A-Za-z0-9._-]+\.img\)" || true)
+	[ "${loops:-0}" = "0" ] && pass "$1: no leftover image-backed loop devices" \
+		|| fail "$1: leftover loops: $(losetup -a | grep "$T/" | grep -v "^${OUTER}:")"
+	[ -n "$note" ] && echo "NOTE $1: container-only loop artefact kept: $note"
+	return 0
+}
+
+note "0. environment"
+rm -rf "$T"; mkdir -p "$T"
+: > "$RESULTS"
+busybox | head -1
+# The Docker Desktop VM kernel is shared by every container, so loop devices
+# left behind by an earlier --rm container are still attached. Detach all of
+# them before measuring anything (this is a harness hygiene step, not a device
+# operation).
+for d in /dev/loop[0-9]*; do [ -b "$d" ] && losetup -d "$d" 2>/dev/null; done
+echo "stale loops after sweep: $(losetup -a 2>/dev/null | wc -l)"
+echo "kernel: $(uname -a)  release: $KR"
+[ "$(uname -m)" = "aarch64" ] && pass "arm64 container (runs the shipped aarch64 binaries)" \
+	|| fail "not an aarch64 container"
+for t in mkfs.ext4 sfdisk cpio zstd losetup; do
+	command -v "$t" >/dev/null && pass "$t present" || fail "$t missing"
+done
+
+RAMDISK_ZST="$STORAGE/initramfs-debian.cpio.zst"
+[ -f "$RAMDISK_ZST" ] || { echo "missing $RAMDISK_ZST (run build_boot_image.py --all)"; exit 1; }
+
+note "1. shipped initramfs: unpack + prove the original pmOS files unchanged"
+mkdir -p "$T/rdsrc"
+zstd -d -q -c "$RAMDISK_ZST" > "$T/ramdisk.cpio"
+cpio -idm --quiet -D "$T/rdsrc" < "$T/ramdisk.cpio" || fail "cpio unpack failed (malformed archive)"
+RAMDISK_SHA=$(sha256sum "$RAMDISK_ZST" | cut -d' ' -f1)
+echo "shipped ramdisk sha256 = $RAMDISK_SHA"
+grep -q "$RAMDISK_SHA" "$STORAGE/boot-debian-test.build.json" \
+	&& pass "ramdisk sha256 matches the build manifest" || fail "ramdisk sha256 not in manifest"
+check_member() {  # $1 path, $2 pinned sha256
+	local got
+	got=$(sha256sum "$T/rdsrc/$1" 2>/dev/null | cut -d' ' -f1)
+	[ "$got" = "$2" ] && pass "proven /$1 byte-identical" || fail "proven /$1 changed: $got"
+}
+check_member init               308803a847cca06f144bca21843cb101a54de3ec3139447641a6a3f2c238ec7b
+check_member init_2nd.sh        5b7b1d0916c4bf0aacf4cf18170bbf51edfbf4e7633dcdeaa32a4242d277fa0a
+check_member init_functions.sh  536931074e517ae84f4da3368a23e516da0ea6271861b9498dcd35944a6dc7f8
+check_member init_functions_2nd.sh 3dbc5d528f4d4c951e77156954c2d01d50cd3ec81c8b3408abd2928fa1e37dd6
+[ -x "$T/rdsrc/init.debian" ] && pass "wrapper /init.debian present+executable" || fail "wrapper missing"
+# cpio mode audit: every entry needs a real S_IF* type or the kernel drops it
+BADMODES=$(cpio -itv < "$T/ramdisk.cpio" 2>&1 | grep -ci "unknown\|cannot" || true)
+[ "${BADMODES:-0}" = "0" ] && pass "cpio has no unknown-file-type entries" \
+	|| fail "cpio reports $BADMODES entries the unpacker rejected"
+MODELINE=$(cpio -itv < "$T/ramdisk.cpio" 2>/dev/null | grep " init.debian$" | head -1)
+case "$MODELINE" in
+	-rw*) pass "init.debian has a regular-file cpio type: $MODELINE" ;;
+	"") fail "init.debian absent from the cpio listing" ;;
+	*) fail "init.debian has the wrong cpio type: $MODELINE" ;;
+esac
+
+note "2. fake 'userdata' container: GPT + p1 ext2 + p2 ext4"
+truncate -s 48M "$T/userdata.img"
+sfdisk "$T/userdata.img" >/dev/null 2>&1 <<'EOF'
+label: gpt
+start=2048, size=16384, type=L
+start=18432, type=L
+EOF
+OUTER=$(losetup -f)
+losetup -P "$OUTER" "$T/userdata.img" || { echo "cannot attach fake userdata"; exit 1; }
+make_part_nodes "$OUTER"
+sleep 0.1
+mkfs.ext2 -q -F "${OUTER}p1" 2>/dev/null
+mkfs.ext4 -q -F "${OUTER}p2" 2>/dev/null
+BOOT_UUID=$(blkid -o value -s UUID "${OUTER}p1")
+ROOT_UUID=$(blkid -o value -s UUID "${OUTER}p2")
+echo "p1 (pmOS boot stand-in) UUID=$BOOT_UUID"; echo "p2 (pmOS root stand-in) UUID=$ROOT_UUID"
+[ -n "$BOOT_UUID" ] && [ -n "$ROOT_UUID" ] && pass "GPT partition UUIDs readable" || fail "blkid UUID"
+mkdir -p "$T/pmos" "$T/inner"
+
+# attached once for the whole run
+reset_outer() {
+	umount "$T/pmos" 2>/dev/null
+	# A loop device whose backing is a dead devtmpfs node (container artefact)
+	# cannot be detached, so never reuse one: allocate the next free device.
+	OUTER=$(losetup -f 2>/dev/null)
+	[ -n "$OUTER" ] || return 1
+	rm -f /dev/loop[0-9]*p[0-9]* 2>/dev/null
+	losetup -P "$OUTER" "$T/userdata.img" || return 1
+	make_part_nodes "$OUTER"
+	sleep 0.1
+	return 0
+}
+mount_outer() {
+	umount "$T/pmos" 2>/dev/null
+	reset_outer || return 1
+	mount -t ext4 "${OUTER}p2" "$T/pmos"
+}
+umount_outer() { umount "$T/pmos" 2>/dev/null; }
+
+# -----------------------------------------------------------------------------
+# fake Debian image:   build_inner ok|no_init|init_noexec|osrelease_wrong|no_modules
+# -----------------------------------------------------------------------------
+build_inner() {
+	local v="${1:-ok}"
+	umount "$T/inner" 2>/dev/null
+	rm -f "$T/inner.img"
+	truncate -s 16M "$T/inner.img"
+	mkfs.ext4 -q -F -E lazy_itable_init=0 "$T/inner.img"
+	mount -t ext4 "$T/inner.img" "$T/inner" || return 1
+	mkdir -p "$T/inner/bin" "$T/inner/sbin" "$T/inner/etc" "$T/inner/dev" \
+	         "$T/inner/proc" "$T/inner/sys" "$T/inner/run" "$T/inner/mnt" \
+	         "$T/inner/tmp" "$T/inner/usr/bin" "$T/inner/usr/lib/systemd" \
+	         "$T/inner/var" "$T/inner/lib/aarch64-linux-gnu" "$T/inner/lib/firmware"
+	cp /bin/busybox "$T/inner/bin/busybox"; chmod 755 "$T/inner/bin/busybox"
+	ln -sf busybox "$T/inner/bin/sh"; ln -sf busybox "$T/inner/bin/mount"
+	cp /bin/busybox "$T/inner/usr/lib/systemd/systemd"
+	cp /bin/busybox "$T/inner/lib/ld-linux-aarch64.so.1"
+	: > "$T/inner/lib/aarch64-linux-gnu/libc.so.6"
+	mkdir -p "$T/inner/lib/modules/$KR"; : > "$T/inner/lib/modules/$KR/placeholder.ko"
+	: > "$T/inner/lib/firmware/regulatory.db"
+	[ "$v" = "no_modules" ] && rm -rf "$T/inner/lib/modules/$KR"
+	case "$v" in
+		osrelease_wrong) printf 'PRETTY_NAME="Alpine Linux"\nID=alpine\n' > "$T/inner/etc/os-release" ;;
+		*) printf 'PRETTY_NAME="Debian GNU/Linux 13 (trixie) [harness stand-in]"\nID=debian\nVERSION_ID="13"\n' \
+			> "$T/inner/etc/os-release" ;;
+	esac
+	case "$v" in
+		no_init) : > "$T/inner/sbin/init"; chmod 755 "$T/inner/sbin/init" ;;
+		init_noexec) printf '#!/bin/sh\necho should-not-run\n' > "$T/inner/sbin/init"; chmod 644 "$T/inner/sbin/init" ;;
+		*)
+			cat > "$T/inner/sbin/init" <<'INITEOF'
+#!/bin/sh
+echo "FAKE-DEBIAN-INIT-REACHED pid=$$"
+cat /proc/mounts
+grep -q ' / ' /proc/mounts && echo "ROOT-MOUNTED=yes" || echo "ROOT-MOUNTED=no"
+grep -q ' /mnt/debian-host ' /proc/mounts && echo "OUTER-MOUNTED=yes" || echo "OUTER-MOUNTED=no"
+[ -f /mnt/debian-host/var/lib/debian/debian-root.img ] \
+	&& echo "OUTER-BACKING-FILE-REACHABLE=yes" || echo "OUTER-BACKING-FILE-REACHABLE=no"
+[ -e /dev/console ] && echo "DEV-CONSOLE-PRESENT=yes" || echo "DEV-CONSOLE-PRESENT=no"
+echo "WRITE-TEST" > /PROOF-INNER-WRITE-OK && echo "INNER-WRITE-OK=yes" || echo "INNER-WRITE-OK=no"
+sync; echo "FAKE-DEBIAN-INIT-DONE"; poweroff -f
+INITEOF
+			chmod 755 "$T/inner/sbin/init" ;;
+	esac
+	sync; umount "$T/inner"
+	return 0
+}
+
+install_inner_to_outer() {
+	mount_outer || { fail "cannot mount outer to install the inner image"; return 1; }
+	mkdir -p "$T/pmos/var/lib/debian"
+	cp "$T/inner.img" "$T/pmos/var/lib/debian/debian-root.img"
+	sync
+	umount_outer
+}
+
+# -----------------------------------------------------------------------------
+# tree builder + wrapper runner
+#   make_tree DST injection...
+#     init_stub | init_noexec
+#     mount_fail_pat=P       /usr/bin/mount fails when "$*" contains P
+#     mount_noop_pat=P       /usr/bin/mount returns 0 without doing anything when
+#                            "$*" contains P (simulates a lying success)
+#     umount_fail_pat=P      /usr/bin/umount fails when "$*" contains P
+#     losetup_fail_pat=P     /usr/bin/losetup fails when "$*" contains P
+#     losetup_detach_fail_pat=P  /usr/bin/losetup -d fails when the device's
+#                            backing file contains P
+#     switch_root_fail
+# -----------------------------------------------------------------------------
+make_tree() {
+	local dst="$1"; shift
+	rm -rf "$dst"
+	cp -al "$T/rdsrc" "$dst" 2>/dev/null || cp -a "$T/rdsrc" "$dst"
+	local a
+	for a in "$@"; do
+		case "$a" in
+			init_stub)
+				rm -f "$dst/init"
+				cat > "$dst/init" <<'EOF'
+#!/bin/busybox ash
+echo "ORIGINAL-INIT-REACHED (stand-in for the proven pmOS /init)"
+if grep -q ' /proc ' /proc/mounts 2>/dev/null; then echo "PROC-WAS-LEFT-MOUNTED=yes"; else echo "PROC-WAS-LEFT-MOUNTED=no"; fi
+echo "LOOPS=$(/usr/bin/losetup -a 2>/dev/null | /bin/busybox wc -l)"
+exit 0
+EOF
+				chmod 755 "$dst/init" ;;
+			init_noexec)
+				rm -f "$dst/init"
+				printf '#!/bin/busybox ash\necho should-not-run\n' > "$dst/init"; chmod 644 "$dst/init" ;;
+			mount_fail_pat=*)
+				local p="${a#mount_fail_pat=}"
+				rm -f "$dst/usr/bin/mount"
+				cat > "$dst/usr/bin/mount" <<EOF
+#!/bin/busybox sh
+case "\$*" in *"$p"*) echo "INJECTED-MOUNT-FAILURE: \$*" >&2; exit 32 ;; esac
+exec /bin/busybox mount "\$@"
+EOF
+				chmod 755 "$dst/usr/bin/mount" ;;
+			mount_noop_pat=*)
+				local p="${a#mount_noop_pat=}"
+				rm -f "$dst/usr/bin/mount"
+				cat > "$dst/usr/bin/mount" <<EOF
+#!/bin/busybox sh
+case "\$*" in *"$p"*) echo "INJECTED-MOUNT-NOOP: \$*" >&2; exit 0 ;; esac
+exec /bin/busybox mount "\$@"
+EOF
+				chmod 755 "$dst/usr/bin/mount" ;;
+			umount_fail_pat=*)
+				local p="${a#umount_fail_pat=}"
+				rm -f "$dst/usr/bin/umount"
+				cat > "$dst/usr/bin/umount" <<EOF
+#!/bin/busybox sh
+case "\$*" in *"$p"*) echo "INJECTED-UMOUNT-FAILURE: \$*" >&2; exit 36 ;; esac
+exec /bin/busybox umount "\$@"
+EOF
+				chmod 755 "$dst/usr/bin/umount" ;;
+			losetup_fail_pat=*)
+				local p="${a#losetup_fail_pat=}"
+				rm -f "$dst/usr/bin/losetup.real"
+				mv "$dst/usr/bin/losetup" "$dst/usr/bin/losetup.real"
+				cat > "$dst/usr/bin/losetup" <<EOF
+#!/bin/busybox sh
+case "\$*" in *"$p"*) echo "INJECTED-LOSETUP-FAILURE: \$*" >&2; exit 33 ;; esac
+exec /usr/bin/losetup.real "\$@"
+EOF
+				chmod 755 "$dst/usr/bin/losetup" ;;
+			losetup_detach_fail_pat=*)
+				local p="${a#losetup_detach_fail_pat=}"
+				rm -f "$dst/usr/bin/losetup.real"
+				mv "$dst/usr/bin/losetup" "$dst/usr/bin/losetup.real"
+				cat > "$dst/usr/bin/losetup" <<EOF
+#!/bin/busybox sh
+if [ "\$1" = "-d" ]; then
+	case "\$(/usr/bin/losetup.real -a 2>/dev/null | grep "^\$2:")" in
+		*"$p"*) echo "INJECTED-DETACH-FAILURE: \$*" >&2; exit 35 ;;
+	esac
+fi
+exec /usr/bin/losetup.real "\$@"
+EOF
+				chmod 755 "$dst/usr/bin/losetup" ;;
+			switch_root_fail)
+				rm -f "$dst/usr/bin/switch_root"
+				cat > "$dst/usr/bin/switch_root" <<'EOF'
+#!/bin/busybox sh
+echo "INJECTED-SWITCH_ROOT-FAILURE: $*" >&2
+exit 34
+EOF
+				chmod 755 "$dst/usr/bin/switch_root" ;;
+		esac
+	done
+}
+
+run_wrapper() {  # $1 tree, $2 cmdline, $3 log, $4 timeout
+	umount "$T/pmos" 2>/dev/null
+	reset_outer || fail "cannot reset the fake userdata loop"
+	CL=$(printf '%s' "$2" | sed "s|@OUTER@|$OUTER|g")
+	env DEBIAN_CMDLINE="$CL" timeout -k 3 "$4" \
+	unshare -p -f -m /bin/sh -c '
+		mount -t devtmpfs dev "'"$1"'/dev" 2>/dev/null || mount --bind /dev "'"$1"'/dev"
+		L=$(command -v losetup)
+		if ! $L -a 2>/dev/null | grep -q "^'"$OUTER"':"; then
+			$L -P "'"$OUTER"'" "'"$T"'/userdata.img" 2>/dev/null
+		fi
+		echo "HARNESS-CHILD: loops=[$($L -a 2>/dev/null | tr "\n" "|")]" >&2
+		exec chroot "'"$1"'" /init.debian
+	' >"$3" 2>&1
+	echo "$?" > "$3.rc"
+	cleanup_loops
+}
+
+D() { printf "debian.boot=1 pmos_boot_uuid=%s pmos_root_uuid=%s debian.outer=@OUTER@" "$BOOT_UUID" "$ROOT_UUID"; }
+CONTROL="quiet splash pmos_boot_uuid=$BOOT_UUID pmos_root_uuid=$ROOT_UUID pmos_rootfsopts=defaults"
+
+# =============================================================================
+note "3. BASELINE MATRIX"
+# =============================================================================
+casehdr "B1 control: no marker -> proven pmOS hand-over, zero side effects"
+make_tree "$T/b1" init_stub
+PRE_LOOPS=$(losetup -a 2>/dev/null | wc -l)
+run_wrapper "$T/b1" "$CONTROL" "$T/b1.log" 20
+assert_grep "$T/b1.log" "ORIGINAL-INIT-REACHED" "B1 control: original /init reached"
+assert_grep "$T/b1.log" "PROC-WAS-LEFT-MOUNTED=no" "B1 control: /proc restored"
+assert_grep "$T/b1.log" "LOOPS=" "B1 control: original /init ran the loop query"
+assert_not_grep "$T/b1.log" " /outer " "B1 control: no outer mount was made"
+assert_not_grep "$T/b1.log" "wrapper: mode=debian" "B1 control: Debian chain not started"
+no_leftovers B1
+
+casehdr "B2 explicit debian.fallback -> proven pmOS hand-over"
+make_tree "$T/b2" init_stub
+run_wrapper "$T/b2" "$(D) debian.fallback" "$T/b2.log" 20
+assert_grep "$T/b2.log" "debian.fallback requested" "B2: diagnostic printed"
+assert_grep "$T/b2.log" "ORIGINAL-INIT-REACHED" "B2: original /init reached"
+assert_not_grep "$T/b2.log" "FAKE-DEBIAN-INIT-REACHED" "B2: Debian not booted"
+no_leftovers B2
+
+casehdr "B3 image absent -> verified rollback + hand-over"
+make_tree "$T/b3" init_stub
+run_wrapper "$T/b3" "$(D) debian.image=/var/lib/debian/nope.img" "$T/b3.log" 20
+assert_grep "$T/b3.log" "Debian image not found" "B3: diagnosed"
+assert_grep "$T/b3.log" "rollback VERIFIED" "B3: rollback verified by state checks"
+assert_grep "$T/b3.log" "ORIGINAL-INIT-REACHED" "B3: original /init reached"
+no_leftovers B3
+
+casehdr "B4 image not ext4 -> verified rollback + hand-over"
+build_inner ok >/dev/null 2>&1
+mount_outer; dd if=/dev/zero of="$T/pmos/var/lib/debian/debian-root.img" bs=1M count=2 2>/dev/null
+sync; umount_outer
+make_tree "$T/b4" init_stub
+run_wrapper "$T/b4" "$(D)" "$T/b4.log" 20
+assert_grep "$T/b4.log" "cannot mount /dev/loop" "B4: mount failure diagnosed"
+assert_grep "$T/b4.log" "rollback VERIFIED" "B4: rollback verified"
+assert_grep "$T/b4.log" "ORIGINAL-INIT-REACHED" "B4: original /init reached"
+no_leftovers B4
+
+casehdr "B5 outer container has no pmOS GPT -> hand-over"
+truncate -s 48M "$T/notgpt.img"; NGC=$(losetup -f); losetup "$NGC" "$T/notgpt.img"
+make_tree "$T/b5" init_stub
+run_wrapper "$T/b5" "debian.boot=1 debian.outer=$NGC" "$T/b5.log" 20
+losetup -d "$NGC" 2>/dev/null
+assert_grep "$T/b5.log" "does not carry the expected pmOS GPT" "B5: diagnosed"
+assert_grep "$T/b5.log" "ORIGINAL-INIT-REACHED" "B5: original /init reached"
+no_leftovers B5
+
+casehdr "B6 outer mount failure (injected) -> hand-over"
+make_tree "$T/b6" init_stub "mount_fail_pat=/outer"
+run_wrapper "$T/b6" "$(D)" "$T/b6.log" 20
+assert_grep "$T/b6.log" "INJECTED-MOUNT-FAILURE" "B6: injection hit"
+assert_grep "$T/b6.log" "ORIGINAL-INIT-REACHED" "B6: original /init reached"
+no_leftovers B6
+
+casehdr "B7 inner losetup failure (injected) -> hand-over"
+build_inner ok >/dev/null 2>&1; install_inner_to_outer
+make_tree "$T/b7" init_stub "losetup_fail_pat=debian-root.img"
+run_wrapper "$T/b7" "$(D)" "$T/b7.log" 20
+assert_grep "$T/b7.log" "INJECTED-LOSETUP-FAILURE" "B7: injection hit"
+assert_grep "$T/b7.log" "ORIGINAL-INIT-REACHED" "B7: original /init reached"
+no_leftovers B7
+
+casehdr "B8 invalid init: missing -> hand-over"
+build_inner no_init >/dev/null 2>&1; install_inner_to_outer
+make_tree "$T/b8" init_stub
+run_wrapper "$T/b8" "$(D)" "$T/b8.log" 20
+assert_grep "$T/b8.log" "sbin/init is missing or not executable" "B8: diagnosed"
+assert_grep "$T/b8.log" "ORIGINAL-INIT-REACHED" "B8: original /init reached"
+no_leftovers B8
+
+casehdr "B9 invalid init: not executable -> hand-over"
+build_inner init_noexec >/dev/null 2>&1; install_inner_to_outer
+make_tree "$T/b9" init_stub
+run_wrapper "$T/b9" "$(D)" "$T/b9.log" 20
+assert_grep "$T/b9.log" "sbin/init is missing or not executable" "B9: diagnosed"
+assert_grep "$T/b9.log" "ORIGINAL-INIT-REACHED" "B9: original /init reached"
+no_leftovers B9
+
+casehdr "B10 os-release not Debian -> hand-over"
+build_inner osrelease_wrong >/dev/null 2>&1; install_inner_to_outer
+make_tree "$T/b10" init_stub
+run_wrapper "$T/b10" "$(D)" "$T/b10.log" 20
+assert_grep "$T/b10.log" "does not declare ID=debian" "B10: diagnosed"
+assert_grep "$T/b10.log" "ORIGINAL-INIT-REACHED" "B10: original /init reached"
+no_leftovers B10
+
+casehdr "B11 module tree missing -> hand-over"
+build_inner no_modules >/dev/null 2>&1; install_inner_to_outer
+make_tree "$T/b11" init_stub
+run_wrapper "$T/b11" "$(D)" "$T/b11.log" 20
+assert_grep "$T/b11.log" "module tree must match the running kernel" "B11: diagnosed"
+assert_grep "$T/b11.log" "ORIGINAL-INIT-REACHED" "B11: original /init reached"
+no_leftovers B11
+
+casehdr "B12 outer mount --move fails -> abort before switch_root"
+build_inner ok >/dev/null 2>&1; install_inner_to_outer
+make_tree "$T/b12" init_stub "mount_fail_pat=--move"
+run_wrapper "$T/b12" "$(D)" "$T/b12.log" 20
+assert_grep "$T/b12.log" "cannot move the outer pmOS mount into the new root" "B12: diagnosed as fatal"
+assert_grep "$T/b12.log" "ORIGINAL-INIT-REACHED" "B12: original /init reached"
+assert_not_grep "$T/b12.log" "switch_root /newroot" "B12: switch_root never attempted"
+no_leftovers B12
+
+casehdr "B13 switch_root fails (injected) -> verified rollback + hand-over"
+build_inner ok >/dev/null 2>&1; install_inner_to_outer
+make_tree "$T/b13" init_stub switch_root_fail
+run_wrapper "$T/b13" "$(D)" "$T/b13.log" 20
+assert_grep "$T/b13.log" "INJECTED-SWITCH_ROOT-FAILURE" "B13: injection hit"
+assert_grep "$T/b13.log" "rollback VERIFIED" "B13: rollback verified after moving the outer mount back"
+assert_grep "$T/b13.log" "ORIGINAL-INIT-REACHED" "B13: original /init reached"
+no_leftovers B13
+
+casehdr "B14 fallback target non-executable -> FATAL, exactly one attempt"
+build_inner ok >/dev/null 2>&1; install_inner_to_outer
+make_tree "$T/b14" init_noexec switch_root_fail
+run_wrapper "$T/b14" "$(D)" "$T/b14.log" 10
+assert_grep "$T/b14.log" "FATAL: cannot execute the original /init" "B14: FATAL logged"
+[ "$(grep -c 'rolling back before the fallback' "$T/b14.log")" = "1" ] \
+	&& pass "B14: exactly one rollback attempt (no loop)" || fail "B14: repeated attempts"
+no_leftovers B14
+
+# =============================================================================
+note "4. ROLLBACK FAULT INJECTION (RB-*)"
+# =============================================================================
+casehdr "RB-1 outer move reports success but the post-move check fails"
+build_inner ok >/dev/null 2>&1; install_inner_to_outer
+make_tree "$T/rb1" init_stub "mount_noop_pat=--move"
+run_wrapper "$T/rb1" "$(D)" "$T/rb1.log" 20
+assert_grep "$T/rb1.log" "INJECTED-MOUNT-NOOP" "RB-1: injection hit"
+assert_grep "$T/rb1.log" "is not a mount point after mount --move" "RB-1: post-move verification caught the lie"
+assert_grep "$T/rb1.log" "outer mount moved back to /outer (verified)" "RB-1: reverse move verified"
+assert_grep "$T/rb1.log" "rollback VERIFIED" "RB-1: whole rollback verified"
+assert_grep "$T/rb1.log" "ORIGINAL-INIT-REACHED" "RB-1: /init executed only after verified cleanup"
+no_leftovers RB-1
+
+casehdr "RB-2 reverse mount --move fails -> residual state, NO /init"
+build_inner ok >/dev/null 2>&1; install_inner_to_outer
+make_tree "$T/rb2" init_stub switch_root_fail "mount_fail_pat=/newroot/mnt/debian-host /outer"
+run_wrapper "$T/rb2" "$(D)" "$T/rb2.log" 20
+assert_grep "$T/rb2.log" "INJECTED-MOUNT-FAILURE" "RB-2: injection hit"
+assert_grep "$T/rb2.log" "could not reverse the outer mount move" "RB-2: reverse move failure detected"
+assert_grep "$T/rb2.log" "ROLLBACK INCOMPLETE" "RB-2: rollback failure reported"
+assert_grep "$T/rb2.log" "refusing to execute the original /init" "RB-2: hand-back refused on unverified cleanup"
+assert_not_grep "$T/rb2.log" "ORIGINAL-INIT-REACHED" "RB-2: original /init NOT executed"
+assert_grep "$T/rb2.log" "loop devices of ours still present" "RB-2: residual state printed"
+cleanup_loops
+
+casehdr "RB-3 Debian root umount fails (EBUSY stand-in) -> residual, NO /init"
+build_inner ok >/dev/null 2>&1; install_inner_to_outer
+make_tree "$T/rb3" init_stub switch_root_fail "umount_fail_pat=/newroot"
+run_wrapper "$T/rb3" "$(D)" "$T/rb3.log" 20
+assert_grep "$T/rb3.log" "INJECTED-UMOUNT-FAILURE" "RB-3: injection hit"
+assert_grep "$T/rb3.log" "newroot-still-mounted" "RB-3: EBUSY residual detected"
+assert_grep "$T/rb3.log" "refusing to execute the original /init" "RB-3: hand-back refused"
+assert_not_grep "$T/rb3.log" "ORIGINAL-INIT-REACHED" "RB-3: original /init NOT executed"
+cleanup_loops
+
+casehdr "RB-4 inner loop detach fails -> residual, NO /init"
+build_inner ok >/dev/null 2>&1; install_inner_to_outer
+make_tree "$T/rb4" init_stub switch_root_fail "losetup_detach_fail_pat=debian-root.img"
+run_wrapper "$T/rb4" "$(D)" "$T/rb4.log" 20
+assert_grep "$T/rb4.log" "INJECTED-DETACH-FAILURE" "RB-4: injection hit"
+assert_grep "$T/rb4.log" "inner-loop-attached" "RB-4: inner loop residual detected"
+assert_grep "$T/rb4.log" "refusing to execute the original /init" "RB-4: hand-back refused"
+assert_not_grep "$T/rb4.log" "ORIGINAL-INIT-REACHED" "RB-4: original /init NOT executed"
+cleanup_loops
+
+casehdr "RB-5 outer mount umount fails -> residual, NO /init"
+build_inner ok >/dev/null 2>&1; install_inner_to_outer
+make_tree "$T/rb5" init_stub switch_root_fail "umount_fail_pat=/outer"
+run_wrapper "$T/rb5" "$(D)" "$T/rb5.log" 20
+assert_grep "$T/rb5.log" "INJECTED-UMOUNT-FAILURE" "RB-5: injection hit"
+assert_grep "$T/rb5.log" "outer-still-mounted" "RB-5: outer mount residual detected"
+assert_grep "$T/rb5.log" "refusing to execute the original /init" "RB-5: hand-back refused"
+assert_not_grep "$T/rb5.log" "ORIGINAL-INIT-REACHED" "RB-5: original /init NOT executed"
+cleanup_loops
+
+casehdr "RB-6 outer loop detach fails -> residual, NO /init"
+build_inner ok >/dev/null 2>&1; install_inner_to_outer
+make_tree "$T/rb6" init_stub switch_root_fail "losetup_detach_fail_pat=/dev/loop"
+run_wrapper "$T/rb6" "$(D)" "$T/rb6.log" 20
+assert_grep "$T/rb6.log" "INJECTED-DETACH-FAILURE" "RB-6: injection hit"
+assert_grep "$T/rb6.log" "outer-loop-attached" "RB-6: outer loop residual detected"
+assert_grep "$T/rb6.log" "refusing to execute the original /init" "RB-6: hand-back refused"
+assert_not_grep "$T/rb6.log" "ORIGINAL-INIT-REACHED" "RB-6: original /init NOT executed"
+cleanup_loops
+
+casehdr "RB-7 complete cleanup succeeds -> verified + /init executed"
+build_inner ok >/dev/null 2>&1; install_inner_to_outer
+make_tree "$T/rb7" init_stub switch_root_fail
+run_wrapper "$T/rb7" "$(D)" "$T/rb7.log" 20
+assert_grep "$T/rb7.log" "rollback VERIFIED" "RB-7: rollback verified"
+assert_grep "$T/rb7.log" "ORIGINAL-INIT-REACHED" "RB-7: /init executed after verified cleanup"
+no_leftovers RB-7
+
+casehdr "RB-8 /init is executed ONLY after verified cleanup (ordering proof)"
+grep -n "rollback VERIFIED" "$T/rb7.log" >/dev/null 2>&1
+RLINE=$(grep -n "rollback VERIFIED" "$T/rb7.log" | head -1 | cut -d: -f1)
+ILINE=$(grep -n "ORIGINAL-INIT-REACHED" "$T/rb7.log" | head -1 | cut -d: -f1)
+if [ -n "$RLINE" ] && [ -n "$ILINE" ] && [ "$RLINE" -lt "$ILINE" ]; then
+	pass "RB-8: 'rollback VERIFIED' (line $RLINE) precedes '/init' (line $ILINE)"
+else
+	fail "RB-8: ordering not proven (rollback line=$RLINE init line=$ILINE)"
+fi
+assert_grep "$T/rb2.log" "FAILURE:" "RB-8: failure was logged before any hand-over"
+
+# =============================================================================
+note "5. HAPPY PATH + READ-ONLY MODES"
+# =============================================================================
+casehdr "H1 marker + valid image -> switch_root into Debian, nested rw, outer reachable"
+build_inner ok >/dev/null 2>&1; install_inner_to_outer
+make_tree "$T/h1"
+run_wrapper "$T/h1" "$(D)" "$T/h1.log" 30
+assert_grep "$T/h1.log" "outer pmOS root moved to /mnt/debian-host and verified reachable" "H1: outer moved+verified"
+assert_grep "$T/h1.log" "FAKE-DEBIAN-INIT-REACHED" "H1: Debian /sbin/init executed"
+assert_grep "$T/h1.log" "ROOT-MOUNTED=yes" "H1: root mounted"
+assert_grep "$T/h1.log" "OUTER-MOUNTED=yes" "H1: outer reachable at /mnt/debian-host"
+assert_grep "$T/h1.log" "OUTER-BACKING-FILE-REACHABLE=yes" "H1: backing image reachable"
+assert_grep "$T/h1.log" "DEV-CONSOLE-PRESENT=yes" "H1: /dev moved by switch_root"
+assert_grep "$T/h1.log" "INNER-WRITE-OK=yes" "H1: nested rw write succeeded"
+assert_grep "$T/h1.log" "FAKE-DEBIAN-INIT-DONE" "H1: init completed"
+mount_outer
+mkdir -p "$T/verify"
+mount -t ext4 "$T/pmos/var/lib/debian/debian-root.img" "$T/verify" 2>/dev/null
+[ -f "$T/verify/PROOF-INNER-WRITE-OK" ] && pass "H1: proof persisted in the nested image" \
+	|| fail "H1: proof missing"
+umount "$T/verify" 2>/dev/null; umount_outer
+
+casehdr "H2 debian.ro is genuinely READ-ONLY (state asserted, image untouched)"
+build_inner ok >/dev/null 2>&1; install_inner_to_outer
+mount_outer
+SHA0=$(sha256sum "$T/pmos/var/lib/debian/debian-root.img" | cut -d' ' -f1)
+MT0=$(stat -c %Y "$T/pmos/var/lib/debian/debian-root.img")
+umount_outer
+make_tree "$T/h2"
+run_wrapper "$T/h2" "$(D) debian.ro" "$T/h2.log" 15
+assert_grep "$T/h2.log" "outer pmOS root .* (ro)" "H2: outer mounted ro"
+assert_grep "$T/h2.log" "Debian root .* (ro)" "H2: inner mounted ro"
+assert_grep "$T/h2.log" "debian.ro verified: outer ro mount, inner ro mount, both loops read-only" \
+	"H2: read-only state asserted"
+assert_not_grep "$T/h2.log" " (rw)" "H2: no rw mount in RO mode"
+assert_not_grep "$T/h2.log" "FAKE-DEBIAN-INIT-REACHED" "H2: no switch_root in RO mode"
+mount_outer
+SHA1=$(sha256sum "$T/pmos/var/lib/debian/debian-root.img" | cut -d' ' -f1)
+MT1=$(stat -c %Y "$T/pmos/var/lib/debian/debian-root.img")
+umount_outer
+[ "$SHA0" = "$SHA1" ] && pass "H2: image sha256 unchanged" || fail "H2: image changed"
+[ "$MT0" = "$MT1" ] && pass "H2: image mtime unchanged" || fail "H2: image mtime changed"
+no_leftovers H2
+
+casehdr "H3 debian.diag is the RW diagnostic mode (distinct name, no switch_root)"
+build_inner ok >/dev/null 2>&1; install_inner_to_outer
+make_tree "$T/h3"
+run_wrapper "$T/h3" "$(D) debian.diag" "$T/h3.log" 15
+assert_grep "$T/h3.log" "debian.diag: read-WRITE mounts validated" "H3: RW diagnostic mode named correctly"
+assert_not_grep "$T/h3.log" "FAKE-DEBIAN-INIT-REACHED" "H3: no switch_root in diag mode"
+assert_grep "$T/h3.log" " (rw)" "H3: mounts are rw in diag mode"
+no_leftovers H3
+
+casehdr "H4 design proof: read-only outer forces read-only inner (why rw is mandatory)"
+build_inner ok >/dev/null 2>&1; install_inner_to_outer
+mkdir -p "$T/ro-outer" "$T/ro-inner"
+losetup -P "$OUTER" "$T/userdata.img"; make_part_nodes "$OUTER"
+mount -t ext4 -o ro "${OUTER}p2" "$T/ro-outer" || fail "H4: ro outer mount"
+IRO=$(losetup -f)
+losetup -r "$IRO" "$T/ro-outer/var/lib/debian/debian-root.img" 2>/dev/null || fail "H4: ro inner losetup"
+ROFLAG=$(cat "/sys/block/$(basename "$IRO")/ro" 2>/dev/null)
+[ "${ROFLAG:-0}" = "1" ] && pass "H4: inner loop forced read-only (ro=1)" || fail "H4: inner loop not ro (ro=$ROFLAG)"
+if mount -t ext4 -o rw "$IRO" "$T/ro-inner" 2>/dev/null; then
+	if echo x > "$T/ro-inner/proof-write" 2>/dev/null; then
+		fail "H4: write through a ro outer unexpectedly succeeded"
+	else
+		pass "H4: write through a ro outer failed => production path must mount outer rw"
+	fi
+	umount "$T/ro-inner" 2>/dev/null
+else
+	pass "H4: the read-only inner loop could not be mounted rw at all (stronger result)"
+fi
+umount "$T/ro-inner" 2>/dev/null; losetup -d "$IRO" 2>/dev/null
+umount "$T/ro-outer" 2>/dev/null; cleanup_loops
+no_leftovers H4
+
+# =============================================================================
+note "RESULT"
+mkdir -p "$STORAGE/harness-logs" 2>/dev/null
+cp "$T"/*.log "$STORAGE/harness-logs/" 2>/dev/null || true
+cp "$RESULTS" "$STORAGE/harness-results.txt" 2>/dev/null || true
+# leave the shared VM kernel clean for the next run
+for d in /dev/loop[0-9]*; do [ -b "$d" ] && losetup -d "$d" 2>/dev/null; done
+echo "loops left after the run: $(losetup -a 2>/dev/null | wc -l)" | tee -a "$RESULTS"
+printf '\n' | tee -a "$RESULTS"
+printf 'assertions passed: %s   failed: %s\n' "$PASSED" "$FAIL" | tee -a "$RESULTS"
+if [ "$FAIL" -eq 0 ]; then
+	echo "ALL OFFLINE HARNESS CHECKS PASS" | tee -a "$RESULTS"
+else
+	echo "$FAIL OFFLINE HARNESS CHECK(S) FAILED" | tee -a "$RESULTS"
+fi
+exit "$FAIL"

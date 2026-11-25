@@ -1,0 +1,100 @@
+diff --git a/artifacts/src/kernel-7.0.0-sm8150/drivers/bluetooth/btqca.c b/docs/bluetooth/_analysis/tmp/v616/drivers_bluetooth_btqca.c
+index 3b06269..7c958d6 100644
+--- a/artifacts/src/kernel-7.0.0-sm8150/drivers/bluetooth/btqca.c
++++ b/docs/bluetooth/_analysis/tmp/v616/drivers_bluetooth_btqca.c
+@@ -582,9 +582,26 @@ static int qca_download_firmware(struct hci_dev *hdev,
+ 	ret = request_firmware(&fw, config->fwname, &hdev->dev);
+ 	if (ret) {
++		/* For WCN6750, if mbn file is not present then check for
++		 * tlv file.
++		 */
++		if (soc_type == QCA_WCN6750 && config->type == ELF_TYPE_PATCH) {
++			bt_dev_dbg(hdev, "QCA Failed to request file: %s (%d)",
++				   config->fwname, ret);
++			config->type = TLV_TYPE_PATCH;
++			snprintf(config->fwname, sizeof(config->fwname),
++				 "qca/msbtfw%02x.tlv", rom_ver);
++			bt_dev_info(hdev, "QCA Downloading %s", config->fwname);
++			ret = request_firmware(&fw, config->fwname, &hdev->dev);
++			if (ret) {
++				bt_dev_err(hdev, "QCA Failed to request file: %s (%d)",
++					   config->fwname, ret);
++				return ret;
++			}
++		}
+ 		/* If the board-specific file is missing, try loading the default
+ 		 * one, unless that was attempted already.
+ 		 */
+-		if (config->type == TLV_TYPE_NVM &&
+-		    qca_get_alt_nvm_file(config->fwname, sizeof(config->fwname))) {
++		else if (config->type == TLV_TYPE_NVM &&
++			 qca_get_alt_nvm_file(config->fwname, sizeof(config->fwname))) {
+ 			bt_dev_info(hdev, "QCA Downloading %s", config->fwname);
+ 			ret = request_firmware(&fw, config->fwname, &hdev->dev);
+@@ -788,6 +805,4 @@ int qca_uart_setup(struct hci_dev *hdev, uint8_t baudrate,
+ 	if (soc_type == QCA_WCN3988)
+ 		rom_ver = ((soc_ver & 0x00000f00) >> 0x05) | (soc_ver & 0x0000000f);
+-	else if (soc_type == QCA_WCN3998)
+-		rom_ver = ((soc_ver & 0x0000f000) >> 0x07) | (soc_ver & 0x0000000f);
+ 	else
+ 		rom_ver = ((soc_ver & 0x00000f00) >> 0x04) | (soc_ver & 0x0000000f);
+@@ -833,10 +848,6 @@ int qca_uart_setup(struct hci_dev *hdev, uint8_t baudrate,
+ 			break;
+ 		case QCA_WCN6855:
+-			/* Due to historical reasons, WCN685x chip has been using firmware
+-			 * without the "wcn" prefix. The mapping between the chip and its
+-			 * corresponding firmware has now been corrected.
+-			 */
+ 			snprintf(config.fwname, sizeof(config.fwname),
+-				 "qca/wcnhpbtfw%02x.tlv", rom_ver);
++				 "qca/hpbtfw%02x.tlv", rom_ver);
+ 			break;
+ 		case QCA_WCN7850:
+@@ -851,24 +862,6 @@ int qca_uart_setup(struct hci_dev *hdev, uint8_t baudrate,
+ 
+ 	err = qca_download_firmware(hdev, &config, soc_type, rom_ver);
+-	/* For WCN6750, if mbn file is not present then check for
+-	 * tlv file.
+-	 */
+-	if (err < 0 && soc_type == QCA_WCN6750) {
+-		bt_dev_dbg(hdev, "QCA Failed to request file: %s (%d)",
+-			   config.fwname, err);
+-		config.type = TLV_TYPE_PATCH;
+-		snprintf(config.fwname, sizeof(config.fwname),
+-			 "qca/msbtfw%02x.tlv", rom_ver);
+-		bt_dev_info(hdev, "QCA Downloading %s", config.fwname);
+-		err = qca_download_firmware(hdev, &config, soc_type, rom_ver);
+-	} else if (err < 0 && !rampatch_name && soc_type == QCA_WCN6855) {
+-		snprintf(config.fwname, sizeof(config.fwname),
+-			 "qca/hpbtfw%02x.tlv", rom_ver);
+-		err = qca_download_firmware(hdev, &config, soc_type, rom_ver);
+-	}
+-
+ 	if (err < 0) {
+-		bt_dev_err(hdev, "QCA Failed to request file: %s (%d)",
+-			   config.fwname, err);
++		bt_dev_err(hdev, "QCA Failed to download patch (%d)", err);
+ 		return err;
+ 	}
+@@ -931,5 +924,5 @@ int qca_uart_setup(struct hci_dev *hdev, uint8_t baudrate,
+ 			qca_read_fw_board_id(hdev, &boardid);
+ 			qca_get_nvm_name_by_board(config.fwname, sizeof(config.fwname),
+-						  "wcnhpnv", soc_type, ver, rom_ver, boardid);
++						  "hpnv", soc_type, ver, rom_ver, boardid);
+ 			break;
+ 		case QCA_WCN7850:
+@@ -944,13 +937,6 @@ int qca_uart_setup(struct hci_dev *hdev, uint8_t baudrate,
+ 
+ 	err = qca_download_firmware(hdev, &config, soc_type, rom_ver);
+-	if (err < 0 && !firmware_name && soc_type == QCA_WCN6855) {
+-		qca_get_nvm_name_by_board(config.fwname, sizeof(config.fwname),
+-					  "hpnv", soc_type, ver, rom_ver, boardid);
+-		err = qca_download_firmware(hdev, &config, soc_type, rom_ver);
+-	}
+-
+ 	if (err < 0) {
+-		bt_dev_err(hdev, "QCA Failed to request file: %s (%d)",
+-			   config.fwname, err);
++		bt_dev_err(hdev, "QCA Failed to download NVM (%d)", err);
+ 		return err;
+ 	}

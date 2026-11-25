@@ -1,0 +1,267 @@
+{
+  "schema": "gm1901-install-manifest/v1",
+  "created_utc": "2026-11-20T14:42:41Z",
+  "created_local": "2026-11-20T19:42:41+05:00",
+  "device": {
+    "model": "OnePlus 7 GM1901",
+    "codename": "guacamoleb",
+    "serial_adb": "37d5a1f7",
+    "soc": "Qualcomm SM8150 (soc_id 339, revision 2.2)",
+    "bootloader": "msmnile ABL, unlocked (verifiedbootstate orange), secure: yes",
+    "current_slot": "b",
+    "slot_count": 2,
+    "fastboot_client": "fastboot 37.0.0-14910828 (Android SDK platform-tools, Windows)"
+  },
+  "upstream_pins": {
+    "port": "regueiroangel/oneplus7-postmarketos@ca85c2a02549be25db542186e1cb4ee3bd7a12d7",
+    "port_worktree": "clean, HEAD == pin (verified in build volume /root/port)",
+    "patch_0004_blob_sha1": "0bc029f20f1b6e32de580586563fa44aa6859dc9",
+    "patch_0004_sha256": "581b0ec0eb309880158191affca68fef0155b2a5297709fe3179b84e42bbfc99",
+    "patch_0004_sha512": "13866bb6deb15756cbff99b3e7000e9fc48b242c0186d21e80900db45f3d205e0751aac589f4923b34bd796cb95e4aefd43a565205150bdc95039e9822594cc0",
+    "patch_0006_blob_sha1": "3ec279d4b762f0457e2d3c3f36da06d904996b7c",
+    "patch_0006_sha256": "cea483b2c84130f7b621b2d5cebb4cde0a8509d42ded03467a35320a81b7bfd6",
+    "patch_0006_sha512": "bf0a3c23a6b316487a79c5637d2437d539c430658d04703d8fb4cd9c54d75f4f24272b0f7dd971eda199f00ed3de6efb513fbc365d8cd911c7374a9d768acf77",
+    "device_pkg_deviceinfo_blob_sha1": "b8c9505ab08aa3d19b104c8278e1f7baa529defa",
+    "device_pkg_deviceinfo_sha256": "88657591ef0cacd540f9059d38c473bbd5e9de5dd3083c3e945eeabaaaf31d6c",
+    "device_pkg_apkbuild_blob_sha1": "902819ed2c5042b2682ec6002c4982f8b0f6c082",
+    "device_pkg_apkbuild_sha256": "01b9fbabc5d64620dc8284dec5a7f86df6af088ac0aa6e06af46d7fc9d901cbb",
+    "pmbootstrap": "3.12.1 (7d23010a125ca7386fec4e390d14128b6c24d266)",
+    "pmaports": "31061f0c56c87c3b4061b836b1f83b2523b524da (local main; dirty only by the two port patches, the device package and the firmware package)",
+    "kernel_package": "linux-postmarketos-qcom-sm8150 7.0.0-r3 (source tag v7.0.0-sm8150, commit 8e126dbc4044ef2cec3ebe5754ddb05faa554af6)",
+    "kernel_apk_sha256": "166c203a6659939930e236bc7f4d9628d6338d38030e2368764cafa23a369be7",
+    "kernel_apk_size": 48232098,
+    "kernel_config_sha512": "3c2f9f6b2816935768e025da8b2013ae3092841b7d0b4679d7a87b5944f97687a6e1e9716cb2959d1563354eb08d032e5d2f44483ad526d6bc7cfdcfdc86bc37"
+  },
+  "build": {
+    "host_image": "pmos-build:2026-11-20 (Debian 13 trixie, privileged Docker container)",
+    "volume": "docker volume pmos-data mounted at /root",
+    "install_command": "python3 pmbootstrap.py --as-root -y install --password pmos",
+    "install_mode": "non-split combined image (upstream method); NOT --split",
+    "install_log": "C:/AI/phone-to-desk/artifacts/pmos/2026-11-20-upstream/install-nosplit-20261120-run2.log",
+    "rootfs_packages": {
+      "device-oneplus-guacamoleb": "1-r1",
+      "linux-postmarketos-qcom-sm8150": "7.0.0-r3",
+      "postmarketos-base": "79-r0",
+      "postmarketos-mkinitfs": "2.12.2-r0",
+      "postmarketos-ui-console": "installed (headless)"
+    },
+    "build_environment_note": "Docker /dev is a tmpfs; a minimal /sys/class/block device-node watcher (udev-lite) and `mount -t binfmt_misc` were required for the non-split install. These are build-host workarounds only; no image content differs."
+  },
+  "artifacts": [
+    {
+      "role": "root filesystem + /boot image, combined GPT disk image (upstream flash_rootfs payload)",
+      "path_windows": "C:/AI/phone-to-desk/artifacts/pmos/2026-11-20-upstream/oneplus-guacamoleb.img",
+      "path_producer": "/root/.local/var/pmbootstrap/chroot_native/home/pmos/rootfs/oneplus-guacamoleb.img",
+      "size": 1357905920,
+      "sha256": "e15704ed482d63317d1093314a937eb2fbfe0d32ded053da26b3f971c8bea8b0",
+      "target_partition": "userdata",
+      "partition_table": "GPT, logical/physical sector size 4096 B",
+      "partitions": [
+        {
+          "index": 1,
+          "start_byte": 8388608,
+          "size": 503316480,
+          "fs": "ext2",
+          "label": "pmOS_boot",
+          "uuid": "2c7390a1-0a2c-45ac-a723-457f7fd3dd65"
+        },
+        {
+          "index": 2,
+          "start_byte": 511705088,
+          "size": 845152256,
+          "fs": "ext4",
+          "label": "pmOS_root",
+          "uuid": "1068bfc7-40ba-43ec-89d3-d3be21571a70"
+        }
+      ]
+    },
+    {
+      "role": "Android boot image (kernel + initramfs + appended DTB) - upstream flash_kernel payload",
+      "path_windows": "C:/AI/phone-to-desk/artifacts/pmos/2026-11-20-upstream/boot.img",
+      "path_producer": "/root/.local/var/pmbootstrap/chroot_rootfs_oneplus-guacamoleb/boot/boot.img",
+      "size": 27566080,
+      "sha256": "220cb07f3c03892158f0cdaa82a2156945d5f3f084f9140d8659433cdf34ffa9",
+      "target_partition": "boot_a",
+      "format": "Android boot header v0, page_size 4096, header_version 0, os_version 0x00000000",
+      "kernel_size": 17096211,
+      "ramdisk_size": 10464295,
+      "cmdline": "quiet splash plymouth.ignore-serial-consoles plymouth.prefer-fbcon pmos_boot_uuid=2c7390a1-0a2c-45ac-a723-457f7fd3dd65 pmos_root_uuid=1068bfc7-40ba-43ec-89d3-d3be21571a70 pmos_rootfsopts=defaults"
+    },
+    {
+      "role": "kernel (Image.gz) embedded in boot.img",
+      "path_windows": "C:/AI/phone-to-desk/artifacts/pmos/2026-11-20-upstream/vmlinuz",
+      "size": 16998183,
+      "sha256": "47ae11ef122b0da4c7dd7051ba30abac25460eea67fbbcab8744360cdec5311a"
+    },
+    {
+      "role": "initramfs (zstd cpio) embedded in boot.img",
+      "path_windows": "C:/AI/phone-to-desk/artifacts/pmos/2026-11-20-upstream/initramfs",
+      "size": 10464295,
+      "sha256": "6559c500f4be01171ba17be20697acca366f86e6ef2fee20df9ec950059d7efe"
+    },
+    {
+      "role": "device tree appended to the kernel inside boot.img",
+      "path_windows": "C:/AI/phone-to-desk/artifacts/pmos/2026-11-20-upstream/sm8150-oneplus-guacamoleb.dtb",
+      "size": 98028,
+      "sha256": "8bcbe47d60a2f07299cb891699c492d01a80c73bbe34acc0d342ffef85f55e6a",
+      "properties": {
+        "model": "OnePlus 7",
+        "compatible": [
+          "oneplus,guacamoleb",
+          "oneplus,oneplus7",
+          "qcom,sm8150"
+        ],
+        "qcom,msm-id": [
+          339,
+          131072
+        ],
+        "qcom,board-id": [
+          0,
+          0
+        ]
+      }
+    }
+  ],
+  "verification": {
+    "tool": "tools/phase3/verify_install_images.py",
+    "report": "C:/AI/phone-to-desk/artifacts/pmos/2026-11-20-upstream/reports/verify-install-images.json",
+    "checks_passed": 31,
+    "checks_total": 31,
+    "highlights": [
+      "kernel field == vmlinuz + DTB (append_dtb layout)",
+      "DTB qcom,msm-id <339 0x20000>, qcom,board-id <0 0>, compatible oneplus,guacamoleb",
+      "battery node: simple-battery, constant-charge-voltage-max-microvolt 4100000, constant-charge-current-max-microamp 1000000",
+      "patch 0006 SMB5 markers 10/10 present, pre-patch markers 2/2 absent in the built kernel",
+      "combined image has exactly 2 GPT partitions (initramfs subpartition rule)",
+      "rootfs UUID/label/4K block size match the boot cmdline pmos_root_uuid/pmos_boot_uuid"
+    ]
+  },
+  "pre_install_verification_2026_11_20": {
+    "document": "C:/AI/phone-to-desk/docs/phase3-boot-path-verification.md",
+    "result": "ALL_MANDATORY_CHECKS_PASS",
+    "rebuilt": false,
+    "image_hashes_unchanged": true,
+    "checks": {
+      "config_source": "CONFIG_IKCONFIG embedded config extracted from the built Image inside boot.img (252775 B) - inspected from the artifact, not package sources",
+      "CONFIG_BLK_DEV_LOOP": "y (built-in), CONFIG_BLK_DEV_LOOP_MIN_COUNT=8",
+      "loop_module_case": "not applicable (built-in); no loop.ko required or shipped",
+      "loop_loading_fix": "final initramfs init_functions.sh mount_subpartitions(): 'modprobe loop 2>/dev/null || true'; kmod present",
+      "CONFIG_EFI_PARTITION": "y (GPT scanning built-in)",
+      "UFS": "CONFIG_SCSI_UFS_QCOM=y, CONFIG_SCSI_UFSHCD=y, CONFIG_SCSI_UFSHCD_PLATFORM=y",
+      "ext4": "CONFIG_EXT4_FS=y, CONFIG_EXT4_USE_FOR_EXT2=y",
+      "losetup": "util-linux 2.42.4 in final initramfs; -b/--sector-size, -P/--partscan, --direct-io supported; exact initramfs args simulated on a copy",
+      "root_uuid_discovery": "boot cmdline pmos_root_uuid/pmos_boot_uuid == image ext superblock UUIDs; 31/31 image checks PASS",
+      "fastboot_sparse_split": "fastboot 37.0.0-14910828 binary contains the AOSP resparse implementation and the dynamic 'Sending sparse %s %zu/%zu' message; image 1357905920 B > max-download-size 805306368 B => at least 2 chunks, exact N computed at run time (not hardcoded)",
+      "windows_ncm": "Windows 11 10.0.26300 inbox usbncm.inf/usbncmum.inf present, matches USB\\Class_02&SubClass_0d&Prot_00, description 'UsbNcm Host Device'; RNDIS fallback netrndis.inf present; adapter identification via Get-NetAdapter/ipconfig; actual enumeration UNTESTED",
+      "auto_rootfs_expansion": "initramfs resize_root_partition + resize_root_filesystem (parted 3.8, resize2fs present); offline simulation grew p2 845152256 -> 243049881600 B and ext4 in an 8 GiB test; first boot can take longer",
+      "lineage_recovery_procedure": "wiki: recovery is boot.img; fastboot flash boot boot.img then boot-menu Recovery; Factory reset -> Format data/factory reset; Apply update -> adb sideload; appropriate for this A/B device; RAM-boot variant UNTESTED",
+      "transport_failure_policy": "STOP and reassess; no automatic retry of an incomplete destructive write"
+    }
+  },
+  "targets": {
+    "erase": [
+      {
+        "partition": "dtbo_a",
+        "partition_size": 25165824,
+        "part_of_spec": "upstream requirement: dtbo must be erased so the ABL uses the boot image DTB"
+      }
+    ],
+    "flash": [
+      {
+        "partition": "userdata",
+        "partition_size": 243561607168,
+        "image": "oneplus-guacamoleb.img",
+        "image_size": 1357905920
+      },
+      {
+        "partition": "boot_a",
+        "partition_size": 100663296,
+        "image": "boot.img",
+        "image_size": 27566080
+      }
+    ],
+    "activate": {
+      "command": "fastboot --set-active=a",
+      "verification": "fastboot getvar current-slot must answer a"
+    },
+    "untouched": [
+      "boot_b",
+      "dtbo_b",
+      "vbmeta_b",
+      "vbmeta_a",
+      "system_a/b",
+      "vendor_a/b",
+      "all modem/persist/fsg/modemst partitions",
+      "misc (written only by set_active)"
+    ]
+  },
+  "backups_verified_sha256": {
+    "boot_a": "d90e1de43a0b3d201a0fa0c12ee1016827acb3fa963cd0ae2582c6f7851d5b70",
+    "dtbo_a": "4e03b331fb34ce3d65cf63d976cc0f630eee8d2c97568cdc2288a696b6dd8d43",
+    "vbmeta_a": "90973d2b1492acc367e3989f77472690286b3ec5e98e6d0a91d788bf56a5135e",
+    "boot_b": "09f1d4fec6f877059a54046e15235589ba013604069d38da4ff0baed4d2c612d",
+    "dtbo_b": "9ddc90cf56196654c175ca3476b74229a189f0da740620456e9888635b4f8e75",
+    "vbmeta_b": "b2b061535dac070dbc9a2796e1e0d2bee71f96fc565702e4ec21dd987adb8bbe"
+  },
+  "recovery_kit_lineageos_24_0": {
+    "build": "lineage-24.0-20261115-nightly-guacamoleb-signed",
+    "boot.img": {
+      "size": 100663296,
+      "sha256": "4e4bfc6117cf3121e0d7b5cd15dfd43f4d286529df6687e573167fd9b2767cca"
+    },
+    "dtbo.img": {
+      "size": 25165824,
+      "sha256": "22d4c42a08cb56c5a48bece8548f7654636d71a485111dd0d64e00e809c1ada9"
+    },
+    "vbmeta.img": {
+      "size": 4096,
+      "sha256": "0f814b617f73ce112e1a61451be02c5ed7d47cfcea85a9453ba13c58bd84c7a3"
+    },
+    "rom_zip": {
+      "size": 1206107809,
+      "sha256": "f746438e9d6b68c86ba19b9dbe2445ecc0fc47faafc3b3a7a490b48a2971a782"
+    }
+  },
+  "gate": {
+    "state": "DESTRUCTIVE_STAGE_STARTED_PARTIAL_SLOT_ACTIVATION_PENDING",
+    "run": "artifacts/phase3-install-run/20261120-220141",
+    "run_document": "C:/AI/phone-to-desk/docs/phase3-install-run-1.md",
+    "completed_writes": [
+      {
+        "command": "fastboot erase dtbo_a",
+        "result": "OKAY",
+        "time_local": "2026-11-20T22:02:12+05:00"
+      },
+      {
+        "command": "fastboot flash boot_a boot.img",
+        "sha256": "220cb07f3c03892158f0cdaa82a2156945d5f3f084f9140d8659433cdf34ffa9",
+        "result": "OKAY",
+        "time_local": "2026-11-20T22:02:19+05:00"
+      },
+      {
+        "command": "fastboot -S 128M flash userdata oneplus-guacamoleb.img",
+        "sha256": "e15704ed482d63317d1093314a937eb2fbfe0d32ded053da26b3f971c8bea8b0",
+        "result": "OKAY (5/5 sparse chunks, 54.3 s)",
+        "time_local": "2026-11-20T22:13:31+05:00",
+        "note": "without -S 128M the client's single ~619 MB sparse chunk is rejected by the ABL (remote 'unknown command'); userdata remained intact on that failed attempt"
+      }
+    ],
+    "pending": [
+      {
+        "step": "obtain a fresh fastboot session",
+        "reason": "ABL fastboot getvar/set_active degrade after the large sparse write; the phone currently exposes only an unauthorized Android ADB interface"
+      },
+      {
+        "step": "fastboot reboot-bootloader; verify current-slot=b and slot-count=2"
+      },
+      {
+        "step": "fastboot set_active a; verify current-slot=a"
+      },
+      {
+        "step": "fastboot reboot; observe the first pmOS boot"
+      }
+    ],
+    "active_slot_now": "b",
+    "device_state_note": "dtbo_a erased; boot_a = pmOS boot image; userdata = pmOS combined image; boot_b/dtbo_b/vbmeta_b untouched; phone in an Android ADB-unauthorized state (no fastboot interface) until the hardware key combo is used"
+  }
+}

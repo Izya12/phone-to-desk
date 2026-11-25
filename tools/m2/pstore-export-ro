@@ -1,0 +1,101 @@
+#!/bin/sh
+# pstore-export-ro -- read-only, no-argument export of the pstore/ramoops records.
+#
+# Installed as /usr/local/sbin/pstore-export-ro (root:root, mode 0755).
+# The restricted sudoers policy allows exactly:
+#     pmos ALL=(root) NOPASSWD: /usr/local/sbin/pstore-export-ro ""
+# i.e. only this command, only with no arguments.  The helper cannot run a shell,
+# accept input, or run anything supplied by the caller.
+#
+# Data-access boundary (reviewed):
+#   * reads only /sys/fs/pstore (record bytes + their stat metadata)
+#   * reads the wall clock for the export timestamp (/bin/date)
+#   * writes nothing, anywhere (no temp files, no logs, no device writes)
+#   * never deletes, truncates or clears pstore records
+#   * never changes kernel settings, mounts, services or configuration
+#   * has no arguments and no environment-dependent behaviour beyond PATH
+#
+# Output format: "PSTORE-EXPORT-RO v1", a line-oriented text archive where every
+# record is reproduced byte-exactly as base64 with size/mode/mtime/SHA-256 in the
+# header.  Reconstruct with:  base64 -d  (newlines are ignored by decoders).
+
+set -fu
+
+if [ "$#" -ne 0 ]; then
+    echo "pstore-export-ro: this command takes no arguments" >&2
+    exit 2
+fi
+
+# Fixed working directory and environment: no caller cwd, no user PATH, no
+# pathname globbing of directory listings, no locale-dependent output.
+cd / || exit 1
+PATH=/bin:/usr/bin
+LC_ALL=C
+export PATH LC_ALL
+umask 077
+
+PSTORE=/sys/fs/pstore
+MAGIC='PSTORE-EXPORT-RO v1'
+
+if [ ! -d "$PSTORE" ]; then
+    echo "ERROR no pstore directory at $PSTORE"
+    exit 1
+fi
+
+count=0
+total=0
+
+echo "$MAGIC"
+echo "EXPORT_UTC $(/bin/date -u '+%Y-%m-%dT%H:%M:%SZ')"
+echo "SOURCE $PSTORE"
+
+# Directory listing of the kernel pstore filesystem.  Names are kernel-generated;
+# anything that is not a plain [A-Za-z0-9._-] name, or not a regular file, is
+# reported and skipped rather than followed.
+for name in $(/bin/ls -1 "$PSTORE" 2>/dev/null | /bin/sort); do
+    case "$name" in
+        ''|*[!A-Za-z0-9._-]*)
+            echo "SKIP invalid-name"
+            continue
+            ;;
+    esac
+    file="$PSTORE/$name"
+    if [ -h "$file" ]; then
+        echo "SKIP symlink name=$name"
+        continue
+    fi
+    if [ ! -f "$file" ]; then
+        echo "SKIP not-regular name=$name"
+        continue
+    fi
+
+    # Byte count of the actual read() stream (not the stat size, which may be 0
+    # on some pstore implementations).
+    size=$(/bin/wc -c < "$file" 2>/dev/null)
+    set -- $size
+    size=${1:-0}
+
+    mode=$(/bin/stat -c '%a' "$file" 2>/dev/null)
+    mtime=$(/bin/stat -c '%Y' "$file" 2>/dev/null)
+    sha=$(/bin/sha256sum < "$file" 2>/dev/null)
+    set -- $sha
+    sha=${1:-UNAVAILABLE}
+
+    echo "--- FILE name=$name size=$size mode=${mode:-?} mtime=${mtime:-?} sha256=$sha ---"
+    if b64=$(/bin/base64 < "$file" 2>/dev/null); then
+        if [ -n "$b64" ]; then
+            printf '%s\n' "$b64"
+        fi
+    else
+        echo "BASE64_READ_ERROR name=$name"
+    fi
+    echo "--- END FILE name=$name ---"
+
+    count=$((count + 1))
+    total=$((total + size))
+done
+
+echo "TOTAL_FILES $count"
+echo "TOTAL_BYTES $total"
+echo "END $MAGIC"
+exit 0

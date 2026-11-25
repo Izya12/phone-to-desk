@@ -1,0 +1,13 @@
+# Camera device permissions for the SM8150 CAMSS media graph.
+#
+# The graph exposes /dev/media0 (media controller) and several /dev/videoN
+# nodes (CSIPHY/CSID/VFE + sensor subdevices). libcamera and cam need read/write
+# access; without it `cam -l` runs but captures fail with EACCES.
+#
+# These rules only widen the stock video group assignment; they do not change
+# which devices exist. Add the session user to group video:
+#   adduser <user> video
+SUBSYSTEM=="media", KERNEL=="media*", GROUP="video", MODE="0660"
+SUBSYSTEM=="video4linux", KERNEL=="video*", GROUP="video", MODE="0660"
+# V4L2 subdevices are exposed as video nodes too; keep them in the same group.
+SUBSYSTEM=="video4linux", KERNEL=="v4l-subdev*", GROUP="video", MODE="0660"

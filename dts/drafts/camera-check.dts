@@ -1,0 +1,6 @@
+// Scratch top-level used only to validate dts/drafts/camera.dtsi with dtc.
+// Not part of the integrated tree; delete after the check.
+/dts-v1/;
+
+/include/ "../guacamoleb/base-working.dtsi"
+/include/ "camera.dtsi"

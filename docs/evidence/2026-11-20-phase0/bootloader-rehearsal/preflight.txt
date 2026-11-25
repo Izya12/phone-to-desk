@@ -1,0 +1,37 @@
+# Bootloader rehearsal — 2026-11-20, owner permission granted (message round 3)
+# device: GM1901 guacamoleb, serial 37d5a1f7, LineageOS 22.2-20250504-NIGHTLY, slot _b
+# operations: reboot bootloader -> read vars -> reboot; no unlock/flash/erase
+
+## pre-flight (ADB)
+List of devices attached
+37d5a1f7               device product:OnePlus7 model:GM1901 device:OnePlus7 transport_id:10
+Current Battery Service state:
+  AC powered: false
+  USB powered: true
+  Wireless powered: false
+  Dock powered: false
+  Max charging current: 500000
+ Time when the latest updated value of the Max charging current was sent via battery changed broadcast: 0
+  Max charging voltage: 5000000
+  Charge counter: 1480000
+  status: 2
+  health: 2
+  present: true
+  level: 40
+  scale: 100
+  voltage: 4081
+ Time when the latest updated value of the voltage was sent via battery changed broadcast: 0
+ The last voltage value sent via the battery changed broadcast: 4081
+  temperature: 316
+  technology: Li-ion
+  Charging state: 0
+  Charging policy: 0
+  Capacity level: -1
+  Maximum capacity: 3588000
+  Design capacity: 0
+_b
+22.2-20250504-NIGHTLY-guacamoleb
+1
+
+## reboot to bootloader: adb -s 37d5a1f7 reboot bootloader
+

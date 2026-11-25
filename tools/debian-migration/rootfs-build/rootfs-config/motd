@@ -1,0 +1,23 @@
+
+GM1901 -- Debian GNU/Linux 13 (trixie) arm64 -- STAGE 1 (minimal rootfs)
+=======================================================================
+
+Built offline.  No Debian kernel: linux-image-* is absent by design.  The M2
+kernel 7.0.0-sm8150-panel boots this rootfs; its verified 825-module tree is
+included at /lib/modules/7.0.0-sm8150-panel (decompressed + depmod'd), and the
+verified 91-entry firmware tree is included at /lib/firmware.
+
+ACCOUNTS: user 'pmos' (UID/GID 10000) with your SSH public key installed.
+Sudo is NORMAL password-required sudo (pmos is in the sudo group).
+NO password is stored anywhere and there is NO NOPASSWD rule.
+
+  * set the pmos password OFFLINE before first boot:
+        tools/debian-migration/rootfs-build/set-owner-password.sh
+    (interactive; password goes only to the image's /etc/shadow)
+  * rotate it later with:  sudo /usr/local/sbin/gm1901-firstboot-setup
+  * console getty is PLAIN in STAGE 1 (no autologin override)
+  * root is locked; for console recovery set a root password via an offline
+    chroot of debian-root1.img (see /root/README.gm1901-build)
+
+STAGE 2 (desktop) is NOT installed here: no Xorg, no XFCE, no AnyDesk.
+See /root/README.gm1901-build and the repo docs for the stage-2 plan.

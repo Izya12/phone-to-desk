@@ -1,0 +1,20 @@
+--- a/drivers/gpu/drm/msm/msm_gem_shrinker.c
++++ b/drivers/gpu/drm/msm/msm_gem_shrinker.c
+@@ -52,7 +52,7 @@
+ 	 * Track last locked entry for for unwinding locks in error and
+ 	 * success paths
+ 	 */
+-	struct drm_gpuvm_bo *vm_bo, *last_locked = NULL;
++	struct drm_gpuvm_bo *vm_bo, *next, *last_locked = NULL;
+ 	int ret = 0;
+ 
+ 	drm_gem_for_each_gpuvm_bo (vm_bo, obj) {
+@@ -93,7 +93,7 @@
+ 
+ out_unlock:
+ 	if (last_locked) {
+-		drm_gem_for_each_gpuvm_bo (vm_bo, obj) {
++		drm_gem_for_each_gpuvm_bo_safe(vm_bo, next, obj) {
+ 			struct dma_resv *resv = drm_gpuvm_resv(vm_bo->vm);
+ 
+ 			if (resv == obj->resv)

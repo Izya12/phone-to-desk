@@ -1,0 +1,19 @@
+#!/usr/sbin/nft -f
+# STAGE 2 (optional) — permit everything arriving over the USB recovery link.
+# Copy of the ruleset snippet observed on the reference pmOS image
+# (/etc/nftables.d/51_usb_inet.nft, mtime 2026-11-04, root:root 0644).
+#
+# Install to: /etc/nftables.d/51_usb_inet.nft
+#
+# This is what keeps SSH-over-usb0 working when the pmOS-style default-drop
+# ruleset is loaded on the Debian rootfs.
+
+table inet filter {
+	chain input {
+		iifname "usb*" accept comment "Allow incoming network traffic from USB"
+	}
+	chain forward {
+		iifname "usb*" accept comment "Allow outgoing network traffic from USB"
+		ct state {established, related} counter accept comment "accept established connections"
+	}
+}

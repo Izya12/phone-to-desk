@@ -1,0 +1,15 @@
+#!/bin/sh
+# ~/.xinitrc — XFCE session launcher (STAGE 3)
+#
+# Install to /home/pmos/.xinitrc (owner pmos, mode 0755).
+#
+# THE XTERM WRAPPER IS DELIBERATE — DO NOT "SIMPLIFY" IT TO startxfce4.
+# Observed on the reference unit 2026-11-22 09:25: a plain `startxfce4` session
+# had every XFCE process stopped with SIGTTIN (xfce4-session ended up in its own
+# process group while xinit owned the tty).  Running xfce4-session inside an
+# xterm pty with stdin=/dev/null was the proven-good pattern (Gate 5, 09:32) and
+# is what the working pmOS boot uses today.  Re-test a real tty1 login before
+# changing this.
+
+XTERM=$(command -v xterm 2>/dev/null || echo /usr/bin/xterm)
+exec "$XTERM" -geometry 100x28+0+0 -e "$HOME/.xfce-session"

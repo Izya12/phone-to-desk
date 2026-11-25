@@ -1,0 +1,4 @@
+#!/bin/sh
+# ~/.xfce-session -- run one XFCE session under a private D-Bus.
+# stdin is /dev/null so the session can never take a SIGTTIN stop from the tty.
+exec dbus-run-session -- xfce4-session </dev/null

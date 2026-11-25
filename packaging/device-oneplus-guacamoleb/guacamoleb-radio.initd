@@ -1,0 +1,30 @@
+#!/sbin/openrc-run
+# Read-only radio preflight for the Qualcomm modem data path.
+#
+# This service does not start any remote processor. On this kernel rmtfs -s is
+# what starts MPSS (OBSERVED: docs/debian-migration/qualcomm-services.md E3),
+# and tqftpserv must already be serving firmware before that. This unit only:
+#   * orders itself after rmtfs/tqftpserv,
+#   * waits (bounded) for the modem remoteproc and rmnet_ipa0,
+#   * prints a one-shot status snapshot into the log,
+# and always succeeds, because a modem failure must not keep the phone from
+# booting or from being reachable over USB.
+#
+# Service ordering (see README "Modem"):
+#   tqftpserv (boot) -> rmtfs (default, -s starts MPSS) -> guacamoleb-radio
+#   -> ModemManager (enabled manually only after the stack is observed good)
+# pd-mapper is in-kernel on this kernel; no userspace pd-mapper is started.
+
+description="Wait for MPSS/QRTR/rmnet_ipa0 and record a modem status snapshot"
+
+depend() {
+	need localmount
+	after rmtfs tqftpserv
+	use dbus
+}
+
+start() {
+	ebegin "guacamoleb modem preflight (read-only)"
+	/usr/libexec/guacamoleb-modem-status --wait 30
+	eend 0
+}

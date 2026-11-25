@@ -1,0 +1,134 @@
+# Maintainer: GM1901 bring-up <bringup@guacamoleb.invalid>
+#
+# firmware-oneplus-guacamoleb - proprietary firmware for the OnePlus 7
+# (GM1901, guacamoleb), SM8150.
+#
+# Subsystems covered:
+#   WLAN      ath10k/WCN3990 board data + firmware descriptor (verified working)
+#   MPSS      modem.mdt/modem.b* + modemr.jsn/modemuw.jsn (verified working)
+#   WLAN DSP  wlanmdsp.mbn, served by tqftpserv to the modem
+#   ADSP      adsp.mdt/adsp.b* (audio DSP; audio subsystem work)
+#   SLPI      slpi.mdt/slpi.b* (sensor DSP; SSC sensors)
+#   CDSP      cdsp.mdt/cdsp.b* (compute DSP; optional, only if the Lead enables it)
+#   IPA       ipa_fws.mbn (modem data path, TrustZone PAS, qcom,gsi-loader="self")
+#   PD maps   *.jsn for the in-kernel qcom_pd_mapper (servreg)
+#   TFA9874   tfa98xx.cnt (vendor profile; reference only, see below)
+#
+# The bundle tarball is generated locally and is NOT tracked in this repo
+# (proprietary binaries). Generate it with:
+#   python3 tools/firmware/extract-subsystem-firmware.py \
+#       artifacts/lineageos/lineage-24.0-20261115/lineage-24.0-20261115-nightly-guacamoleb-signed.zip \
+#       --out <bundle-parent>
+# which writes the tarball consumed below plus a VERSIONS/JSON manifest.
+# The two verified OxygenOS 11 modem files from the existing bundle can be
+# merged in (the OOS12/LineageOS modem is 160 MiB and does NOT fit the 150 MiB
+# mpss_mem region - keep the OOS11 modem; see tools/firmware/README.md).
+#
+# sha512sums is filled by `pmbootstrap checksum firmware-oneplus-guacamoleb`
+# after the tarball is placed next to this APKBUILD.
+
+pkgname=firmware-oneplus-guacamoleb
+pkgver=20261125
+pkgrel=0
+pkgdesc="Proprietary Wi-Fi/modem/DSP firmware for the OnePlus 7 (guacamoleb)"
+url="https://github.com/oneplus7-postmarketos/oneplus7-postmarketos"
+arch="aarch64"
+license="proprietary"
+options="!check !strip !archcheck !tracedeps pmb:cross-native"
+
+source="firmware-oneplus-guacamoleb-$pkgver.tar.gz
+	VERSIONS
+"
+builddir="$srcdir/firmware-oneplus-guacamoleb-$pkgver"
+
+# Required: the Wi-Fi path that is already proven on this unit.
+_required="ath10k/WCN3990/hw1.0/board-2.bin ath10k/WCN3990/hw1.0/firmware-5.bin qcom/sm8150/oneplus7/modem.mdt"
+# Optional per-subsystem additions. A build with only the required files still
+# produces the same Wi-Fi/modem package as 20261120; missing subsystems are
+# reported at the end instead of failing the build.
+_dsp="adsp slpi cdsp"
+
+package() {
+	local f base
+	local missing=""
+
+	# ---- Wi-Fi (required, verified 2026-11-20) -------------------------
+	install -Dm644 "$builddir"/ath10k/WCN3990/hw1.0/board-2.bin \
+		"$pkgdir"/lib/firmware/ath10k/WCN3990/hw1.0/board-2.bin
+	install -Dm644 "$builddir"/ath10k/WCN3990/hw1.0/firmware-5.bin \
+		"$pkgdir"/lib/firmware/ath10k/WCN3990/hw1.0/firmware-5.bin
+
+	# ---- MPSS + WLAN DSP + PD maps (required) --------------------------
+	install -d "$pkgdir"/lib/firmware/qcom/sm8150/oneplus7
+	for f in "$builddir"/qcom/sm8150/oneplus7/*; do
+		[ -f "$f" ] || continue
+		install -Dm644 "$f" \
+			"$pkgdir"/lib/firmware/qcom/sm8150/oneplus7/"$(basename "$f")"
+	done
+
+	# ---- DSP images: split-PIL (.mdt + .b*) and single-file (.mbn) ------
+	# The kernel qcom_q6v5_pas driver accepts either form depending on the DT
+	# `firmware-name` (i.MX-style split when it ends in .mdt, single file when
+	# it ends in .mbn). Both are installed so the Lead can choose in the DT
+	# without repackaging:
+	#   adsp: audio (q6afe/q6asm, WCD934x + TFA9874 playback/capture)
+	#   slpi: SSC sensors (FastRPC /dev/fastrpc-sdsp)
+	#   cdsp: optional, only if the camera/compute DT enables it
+	# The .mbn form is produced by the extractor from the same signed .mdt
+	# segments (p_offset walk, same layout as pil-squasher).
+	for base in $_dsp; do
+		if [ -f "$builddir/qcom/sm8150/oneplus7/$base.mdt" ]; then
+			for f in "$builddir/qcom/sm8150/oneplus7/$base".mdt \
+				 "$builddir/qcom/sm8150/oneplus7/$base".b[0-9][0-9]; do
+				[ -f "$f" ] || continue
+				install -Dm644 "$f" \
+					"$pkgdir"/lib/firmware/qcom/sm8150/oneplus7/"$(basename "$f")"
+			done
+			[ -f "$builddir/qcom/sm8150/oneplus7/$base.mbn" ] &&
+				install -Dm644 "$builddir/qcom/sm8150/oneplus7/$base.mbn" \
+					"$pkgdir"/lib/firmware/qcom/sm8150/oneplus7/"$base.mbn"
+		else
+			missing="$missing $base"
+		fi
+	done
+
+	# ---- IPA firmware (modem data path) --------------------------------
+	# TrustZone PAS: the AP loads the signed ELF as a single .mbn; the DT must
+	# carry qcom,gsi-loader = "self" + firmware-name pointing here.
+	if [ -f "$builddir/qcom/sm8150/oneplus7/ipa_fws.mbn" ]; then
+		install -Dm644 "$builddir/qcom/sm8150/oneplus7/ipa_fws.mbn" \
+			"$pkgdir"/lib/firmware/qcom/sm8150/oneplus7/ipa_fws.mbn
+	else
+		missing="$missing ipa_fws"
+	fi
+
+	# ---- TFA9874 calibration (reference only) --------------------------
+	# The mainline tfa9874 driver used by this project embeds the device profile
+	# taken from this container; it does NOT request firmware at runtime today.
+	# The file is installed at the conventional linux-firmware path so a future
+	# driver or diagnostic can load it, and so the provenance of the profile is
+	# packaged with the matching kernel driver. NOT loaded by the current
+	# driver (patches/kernel/audio/0001, "Device-common values from OxygenOS
+	# tfa98xx.cnt").
+	if [ -f "$builddir/tfa98xx.cnt" ]; then
+		install -Dm644 "$builddir/tfa98xx.cnt" "$pkgdir"/lib/firmware/tfa98xx.cnt
+	else
+		missing="$missing tfa98xx.cnt"
+	fi
+
+	# ---- Provenance ----------------------------------------------------
+	install -Dm644 "$srcdir"/VERSIONS \
+		"$pkgdir"/usr/share/doc/"$pkgname"/VERSIONS
+
+	for f in $_required; do
+		[ -e "$pkgdir/lib/firmware/$f" ] ||
+			die "required firmware file missing from the bundle: $f"
+	done
+	[ -n "$missing" ] && warning "optional firmware not in the bundle:$missing"
+	return 0
+}
+
+sha512sums="
+20ecac0886ec465bd7a3ce24f255cd015b1d8e3db8f2c404d6c1ecc2c2f474e8005ecfd4580dc1c575ff87e0305e7f5021759758e016da6dd02b3214708c26ee  firmware-oneplus-guacamoleb-20261125.tar.gz
+81cff682d8935e62a1b5f04f1086efd910a9f16d9b13f1d83601ddc954e2db4ff9dc030c1072f64fdb1cbeb91849b97f94dee483672958a7047436ddc19d3579  VERSIONS
+"

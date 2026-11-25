@@ -1,0 +1,124 @@
+// SPDX-License-Identifier: (GPL-2.0-only OR BSD-2-Clause)
+/*
+ * OnePlus 7 (guacamoleb / GM1901, SM8150) - SLPI sensor DSP path.
+ *
+ * Intended to be included after dts/guacamoleb/base-working.dtsi (the verified
+ * installed DTB expressed as source). The base tree is a decompiled DTB with no
+ * labels, so every reference here is path-based. This file is a plain DTS
+ * fragment: no #include, no dt-bindings macros - bare dtc must compile it.
+ *
+ * Scope: only what the *application processor* must describe for the sensors
+ * that live behind the SLPI (Qualcomm SSC / SEE):
+ *   accelerometer + gyro (LSM6DSM, SPI 2 behind the DSP)
+ *   ambient light + proximity (TCS3701, I2C 3 at 0x39 behind the DSP)
+ * It carries three changes and nothing else. See docs/sensors/recon.md for
+ * the evidence table; labels used here:
+ *   OBSERVED - read from this unit's own stock DTB dump / installed DTB
+ *   UPSTREAM - mainline 7.0.0 source in build/kernel-src
+ *   REFPORT  - guacamole_nura (OnePlus 7 Pro) / hotdog-linux-bringup
+ *   INFERRED - stated basis
+ */
+
+/*
+ * FastRPC heap for the sensor protection domain.
+ *
+ * OBSERVED (stock, this unit): reserved-memory/adsp_region in the stock FDT
+ * carries compatible "shared-dma-pool", alloc-ranges 0..0xffffffff, alignment
+ * 0x400000, size 0x1000000 (16 MiB), reusable
+ * (artifacts/displayport/20261121-1640/stock-fdt4.txt:16880-16886); the
+ * downstream FastRPC driver binds it through qcom,msm-adsprpc-mem, which points
+ * memory-region at it.
+ *
+ * UPSTREAM: mainline takes the same region from the fastrpc node itself
+ * ("memory-region", Documentation/devicetree/bindings/misc/qcom,fastrpc.yaml:35)
+ * and initialises it with of_reserved_mem_device_init_by_idx()
+ * (build/kernel-src/drivers/misc/fastrpc.c:2363). The 4 GiB cap matters: the
+ * DSPs address 32 bits and the allocator must not hand out an IOVA above that.
+ *
+ * REFPORT: hotdog 0126 / guacamole_nura PLAN.md:271 - same 16 MiB pool below
+ * 4 GiB, added after an SMMU context fault at iova 0x1fffff000 (above 4 GiB)
+ * with "no reserved DMA memory for FASTRPC" in the log.
+ */
+&{/reserved-memory} {
+	fastrpc_mem: fastrpc-shared-pool {
+		compatible = "shared-dma-pool";
+		alloc-ranges = <0x0 0x0 0x0 0xffffffff>;
+		alignment = <0x0 0x400000>;
+		size = <0x0 0x1000000>;
+		reusable;
+	};
+};
+
+/*
+ * SLPI remoteproc (qcom,sm8150-slpi-pas).
+ *
+ * OBSERVED (installed DTB): the node exists with its SMP2P interrupts,
+ * memory-region = slpi_mem (0x97300000, 20 MiB) and qcom,qmp already present,
+ * but status = "disabled" and no firmware-name
+ * (dts/guacamoleb/base-working.dtsi:2047; build/panel-dtb/panel.dts:2048).
+ *
+ * UPSTREAM: qcom_q6v5_pas.c:1585 matches "qcom,sm8150-slpi-pas" to
+ * sdm845_slpi_resource_init (pas_id 12, sysmon "slpi", auto_boot, proxy power
+ * domains lcx/lmx, default firmware "slpi.mdt"); the "firmware-name" property
+ * overrides the default (qcom_q6v5_pas.c:752).
+ *
+ * The firmware path follows this project's existing convention for the modem
+ * (tools/firmware/README.md:68-75): qcom/sm8150/oneplus7/. The split-PIL form
+ * slpi.mdt plus slpi.bNN is loaded by qcom_mdt_load(); REFPORT guacamole_nura
+ * ships exactly that form from the OOS 11 firmware (PLAN.md:270).
+ */
+&{/soc@0/remoteproc@2400000} {
+	firmware-name = "qcom/sm8150/oneplus7/slpi.mdt";
+	status = "okay";
+};
+
+/*
+ * SDSP FastRPC node - the transport hexagonrpcd attaches to.
+ *
+ * OBSERVED (installed DTB): the node is present with label = "sdsp",
+ * qcom,non-secure-domain and compute-cb@1..3 (iommus 0x5a1..0x5a3, i.e. the
+ * three SLPI FastRPC context banks), but it carries neither memory-region nor
+ * qcom,vmids (dts/guacamoleb/base-working.dtsi:2068; panel.dts:2069).
+ *
+ * UPSTREAM: both properties are documented for this node
+ * (Documentation/devicetree/bindings/misc/qcom,fastrpc.yaml:35,60); sdm845.dtsi
+ * describes the identical SLPI node with memory-region and
+ * qcom,vmids = <HLOS MSS_MSA SSC_Q6 ADSP_Q6> (sdm845.dtsi:3449-3464).
+ * fastrpc_rpmsg_probe() reads qcom,vmids (fastrpc.c:2366) and, for the SDSP,
+ * assigns the reserved pool from HLOS to those VMIDs with qcom_scm_assign_mem()
+ * (fastrpc.c:2385-2399). Without that assignment the sensor domain holds no
+ * permission over the heap and its accesses stall the interconnect instead of
+ * faulting - REFPORT hotdog evidence 2026-08-20 (r172).
+ *
+ * Numeric VMIDs are required because this tree has no dt-bindings includes:
+ *   0x3 = QCOM_SCM_VMID_HLOS, 0x5 = QCOM_SCM_VMID_SSC_Q6,
+ *   0x6 = QCOM_SCM_VMID_ADSP_Q6
+ * (build/kernel-src/include/dt-bindings/firmware/qcom,scm.h:12-14). This is the
+ * same triple guacamole_nura uses (PLAN.md:271: qcom,vmids = <3 5 6>).
+ */
+&{/soc@0/remoteproc@2400000/glink-edge/fastrpc} {
+	memory-region = <&fastrpc_mem>;
+	qcom,vmids = <0x3 0x5 0x6>;
+};
+
+/*
+ * Deliberately NOT described here (evidence in docs/sensors/recon.md):
+ *
+ * - No sensor device nodes on the AP buses. There are none on an AP-visible
+ *   bus: the LSM6DSM sits on the SLPI's SPI instance 2 and the TCS3701 on the
+ *   SLPI's I2C instance 3, both driven by the DSP firmware. The buses are
+ *   selected by the SSC configuration the DSP loads, not by the AP device
+ *   tree (REFPORT guacamole_nura PLAN.md:269; hotdog 2026-08-10 note: the
+ *   stock DT names no sensor).
+ * - No SLPI QUPv3 wrapper (qcom,qupv3_3_geni_se@26c0000) and no
+ *   slpi_pinctrl@02b40000. OBSERVED: stock leaves an slpi_pinctrl node present
+ *   but status = "disabled" (stock-fdt4.txt:8322-8326), and the downstream
+ *   qcom,msm-ssc-sensors node is a downstream-only driver with no mainline
+ *   equivalent. The DSP drives these blocks itself.
+ * - No qcom,scc@2b10000 (sensor clock controller). OBSERVED: disabled in the
+ *   stock DTB and disabled on a live OxygenOS system; mainline has no driver
+ *   for it. REFPORT hotdog falsified it as the blocker.
+ * - No qcom,fastrpc-adsp-audio-pdr. OBSERVED: it exists only in the downstream
+ *   msm_fastrpc node (stock-fdt4.txt:2989-2994); mainline 7.0.0 fastrpc has no
+ *   PDR support and does not require it for the SDSP.
+ */

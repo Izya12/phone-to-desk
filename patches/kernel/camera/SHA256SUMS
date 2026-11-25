@@ -1,0 +1,17 @@
+696569852b91397e24c2f7ebb77953d3189f958d2901dddcf69aeb9ccf31d414  0001-media-camss-add-SM8150-support.patch
+379e56c7e5053267b7578c1e61c7b9022ccb513eeae92a1bc0b338d977170483  0002-media-camss-sm8150-csiphy-generation.patch
+22cf8aeb78cd33e3190531faed0f99043dda0090528e73a2448d4355b241c20c  0003-media-camss-report-vfe-interrupt-status.patch
+7c5075966d0dc38bf39db7fc13111306a68742635ec28c6a8f0ebc277fbc0401  0004-media-camss-keep-sm8150-dma-in-range.patch
+aa274c50e1cfaf96acc6189c98e0061d57c47cb858043066fa959380f3d38bf9  0005-media-camss-vote-camera-noc-bandwidth.patch
+3cb99cd2cb252961017414688235f0d9a8a8e1f4f2fbbd54f315b88a4c300d9e  0006-media-camss-program-sm8150-camnoc-qos.patch
+63b4d0f0cc841531c688a67416d941c60d19d04b93eaa4c8b79341f4de3889f7  0007-media-camss-vote-internal-sm8150-camnoc-path.patch
+3bbbda71dd38222fc8e7fdd956e825c0335a5760de540c40e5d09b0b8b2c251f  0008-media-camss-enable-sm8150-hf-axi-bridge.patch
+a7afeedb60978ee34fbf7c6d114d5c4671960f95d19f6280a93f35ebeceda50b  0009-media-qcom-camss-add-sm8150-cphy-support.patch
+5a0c60aa478e05d35c9643a081626bcd4c12d83c30b6529d7abeae14381ab049  0010-media-qcom-camss-unwind-failed-stream-starts.patch
+8cdfd4f2fa387801cc5d8e9578fea65b0dc2e617c45207755f9c43feba21837d  0011-media-i2c-add-sony-imx586-main-camera.patch
+c55e437fdd8b263d67021a6b92c692c4050fe2b63586789e4f5d78513e58a7f0  0012-media-i2c-complete-imx586-userspace-metadata.patch
+7f357b89ae5f4bdc126f2768bbdb4cc9454133244d51744a6aa7d3cf5dbdd9d8  0013-media-i2c-add-imx471-front-camera.patch
+2fb4b6558b8e239805b7eb5743ad6e9f562ebed8d7f22426b8e5f63cb46d644f  0014-media-i2c-add-lc898217xc-lens-actuator.patch
+99a4bb28231c89d3e76825bfa15730e0a9730e2788e13e1bd1f3e13da8176cb4  0015-media-lc898217xc-documented-ready-transaction.patch
+04079619ae1c7d259a97c39457ed736439b27613635b8c89717a4b11a0f43cd9  0016-media-qcom-camss-hold-vfe-required-opp.patch
+53521afa04f1d7ef594ff2da746085655f22b7ab36065f6d5f5e3d2aa1415b60  0017-dt-bindings-i2c-add-sm8150-cci.patch

@@ -1,0 +1,15 @@
+#!/usr/sbin/nft -f
+# STAGE 2 (optional) — accept SSH.
+# Copy of the snippet observed on the reference pmOS image
+# (/etc/nftables.d/50_sshd.nft -> ../../usr/share/nftables.avail/50_sshd.nft).
+#
+# Install to: /etc/nftables.d/50_sshd.nft
+#
+# WITHOUT this (or an equivalent accept rule) a default-drop input policy blocks
+# SSH on every interface — including the Wi-Fi fallback as well as usb0.
+
+table inet filter {
+	chain input {
+		tcp dport 22 accept comment "accept SSH"
+	}
+}

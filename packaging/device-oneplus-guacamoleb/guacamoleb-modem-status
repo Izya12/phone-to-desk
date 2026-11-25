@@ -1,0 +1,128 @@
+#!/bin/sh
+# Read-only modem / cellular-data status snapshot for the OnePlus 7 (GM1901).
+#
+# Nothing here writes a partition, mmcli setting, remoteproc state or network
+# configuration. It is safe to run before every hardware gate:
+#   guacamoleb-modem-status            # one snapshot
+#   guacamoleb-modem-status --wait 30  # bounded wait for rproc + rmnet_ipa0
+#   guacamoleb-modem-status --hash     # also sha256 the installed firmware
+#
+# Expected chain (OBSERVED on the M2 boot for Wi-Fi; INFERRED for data):
+#   tqftpserv -> rmtfs -s -P -r -> MPSS remoteproc running
+#   -> qcom_pd_mapper (in-kernel servreg) -> IPA -> rmnet_ipa0
+#   -> ModemManager over QRTR (qcom-soc, ports qrtr0 + rmnet_ipa0)
+
+set -u
+
+WAIT=0
+HASH=0
+while [ $# -gt 0 ]; do
+	case "$1" in
+		--wait) WAIT="${2:-30}"; shift 2 ;;
+		--hash) HASH=1; shift ;;
+		-h|--help) sed -n '2,20p' "$0"; exit 0 ;;
+		*) echo "unknown argument: $1" >&2; exit 2 ;;
+	esac
+done
+
+fw=/lib/firmware/qcom/sm8150/oneplus7
+state() { printf '%-46s %s\n' "$1" "$2"; }
+
+rproc_state() {
+	for r in /sys/class/remoteproc/remoteproc*; do
+		[ -e "$r/name" ] || continue
+		[ "$(cat "$r/name" 2>/dev/null)" = modem ] || continue
+		cat "$r/state" 2>/dev/null
+		return 0
+	done
+	echo absent
+}
+
+have_ipa() { [ -n "$(ip -o link show 2>/dev/null | awk -F': ' '$2 == "rmnet_ipa0" { print $2 }')" ]; }
+
+if [ "$WAIT" -gt 0 ]; then
+	i=0
+	while [ "$i" -lt "$WAIT" ]; do
+		[ "$(rproc_state)" = running ] && have_ipa && break
+		i=$((i + 1))
+		sleep 1
+	done
+fi
+
+echo "== guacamoleb modem status $(date '+%F %T') (uptime $(cut -d. -f1 /proc/uptime)s)"
+echo
+echo "-- remote processors"
+for r in /sys/class/remoteproc/remoteproc*; do
+	[ -e "$r/name" ] || continue
+	state "$(basename "$r")/$(cat "$r/name" 2>/dev/null)" "$(cat "$r/state" 2>/dev/null) fw=$(cat "$r/firmware" 2>/dev/null)"
+done
+
+echo
+echo "-- services"
+for svc in rmtfs tqftpserv; do
+	if rc-service "$svc" status >/dev/null 2>&1; then state "$svc" running; else state "$svc" "not running"; fi
+done
+for p in rmtfs tqftpserv ModemManager; do
+	if command -v pgrep >/dev/null 2>&1 && pgrep -x "$p" >/dev/null 2>&1; then
+		state "process $p" "pid $(pgrep -x "$p" | tr '\n' ' ')"
+	else
+		state "process $p" absent
+	fi
+done
+if command -v pgrep >/dev/null 2>&1; then
+	state "rmtfs argv" "$(pgrep -a -x rmtfs 2>/dev/null | head -1)"
+	state "tqftpserv argv" "$(pgrep -a -x tqftpserv 2>/dev/null | head -1)"
+fi
+
+echo
+echo "-- Qualcomm plumbing"
+state "in-kernel qcom_pd_mapper" "$(grep -q '^qcom_pd_mapper ' /proc/modules 2>/dev/null && echo loaded || echo 'absent (built-in or not loaded)')"
+for a in /sys/bus/auxiliary/devices/qcom_common.pd-mapper.*; do
+	[ -e "$a" ] && state "pd-mapper aux device" "$(basename "$a") bound=$(basename "$(readlink "$a/driver" 2>/dev/null)")"
+done
+state "rmtfs memory char dev" "$(ls /dev/qcom_rmtfs_mem* 2>/dev/null | tr '\n' ' ')"
+state "QRTR protocol" "$(grep -q QIPCRTR /proc/net/protocols 2>/dev/null && echo registered || echo absent)"
+state "remoteproc selftest" "$(cat /sys/class/remoteproc/remoteproc*/name 2>/dev/null | tr '\n' ' ')"
+
+echo
+echo "-- network"
+ip -o link show 2>/dev/null | awk -F': ' '{ printf "%-18s %s\n", $2, $3 }'
+ip -o addr show 2>/dev/null | awk '{ printf "%-18s %s\n", $2, $4 }'
+echo
+state "rmnet_ipa0 present" "$(have_ipa && echo yes || echo NO)"
+state "wlan0 present" "$(ip -o link show wlan0 >/dev/null 2>&1 && echo yes || echo NO)"
+
+echo
+echo "-- QRTR services (if qrtr-lookup is installed)"
+if command -v qrtr-lookup >/dev/null 2>&1; then
+	qrtr-lookup 2>/dev/null | head -40
+else
+	state "qrtr-lookup" "not installed (apk add qrtr)"
+fi
+
+echo
+echo "-- ModemManager"
+if command -v mmcli >/dev/null 2>&1; then
+	mmcli -L 2>&1 | sed 's/^/   /'
+	mmcli -m 0 2>&1 | sed -n '1,40p' | sed 's/^/   /'
+else
+	state "mmcli" "not installed"
+fi
+
+echo
+echo "-- firmware in $fw"
+for f in modem.mdt adsp.mdt slpi.mdt cdsp.mdt ipa_fws.mbn modemr.jsn modemuw.jsn slpir.jsn slpius.jsn tfa98xx.cnt; do
+	if [ -e "$fw/$f" ]; then
+		if [ "$HASH" = 1 ]; then
+			state "$f" "$(stat -c %s "$fw/$f") B $(sha256sum "$fw/$f" | cut -d' ' -f1)"
+		else
+			state "$f" "$(stat -c %s "$fw/$f") B"
+		fi
+	else
+		state "$f" missing
+	fi
+done
+
+echo
+echo "Note: this snapshot is read-only; it does not start, stop or reconfigure anything."
+exit 0

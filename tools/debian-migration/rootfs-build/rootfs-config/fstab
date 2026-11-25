@@ -1,0 +1,16 @@
+# /etc/fstab -- GM1901 (OnePlus 7) Debian trixie arm64 rootfs (STAGE 1)
+#
+# Boot layout (no partition table: one ext4 filesystem inside one image file):
+#   /dev/sda19 (userdata) -> loop0 -> loop0p2 (pmOS root, read-only)
+#   -> debian-root1.img -> loop1  == THIS filesystem == /
+#
+# The custom minimal initramfs in the boot image does the losetup calls and
+# switch_roots onto /dev/loop1.  The kernel cmdline supplies root=/dev/loop1.
+#
+# <file system>  <mount point>  <type>      <options>                          <dump> <pass>
+/dev/loop1       /              ext4        defaults                           0      1
+devtmpfs         /dev           devtmpfs    mode=0755,nosuid                   0      0
+proc             /proc          proc        defaults                           0      0
+sysfs            /sys           sysfs       defaults                           0      0
+devpts           /dev/pts       devpts      gid=5,mode=0620,noexec,nosuid      0      0
+tmpfs            /tmp           tmpfs       mode=1777,nosuid,nodev             0      0

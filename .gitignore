@@ -1,0 +1,16 @@
+graphify-out/
+
+# Large local build trees and raw device evidence (AGENTS.md: credentials,
+# raw personal logs and recovery backups stay private and out of git).
+build/
+artifacts/
+.sshwork/
+*.img
+
+# Vendored third-party Windows USB driver bundles (~68 MB of driver zips).
+tools/vendor/usb_driver/
+usb_driver/
+
+# Python bytecode
+__pycache__/
+*.pyc

@@ -1,0 +1,69 @@
+{
+  "all_images_match_aosp_v2": false,
+  "images": [
+    {
+      "path": "artifacts\\lineageos\\lineage-24.0-20261115\\boot.img",
+      "size": 100663296,
+      "header_version": 2,
+      "page_size": 4096,
+      "header_size": 1660,
+      "sections": {
+        "kernel": 49111064,
+        "ramdisk": 18968243,
+        "second": 0,
+        "recovery_dtbo": 0,
+        "dtb": 9053968
+      },
+      "cmdline_len": 230,
+      "content_end": 77144064,
+      "stored_id_hex": "0868fe234f79de962ef60b964d399d9b468a9fda000000000000000000000000",
+      "stored_id_sha1_part_hex": "0868fe234f79de962ef60b964d399d9b468a9fda",
+      "stored_id_tail_hex": "000000000000000000000000",
+      "aosp_v2_expected_hex": "0868fe234f79de962ef60b964d399d9b468a9fda",
+      "aosp_v2_matches_stored": true,
+      "aosp_v2_expected_full32_hex": "0868fe234f79de962ef60b964d399d9b468a9fda000000000000000000000000",
+      "alternatives_sha1_hex": {
+        "v2_without_empty_recovery_slot": "dba22ccf99bfd788b5797771f80305e3dd48a524",
+        "v2_with_recovery_bytes_and_size": "0868fe234f79de962ef60b964d399d9b468a9fda",
+        "v2_payloads_only_no_sizes": "1bd340105464ea0f9b2510424601760871e80132",
+        "v2_payloads_and_sizes_no_dtbo": "6085b1a0cf6cc41e58826fe1ee46142a01923635",
+        "v2_including_cmdline": "3149ff6325d79b19ff32ca4fdd7586d5a6f11098",
+        "v1": "6085b1a0cf6cc41e58826fe1ee46142a01923635"
+      },
+      "alternative_matches": [
+        "v2_with_recovery_bytes_and_size"
+      ]
+    },
+    {
+      "path": "artifacts\\pmos\\2026-11-20\\boot.img",
+      "size": 27566080,
+      "header_version": 0,
+      "page_size": 4096,
+      "header_size": 0,
+      "sections": {
+        "kernel": 17096278,
+        "ramdisk": 10464295,
+        "second": 0,
+        "recovery_dtbo": 0,
+        "dtb": 0
+      },
+      "cmdline_len": 195,
+      "content_end": 27561984,
+      "stored_id_hex": "b2d73bec2a7d2350d6385456157bc474c192333f000000000000000000000000",
+      "stored_id_sha1_part_hex": "b2d73bec2a7d2350d6385456157bc474c192333f",
+      "stored_id_tail_hex": "000000000000000000000000",
+      "aosp_v2_expected_hex": "27153b189e8f70a5604b7ee6866061a8d86b97b9",
+      "aosp_v2_matches_stored": false,
+      "aosp_v2_expected_full32_hex": "27153b189e8f70a5604b7ee6866061a8d86b97b9000000000000000000000000",
+      "alternatives_sha1_hex": {
+        "v2_without_empty_recovery_slot": "13e749f5fc2983f246274b76907d54ee9901dabd",
+        "v2_with_recovery_bytes_and_size": "27153b189e8f70a5604b7ee6866061a8d86b97b9",
+        "v2_payloads_only_no_sizes": "aa102f2dcf2083610684b7deba751fbd57819139",
+        "v2_payloads_and_sizes_no_dtbo": "1a8de17a95da399e1b8dc29723e7afcfc47865af",
+        "v2_including_cmdline": "9059a3160254189f50eb980f0fac539cf846e9ad",
+        "v1": "1a8de17a95da399e1b8dc29723e7afcfc47865af"
+      },
+      "alternative_matches": []
+    }
+  ]
+}

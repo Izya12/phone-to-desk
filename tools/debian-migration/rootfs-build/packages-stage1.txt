@@ -1,0 +1,44 @@
+# GM1901 STAGE 1 package set (Debian 13 trixie, arm64).
+# One package per line; '#' comments and blank lines are ignored by
+# tools/debian-migration/build-debian-rootfs.sh.
+#
+# Minimal gate-2 set (owner-mandated):
+systemd-sysv
+systemd
+udev
+dbus
+dbus-user-session
+openssh-server
+openssh-sftp-server
+network-manager
+kmod
+iproute2
+iputils-ping
+procps
+rsync
+ca-certificates
+chrony
+zstd
+less
+nano
+file
+locales
+sudo
+bluez
+bluez-tools
+python3-minimal
+#
+# Justified additions (documented in manifest.txt):
+#  - wpasupplicant/iw: NetworkManager has no usable Wi-Fi backend on this
+#    board without them.  WCN399x firmware+regulatory.db come from the verified
+#    device firmware tree (NOT from Debian wireless-regdb, which is therefore
+#    deliberately not installed to avoid overwriting the proven files).
+#  - e2fsprogs: offline fsck/rescue of the root image.
+#  - tzdata: chrony/timezone support.
+#  - usbutils/pciutils: read-only hardware bring-up diagnostics for gate 2.
+wpasupplicant
+iw
+e2fsprogs
+tzdata
+usbutils
+pciutils

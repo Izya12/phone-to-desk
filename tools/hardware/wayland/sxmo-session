@@ -1,0 +1,37 @@
+#!/bin/sh
+# Phone session: Sxmo on sway.
+#
+# Display requirements (docs/evidence/2026-11-25-sxmo-phone-session-result.md):
+#   * WLR_DRM_NO_ATOMIC=1      -- the command-mode DSI panel does not update on
+#                                 wlroots' atomic path;
+#   * WLR_NO_HARDWARE_CURSORS=1 -- the DPU cursor plane renders as a stripe.
+#
+# Phone mode is defined as "internal panel only". The dock can be attached at
+# the same time, and Sxmo maps touch to the *focused* output, so a touch on the
+# phone would land on the external monitor (owner saw the menu open "in random
+# places"). Once Sxmo has published its sway socket, the external output is
+# disabled and touch is pinned to DSI-1.
+export WLR_DRM_NO_ATOMIC=1
+export WLR_NO_HARDWARE_CURSORS=1
+export XDG_CURRENT_DESKTOP=sway
+export XDG_SESSION_TYPE=wayland
+export MOZ_ENABLE_WAYLAND=1
+export PATH="$HOME/.config/sxmo/hooks:$PATH"
+
+(
+    i=0
+    while [ "$i" -lt 120 ]; do
+        i=$((i + 1))
+        if [ -s "$XDG_RUNTIME_DIR/sxmo.swaysock" ]; then
+            SWAYSOCK="$(cat "$XDG_RUNTIME_DIR/sxmo.swaysock")"
+            export SWAYSOCK
+            swaymsg output DP-1 disable >/dev/null 2>&1
+            swaymsg input type:touch map_to_output DSI-1 >/dev/null 2>&1
+            swaymsg output DSI-1 scale 2 >/dev/null 2>&1
+            break
+        fi
+        sleep 0.5
+    done
+) &
+
+exec sxmo_swayinit.sh 2> "$HOME/.sxmo-session.log"

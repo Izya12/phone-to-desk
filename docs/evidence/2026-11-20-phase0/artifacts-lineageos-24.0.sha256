@@ -1,0 +1,9 @@
+# LineageOS 24.0-20261115 guacamoleb artifacts
+# source API: https://download.lineageos.org/api/v2/devices/guacamoleb/builds (fetched 2026-11-20T11:20:57+05:00)
+# verified: re-hashed locally; all rows match publisher sha256
+
+4e4bfc6117cf3121e0d7b5cd15dfd43f4d286529df6687e573167fd9b2767cca  boot.img  100663296
+1ddb4df4fe8a38485a54c029e9a2c83f29cfca049a0507bb98bfbdf04dc60062  build-manifest.xml  305740
+22d4c42a08cb56c5a48bece8548f7654636d71a485111dd0d64e00e809c1ada9  dtbo.img  25165824
+f746438e9d6b68c86ba19b9dbe2445ecc0fc47faafc3b3a7a490b48a2971a782  lineage-24.0-20261115-nightly-guacamoleb-signed.zip  1206107809
+0f814b617f73ce112e1a61451be02c5ed7d47cfcea85a9453ba13c58bd84c7a3  vbmeta.img  4096

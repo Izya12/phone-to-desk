@@ -1,0 +1,23 @@
+Variant B offline dry-run validation (no hardware boot)
+date: 2026-11-20 ~18:19 +05:00
+
+A. run-variant-b-boot.ps1 -PreflightOnly: PASS, exit 0; no reboot, no boot.
+   image sha256 4aa91cd6... MATCH; size 78893056;
+   pre-session: build=6837089661 slot=_b boot_completed=1 diagtest='1' btime=1795179256 (17:54:16) battery=100% usb=True
+
+B. observe.ps1 without anchor:
+   pre_session_btime=2026-11-20T17:54:16+05:00, pre_session_diagtest=1,
+   post_session=(none), VERDICT=INCONCLUSIVE_UNANCHORED (correct: no boot happened)
+
+C. observe.ps1 with a simulated anchor arriving mid-run while the SAME Control A session is online:
+   pre btime = post btime = 17:54:16; session_changed=False; post_btime_after_anchor=False;
+   token on both = 1; VERDICT=NO_NEW_SESSION_CONTROL_A_STILL_RUNNING
+   -> the observer refuses to attribute the pre-existing token to a new image.
+
+D. observe.ps1 -SelfTest decision table: PASS 7/7
+   covered: no-new-session, fresh+token, fresh+no-token, no-pre-sample, btime-predates-boot, no-session, unanchored
+
+E. collect-android.ps1: writes file, reads post-session properties.
+F. recover-android.ps1: device on Android -> 'already_recovered', no action.
+
+Raw dry-run artifacts were removed; the commands are reproducible from tools/phase2/.

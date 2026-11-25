@@ -1,0 +1,30 @@
+From 40c9ed2c2832c315103ef4974c97163b76f84e7d Mon Sep 17 00:00:00 2001
+From: camera-recon <camera@local>
+Date: Wed, 25 Nov 2026 22:06:16 +0500
+Subject: [PATCH] media: camss: enable the SM8150 HF AXI bridge
+
+---
+ drivers/media/platform/qcom/camss/camss.c | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
+
+diff --git a/drivers/media/platform/qcom/camss/camss.c b/drivers/media/platform/qcom/camss/camss.c
+index c8066b8..1d8426c 100644
+--- a/drivers/media/platform/qcom/camss/camss.c
++++ b/drivers/media/platform/qcom/camss/camss.c
+@@ -1853,11 +1853,12 @@ static const struct camss_subdev_resources vfe_res_8150[] = {
+ 	/* VFE0 */
+ 	{
+ 		.regulators = {},
+-		.clock = { "camnoc_axi", "cpas_ahb", "slow_ahb_src",
++		.clock = { "camnoc_axi", "cpas_ahb", "gcc_camera_axi", "slow_ahb_src",
+ 				"soc_ahb", "vfe0", "vfe0_axi",
+ 				"vfe0_src", "csi0",
+ 				"csi0_src" },
+ 		.clock_rate = { { 0 },
++				{ 0 },
+ 				{ 0 },
+ 				{ 80000000 },
+ 				{ 0 },
+-- 
+2.56.1.windows.1
+

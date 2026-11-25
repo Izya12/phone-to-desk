@@ -1,0 +1,508 @@
+{
+  "boot": "C:\\AI\\phone-to-desk\\artifacts\\device\\2026-11-20-slot-b\\boot_b.img",
+  "dtb_section_offset": 68755456,
+  "dtb_section_size": 10134168,
+  "count": 20,
+  "dtbs": [
+    {
+      "index": 0,
+      "file_offset": 68755456,
+      "totalsize": 508502,
+      "model": "Qualcomm Technologies, Inc. SM8150 v2 SoC",
+      "compatible": "qcom,sm8150",
+      "msm_id": [
+        339,
+        131072
+      ],
+      "board_id": [
+        8,
+        0
+      ],
+      "msm_name": "SM8150 V2",
+      "pmic_id": null,
+      "dtsi_no": [
+        18821
+      ],
+      "pcb_range": [
+        0,
+        55
+      ],
+      "top_node_count": 12
+    },
+    {
+      "index": 1,
+      "file_offset": 69263958,
+      "totalsize": 506288,
+      "model": "Qualcomm Technologies, Inc. SM8150 v1 SoC",
+      "compatible": "qcom,sm8150",
+      "msm_id": [
+        339,
+        65536
+      ],
+      "board_id": [
+        8,
+        0
+      ],
+      "msm_name": "SM8150 V1",
+      "pmic_id": null,
+      "dtsi_no": [
+        18821
+      ],
+      "pcb_range": [
+        0,
+        55
+      ],
+      "top_node_count": 12
+    },
+    {
+      "index": 2,
+      "file_offset": 69770246,
+      "totalsize": 508506,
+      "model": "Qualcomm Technologies, Inc. SM8150P v2 SoC",
+      "compatible": "qcom,sm8150p",
+      "msm_id": [
+        361,
+        131072
+      ],
+      "board_id": [
+        8,
+        0
+      ],
+      "msm_name": "SM8150P v2",
+      "pmic_id": null,
+      "dtsi_no": [
+        18821
+      ],
+      "pcb_range": [
+        0,
+        55
+      ],
+      "top_node_count": 12
+    },
+    {
+      "index": 3,
+      "file_offset": 70278752,
+      "totalsize": 506292,
+      "model": "Qualcomm Technologies, Inc. SM8150P v1 SoC",
+      "compatible": "qcom,sm8150p",
+      "msm_id": [
+        361,
+        65536
+      ],
+      "board_id": [
+        8,
+        0
+      ],
+      "msm_name": "SM8150P v1",
+      "pmic_id": null,
+      "dtsi_no": [
+        18821
+      ],
+      "pcb_range": [
+        0,
+        55
+      ],
+      "top_node_count": 12
+    },
+    {
+      "index": 4,
+      "file_offset": 70785044,
+      "totalsize": 507375,
+      "model": "Qualcomm Technologies, Inc. SM8150 v2 SoC",
+      "compatible": "qcom,sm8150",
+      "msm_id": [
+        339,
+        131072
+      ],
+      "board_id": [
+        8,
+        0
+      ],
+      "msm_name": "SM8150 V2",
+      "pmic_id": null,
+      "dtsi_no": [
+        18857
+      ],
+      "pcb_range": [
+        0,
+        55
+      ],
+      "top_node_count": 12
+    },
+    {
+      "index": 5,
+      "file_offset": 71292419,
+      "totalsize": 505161,
+      "model": "Qualcomm Technologies, Inc. SM8150 v1 SoC",
+      "compatible": "qcom,sm8150",
+      "msm_id": [
+        339,
+        65536
+      ],
+      "board_id": [
+        8,
+        0
+      ],
+      "msm_name": "SM8150 V1",
+      "pmic_id": null,
+      "dtsi_no": [
+        18857
+      ],
+      "pcb_range": [
+        0,
+        55
+      ],
+      "top_node_count": 12
+    },
+    {
+      "index": 6,
+      "file_offset": 71797580,
+      "totalsize": 507379,
+      "model": "Qualcomm Technologies, Inc. SM8150P v2 SoC",
+      "compatible": "qcom,sm8150p",
+      "msm_id": [
+        361,
+        131072
+      ],
+      "board_id": [
+        8,
+        0
+      ],
+      "msm_name": "SM8150P v2",
+      "pmic_id": null,
+      "dtsi_no": [
+        18857
+      ],
+      "pcb_range": [
+        0,
+        55
+      ],
+      "top_node_count": 12
+    },
+    {
+      "index": 7,
+      "file_offset": 72304959,
+      "totalsize": 505165,
+      "model": "Qualcomm Technologies, Inc. SM8150P v1 SoC",
+      "compatible": "qcom,sm8150p",
+      "msm_id": [
+        361,
+        65536
+      ],
+      "board_id": [
+        8,
+        0
+      ],
+      "msm_name": "SM8150P v1",
+      "pmic_id": null,
+      "dtsi_no": [
+        18857
+      ],
+      "pcb_range": [
+        0,
+        55
+      ],
+      "top_node_count": 12
+    },
+    {
+      "index": 8,
+      "file_offset": 72810124,
+      "totalsize": 507730,
+      "model": "Qualcomm Technologies, Inc. SM8150 v2 SoC",
+      "compatible": "qcom,sm8150",
+      "msm_id": [
+        339,
+        131072
+      ],
+      "board_id": [
+        8,
+        0
+      ],
+      "msm_name": "SM8150 V2",
+      "pmic_id": null,
+      "dtsi_no": [
+        18865
+      ],
+      "pcb_range": [
+        0,
+        55
+      ],
+      "top_node_count": 12
+    },
+    {
+      "index": 9,
+      "file_offset": 73317854,
+      "totalsize": 505516,
+      "model": "Qualcomm Technologies, Inc. SM8150 v1 SoC",
+      "compatible": "qcom,sm8150",
+      "msm_id": [
+        339,
+        65536
+      ],
+      "board_id": [
+        8,
+        0
+      ],
+      "msm_name": "SM8150 V1",
+      "pmic_id": null,
+      "dtsi_no": [
+        18865
+      ],
+      "pcb_range": [
+        0,
+        55
+      ],
+      "top_node_count": 12
+    },
+    {
+      "index": 10,
+      "file_offset": 73823370,
+      "totalsize": 507734,
+      "model": "Qualcomm Technologies, Inc. SM8150P v2 SoC",
+      "compatible": "qcom,sm8150p",
+      "msm_id": [
+        361,
+        131072
+      ],
+      "board_id": [
+        8,
+        0
+      ],
+      "msm_name": "SM8150P v2",
+      "pmic_id": null,
+      "dtsi_no": [
+        18865
+      ],
+      "pcb_range": [
+        0,
+        55
+      ],
+      "top_node_count": 12
+    },
+    {
+      "index": 11,
+      "file_offset": 74331104,
+      "totalsize": 505520,
+      "model": "Qualcomm Technologies, Inc. SM8150P v1 SoC",
+      "compatible": "qcom,sm8150p",
+      "msm_id": [
+        361,
+        65536
+      ],
+      "board_id": [
+        8,
+        0
+      ],
+      "msm_name": "SM8150P v1",
+      "pmic_id": null,
+      "dtsi_no": [
+        18865
+      ],
+      "pcb_range": [
+        0,
+        55
+      ],
+      "top_node_count": 12
+    },
+    {
+      "index": 12,
+      "file_offset": 74836624,
+      "totalsize": 507730,
+      "model": "Qualcomm Technologies, Inc. SM8150 v2 SoC",
+      "compatible": "qcom,sm8150",
+      "msm_id": [
+        339,
+        131072
+      ],
+      "board_id": [
+        8,
+        0
+      ],
+      "msm_name": "SM8150 V2",
+      "pmic_id": null,
+      "dtsi_no": [
+        19801
+      ],
+      "pcb_range": [
+        0,
+        55
+      ],
+      "top_node_count": 12
+    },
+    {
+      "index": 13,
+      "file_offset": 75344354,
+      "totalsize": 505516,
+      "model": "Qualcomm Technologies, Inc. SM8150 v1 SoC",
+      "compatible": "qcom,sm8150",
+      "msm_id": [
+        339,
+        65536
+      ],
+      "board_id": [
+        8,
+        0
+      ],
+      "msm_name": "SM8150 V1",
+      "pmic_id": null,
+      "dtsi_no": [
+        19801
+      ],
+      "pcb_range": [
+        0,
+        55
+      ],
+      "top_node_count": 12
+    },
+    {
+      "index": 14,
+      "file_offset": 75849870,
+      "totalsize": 507734,
+      "model": "Qualcomm Technologies, Inc. SM8150P v2 SoC",
+      "compatible": "qcom,sm8150p",
+      "msm_id": [
+        361,
+        131072
+      ],
+      "board_id": [
+        8,
+        0
+      ],
+      "msm_name": "SM8150P v2",
+      "pmic_id": null,
+      "dtsi_no": [
+        19801
+      ],
+      "pcb_range": [
+        0,
+        55
+      ],
+      "top_node_count": 12
+    },
+    {
+      "index": 15,
+      "file_offset": 76357604,
+      "totalsize": 505520,
+      "model": "Qualcomm Technologies, Inc. SM8150P v1 SoC",
+      "compatible": "qcom,sm8150p",
+      "msm_id": [
+        361,
+        65536
+      ],
+      "board_id": [
+        8,
+        0
+      ],
+      "msm_name": "SM8150P v1",
+      "pmic_id": null,
+      "dtsi_no": [
+        19801
+      ],
+      "pcb_range": [
+        0,
+        55
+      ],
+      "top_node_count": 12
+    },
+    {
+      "index": 16,
+      "file_offset": 76863124,
+      "totalsize": 507730,
+      "model": "Qualcomm Technologies, Inc. SM8150 v2 SoC",
+      "compatible": "qcom,sm8150",
+      "msm_id": [
+        339,
+        131072
+      ],
+      "board_id": [
+        8,
+        0
+      ],
+      "msm_name": "SM8150 V2",
+      "pmic_id": null,
+      "dtsi_no": [
+        19863
+      ],
+      "pcb_range": [
+        0,
+        55
+      ],
+      "top_node_count": 12
+    },
+    {
+      "index": 17,
+      "file_offset": 77370854,
+      "totalsize": 505516,
+      "model": "Qualcomm Technologies, Inc. SM8150 v1 SoC",
+      "compatible": "qcom,sm8150",
+      "msm_id": [
+        339,
+        65536
+      ],
+      "board_id": [
+        8,
+        0
+      ],
+      "msm_name": "SM8150 V1",
+      "pmic_id": null,
+      "dtsi_no": [
+        19863
+      ],
+      "pcb_range": [
+        0,
+        55
+      ],
+      "top_node_count": 12
+    },
+    {
+      "index": 18,
+      "file_offset": 77876370,
+      "totalsize": 507734,
+      "model": "Qualcomm Technologies, Inc. SM8150P v2 SoC",
+      "compatible": "qcom,sm8150p",
+      "msm_id": [
+        361,
+        131072
+      ],
+      "board_id": [
+        8,
+        0
+      ],
+      "msm_name": "SM8150P v2",
+      "pmic_id": null,
+      "dtsi_no": [
+        19863
+      ],
+      "pcb_range": [
+        0,
+        55
+      ],
+      "top_node_count": 12
+    },
+    {
+      "index": 19,
+      "file_offset": 78384104,
+      "totalsize": 505520,
+      "model": "Qualcomm Technologies, Inc. SM8150P v1 SoC",
+      "compatible": "qcom,sm8150p",
+      "msm_id": [
+        361,
+        65536
+      ],
+      "board_id": [
+        8,
+        0
+      ],
+      "msm_name": "SM8150P v1",
+      "pmic_id": null,
+      "dtsi_no": [
+        19863
+      ],
+      "pcb_range": [
+        0,
+        55
+      ],
+      "top_node_count": 12
+    }
+  ]
+}

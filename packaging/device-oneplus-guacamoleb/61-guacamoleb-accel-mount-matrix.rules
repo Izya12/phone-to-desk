@@ -1,0 +1,24 @@
+# Accelerometer mount matrix for the OnePlus 7 (GM1901).
+#
+# The SSC accelerometer is attached to the FastRPC nodes, not to an IIO device.
+# iio-sensor-proxy reads ACCEL_MOUNT_MATRIX from the udev environment of the
+# device it opens (its libssc driver is bound to /dev/fastrpc-*).
+#
+# VALUE IS INFERRED, NOT VERIFIED ON THIS BOARD:
+#   The matrix below is REFPORT's OnePlus 7 Pro value (the IMU is rotated 180
+#   degrees about Z relative to the screen). The 7 and 7 Pro are different
+#   boards; GM1901 may have a different mounting. docs/sensors/recon.md §8
+#   item 2 and Gate S4 of docs/sensors/hardware-plan.md exist precisely to
+#   derive this value from physical orientations.
+#
+# Verification procedure (Gate S4):
+#   monitor-sensor --accel   # one client only
+#   Holding the phone screen-up in portrait should read x~=0, y~=0, z~=+9.8.
+#   Then rotate through the four orientations and check that
+#   AccelerometerOrientation matches reality.
+# If the axes are not rotated at all on GM1901, replace the value with:
+#   ENV{ACCEL_MOUNT_MATRIX}="1, 0, 0; 0, 1, 0; 0, 0, 1"
+# After changing the rule, restart iio-sensor-proxy only (never hexagonrpcd):
+#   udevadm control --reload-rules && udevadm trigger --subsystem-match=misc
+#   rc-service iio-sensor-proxy restart
+SUBSYSTEM=="misc", KERNEL=="fastrpc-*", ENV{ACCEL_MOUNT_MATRIX}="-1, 0, 0; 0, -1, 0; 0, 0, 1"

@@ -1,0 +1,5 @@
+### command: adb -s 37d5a1f7 shell cat /proc/cmdline
+### captured: 2026-11-20T11-25+05-00 (Asia/Yekaterinburg)
+
+cat: /proc/cmdline: Permission denied
+

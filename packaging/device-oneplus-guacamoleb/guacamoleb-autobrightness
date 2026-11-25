@@ -1,0 +1,124 @@
+#!/bin/sh
+# Sxmo/sway auto-brightness for the OnePlus 7 (GM1901).
+#
+# Reads net.hadess.SensorProxy.AmbientLightLevel (SLPI SSC ALS via libssc/SSC;
+# exact part unconfirmed - OEM vendor configs point at STK3x3x-family,
+# reached only through the SLPI path; there is no IIO light device on this
+# board - docs/sensors/recon.md §6) and writes a derived value to
+# /sys/class/backlight/ae94000.dsi.0/brightness.
+#
+# Evidence basis:
+#   * REFPORT measured the 7 Pro's ALS through the same chain: ~20 lux dim room,
+#     ~262 lux under a lamp (monitor-sensor --light).
+#   * sway/wlroots has no backlight control; the backlight is a standard Linux
+#     backlight class device (docs/sensors/recon.md §6.3).
+#   * The curve below is a starting point, UNTESTED on this unit. Gate S6c sets
+#     the acceptance criteria (monotonic, no oscillation, manual override).
+#
+# Safety behaviour:
+#   * never writes 0 (the panel is the only output; a 0 write can leave a black
+#     screen in a lit room);
+#   * 2 s debounce + hysteresis, clamped to [floor, max];
+#   * if the proxy or the backlight disappears it keeps the last value and
+#     retries instead of exiting;
+#   * manual override: touch /run/guacamoleb-autobrightness.off to stop writing
+#     (remove it to resume). The Sxmo menu integration is documented in
+#     README.md and is deliberately not forced here.
+#
+# Started from the Sxmo session (sxmo_hook_start.sh); needs write access to the
+# backlight node (90-guacamoleb-backlight.rules gives group `video` write).
+
+set -u
+
+LOG_TAG=guacamoleb-autobrightness
+BACKLIGHT="${GUACAMOLEB_BACKLIGHT:-/sys/class/backlight/ae94000.dsi.0/brightness}"
+MAX_FILE="${BACKLIGHT%/*}/max_brightness"
+MIN_PERCENT="${GUACAMOLEB_BRIGHT_MIN:-8}"     # floor, percent of max
+MAX_PERCENT="${GUACAMOLEB_BRIGHT_MAX:-100}"
+OVERRIDE=/run/guacamoleb-autobrightness.off
+DEBOUNCE=2   # seconds a lux change must be stable before applying
+
+log() { command -v logger >/dev/null 2>&1 && logger -t "$LOG_TAG" -- "$*"; }
+
+prop() {
+	if command -v busctl >/dev/null 2>&1; then
+		busctl --system get-property net.hadess.SensorProxy \
+			/net/hadess/SensorProxy net.hadess.SensorProxy \
+			AmbientLightLevel 2>/dev/null | awk '{print $2}'
+	elif command -v gdbus >/dev/null 2>&1; then
+		gdbus call --system --dest net.hadess.SensorProxy \
+			--object-path /net/hadess/SensorProxy \
+			--method org.freedesktop.DBus.Properties.Get \
+			net.hadess.SensorProxy AmbientLightLevel 2>/dev/null |
+			sed -n "s/^('\(.*\)',)$/\1/p"
+	fi
+}
+
+# lux -> percent. Piecewise log-ish curve for a ~1..3000 lux indoor range.
+# Values are a conservative starting point; refine from Gate S6a data.
+lux_to_percent() {
+	awk -v l="$1" -v lo="$MIN_PERCENT" -v hi="$MAX_PERCENT" 'BEGIN {
+		if (l < 0) l = 0;
+		if (l <= 10)  p = lo;
+		else if (l <= 50)  p = lo + (hi - lo) * 0.15;
+		else if (l <= 200) p = lo + (hi - lo) * 0.35;
+		else if (l <= 800) p = lo + (hi - lo) * 0.65;
+		else               p = hi;
+		printf "%d", p;
+	}'
+}
+
+[ -w "$BACKLIGHT" ] || { log "backlight $BACKLIGHT not writable; add the user to group video"; }
+[ -r "$MAX_FILE" ] || { log "missing $MAX_FILE"; exit 0; }
+max=$(cat "$MAX_FILE" 2>/dev/null)
+[ -n "$max" ] || exit 0
+floor=$((max * MIN_PERCENT / 100))
+ceiling=$((max * MAX_PERCENT / 100))
+[ "$floor" -ge 1 ] || floor=1
+[ "$ceiling" -gt "$floor" ] || ceiling="$max"
+
+write_brightness() {
+	pct=$1
+	val=$((max * pct / 100))
+	[ "$val" -lt "$floor" ] && val=$floor
+	[ "$val" -gt "$ceiling" ] && val=$ceiling
+	[ "$val" -ge 1 ] || val=1
+	if [ -w "$BACKLIGHT" ]; then
+		printf '%s' "$val" > "$BACKLIGHT" 2>/dev/null && last_value=$val
+	fi
+}
+
+last_value=
+last_pct=
+pending=
+pending_since=0
+last_change=0
+log "started for $BACKLIGHT (floor=$floor ceiling=$ceiling)"
+while :; do
+	now=$(date +%s)
+	if [ -e "$OVERRIDE" ]; then
+		pending=
+		sleep 2
+		continue
+	fi
+	lux=$(prop)
+	if [ -n "$lux" ]; then
+		case "$lux" in
+			*[!0-9.]*|'') sleep 2; continue ;;
+		esac
+		if [ "$lux" != "$pending" ]; then
+			pending=$lux
+			pending_since=$now
+		fi
+		if [ $((now - pending_since)) -ge "$DEBOUNCE" ]; then
+			p=$(lux_to_percent "$pending")
+			if [ -z "$last_pct" ] || [ "$p" != "$last_pct" ]; then
+				last_pct=$p
+				write_brightness "$p"
+				log "lux=$pending -> ${p}% (${last_value:-?}/$max)"
+				last_change=$now
+			fi
+		fi
+	fi
+	sleep 1
+done

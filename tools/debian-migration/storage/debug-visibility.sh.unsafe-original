@@ -1,0 +1,41 @@
+#!/bin/sh
+
+# =============================================================================
+# EMERGENCY SAFETY QUARANTINE - 2026-11-22 (owner directive, binding)
+# This script previously performed GLOBAL loop-device cleanup, e.g.
+#     for d in /dev/loop[0-9]*; do losetup -d "$d"; done
+# Inside a privileged Docker container that shares the Docker Desktop Linux
+# kernel, that detaches loop devices owned by UNRELATED containers - notably
+# the Debian rootfs builder - and can corrupt an in-progress build.
+# It MUST be rewritten with strict resource-ownership tracking before it may
+# run again: record exactly the loop devices and backing files this test
+# creates, detach only those, unmount only its own mounts, use cleanup traps on
+# success AND failure, preserve every unrelated loop device, record before/after
+# loop state, and fail if an unrelated resource was modified.
+# =============================================================================
+if [ "${GM1901_LOOP_SAFETY_REVIEWED:-0}" != "1" ]; then
+    echo "REFUSING TO RUN: global loop cleanup has not yet been replaced by ownership tracking." >&2
+    echo "Read the quarantine header; set GM1901_LOOP_SAFETY_REVIEWED=1 only after the rewrite." >&2
+    exit 78
+fi
+# Does a loop device attached in the container remain visible inside
+# `unshare -p -f -m` with a freshly mounted devtmpfs?
+set -u
+apk add --no-cache util-linux >/dev/null 2>&1
+for d in /dev/loop[0-9]*; do [ -b "$d" ] && losetup -d "$d" 2>/dev/null; done
+truncate -s 32M /tmp/u.img
+printf 'label: gpt\nstart=2048, size=8192, type=L\nstart=10240, type=L\n' | sfdisk /tmp/u.img >/dev/null 2>&1
+OUTER=$(losetup -f)
+losetup -P "$OUTER" /tmp/u.img && echo "host: attached $OUTER"
+echo "host: losetup -a = $(losetup -a | tr '\n' '|')"
+mkdir -p /tmp/dv
+unshare -p -f -m /bin/sh -c '
+  mount -t devtmpfs dev /tmp/dv 2>/dev/null && echo "child: devtmpfs OK at /tmp/dv" || echo "child: devtmpfs FAILED"
+  echo "child: /tmp/dv loop0 exists: $([ -e /tmp/dv/loop0 ] && echo yes || echo no)"
+  echo "child: losetup -a via host /dev: $(/usr/bin/losetup -a 2>&1 | tr "\n" "|")"
+  echo "child: sysfs loop entries: $(ls /sys/class/block 2>/dev/null | grep -c "^loop")"
+  echo "child: /tmp/dv loop nodes: $(ls /tmp/dv 2>/dev/null | grep -c "^loop")"
+  echo "child: /proc/partitions loop lines: $(grep -c loop /proc/partitions 2>/dev/null)"
+'
+echo "host after: $(losetup -a | tr '\n' '|')"
+losetup -d "$OUTER" 2>/dev/null

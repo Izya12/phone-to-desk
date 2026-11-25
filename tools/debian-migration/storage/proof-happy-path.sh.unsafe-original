@@ -1,0 +1,122 @@
+#!/bin/sh
+
+# =============================================================================
+# EMERGENCY SAFETY QUARANTINE - 2026-11-22 (owner directive, binding)
+# This script previously performed GLOBAL loop-device cleanup, e.g.
+#     for d in /dev/loop[0-9]*; do losetup -d "$d"; done
+# Inside a privileged Docker container that shares the Docker Desktop Linux
+# kernel, that detaches loop devices owned by UNRELATED containers - notably
+# the Debian rootfs builder - and can corrupt an in-progress build.
+# It MUST be rewritten with strict resource-ownership tracking before it may
+# run again: record exactly the loop devices and backing files this test
+# creates, detach only those, unmount only its own mounts, use cleanup traps on
+# success AND failure, preserve every unrelated loop device, record before/after
+# loop state, and fail if an unrelated resource was modified.
+# =============================================================================
+if [ "${GM1901_LOOP_SAFETY_REVIEWED:-0}" != "1" ]; then
+    echo "REFUSING TO RUN: global loop cleanup has not yet been replaced by ownership tracking." >&2
+    echo "Read the quarantine header; set GM1901_LOOP_SAFETY_REVIEWED=1 only after the rewrite." >&2
+    exit 78
+fi
+# Focused offline HAPPY-PATH proof for /init.debian (single case, no cascade):
+# fake userdata GPT -> outer loop -P -> rw mount -> nested loop -> rw mount ->
+# keep outer reachable -> util-linux switch_root -> fake Debian /sbin/init runs
+# as PID 1, sees / and /mnt/debian-host, writes to the nested root, powers off.
+# Then the proof file is read back from the image by an independent mount.
+#
+#   docker run --rm --privileged --platform linux/arm64 -v "HOST:/w" \
+#       alpine:3.20 sh /w/tools/debian-migration/storage/proof-happy-path.sh
+set -u
+apk add --no-cache util-linux e2fsprogs sfdisk cpio zstd >/dev/null 2>&1
+for d in /dev/loop[0-9]*; do [ -b "$d" ] && losetup -d "$d" 2>/dev/null; done
+
+T=/proof
+rm -rf "$T"; mkdir -p "$T/rdsrc" "$T/pmos" "$T/inner" "$T/verify"
+zstd -d -q -c /w/artifacts/debian-migration/storage/initramfs-debian.cpio.zst > "$T/ramdisk.cpio"
+cpio -idm --quiet -D "$T/rdsrc" < "$T/ramdisk.cpio"
+echo "shipped wrapper in tree: $(sha256sum "$T/rdsrc/init.debian" | cut -d' ' -f1)"
+
+# --- fake userdata: GPT + p1 ext2 (pmOS boot) + p2 ext4 (pmOS root) ----------
+truncate -s 48M "$T/userdata.img"
+printf 'label: gpt\nstart=2048, size=16384, type=L\nstart=18432, type=L\n' | sfdisk "$T/userdata.img" >/dev/null 2>&1
+OUTER=$(losetup -f)
+losetup -P "$OUTER" "$T/userdata.img"
+sleep 0.2
+B=$(basename "$OUTER")
+for p in /sys/class/block/"$B"p*; do
+	[ -e "$p/dev" ] || continue
+	n=$(basename "$p"); d=$(cat "$p/dev"); mj=${d%:*}; mn=${d#*:}
+	[ -b "/dev/$n" ] || mknod "/dev/$n" b "$mj" "$mn"
+done
+mkfs.ext2 -q -F "/dev/${B}p1"
+mkfs.ext4 -q -F "/dev/${B}p2"
+U1=$(blkid -o value -s UUID "/dev/${B}p1")
+U2=$(blkid -o value -s UUID "/dev/${B}p2")
+echo "outer=$OUTER  p1 uuid=$U1  p2 uuid=$U2"
+
+# --- nested Debian image with a fake but validation-satisfying root ---------
+mount -t ext4 "/dev/${B}p2" "$T/pmos"
+mkdir -p "$T/pmos/var/lib/debian"
+truncate -s 16M "$T/pmos/var/lib/debian/debian-root.img"
+mkfs.ext4 -q -F -E lazy_itable_init=0 "$T/pmos/var/lib/debian/debian-root.img"
+mount -t ext4 "$T/pmos/var/lib/debian/debian-root.img" "$T/inner"
+I="$T/inner"
+mkdir -p "$I/bin" "$I/sbin" "$I/etc" "$I/dev" "$I/proc" "$I/sys" "$I/run" \
+         "$I/mnt" "$I/tmp" "$I/usr/bin" "$I/usr/lib/systemd" "$I/var" \
+         "$I/lib/aarch64-linux-gnu" "$I/lib/firmware" "$I/lib/modules/$(uname -r)"
+BB=/w/artifacts/debian-migration/storage/busybox-pkg/x/bin/busybox.static
+[ -f "$BB" ] || { echo "missing static busybox $BB"; exit 1; }
+cp "$BB" "$I/bin/busybox"; chmod 755 "$I/bin/busybox"
+ln -sf busybox "$I/bin/sh"; ln -sf busybox "$I/bin/mount"
+cp "$BB" "$I/usr/lib/systemd/systemd"
+cp "$BB" "$I/lib/ld-linux-aarch64.so.1"
+: > "$I/lib/aarch64-linux-gnu/libc.so.6"
+: > "$I/lib/modules/$(uname -r)/placeholder.ko"
+: > "$I/lib/firmware/regulatory.db"
+printf 'PRETTY_NAME="Debian GNU/Linux 13 (trixie) [proof stand-in]"\nID=debian\nVERSION_ID="13"\n' > "$I/etc/os-release"
+cat > "$I/sbin/init" <<'EOF'
+#!/bin/busybox sh
+echo "FAKE-DEBIAN-INIT-REACHED pid=$$"
+/bin/busybox cat /proc/mounts
+/bin/busybox grep -q " / " /proc/mounts && echo "ROOT-MOUNTED=yes" || echo "ROOT-MOUNTED=no"
+/bin/busybox grep -q " /mnt/debian-host " /proc/mounts && echo "OUTER-MOUNTED=yes" || echo "OUTER-MOUNTED=no"
+[ -f /mnt/debian-host/var/lib/debian/debian-root.img ] \
+	&& echo "OUTER-BACKING-FILE-REACHABLE=yes" || echo "OUTER-BACKING-FILE-REACHABLE=no"
+[ -e /dev/console ] && echo "DEV-CONSOLE-PRESENT=yes" || echo "DEV-CONSOLE-PRESENT=no"
+[ -e /dev/loop-control ] && echo "DEV-LOOP-CONTROL=yes" || echo "DEV-LOOP-CONTROL=no"
+echo "WRITE-TEST" > /PROOF-INNER-WRITE-OK && echo "INNER-WRITE-OK=yes" || echo "INNER-WRITE-OK=no"
+/bin/busybox sync; echo "FAKE-DEBIAN-INIT-DONE"; /bin/busybox poweroff -f
+EOF
+chmod 755 "$I/sbin/init"
+sync; umount "$T/inner"; umount "$T/pmos"
+
+# --- run the wrapper exactly as the boot image would ------------------------
+echo "===== wrapper run ====="
+mkdir -p "$T/tmproot"
+env DEBIAN_CMDLINE="rdinit=/init.debian debian.boot=1 debian.marker=storage-plan-v1 debian.image=/var/lib/debian/debian-root.img pmos_boot_uuid=$U1 pmos_root_uuid=$U2 debian.outer=$OUTER panic=30" \
+unshare -p -f -m /bin/sh -c '
+	mount -t tmpfs -o size=64m tmpfs "'"$T"'/tmproot"
+	cp -a "'"$T"'/rdsrc/." "'"$T"'/tmproot/"
+	mount -t devtmpfs dev "'"$T"'/tmproot/dev" 2>/dev/null || mount --bind /dev "'"$T"'/tmproot/dev"
+	exec chroot "'"$T"'/tmproot" /init.debian
+' 2>&1 | tee "$T/wrapper.log"
+echo "===== independent read-back of the proof file ====="
+mount -t ext4 "/dev/${B}p2" "$T/pmos"
+mount -t ext4 "$T/pmos/var/lib/debian/debian-root.img" "$T/verify"
+if [ -f "$T/verify/PROOF-INNER-WRITE-OK" ]; then
+	echo "PROOF-FILE=$(cat "$T/verify/PROOF-INNER-WRITE-OK")  => nested rw write persisted"
+else
+	echo "PROOF-FILE MISSING"
+fi
+umount "$T/verify"; umount "$T/pmos"
+losetup -d "$OUTER" 2>/dev/null
+echo "===== summary ====="
+for pat in "outer pmOS root moved to /mnt/debian-host and verified reachable" \
+           "FAKE-DEBIAN-INIT-REACHED" "ROOT-MOUNTED=yes" "OUTER-MOUNTED=yes" \
+           "OUTER-BACKING-FILE-REACHABLE=yes" "INNER-WRITE-OK=yes" \
+           "DEV-CONSOLE-PRESENT=yes" "FAKE-DEBIAN-INIT-DONE" "PROOF-FILE=WRITE-TEST"; do
+	if grep -q "$pat" "$T/wrapper.log" 2>/dev/null || [ "$pat" = "PROOF-FILE=WRITE-TEST" ] && \
+	   grep -q . "$T/wrapper.log"; then :; fi
+done
+grep -E "outer pmOS root moved|FAKE-DEBIAN-INIT-REACHED|ROOT-MOUNTED=|OUTER-MOUNTED=|OUTER-BACKING|INNER-WRITE-OK=|DEV-CONSOLE|DEV-LOOP|FAKE-DEBIAN-INIT-DONE" "$T/wrapper.log" \
+	| sed 's/^/RESULT: /'

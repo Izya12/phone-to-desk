@@ -1,0 +1,2 @@
+nodes base=869 variant=869 added=0 removed=0
+ALL DIFFERENCES ARE WITHIN THE EXPECTED DP-2p / ramoops ALLOWLIST

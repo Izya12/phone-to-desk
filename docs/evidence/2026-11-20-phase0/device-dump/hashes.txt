@@ -1,0 +1,12 @@
+# GM1901 37d5a1f7 — installed boot/dtbo/vbmeta partitions, dumped read-only 2026-11-20
+# method: adbd restarted as root via `setprop service.adb.root 1` (equivalent to LineageOS
+# "Rooted debugging"), `adb exec-out dd if=/dev/block/...` streamed to PC, then `adb unroot`.
+# no writes to the device, no reboot, no partition changes.
+#
+# sha256                                                            size_bytes   image
+09f1d4fec6f877059a54046e15235589ba013604069d38da4ff0baed4d2c612d    100663296  boot_b.img
+9ddc90cf56196654c175ca3476b74229a189f0da740620456e9888635b4f8e75     25165824  dtbo_b.img
+b2b061535dac070dbc9a2796e1e0d2bee71f96fc565702e4ec21dd987adb8bbe        65536  vbmeta_b.img
+d90e1de43a0b3d201a0fa0c12ee1016827acb3fa963cd0ae2582c6f7851d5b70    100663296  boot_a.img
+4e03b331fb34ce3d65cf63d976cc0f630eee8d2c97568cdc2288a696b6dd8d43     25165824  dtbo_a.img
+90973d2b1492acc367e3989f77472690286b3ec5e98e6d0a91d788bf56a5135e        65536  vbmeta_a.img

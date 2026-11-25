@@ -1,0 +1,25 @@
+diff --git a/artifacts/src/kernel-7.0.0-sm8150/drivers/bluetooth/hci_ldisc.c b/docs/bluetooth/_analysis/tmp/v616/drivers_bluetooth_hci_ldisc.c
+index 71c1997..d0adae3 100644
+--- a/artifacts/src/kernel-7.0.0-sm8150/drivers/bluetooth/hci_ldisc.c
++++ b/docs/bluetooth/_analysis/tmp/v616/drivers_bluetooth_hci_ldisc.c
+@@ -492,5 +492,5 @@ static int hci_uart_tty_open(struct tty_struct *tty)
+ 		return -EOPNOTSUPP;
+ 
+-	hu = kzalloc_obj(*hu);
++	hu = kzalloc(sizeof(*hu), GFP_KERNEL);
+ 	if (!hu) {
+ 		BT_ERR("Can't allocate control structure");
+@@ -686,6 +686,4 @@ static int hci_uart_register_dev(struct hci_uart *hu)
+ 	}
+ 
+-	set_bit(HCI_UART_PROTO_INIT, &hu->flags);
+-
+ 	if (test_bit(HCI_UART_INIT_PENDING, &hu->hdev_flags))
+ 		return 0;
+@@ -715,4 +713,6 @@ static int hci_uart_set_proto(struct hci_uart *hu, int id)
+ 	hu->proto = p;
+ 
++	set_bit(HCI_UART_PROTO_INIT, &hu->flags);
++
+ 	err = hci_uart_register_dev(hu);
+ 	if (err) {

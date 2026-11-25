@@ -1,0 +1,12 @@
+// SPDX-License-Identifier: (GPL-2.0-only OR BSD-2-Clause)
+/*
+ * Compile-test wrapper for dts/drafts/sensors.dtsi. NOT a deployable tree:
+ * this exists only to prove the fragment applies to the verified base tree and
+ * produces the expected nodes/properties. The real integration point is
+ * dts/guacamoleb/sm8150-oneplus-guacamoleb.dts, which includes
+ * dts/guacamoleb/sensors.dtsi.
+ */
+/dts-v1/;
+
+/include/ "../guacamoleb/base-working.dtsi"
+/include/ "sensors.dtsi"

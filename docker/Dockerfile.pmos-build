@@ -1,0 +1,53 @@
+# Build environment for postmarketOS/Nura (pmbootstrap) — used by the
+# GM1901 guacamoleb plan Phase 1.
+#
+# Runs as a privileged container on Docker Desktop: the linuxkit kernel exposes
+# loop devices, binfmt_misc already has the aarch64 QEMU handler registered, and
+# apt/network work. pmbootstrap is executed inside with --as-root.
+FROM debian:trixie
+
+ENV DEBIAN_FRONTEND=noninteractive
+RUN apt-get update && apt-get install -y --no-install-recommends \
+        ca-certificates \
+        curl \
+        git \
+        openssl \
+        python3 \
+        python3-pip \
+        python3-venv \
+        kpartx \
+        util-linux \
+        procps \
+        tar \
+        xz-utils \
+        zstd \
+        file \
+        cpio \
+        e2fsprogs \
+        dosfstools \
+        mtools \
+        parted \
+        qemu-user-static \
+        binfmt-support \
+        rsync \
+        unzip \
+        zip \
+        build-essential \
+        fdisk \
+        gdisk \
+        whiptail \
+        ncurses-bin \
+        less \
+        nano \
+    && rm -rf /var/lib/apt/lists/*
+
+# Sanity check baked into the image.
+RUN set -eux; \
+    losetup -f >/dev/null; \
+    command -v kpartx; \
+    command -v mkfs.ext4; \
+    python3 --version; \
+    git --version
+
+WORKDIR /root
+CMD ["bash"]

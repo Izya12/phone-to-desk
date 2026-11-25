@@ -1,0 +1,58 @@
+# fastboot session — driver installed, 2026-11-20T12:49:22.0552534+05:00
+## fastboot devices
+37d5a1f7	 fastboot
+## getvar current-slot
+current-slot: b
+Finished. Total time: 0.004s
+## getvar slot-count
+slot-count: 2
+Finished. Total time: 0.004s
+## getvar has-slot:boot
+has-slot:boot: yes
+Finished. Total time: 0.004s
+## getvar has-slot:dtbo
+getvar:has-slot:dtbo                               FAILED (remote: 'GetVar Variable Not found')
+Finished. Total time: 0.004s
+## getvar has-slot:vbmeta
+getvar:has-slot:vbmeta                             FAILED (remote: 'GetVar Variable Not found')
+Finished. Total time: 0.005s
+## getvar product
+product: msmnile
+Finished. Total time: 0.004s
+## getvar variant
+variant: SDM UFS
+Finished. Total time: 0.003s
+## getvar unlocked
+unlocked: yes
+Finished. Total time: 0.003s
+## getvar secure
+secure: yes
+Finished. Total time: 0.004s
+## getvar serialno
+serialno: 37d5a1f7
+Finished. Total time: 0.004s
+## getvar is-userspace
+getvar:is-userspace                                FAILED (remote: 'GetVar Variable Not found')
+Finished. Total time: 0.004s
+## getvar battery-voltage
+battery-voltage: 4125
+Finished. Total time: 0.003s
+## getvar battery-soc-ok
+battery-soc-ok: yes
+Finished. Total time: 0.003s
+## getvar max-download-size
+max-download-size: 805306368
+Finished. Total time: 0.005s
+## getvar version-baseband
+version-baseband: 
+Finished. Total time: 0.003s
+## getvar version-bootloader
+getvar:version-bootloader                          FAILED (remote: 'unknown command')
+Finished. Total time: 0.002s
+## oem device-info
+(bootloader) Verity mode: true
+(bootloader) Device unlocked: true
+(bootloader) Device critical unlocked: false
+(bootloader) Charger screen enabled: true
+OKAY [  0.006s]
+Finished. Total time: 0.006s

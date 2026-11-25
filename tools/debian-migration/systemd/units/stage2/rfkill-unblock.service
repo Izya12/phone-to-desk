@@ -1,0 +1,34 @@
+# STAGE 2 — recommended (non-fatal).
+#
+# Replaces the pmOS OpenRC service `rfkill` (RESTORE_ON_START=yes,
+# SAVE_ON_STOP=yes, state dir /var/lib/rfkill).  OBSERVED live state on the
+# reference boot:
+#   0: hci0: Bluetooth   Soft blocked: no   Hard blocked: no
+#   1: phy0: Wireless LAN Soft blocked: no  Hard blocked: no
+#
+# The pmOS service merely restores the last saved state.  On the Debian rootfs
+# the state that matters is "everything unblocked" — otherwise Wi-Fi and the
+# BlueTooth HID input path stay dead, and there is no local input device on this
+# unit.  Saving on shutdown is deliberately NOT implemented: a soft-block can
+# only ever be undone over SSH, so persisting it is a recovery hazard.
+#
+# Non-fatal: WantedBy=multi-user.target only.
+
+[Unit]
+Description=Unblock Wi-Fi and BlueTooth rfkill switches
+Documentation=file:/usr/local/libexec/rfkill-unblock.sh
+After=sysinit.target
+Before=bluetooth.service NetworkManager.service
+# hci0/phy0 are created by udev asynchronously; the helper waits (bounded) for
+# /sys/class/rfkill/* instead of relying on systemd-udev-settle.
+Wants=systemd-udevd.service
+
+[Service]
+Type=oneshot
+RemainAfterExit=yes
+ExecStart=/usr/local/libexec/rfkill-unblock.sh
+TimeoutStartSec=25
+Restart=no
+
+[Install]
+WantedBy=multi-user.target

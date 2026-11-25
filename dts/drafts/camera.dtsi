@@ -1,0 +1,718 @@
+// SPDX-License-Identifier: (GPL-2.0-only OR BSD-2-Clause)
+/*
+ * OnePlus 7 (guacamoleb / GM1901, SM8150) - camera subsystem.
+ *
+ * DRAFT for review; not yet booted. Intended to be included after
+ * dts/guacamoleb/base-working.dtsi (the verified installed DTB expressed as
+ * source). The base tree is a decompiled DTB with no labels for the SoC nodes,
+ * so every reference here is path-based (&{/soc@0/...}). Plain DTS fragment:
+ * no #include and no dt-bindings macros - bare dtc must compile it, so numbers
+ * carry the macro name in a comment.
+ *
+ * Evidence labels:
+ *   OBSERVED  - read from this unit's own stock data (artifacts/displayport/
+ *               20261121-1640/stock-dtbo1.txt + analysis/dtbo1-decoded.dts,
+ *               stock-fdt4.txt, base-working.dtb)
+ *   UPSTREAM  - mainline 7.0.0 source in build/kernel-src (read-only)
+ *   REFPORT   - guacamole_nura (OnePlus 7 Pro) / hotdog-linux-bringup ports
+ *   INFERRED  - stated basis, not proven
+ *   UNTESTED  - no hardware run; see docs/cameras/hardware-plan.md
+ *
+ * Physical camera set on GM1901 (OBSERVED, this unit's stock DTBO entry 1,
+ * dtsi_no 18857, fragment@119 = the board-specific 3-camera layout):
+ *   slot 0  main rear       CSIPHY1  CCI0 master 1  MCLK1 19.2 MHz  AF + OIS
+ *   slot 1  second rear     CSIPHY0  CCI0 master 0  MCLK0 19.2 MHz  fixed focus
+ *   slot 2  front           CSIPHY2  CCI1 master 0  MCLK2 19.2 MHz  fixed focus
+ * The generic 7-slot fragment@47 in the same DTBO is the shared vendor layout
+ * and is overridden by fragment@119 for the three real slots.
+ */
+
+/* ------------------------------------------------------------------ */
+/* TLMM pin states (OBSERVED: stock fragment@120 pin names/numbers)    */
+/* ------------------------------------------------------------------ */
+&{/soc@0/pinctrl@3100000} {
+	/* CCI block 0, bus 0 and bus 1 (OBSERVED: stock cci0/cci1 states). */
+	cci0_default: cci0-default-state {
+		pins = "gpio17", "gpio18";
+		function = "cci_i2c";
+		drive-strength = <2>;
+		bias-pull-up;
+	};
+
+	cci0_sleep: cci0-sleep-state {
+		pins = "gpio17", "gpio18";
+		function = "cci_i2c";
+		drive-strength = <2>;
+		bias-pull-down;
+	};
+
+	cci1_default: cci1-default-state {
+		pins = "gpio19", "gpio20";
+		function = "cci_i2c";
+		drive-strength = <2>;
+		bias-pull-up;
+	};
+
+	cci1_sleep: cci1-sleep-state {
+		pins = "gpio19", "gpio20";
+		function = "cci_i2c";
+		drive-strength = <2>;
+		bias-pull-down;
+	};
+
+	/* CCI block 1, bus 0 (OBSERVED: stock fragment@47 cci2/cci3 states,
+	 * hotdog map: block 1 = gpio 31/32 and 33/34). */
+	cci2_default: cci2-default-state {
+		pins = "gpio31", "gpio32";
+		function = "cci_i2c";
+		drive-strength = <2>;
+		bias-pull-up;
+	};
+
+	cci2_sleep: cci2-sleep-state {
+		pins = "gpio31", "gpio32";
+		function = "cci_i2c";
+		drive-strength = <2>;
+		bias-pull-down;
+	};
+
+	cci3_default: cci3-default-state {
+		pins = "gpio33", "gpio34";
+		function = "cci_i2c";
+		drive-strength = <2>;
+		bias-pull-up;
+	};
+
+	cci3_sleep: cci3-sleep-state {
+		pins = "gpio33", "gpio34";
+		function = "cci_i2c";
+		drive-strength = <2>;
+		bias-pull-down;
+	};
+
+	/* Camera MCLKs. OBSERVED labels: CAMIF_MCLK0=gpio13, MCLK1=gpio14,
+	 * MCLK2=gpio15 (stock fragment@119/120). MCLK3 (gpio16) is unused on this
+	 * board: CSIPHY3 has no sensor. */
+	cam_mclk0: cam-mclk0-default-state {
+		pins = "gpio13";
+		function = "cam_mclk";
+		drive-strength = <2>;
+		bias-disable;
+	};
+
+	cam_mclk1: cam-mclk1-default-state {
+		pins = "gpio14";
+		function = "cam_mclk";
+		drive-strength = <2>;
+		bias-disable;
+	};
+
+	cam_mclk2: cam-mclk2-default-state {
+		pins = "gpio15";
+		function = "cam_mclk";
+		drive-strength = <2>;
+		bias-disable;
+	};
+
+	/* Main rear slot 0 enable/reset lines (OBSERVED pin numbers;
+	 * polarity is INFERRED - see docs/cameras/recon.md). */
+	cam0_vana: cam0-vana-default-state {
+		pins = "gpio11";
+		function = "gpio";
+		drive-strength = <2>;
+		bias-disable;
+	};
+
+	cam0_vana2: cam0-vana2-default-state {
+		pins = "gpio29";
+		function = "gpio";
+		drive-strength = <2>;
+		bias-disable;
+	};
+
+	cam0_pvdd: cam0-pvdd-default-state {
+		pins = "gpio25";
+		function = "gpio";
+		drive-strength = <2>;
+		bias-disable;
+	};
+
+	cam0_vdig: cam0-vdig-default-state {
+		pins = "gpio24";
+		function = "gpio";
+		drive-strength = <2>;
+		bias-disable;
+	};
+
+	cam0_reset: cam0-reset-default-state {
+		pins = "gpio30";
+		function = "gpio";
+		drive-strength = <2>;
+		bias-disable;
+	};
+
+	/* Main camera VAF load switch (OBSERVED: stock actuator@7 gpio 35,
+	 * CAM_VAF_0). The rail is BOB behind this switch. */
+	cam0_vaf: cam0-vaf-default-state {
+		pins = "gpio35";
+		function = "gpio";
+		drive-strength = <2>;
+		bias-disable;
+	};
+
+	/* Second rear slot 1 (OBSERVED: CAM_VANA_1=gpio148, CAM_RESET1=gpio28). */
+	cam1_vana: cam1-vana-default-state {
+		pins = "gpio148";
+		function = "gpio";
+		drive-strength = <2>;
+		bias-disable;
+	};
+
+	cam1_reset: cam1-reset-default-state {
+		pins = "gpio28";
+		function = "gpio";
+		drive-strength = <2>;
+		bias-disable;
+	};
+
+	/* Front slot 2 reset (OBSERVED: CAM_RESET2=gpio12). Its VANA/VDIG are
+	 * PM8150L GPIOs, described in the pmic@4 block below. */
+	cam2_reset: cam2-reset-default-state {
+		pins = "gpio12";
+		function = "gpio";
+		drive-strength = <2>;
+		bias-disable;
+	};
+};
+
+/* ------------------------------------------------------------------ */
+/* PM8150L GPIO states for the front and second-rear load switches      */
+/* OBSERVED: stock fragment@120 pm8150l states, all "output-low" in the */
+/* active state => the switches are active low (drive low = rail on).   */
+/* ------------------------------------------------------------------ */
+&{/soc@0/spmi@c440000/pmic@4/gpio@c000} {
+	cam1_vdig_state: cam1-vdig-default-state {
+		pins = "gpio2";
+		function = "normal";
+		power-source = <0>;	/* VPH_PWR */
+		output-low;
+		input-disable;
+	};
+
+	cam2_vana_state: cam2-vana-default-state {
+		pins = "gpio12";
+		function = "normal";
+		power-source = <0>;
+		output-low;
+		input-disable;
+	};
+
+	cam2_vdig_state: cam2-vdig-default-state {
+		pins = "gpio1";
+		function = "normal";
+		power-source = <0>;
+		output-low;
+		input-disable;
+	};
+};
+
+/* ------------------------------------------------------------------ */
+/* Fixed load switches in front of the real PMIC rails.                 */
+/* OBSERVED rails via the stock DTBO __fixups__: cam_vio = PM8150L LDO1,*/
+/* cam_vana = PM8150L BOB, main/front cam_vdig = PM8150L SMPS8, second  */
+/* rear cam_vdig = PM8150 SMPS4, cam_vaf = PM8150L BOB (through gpio). */
+/* INFERRED: which switch belongs to which sensor rail; the pin numbers */
+/* are OBSERVED, the association follows the per-slot gpio labels.      */
+/* ------------------------------------------------------------------ */
+&{/} {
+	/* CAM_VDIG for slot 0 (main): TLMM gpio24 switches PM8150L SMPS8.
+	 * INFERRED association; UNTESTED polarity (active high). */
+	cam0_vdig_vreg: regulator-cam0-vdig {
+		compatible = "regulator-fixed";
+		regulator-name = "cam0_vdig";
+		regulator-min-microvolt = <1352000>;
+		regulator-max-microvolt = <1352000>;
+		gpio = <&{/soc@0/pinctrl@3100000} 24 0>;	/* GPIO_ACTIVE_HIGH */
+		enable-active-high;
+		vin-supply = <&{/soc@0/rsc@18200000/pm8150l-rpmh-regulators/smps8}>;
+		pinctrl-names = "default";
+		pinctrl-0 = <&cam0_vdig>;
+	};
+
+	/* CAM_VDIG for slot 1 (second rear): PM8150L gpio2, active low,
+	 * fed from PM8150 SMPS4 (1.8 V). UNTESTED (no driver yet). */
+	cam1_vdig_vreg: regulator-cam1-vdig {
+		compatible = "regulator-fixed";
+		regulator-name = "cam1_vdig";
+		regulator-min-microvolt = <1800000>;
+		regulator-max-microvolt = <1800000>;
+		gpio = <&{/soc@0/spmi@c440000/pmic@4/gpio@c000} 2 1>; /* ACTIVE_LOW */
+		enable-active-high;
+		vin-supply = <&{/soc@0/rsc@18200000/pm8150-rpmh-regulators/smps4}>;
+		pinctrl-names = "default";
+		pinctrl-0 = <&cam1_vdig_state>;
+	};
+
+	/* CAM_VDIG for slot 2 (front): PM8150L gpio1, active low, SMPS8. */
+	cam2_vdig_vreg: regulator-cam2-vdig {
+		compatible = "regulator-fixed";
+		regulator-name = "cam2_vdig";
+		regulator-min-microvolt = <1352000>;
+		regulator-max-microvolt = <1352000>;
+		gpio = <&{/soc@0/spmi@c440000/pmic@4/gpio@c000} 1 1>; /* ACTIVE_LOW */
+		enable-active-high;
+		vin-supply = <&{/soc@0/rsc@18200000/pm8150l-rpmh-regulators/smps8}>;
+		pinctrl-names = "default";
+		pinctrl-0 = <&cam2_vdig_state>;
+	};
+
+	/* CAM_VAF for the main camera AF/OIS: BOB behind TLMM gpio35. */
+	cam0_vaf_vreg: regulator-cam0-vaf {
+		compatible = "regulator-fixed";
+		regulator-name = "cam0_vaf";
+		regulator-min-microvolt = <3300000>;
+		regulator-max-microvolt = <3300000>;
+		gpio = <&{/soc@0/pinctrl@3100000} 35 0>;	/* GPIO_ACTIVE_HIGH */
+		enable-active-high;
+		vin-supply = <&{/soc@0/rsc@18200000/pm8150l-rpmh-regulators/bob}>;
+		pinctrl-names = "default";
+		pinctrl-0 = <&cam0_vaf>;
+	};
+};
+
+/* ------------------------------------------------------------------ */
+/* PM8150 SMPS4: the second rear camera's VDIG rail.                    */
+/* OBSERVED: the stock DTBO fixups bind fragment@119 cam-sensor@1       */
+/* cam_vdig-supply to pm8150_s4. UPSTREAM: qcom-rpmh-regulator supports  */
+/* PM8150 SMPS4; mainline sm8150.dtsi simply does not describe it       */
+/* because no other board uses it. 1.8 V from the stock sensor node's   */
+/* rgltr-min-voltage (0x1b7740). INFERRED value; UNTESTED.             */
+/* ------------------------------------------------------------------ */
+&{/soc@0/rsc@18200000/pm8150-rpmh-regulators} {
+	smps4 {
+		regulator-min-microvolt = <1800000>;
+		regulator-max-microvolt = <1800000>;
+	};
+};
+
+/* ------------------------------------------------------------------ */
+/* CAMSS CSI decoder + IFE (UPSTREAM driver names; addresses/IRQs       */
+/* OBSERVED in the stock FDT and hotdog camera map)                     */
+/* ------------------------------------------------------------------ */
+&{/soc@0} {
+	camss: camss@acb3000 {
+		compatible = "qcom,sm8150-camss";
+		/*
+		 * Register bases (OBSERVED: stock sm8150-camera.dtsi via
+		 * docs artifact; hotdog docs/camera-port-plan.md table).
+		 * Order must match reg-names below.
+		 */
+		reg = <0x0 0xacb3000 0x0 0x1000>,	/* CSID0 */
+		      <0x0 0xacba000 0x0 0x1000>,	/* CSID1 */
+		      <0x0 0xac65000 0x0 0x1000>,	/* CSIPHY0 */
+		      <0x0 0xac66000 0x0 0x1000>,	/* CSIPHY1 */
+		      <0x0 0xac67000 0x0 0x1000>,	/* CSIPHY2 */
+		      <0x0 0xac68000 0x0 0x1000>,	/* CSIPHY3 */
+		      <0x0 0xacaf000 0x0 0x4000>,	/* VFE0 */
+		      <0x0 0xacb6000 0x0 0x4000>;	/* VFE1 */
+		reg-names = "csid0", "csid1", "csiphy0", "csiphy1",
+			    "csiphy2", "csiphy3", "vfe0", "vfe1";
+
+		/* GIC SPI, IRQ_TYPE_EDGE_RISING (=1). Values OBSERVED in the
+		 * stock FDT; order matches reg/reg-names. */
+		interrupts = <0 464 1>,	/* csid0 */
+			     <0 466 1>,	/* csid1 */
+			     <0 477 1>,	/* csiphy0 */
+			     <0 478 1>,	/* csiphy1 */
+			     <0 479 1>,	/* csiphy2 */
+			     <0 448 1>,	/* csiphy3 */
+			     <0 465 1>,	/* vfe0 */
+			     <0 467 1>;	/* vfe1 */
+		interrupt-names = "csid0", "csid1", "csiphy0", "csiphy1",
+				  "csiphy2", "csiphy3", "vfe0", "vfe1";
+
+		/* camcc power domains: TITAN_TOP_GDSC=0, IFE_0_GDSC=2,
+		 * IFE_1_GDSC=3 (UPSTREAM dt-bindings/clock/qcom,sm8150-camcc.h). */
+		power-domains = <&{/soc@0/clock-controller@ad00000} 2>,
+				<&{/soc@0/clock-controller@ad00000} 3>,
+				<&{/soc@0/clock-controller@ad00000} 0>;
+		power-domain-names = "ife0", "ife1", "top";
+
+		/*
+		 * MMCX corner votes. OBSERVED hazard (REFPORT/nura PLAN.md:295):
+		 * without a vote the first session after the display idles fails
+		 * with "CSID reset timeout" and the graph stays dead until reboot.
+		 * Base DTB rpmhpd OPP phandles: opp-level 0x100 (nominal) =
+		 * power-controller/opp-table/opp7, 0x40 (low SVS) = .../opp3.
+		 * IFE0/IFE1 take nominal while streaming, top takes low SVS;
+		 * patch 0016 parks the vote while a domain is off.
+		 */
+		required-opps = <&{/soc@0/rsc@18200000/power-controller/opp-table/opp7}>,
+				<&{/soc@0/rsc@18200000/power-controller/opp-table/opp7}>,
+				<&{/soc@0/rsc@18200000/power-controller/opp-table/opp3}>;
+
+		/*
+		 * 31 clocks, names and rates negotiated by the ported CAMSS
+		 * tables (REFPORT/nura base_guacamole_working.dts:4199-4200).
+		 * camcc ids from UPSTREAM dt-bindings/clock/qcom,sm8150-camcc.h;
+		 * gcc ids from qcom,gcc-sm8150.h (8 = CAMERA_AHB, 9 = CAMERA_HF_AXI).
+		 */
+		clocks = <&{/soc@0/clock-controller@ad00000} 16>,	/* CAMNOC_AXI_CLK */
+			 <&{/soc@0/clock-controller@ad00000} 24>,	/* CPAS_AHB_CLK */
+			 <&{/soc@0/clock-controller@ad00000} 25>,	/* CPHY_RX_CLK_SRC */
+			 <&{/soc@0/clock-controller@ad00000} 50>,	/* IFE_0_CSID_CLK (csi0) */
+			 <&{/soc@0/clock-controller@ad00000} 51>,	/* IFE_0_CSID_CLK_SRC */
+			 <&{/soc@0/clock-controller@ad00000} 57>,	/* IFE_1_CSID_CLK (csi1) */
+			 <&{/soc@0/clock-controller@ad00000} 58>,	/* IFE_1_CSID_CLK_SRC */
+			 <&{/soc@0/clock-controller@ad00000} 34>,	/* CSIPHY0_CLK */
+			 <&{/soc@0/clock-controller@ad00000} 26>,	/* CSI0PHYTIMER_CLK */
+			 <&{/soc@0/clock-controller@ad00000} 27>,	/* CSI0PHYTIMER_CLK_SRC */
+			 <&{/soc@0/clock-controller@ad00000} 35>,	/* CSIPHY1_CLK */
+			 <&{/soc@0/clock-controller@ad00000} 28>,	/* CSI1PHYTIMER_CLK */
+			 <&{/soc@0/clock-controller@ad00000} 29>,	/* CSI1PHYTIMER_CLK_SRC */
+			 <&{/soc@0/clock-controller@ad00000} 36>,	/* CSIPHY2_CLK */
+			 <&{/soc@0/clock-controller@ad00000} 30>,	/* CSI2PHYTIMER_CLK */
+			 <&{/soc@0/clock-controller@ad00000} 31>,	/* CSI2PHYTIMER_CLK_SRC */
+			 <&{/soc@0/clock-controller@ad00000} 37>,	/* CSIPHY3_CLK */
+			 <&{/soc@0/clock-controller@ad00000} 32>,	/* CSI3PHYTIMER_CLK */
+			 <&{/soc@0/clock-controller@ad00000} 33>,	/* CSI3PHYTIMER_CLK_SRC */
+			 <&{/soc@0/clock-controller@100000} 8>,		/* GCC_CAMERA_AHB_CLK */
+			 <&{/soc@0/clock-controller@100000} 9>,		/* GCC_CAMERA_HF_AXI_CLK */
+			 <&{/soc@0/clock-controller@ad00000} 91>,	/* SLOW_AHB_CLK_SRC */
+			 <&{/soc@0/clock-controller@ad00000} 23>,	/* CORE_AHB_CLK (soc_ahb) */
+			 <&{/soc@0/clock-controller@ad00000} 47>,	/* IFE_0_CLK (vfe0) */
+			 <&{/soc@0/clock-controller@ad00000} 46>,	/* IFE_0_AXI_CLK */
+			 <&{/soc@0/clock-controller@ad00000} 49>,	/* IFE_0_CPHY_RX_CLK */
+			 <&{/soc@0/clock-controller@ad00000} 48>,	/* IFE_0_CLK_SRC */
+			 <&{/soc@0/clock-controller@ad00000} 54>,	/* IFE_1_CLK (vfe1) */
+			 <&{/soc@0/clock-controller@ad00000} 53>,	/* IFE_1_AXI_CLK */
+			 <&{/soc@0/clock-controller@ad00000} 56>,	/* IFE_1_CPHY_RX_CLK */
+			 <&{/soc@0/clock-controller@ad00000} 55>;	/* IFE_1_CLK_SRC */
+		clock-names = "camnoc_axi", "cpas_ahb", "cphy_rx_src",
+			      "csi0", "csi0_src", "csi1", "csi1_src",
+			      "csiphy0", "csiphy0_timer", "csiphy0_timer_src",
+			      "csiphy1", "csiphy1_timer", "csiphy1_timer_src",
+			      "csiphy2", "csiphy2_timer", "csiphy2_timer_src",
+			      "csiphy3", "csiphy3_timer", "csiphy3_timer_src",
+			      "gcc_camera_ahb", "gcc_camera_axi",
+			      "slow_ahb_src", "soc_ahb",
+			      "vfe0", "vfe0_axi", "vfe0_cphy_rx", "vfe0_src",
+			      "vfe1", "vfe1_axi", "vfe1_cphy_rx", "vfe1_src";
+
+		/*
+		 * NoC bandwidth votes, four paths. The first three are the
+		 * upstream SM8250-style table (REFPORT hotdog 0067); the fourth
+		 * is the SM8150-internal CAMNOC path (REFPORT hotdog 0075 /
+		 * nura patch 0031). icc ids from UPSTREAM
+		 * dt-bindings/interconnect/qcom,sm8150.h:
+		 *   MASTER_AMPSS_M0=0, SLAVE_CAMERA_CFG=8,
+		 *   MASTER_CAMNOC_HF0=1, MASTER_CAMNOC_SF=3,
+		 *   SLAVE_EBI_CH0=1, and camnoc_virt: HF0_UNCOMP=0 -> UNCOMP slave=3.
+		 */
+		interconnects =
+			<&{/soc@0/interconnect@1740000} 0 0	/* MASTER_AMPSS_M0, gem_noc */
+			 &{/soc@0/interconnect@1500000} 8 0>,	/* SLAVE_CAMERA_CFG, config_noc */
+			<&{/soc@0/interconnect@1740000} 1 0	/* MASTER_CAMNOC_HF0, mmss_noc */
+			 &{/soc@0/interconnect@163a000} 1 0>,	/* SLAVE_EBI_CH0, mc_virt */
+			<&{/soc@0/interconnect@1740000} 3 0	/* MASTER_CAMNOC_SF, mmss_noc */
+			 &{/soc@0/interconnect@163a000} 1 0>,
+			<&{/soc@0/interconnect@ac00000} 0 0	/* HF0_UNCOMP */
+			 &{/soc@0/interconnect@ac00000} 3 0>;	/* SLAVE_CAMNOC_UNCOMP */
+		interconnect-names = "cam_ahb", "cam_hf_0_mnoc",
+				     "cam_sf_0_mnoc", "cam_hf_0_camnoc";
+
+		/* SMMU streams 0x840..0xe60, mask 0x620 (REFPORT nura DTS:4203;
+		 * stream ids from the vendor SM8150 camera DT). UNTESTED. */
+		iommus = <&{/soc@0/iommu@15000000} 0x840 0x620>,
+			 <&{/soc@0/iommu@15000000} 0x860 0x620>,
+			 <&{/soc@0/iommu@15000000} 0xa40 0x620>,
+			 <&{/soc@0/iommu@15000000} 0xa60 0x620>,
+			 <&{/soc@0/iommu@15000000} 0xc40 0x620>,
+			 <&{/soc@0/iommu@15000000} 0xc60 0x620>,
+			 <&{/soc@0/iommu@15000000} 0xe40 0x620>,
+			 <&{/soc@0/iommu@15000000} 0xe60 0x620>;
+
+		status = "okay";
+
+		ports {
+			#address-cells = <1>;
+			#size-cells = <0>;
+
+			/* port 0 = CSIPHY0: second rear (5 MP depth), no
+			 * mainline driver yet - endpoint disabled so CAMSS does
+			 * not wait for a sensor that cannot bind. */
+			port@0 {
+				reg = <0>;
+				camss_ep0: endpoint {
+					status = "disabled";
+					data-lanes = <0 1>;
+					remote-endpoint = <&cam1_ep>;
+				};
+			};
+
+			/* port 1 = CSIPHY1: main rear IMX586, 3-trio C-PHY.
+			 * C-PHY is REFPORT (nura 7 Pro main camera on the same
+			 * IMX586 module family); UNTESTED on GM1901. */
+			port@1 {
+				reg = <1>;
+				camss_ep1: endpoint {
+					bus-type = <1>;	/* MEDIA_BUS_TYPE_CSI2_CPHY */
+					data-lanes = <0 1 2>;
+					remote-endpoint = <&cam0_ep>;
+				};
+			};
+
+			/* port 2 = CSIPHY2: front IMX471, 4-lane D-PHY (REFPORT). */
+			port@2 {
+				reg = <2>;
+				camss_ep2: endpoint {
+					bus-type = <4>;	/* MEDIA_BUS_TYPE_CSI2_DPHY */
+					data-lanes = <0 1 2 3>;
+					remote-endpoint = <&cam2_ep>;
+				};
+			};
+
+			/* port 3 = CSIPHY3: unused on GM1901. */
+			port@3 {
+				reg = <3>;
+				camss_ep3: endpoint {
+					status = "disabled";
+					data-lanes = <0 1>;
+				};
+			};
+		};
+	};
+};
+
+/* ------------------------------------------------------------------ */
+/* CCI controllers (UPSTREAM driver falls back to qcom,sdm845-cci;      */
+/* binding enum needs qcom,sm8150-cci added, see docs/cameras/recon.md) */
+/* ------------------------------------------------------------------ */
+&{/soc@0} {
+	cci0: cci@ac4a000 {
+		compatible = "qcom,sm8150-cci", "qcom,sdm845-cci";
+		#address-cells = <1>;
+		#size-cells = <0>;
+		reg = <0x0 0xac4a000 0x0 0x1000>;
+		interrupts = <0 460 1>;		/* OBSERVED: stock FDT */
+		power-domains = <&{/soc@0/clock-controller@ad00000} 0>; /* TITAN_TOP_GDSC */
+
+		/* camnoc_axi, soc_ahb, slow_ahb_src, cpas_ahb, cci, cci_src
+		 * (REFPORT nura DTS:3988-3989). */
+		clocks = <&{/soc@0/clock-controller@ad00000} 16>,
+			 <&{/soc@0/clock-controller@ad00000} 23>,
+			 <&{/soc@0/clock-controller@ad00000} 91>,
+			 <&{/soc@0/clock-controller@ad00000} 24>,
+			 <&{/soc@0/clock-controller@ad00000} 19>,	/* CCI_0_CLK */
+			 <&{/soc@0/clock-controller@ad00000} 20>;	/* CCI_0_CLK_SRC */
+		clock-names = "camnoc_axi", "soc_ahb", "slow_ahb_src",
+			      "cpas_ahb", "cci", "cci_src";
+		assigned-clocks = <&{/soc@0/clock-controller@ad00000} 16>,
+				  <&{/soc@0/clock-controller@ad00000} 19>;
+		assigned-clock-rates = <80000000>, <37500000>;
+		pinctrl-names = "default", "sleep";
+		pinctrl-0 = <&cci0_default &cci1_default>;
+		pinctrl-1 = <&cci0_sleep &cci1_sleep>;
+		status = "okay";
+
+		i2c-bus@0 {
+			reg = <0>;
+			clock-frequency = <1000000>;	/* REFPORT; INFERRED */
+			#address-cells = <1>;
+			#size-cells = <0>;
+
+			/* Slot 1: second rear camera, CSIPHY0, MCLK0.
+			 * UNTESTED: sensor identity is not established (no
+			 * mainline driver; see docs/cameras/recon.md). The
+			 * node is disabled and its compatible is a placeholder
+			 * that MUST be replaced after a powered chip-ID read. */
+			camera@10 {
+				compatible = "galaxycore,gc5035"; /* PLACEHOLDER - unproven */
+				reg = <0x10>;
+				status = "disabled";
+				orientation = <1>;
+				rotation = <90>;
+				clocks = <&{/soc@0/clock-controller@ad00000} 83>; /* MCLK0_CLK */
+				assigned-clocks = <&{/soc@0/clock-controller@ad00000} 83>;
+				assigned-clock-rates = <19200000>;
+				vio-supply = <&{/soc@0/rsc@18200000/pm8150l-rpmh-regulators/ldo1}>;
+				vana-supply = <&{/soc@0/rsc@18200000/pm8150l-rpmh-regulators/bob}>;
+				vdig-supply = <&cam1_vdig_vreg>;
+				reset-gpios = <&{/soc@0/pinctrl@3100000} 28 1>; /* ACTIVE_LOW, UNTESTED */
+				vana-enable-gpios = <&{/soc@0/pinctrl@3100000} 148 0>;
+				pinctrl-names = "default";
+				pinctrl-0 = <&cam_mclk0 &cam1_reset &cam1_vana>;
+
+				port {
+					cam1_ep: endpoint {
+						bus-type = <4>;
+						data-lanes = <0 1>;
+						link-frequencies = <0 400000000>; /* INFERRED */
+						remote-endpoint = <&camss_ep0>;
+					};
+				};
+			};
+		};
+
+		i2c-bus@1 {
+			reg = <1>;
+			clock-frequency = <400000>;	/* REFPORT: 400 kHz on the main bus */
+			#address-cells = <1>;
+			#size-cells = <0>;
+
+			/* Main camera AF actuator. OBSERVED address on the 7 Pro
+			 * (LC898217XC at 0x72); UNTESTED on GM1901 - confirm by
+			 * reading 0x72 in the main slot power sequence. */
+			cam0_lens: lens@72 {
+				compatible = "onnn,lc898217xc";
+				reg = <0x72>;
+				vdd-supply = <&cam0_vaf_vreg>;
+				vio-supply = <&{/soc@0/rsc@18200000/pm8150l-rpmh-regulators/ldo1}>;
+				onnn,max-focus-position = <400>;
+				onnn,default-focus-position = <50>;
+			};
+
+			/* Slot 0: main rear IMX586, CSIPHY1, MCLK1 19.2 MHz,
+			 * CCI0 master 1 (OBSERVED wiring, stock fragment@119).
+			 * Driver: patches/kernel/camera/0011+0012. UNTESTED. */
+			camera@1a {
+				compatible = "sony,imx586";
+				reg = <0x1a>;
+				status = "okay";
+				orientation = <1>;
+				rotation = <90>;
+				clocks = <&{/soc@0/clock-controller@ad00000} 85>; /* MCLK1_CLK */
+				assigned-clocks = <&{/soc@0/clock-controller@ad00000} 85>;
+				assigned-clock-rates = <19200000>;
+				vio-supply = <&{/soc@0/rsc@18200000/pm8150l-rpmh-regulators/ldo1}>;
+				vana-supply = <&{/soc@0/rsc@18200000/pm8150l-rpmh-regulators/bob}>;
+				vdig-supply = <&cam0_vdig_vreg>;
+				reset-gpios = <&{/soc@0/pinctrl@3100000} 30 1>;	/* ACTIVE_LOW */
+				vana-enable-gpios = <&{/soc@0/pinctrl@3100000} 11 0>;
+				custom1-gpios = <&{/soc@0/pinctrl@3100000} 29 0>;
+				/* ASSUMPTION: the stock "CAM_PVDD" line (gpio25)
+				 * is the port's CUSTOM_GPIO2; stock labels are
+				 * VANA/VANA2/PVDD/VDIG and the ported driver has
+				 * exactly vana/custom1/custom2 plus a VDIG switch.
+				 * Verify against the module power-up order in
+				 * docs/cameras/hardware-plan.md step M2. */
+				custom2-gpios = <&{/soc@0/pinctrl@3100000} 25 0>;
+				lens-focus = <&cam0_lens>;
+				pinctrl-names = "default";
+				pinctrl-0 = <&cam_mclk1 &cam0_reset &cam0_vana
+					     &cam0_vana2 &cam0_pvdd>;
+
+				port {
+					cam0_ep: endpoint {
+						bus-type = <1>;	/* C-PHY */
+						data-lanes = <0 1 2>;
+						link-frequencies = <0 698000000>; /* REFPORT 698 MHz */
+						remote-endpoint = <&camss_ep1>;
+					};
+				};
+			};
+		};
+	};
+
+	cci1: cci@ac4b000 {
+		compatible = "qcom,sm8150-cci", "qcom,sdm845-cci";
+		#address-cells = <1>;
+		#size-cells = <0>;
+		reg = <0x0 0xac4b000 0x0 0x1000>;
+		interrupts = <0 271 1>;		/* OBSERVED: stock FDT (0x10f) */
+		power-domains = <&{/soc@0/clock-controller@ad00000} 0>;
+		clocks = <&{/soc@0/clock-controller@ad00000} 16>,
+			 <&{/soc@0/clock-controller@ad00000} 23>,
+			 <&{/soc@0/clock-controller@ad00000} 91>,
+			 <&{/soc@0/clock-controller@ad00000} 24>,
+			 <&{/soc@0/clock-controller@ad00000} 21>,	/* CCI_1_CLK */
+			 <&{/soc@0/clock-controller@ad00000} 22>;	/* CCI_1_CLK_SRC */
+		clock-names = "camnoc_axi", "soc_ahb", "slow_ahb_src",
+			      "cpas_ahb", "cci", "cci_src";
+		assigned-clocks = <&{/soc@0/clock-controller@ad00000} 16>,
+				  <&{/soc@0/clock-controller@ad00000} 21>;
+		assigned-clock-rates = <80000000>, <37500000>;
+		pinctrl-names = "default", "sleep";
+		pinctrl-0 = <&cci2_default &cci3_default>;
+		pinctrl-1 = <&cci2_sleep &cci3_sleep>;
+		status = "okay";
+
+		i2c-bus@0 {
+			reg = <0>;
+			clock-frequency = <1000000>;	/* REFPORT; INFERRED */
+			#address-cells = <1>;
+			#size-cells = <0>;
+
+			/* Slot 2: front IMX471, CSIPHY2, MCLK2, CCI1 master 0.
+			 * The stock wiring is OBSERVED; the sensor is INFERRED
+			 * to be the IMX471 (same 16 MP part as the 7 Pro front
+			 * module). Driver: patch 0013. UNTESTED. */
+			camera@10 {
+				compatible = "sony,imx471";
+				reg = <0x10>;
+				status = "okay";
+				orientation = <0>;
+				rotation = <90>;
+				clocks = <&{/soc@0/clock-controller@ad00000} 87>; /* MCLK2_CLK */
+				assigned-clocks = <&{/soc@0/clock-controller@ad00000} 87>;
+				assigned-clock-rates = <19200000>;
+				vio-supply = <&{/soc@0/rsc@18200000/pm8150l-rpmh-regulators/ldo1}>;
+				vana-supply = <&{/soc@0/rsc@18200000/pm8150l-rpmh-regulators/bob}>;
+				vdig-supply = <&cam2_vdig_vreg>;
+				reset-gpios = <&{/soc@0/pinctrl@3100000} 12 1>;	/* ACTIVE_LOW */
+				vana-enable-gpios = <&{/soc@0/spmi@c440000/pmic@4/gpio@c000} 12 1>; /* ACTIVE_LOW */
+				pinctrl-names = "default";
+				pinctrl-0 = <&cam_mclk2 &cam2_reset &cam2_vana_state>;
+
+				port {
+					cam2_ep: endpoint {
+						bus-type = <4>;	/* D-PHY */
+						data-lanes = <0 1 2 3>;
+						link-frequencies = <0 525000000>; /* REFPORT 525 MHz */
+						remote-endpoint = <&camss_ep2>;
+					};
+				};
+			};
+		};
+
+		i2c-bus@1 {
+			reg = <1>;
+			clock-frequency = <1000000>;
+			#address-cells = <1>;
+			#size-cells = <0>;
+			/* unused on GM1901 (no third rear camera) */
+		};
+	};
+};
+
+/* ------------------------------------------------------------------ */
+/* Flash / torch: PM8150L LED controller (OBSERVED node in the base DT, */
+/* disabled; the stock DTBO enables it and hotdog/nura use it for torch)*/
+/* ------------------------------------------------------------------ */
+&{/soc@0/spmi@c440000/pmic@5} {
+	led-controller@d300 {
+		compatible = "qcom,pm8150l-flash-led", "qcom,spmi-flash-led";
+		reg = <0xd300>;
+		status = "okay";
+
+		led-0 {
+			function = "flash";
+			color = <0>;		/* LED_COLOR_ID_WHITE */
+			led-sources = <1>;
+			led-max-microamp = <300000>;
+			flash-max-microamp = <1000000>;
+			flash-max-timeout-us = <1280000>;
+			function-enumerator = <0>;
+		};
+
+		led-1 {
+			function = "flash";
+			color = <0>;
+			led-sources = <2>;
+			led-max-microamp = <300000>;
+			flash-max-microamp = <1000000>;
+			flash-max-timeout-us = <1280000>;
+			function-enumerator = <1>;
+		};
+	};
+};

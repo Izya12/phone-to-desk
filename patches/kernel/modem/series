@@ -1,0 +1,9 @@
+# Modem / cellular-data patches for Linux 7.0.0-sm8150 (apply order)
+#
+# 0001: net/ipa/gsi_trans.c unbounded wait (real 7.0 gap; ported from the
+#       nura/hotdog IPA work). Verified: patch -p1 --dry-run --binary = OK.
+# 0002: RFC candidate fix for the AP_MODEM_TX channel/endpoint mapping in
+#       drivers/net/ipa/data/ipa_data-v4.1.c. Verified: dry-run = OK.
+#       Drop it if hardware shows the upstream mapping works; see README.md.
+0001-net-ipa-bound-gsi-trans-commit-wait.patch
+0002-net-ipa-fix-v4.1-ap-modem-tx-mapping.patch

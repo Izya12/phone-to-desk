@@ -1,0 +1,26 @@
+{
+  "file": "C:\\AI\\phone-to-desk\\artifacts\\lineageos\\lineage-24.0-20261115\\vbmeta.img",
+  "size": 4096,
+  "magic": "AVB0",
+  "required_libavb_version_major": 16777216,
+  "required_libavb_version_minor": 0,
+  "authentication_block_size": 4612248968380809216,
+  "auxiliary_block_size": 13838154280025980928,
+  "algorithm_type": 33554432,
+  "hash_offset": 0,
+  "hash_size": 0,
+  "signature_offset": 0,
+  "signature_size": 536870912,
+  "public_key_offset": 0,
+  "public_key_size": 536870912,
+  "descriptors_offset": 10954724618602020864,
+  "descriptors_size": 577586652210266112,
+  "rollback_index": 11532311270812286976,
+  "flags": 0,
+  "rollback_index_location": 0,
+  "release_string": "",
+  "flags_decoded": {
+    "disable_verity": false,
+    "disable_verification": false
+  }
+}

@@ -1,0 +1,44 @@
+Subject: [PATCH] ASoC: qcom: sm8150: map every SLIMbus link
+
+Ported from guacamole_nura / oneplus7pro-postmarketos patch 0008 (originally
+hotdog-linux-bringup 0045).  Only the sm8150_dai_init() hunk is kept: this
+tree's sm8150.c already handles QUATERNARY_MI2S_RX in hw_params, startup
+(3.072 MHz BCLK, BP_FP) and shutdown, so the quaternary-MI2S half of the
+reference patch is upstream already.
+
+sm8150_dai_init() used the per-card slim_port_setup flag to skip setup for all
+SLIMbus links after the first, so a later link (e.g. "SLIM Capture 1") kept an
+empty WCD934x channel list and captured silence.  Map the channels on every
+SLIMbus link and only guard the per-component jack registration.
+---
+diff --git a/sound/soc/qcom/sm8150.c b/sound/soc/qcom/sm8150.c
+index 3f1ca7c..27100de 100644
+--- a/sound/soc/qcom/sm8150.c
++++ b/sound/soc/qcom/sm8150.c
+@@ -262,8 +262,14 @@ static int sm8150_dai_init(struct snd_soc_pcm_runtime *rtd)
+ 
+ 	switch (cpu_dai->id) {
+ 	case SLIMBUS_0_RX...SLIMBUS_6_TX:
+-		/* setting up wcd multiple times for slim port is redundant */
+-		if (pdata->slim_port_setup || !link->no_pcm)
++		/*
++		 * Map the SLIMbus channel list on every SLIMbus link, not only
++		 * on the first one: each link is a separate WCD934x logical
++		 * port and a link that skips the channel map captures
++		 * silence.  The headset jack belongs to the component, so
++		 * register it once.
++		 */
++		if (!link->no_pcm)
+ 			return 0;
+ 
+ 		for_each_rtd_codec_dais(rtd, i, codec_dai) {
+@@ -279,6 +285,9 @@ static int sm8150_dai_init(struct snd_soc_pcm_runtime *rtd)
+ 					       WCD934X_DEFAULT_MCLK_RATE,
+ 					       SNDRV_PCM_STREAM_PLAYBACK);
+ 
++			if (pdata->slim_port_setup)
++				continue;
++
+ 			rval = snd_soc_component_set_jack(codec_dai->component,
+ 							  &pdata->jack, NULL);
+ 			if (rval != 0 && rval != -ENOTSUPP) {

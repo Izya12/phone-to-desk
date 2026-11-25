@@ -1,0 +1,42 @@
+From: Lead <lead@phone-to-desk.invalid>
+Subject: [PATCH] media: camss: adapt the SM8150 tables to the 7.0.0 CAMSS API
+
+The 6.17-based reference series was written against struct layouts that
+changed in 7.0.0:
+  * struct camss_subdev_resources.regulators is now
+    struct regulator_bulk_data[] (.supply designators), not char*[];
+  * struct camss_resources no longer carries a link_entities callback
+    (camss_link_entities() is called directly by camss_probe()).
+This fixup rewrites only the rows added by the SM8150 series; behaviour
+is unchanged. Found and verified by compiling qcom-camss on 7.0.0.
+
+Signed-off-by: Lead <lead@phone-to-desk.invalid>
+---
+--- a/drivers/media/platform/qcom/camss/camss.c
++++ b/drivers/media/platform/qcom/camss/camss.c
+@@ -1800,7 +1800,7 @@
+ static const struct camss_subdev_resources csid_res_8150[] = {
+ 	/* CSID0 */
+ 	{
+-		.regulators = { "vdda-phy", "vdda-pll" },
++		.regulators = { { .supply = "vdda-phy" }, { .supply = "vdda-pll" } },
+ 		.clock = { "cpas_ahb", "cphy_rx_src", "slow_ahb_src",
+ 				"soc_ahb", "vfe0", "vfe0_src",
+ 				"vfe0_cphy_rx", "csi0",
+@@ -1825,7 +1825,7 @@
+ 
+ 	/* CSID1 */
+ 	{
+-		.regulators = { "vdda-phy", "vdda-pll" },
++		.regulators = { { .supply = "vdda-phy" }, { .supply = "vdda-pll" } },
+ 		.clock = { "cpas_ahb", "cphy_rx_src", "slow_ahb_src",
+ 				"soc_ahb", "vfe1", "vfe1_src",
+ 				"vfe1_cphy_rx", "csi1",
+@@ -5519,7 +5519,6 @@
+ 	.csiphy_num = ARRAY_SIZE(csiphy_res_8150),
+ 	.csid_num = ARRAY_SIZE(csid_res_8150),
+ 	.vfe_num = ARRAY_SIZE(vfe_res_8150),
+-	.link_entities = camss_link_entities
+ };
+ 
+ static const struct camss_resources sm8250_resources = {

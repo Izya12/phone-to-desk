@@ -1,0 +1,34 @@
+# GM1901 subsystem kernel patch series (apply order).
+# Areas touch disjoint files: sound/ (audio), drivers/misc/ (sensors),
+# drivers/net/ipa/ (modem), drivers/media/ (camera).
+
+# --- Audio: TFA9874 codec + SLIMbus multi-link fix ---
+audio/0001-asoc-codecs-add-tfa9874-speaker-amplifier-driver.patch
+audio/0002-asoc-sm8150-map-every-slimbus-link.patch
+
+# --- Sensors/Brightness: FastRPC sensor-PD message buffers ---
+sensors/0017-misc-fastrpc-allocate-sensors-messages-from-the-reserved-pool.patch
+
+# --- Modem: bounded gsi_trans_commit_wait; IPA v4.1 AP_MODEM_TX mapping (RFC) ---
+modem/0001-net-ipa-bound-gsi-trans-commit-wait.patch
+modem/0002-net-ipa-fix-v4.1-ap-modem-tx-mapping.patch
+
+# --- Cameras: CAMSS SM8150 + C-PHY + sensors + actuator + CCI binding ---
+camera/0001-media-camss-add-SM8150-support.patch
+camera/0002-media-camss-sm8150-csiphy-generation.patch
+camera/0003-media-camss-report-vfe-interrupt-status.patch
+camera/0004-media-camss-keep-sm8150-dma-in-range.patch
+camera/0005-media-camss-vote-camera-noc-bandwidth.patch
+camera/0006-media-camss-program-sm8150-camnoc-qos.patch
+camera/0007-media-camss-vote-internal-sm8150-camnoc-path.patch
+camera/0008-media-camss-enable-sm8150-hf-axi-bridge.patch
+camera/0009-media-qcom-camss-add-sm8150-cphy-support.patch
+camera/0010-media-qcom-camss-unwind-failed-stream-starts.patch
+camera/0011-media-i2c-add-sony-imx586-main-camera.patch
+camera/0012-media-i2c-complete-imx586-userspace-metadata.patch
+camera/0013-media-i2c-add-imx471-front-camera.patch
+camera/0014-media-i2c-add-lc898217xc-lens-actuator.patch
+camera/0015-media-lc898217xc-documented-ready-transaction.patch
+camera/0016-media-qcom-camss-hold-vfe-required-opp.patch
+camera/0017-dt-bindings-i2c-add-sm8150-cci.patch
+camera/0018-media-camss-adapt-sm8150-tables-to-7.0-api.patch

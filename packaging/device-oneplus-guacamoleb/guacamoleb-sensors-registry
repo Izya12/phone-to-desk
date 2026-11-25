@@ -1,0 +1,81 @@
+#!/bin/sh
+# Populate the writable SSC sensor registry served to the SLPI by hexagonrpcd.
+#
+# INFERRED (from REFPORT guacamole-sensors-registry, same SM8150 SSC design):
+#   * The per-unit sensor registry (factory placement + calibration) lives in
+#     the `persist` partition at /sensors/registry. It is read with debugfs, so
+#     the partition is never mounted and never written. This script is the only
+#     writer of /var/lib/guacamoleb/sensors (a tmpfs/ext4 path, not persist).
+#   * If persist cannot be read there are two fallbacks, in order:
+#       1. a packaged snapshot under /usr/share/guacamoleb/sensors-registry-default
+#          (only present if the local sensor tarball was built with
+#          --persist-dump), or
+#       2. an empty registry directory. The DSP regenerates the registry from
+#          its config set on first attach (hotdog observed 438 files, 1169
+#          writes and 65 renames from an empty start), which loses this unit's
+#          factory calibration until persist is readable again but still brings
+#          the sensors up. Never fail the boot because of this.
+#   * The DSP rewrites sns_reg_version/file1/file2 at every boot; hexagonrpcd
+#     can only open existing files, so they are pre-created.
+#
+# OBSERVED on this unit: bootloader passes androidboot.prjname=18857 (not the
+# OnePlus 7 Pro's project_name=18821), so 18857 is the default project number.
+# Override with GUACAMOLEB_PROJECT if a future bootloader reports another one.
+set -eu
+
+dst=/var/lib/guacamoleb/sensors
+default=/usr/share/guacamoleb/sensors-registry-default
+persist=/dev/disk/by-partlabel/persist
+project="${GUACAMOLEB_PROJECT:-18857}"
+
+log() { printf 'guacamoleb-sensors-registry: %s\n' "$*"; }
+
+need_import=0
+if [ ! -d "$dst/registry" ] || [ -z "$(ls -A "$dst/registry" 2>/dev/null)" ]; then
+	need_import=1
+fi
+
+if [ "$need_import" = 1 ]; then
+	mkdir -p "$dst"
+	tmp=$(mktemp -d)
+	trap 'rm -rf "$tmp"' EXIT
+	if [ -e "$persist" ] &&
+	   debugfs -R "rdump /sensors/registry $tmp" "$persist" >/dev/null 2>&1 &&
+	   [ -n "$(ls -A "$tmp/registry/registry" 2>/dev/null)" ]; then
+		log "importing the factory sensor registry from persist (read-only debugfs)"
+		cp -r "$tmp/registry/registry" "$dst/registry"
+		for f in sns_reg_version file1 file2; do
+			[ -f "$tmp/registry/$f" ] && cp "$tmp/registry/$f" "$dst/$f" || true
+		done
+	elif [ -d "$default/registry" ]; then
+		log "persist unreadable, using the packaged default registry snapshot"
+		cp -r "$default/registry" "$dst/registry"
+	else
+		log "persist unreadable and no packaged snapshot; starting empty (DSP will regenerate)"
+		mkdir -p "$dst/registry"
+	fi
+fi
+
+# hexagonrpcd can only open existing files; the DSP rewrites these.
+for f in sns_reg_version file1 file2; do
+	[ -f "$dst/$f" ] || : > "$dst/$f"
+done
+
+# The SSC picks its sensor configuration by project number. Prefer the
+# bootloader's prjname, then project_name, then the OBSERVED default.
+prj=$(tr ' ' '\n' < /proc/cmdline | sed -n 's/^androidboot\.prjname=//p' | head -1)
+[ -n "$prj" ] || prj=$(tr ' ' '\n' < /proc/cmdline | sed -n 's/^androidboot\.project_name=//p' | head -1)
+[ -n "$prj" ] || prj="$project"
+mkdir -p "$dst/project_info"
+printf '%s' "$prj" > "$dst/project_info/project_name"
+log "project_info/project_name = $prj"
+
+if getent group fastrpc >/dev/null 2>&1; then
+	chown -R fastrpc:fastrpc "$dst" 2>/dev/null || true
+fi
+chmod -R u+rwX,go+rX "$dst" 2>/dev/null || true
+
+# The served tree points sensors/registry and project_info at these paths via
+# symlinks; create the liked targets so the DSP never sees a dangling entry.
+mkdir -p "$dst/project_info"
+exit 0

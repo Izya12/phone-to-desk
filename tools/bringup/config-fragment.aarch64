@@ -1,0 +1,61 @@
+# Extra kernel configuration for the GM1901 subsystem bring-up.
+#
+# This fragment is merged on top of the verified matched-kernel config
+# (build/matched/config-panel-matched.aarch64) by tools/bringup/build_kernel.sh.
+# It only adds what the audio / sensors / brightness / modem / camera work
+# needs; every symbol here mirrors a Kconfig patch in patches/kernel/.
+# Format: CONFIG_X=y / CONFIG_X=m / "# CONFIG_X is not set".
+
+# --- Qualcomm remote processors and inter-processor transport -------------
+CONFIG_REMOTEPROC=y
+CONFIG_QCOM_Q6V5_PAS=m
+CONFIG_QCOM_Q6V5_ADSP=m
+CONFIG_QCOM_FASTRPC=m
+CONFIG_QCOM_PIL_INFO=m
+CONFIG_QCOM_SYSMON=m
+CONFIG_QCOM_SMEM=y
+CONFIG_QCOM_SMD_RPM=y
+CONFIG_RPMSG_QCOM_GLINK=y
+CONFIG_QCOM_RMTFS_MEM=y
+CONFIG_QCOM_PD_MAPPER=y
+
+# --- Modem: QRTR control plane + IPA v4.1 data path -----------------------
+CONFIG_QRTR=m
+CONFIG_QRTR_SMD=m
+CONFIG_QRTR_TUN=m
+CONFIG_QCOM_IPA=m
+CONFIG_RMNET=m
+CONFIG_ARM_SMMU=y
+
+# --- Audio: QDSP6 ADSP + SLIMbus WCD934x + TFA9874 amplifiers -------------
+CONFIG_SLIMBUS=y
+CONFIG_SLIM_QCOM_NGD_CTRL=m
+CONFIG_SND_SOC=m
+CONFIG_SND_SOC_QCOM=m
+CONFIG_SND_SOC_SM8150=m
+CONFIG_SND_SOC_WCD934X=m
+CONFIG_SND_SOC_WCD_CLASSH=m
+CONFIG_SND_SOC_TFA9872=m
+CONFIG_SND_SOC_TFA9874=m
+CONFIG_QCOM_APR=y
+
+# --- Sensors / brightness: SLPI sensor DSP + FastRPC ----------------------
+CONFIG_IIO=y
+CONFIG_IIO_BUFFER=y
+CONFIG_IIO_TRIGGER=y
+
+# --- Cameras: CAMSS SM8150 + CCI + camcc + sensors + actuator + flash -----
+CONFIG_MEDIA_SUPPORT=m
+CONFIG_MEDIA_CONTROLLER=y
+CONFIG_VIDEO_DEV=m
+CONFIG_VIDEO_QCOM_CAMSS=m
+CONFIG_V4L2_FWNODE=m
+CONFIG_VIDEO_V4L2_SUBDEV_API=y
+CONFIG_I2C_QCOM_CCI=m
+CONFIG_SM_CAMCC_8150=m
+CONFIG_LEDS_CLASS_FLASH=y
+CONFIG_LEDS_QCOM_FLASH=m
+CONFIG_V4L2_FLASH_LED_CLASS=m
+CONFIG_VIDEO_IMX586=m
+CONFIG_VIDEO_IMX471=m
+CONFIG_VIDEO_LC898217XC=m

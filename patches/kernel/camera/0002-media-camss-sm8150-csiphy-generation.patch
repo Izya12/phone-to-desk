@@ -1,0 +1,89 @@
+From 81a0f2a8b36a25f8d7cbd72d2d391837f49f08c9 Mon Sep 17 00:00:00 2001
+From: camera-recon <camera@local>
+Date: Wed, 25 Nov 2026 22:06:15 +0500
+Subject: [PATCH] media: camss: give sm8150 its own CSIPHY generation
+
+---
+ .../media/platform/qcom/camss/camss-csiphy-3ph-1-0.c  | 11 +++++++++++
+ drivers/media/platform/qcom/camss/camss-vfe.c         |  2 ++
+ drivers/media/platform/qcom/camss/camss.c             |  2 +-
+ drivers/media/platform/qcom/camss/camss.h             |  1 +
+ 4 files changed, 15 insertions(+), 1 deletion(-)
+
+diff --git a/drivers/media/platform/qcom/camss/camss-csiphy-3ph-1-0.c b/drivers/media/platform/qcom/camss/camss-csiphy-3ph-1-0.c
+index 4154832..bf26eaf 100644
+--- a/drivers/media/platform/qcom/camss/camss-csiphy-3ph-1-0.c
++++ b/drivers/media/platform/qcom/camss/camss-csiphy-3ph-1-0.c
+@@ -1016,6 +1016,7 @@ static bool csiphy_is_gen2(u32 version)
+ 	case CAMSS_8280XP:
+ 	case CAMSS_8300:
+ 	case CAMSS_845:
++	case CAMSS_8150:
+ 	case CAMSS_8550:
+ 	case CAMSS_8650:
+ 	case CAMSS_8775P:
+@@ -1105,6 +1106,16 @@ static int csiphy_init(struct csiphy_device *csiphy)
+ 		regs->lane_regs = &lane_regs_qcm2290[0];
+ 		regs->lane_array_size = ARRAY_SIZE(lane_regs_qcm2290);
+ 		break;
++	/*
++	 * SM8150 carries a v1.1 PHY, which the published vendor kernel states
++	 * outright and whose register table matches sc8280xp's entry for entry.
++	 * Driving it with sdm845's v1.0 sequence leaves the receiver latching
++	 * errors and decoding nothing.
++	 */
++	case CAMSS_8150:
++		regs->lane_regs = &lane_regs_sc8280xp[0];
++		regs->lane_array_size = ARRAY_SIZE(lane_regs_sc8280xp);
++		break;
+ 	case CAMSS_7280:
+ 	case CAMSS_8250:
+ 		regs->lane_regs = &lane_regs_sm8250[0];
+diff --git a/drivers/media/platform/qcom/camss/camss-vfe.c b/drivers/media/platform/qcom/camss/camss-vfe.c
+index 5baf0e3..87b0275 100644
+--- a/drivers/media/platform/qcom/camss/camss-vfe.c
++++ b/drivers/media/platform/qcom/camss/camss-vfe.c
+@@ -349,6 +349,7 @@ static u32 vfe_src_pad_code(struct vfe_line *line, u32 sink_code,
+ 	case CAMSS_8280XP:
+ 	case CAMSS_8300:
+ 	case CAMSS_845:
++	case CAMSS_8150:
+ 	case CAMSS_8550:
+ 	case CAMSS_8650:
+ 	case CAMSS_8775P:
+@@ -2008,6 +2009,7 @@ static int vfe_bpl_align(struct vfe_device *vfe)
+ 	case CAMSS_8280XP:
+ 	case CAMSS_8300:
+ 	case CAMSS_845:
++	case CAMSS_8150:
+ 	case CAMSS_8550:
+ 	case CAMSS_8650:
+ 	case CAMSS_8775P:
+diff --git a/drivers/media/platform/qcom/camss/camss.c b/drivers/media/platform/qcom/camss/camss.c
+index f5504f9..54038aa 100644
+--- a/drivers/media/platform/qcom/camss/camss.c
++++ b/drivers/media/platform/qcom/camss/camss.c
+@@ -5438,7 +5438,7 @@ static const struct camss_resources sm6150_resources = {
+ };
+ 
+ static const struct camss_resources sm8150_resources = {
+-	.version = CAMSS_845,
++	.version = CAMSS_8150,
+ 	.pd_name = "top",
+ 	.csiphy_res = csiphy_res_8150,
+ 	.csid_res = csid_res_8150,
+diff --git a/drivers/media/platform/qcom/camss/camss.h b/drivers/media/platform/qcom/camss/camss.h
+index 6d04841..32b12a5 100644
+--- a/drivers/media/platform/qcom/camss/camss.h
++++ b/drivers/media/platform/qcom/camss/camss.h
+@@ -90,6 +90,7 @@ enum camss_version {
+ 	CAMSS_8280XP,
+ 	CAMSS_8300,
+ 	CAMSS_845,
++	CAMSS_8150,
+ 	CAMSS_8550,
+ 	CAMSS_8650,
+ 	CAMSS_8775P,
+-- 
+2.56.1.windows.1
+

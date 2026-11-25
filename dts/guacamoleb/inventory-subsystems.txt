@@ -1,0 +1,56 @@
+/smp2p-cdsp compatible=qcom,smp2p
+/smp2p-cdsp/master-kernel phandle=172
+/smp2p-cdsp/slave-kernel phandle=170
+/smp2p-lpass compatible=qcom,smp2p
+/smp2p-lpass/master-kernel phandle=217
+/smp2p-lpass/slave-kernel phandle=215
+/smp2p-mpss compatible=qcom,smp2p
+/smp2p-mpss/master-kernel phandle=125
+/smp2p-mpss/slave-kernel phandle=123
+/smp2p-mpss/ipa-ap-to-modem phandle=109
+/smp2p-mpss/ipa-modem-to-ap phandle=106
+/smp2p-slpi compatible=qcom,smp2p
+/smp2p-slpi/master-kernel phandle=114
+/smp2p-slpi/slave-kernel phandle=110
+/soc@0/geniqup@8c0000/i2c@890000 compatible=qcom,geni-i2c status=disabled
+/soc@0/ipa@1e00000 compatible=qcom,sm8150-ipa status=disabled
+/soc@0/remoteproc@2400000 compatible=qcom,sm8150-slpi-pas status=disabled
+/soc@0/remoteproc@2400000/glink-edge
+/soc@0/remoteproc@2400000/glink-edge/fastrpc compatible=qcom,fastrpc
+/soc@0/remoteproc@2400000/glink-edge/fastrpc/compute-cb@1 compatible=qcom,fastrpc-compute-cb
+/soc@0/remoteproc@2400000/glink-edge/fastrpc/compute-cb@2 compatible=qcom,fastrpc-compute-cb
+/soc@0/remoteproc@2400000/glink-edge/fastrpc/compute-cb@3 compatible=qcom,fastrpc-compute-cb
+/soc@0/pinctrl@3100000 compatible=qcom,sm8150-pinctrl phandle=92
+/soc@0/remoteproc@4080000 compatible=qcom,sm8150-mpss-pas status=okay
+/soc@0/remoteproc@4080000/glink-edge
+/soc@0/remoteproc@8300000 compatible=qcom,sm8150-cdsp-pas status=disabled
+/soc@0/remoteproc@8300000/glink-edge
+/soc@0/remoteproc@8300000/glink-edge/fastrpc compatible=qcom,fastrpc
+/soc@0/remoteproc@8300000/glink-edge/fastrpc/compute-cb@1 compatible=qcom,fastrpc-compute-cb
+/soc@0/remoteproc@8300000/glink-edge/fastrpc/compute-cb@2 compatible=qcom,fastrpc-compute-cb
+/soc@0/remoteproc@8300000/glink-edge/fastrpc/compute-cb@3 compatible=qcom,fastrpc-compute-cb
+/soc@0/remoteproc@8300000/glink-edge/fastrpc/compute-cb@4 compatible=qcom,fastrpc-compute-cb
+/soc@0/remoteproc@8300000/glink-edge/fastrpc/compute-cb@5 compatible=qcom,fastrpc-compute-cb
+/soc@0/remoteproc@8300000/glink-edge/fastrpc/compute-cb@6 compatible=qcom,fastrpc-compute-cb
+/soc@0/remoteproc@8300000/glink-edge/fastrpc/compute-cb@7 compatible=qcom,fastrpc-compute-cb
+/soc@0/remoteproc@8300000/glink-edge/fastrpc/compute-cb@8 compatible=qcom,fastrpc-compute-cb
+/soc@0/slim-ngd@171c0000 compatible=qcom,slim-ngd-v2.1.0 status=disabled
+/soc@0/remoteproc@17300000 compatible=qcom,sm8150-adsp-pas status=disabled
+/soc@0/remoteproc@17300000/glink-edge
+/soc@0/remoteproc@17300000/glink-edge/apr compatible=qcom,apr-v2
+/soc@0/remoteproc@17300000/glink-edge/apr/apr-service@3 compatible=qcom,q6core
+/soc@0/remoteproc@17300000/glink-edge/apr/apr-service@4 compatible=qcom,q6afe
+/soc@0/remoteproc@17300000/glink-edge/apr/apr-service@4/dais compatible=qcom,q6afe-dais
+/soc@0/remoteproc@17300000/glink-edge/apr/apr-service@4/cc compatible=qcom,q6afe-clocks
+/soc@0/remoteproc@17300000/glink-edge/apr/apr-service@7 compatible=qcom,q6asm
+/soc@0/remoteproc@17300000/glink-edge/apr/apr-service@7/dais compatible=qcom,q6asm-dais
+/soc@0/remoteproc@17300000/glink-edge/apr/apr-service@8 compatible=qcom,q6adm
+/soc@0/remoteproc@17300000/glink-edge/apr/apr-service@8/routing compatible=qcom,q6adm-routing
+/soc@0/remoteproc@17300000/glink-edge/fastrpc compatible=qcom,fastrpc
+/soc@0/remoteproc@17300000/glink-edge/fastrpc/compute-cb@3 compatible=qcom,fastrpc-compute-cb
+/soc@0/remoteproc@17300000/glink-edge/fastrpc/compute-cb@4 compatible=qcom,fastrpc-compute-cb
+/soc@0/remoteproc@17300000/glink-edge/fastrpc/compute-cb@5 compatible=qcom,fastrpc-compute-cb
+/sound
+/thermal-zones/q6-hvx-thermal
+/thermal-zones/q6-hvx-thermal/trips
+/thermal-zones/q6-hvx-thermal/trips/trip-point0

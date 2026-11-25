@@ -1,0 +1,28 @@
+#!/bin/sh
+# READ-ONLY stability snapshot (GATE E).
+echo "utc=$(date -u)"
+echo "boot_id=$(cat /proc/sys/kernel/random/boot_id)"
+echo "uptime_s=$(awk '{print $1}' /proc/uptime)"
+echo "kernel=$(uname -r)"
+pgrep -x Xorg >/dev/null && echo "Xorg=up" || echo "Xorg=down"
+pgrep -x xfce4-session >/dev/null && echo "XFCE=up" || echo "XFCE=down"
+echo "stopped_T_gui=$(ps -eo stat,args | grep -E 'Xorg|xfce|xterm' | grep -v grep | grep -c '^T')"
+echo "dpu_irq_err=$(dmesg | grep -c dpu_encoder_helper_wait_for_irq)"
+echo "vblank_timeout=$(dmesg | grep -ci 'vblank timeout')"
+echo "drm_err=$(dmesg | grep -ciE '\[drm:.*(error|warn)')"
+echo "panic_oops=$(dmesg | grep -cE 'Kernel panic|Oops|BUG:|Call trace')"
+echo "smmu_fault=$(dmesg | grep -ciE 'context fault|Unhandled.*fault')"
+echo "cap=$(cat /sys/class/power_supply/qcom-battery/capacity)"
+echo "batt_status=$(cat /sys/class/power_supply/qcom-battery/status)"
+echo "batt_uv=$(cat /sys/class/power_supply/qcom-battery/voltage_now)"
+echo "batt_temp=$(cat /sys/class/power_supply/qcom-battery/temp)"
+echo "charger_online=$(cat /sys/class/power_supply/pm8150b-charger/online)"
+echo "cpu_temp_max=$(cat /sys/class/thermal/thermal_zone*/temp | sort -n | tail -1)"
+echo "load=$(cut -d' ' -f1-3 /proc/loadavg)"
+echo "dsi=$(cat /sys/class/drm/card0-DSI-1/status) dp=$(cat /sys/class/drm/card0-DP-1/status)"
+echo "dp_mode=$(head -1 /sys/class/drm/card0-DP-1/modes)"
+echo "--- sessions"
+loginctl list-sessions --no-legend 2>/dev/null | head -4
+echo "--- last kernel messages"
+dmesg | tail -5
+echo "DONE"

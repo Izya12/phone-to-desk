@@ -1,0 +1,5 @@
+### command: adb -s 37d5a1f7 shell cat /proc/version
+### captured: 2026-11-20T11-25+05-00 (Asia/Yekaterinburg)
+
+Linux version 4.14.356-openela-rc1-perf-g3adc1447c96f (root@d175bbe167d2) (Android (12701618, +pgo, +bolt, +lto, +mlgo, based on r536225) clang version 19.0.1 (https://android.googlesource.com/toolchain/llvm-project b3a530ec6537146650e42be89f1089e9a3588460), LLD 19.0.1) #1 SMP PREEMPT Sun May 4 04:13:03 UTC 2025
+

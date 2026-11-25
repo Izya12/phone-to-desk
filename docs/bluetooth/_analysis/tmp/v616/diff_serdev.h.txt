@@ -1,0 +1,10 @@
+diff --git a/artifacts/src/kernel-7.0.0-sm8150/include/linux/serdev.h b/docs/bluetooth/_analysis/tmp/v616/include_linux_serdev.h
+index 5654c58..34562eb 100644
+--- a/artifacts/src/kernel-7.0.0-sm8150/include/linux/serdev.h
++++ b/docs/bluetooth/_analysis/tmp/v616/include_linux_serdev.h
+@@ -66,5 +66,4 @@ struct serdev_device_driver {
+ 	int	(*probe)(struct serdev_device *);
+ 	void	(*remove)(struct serdev_device *);
+-	void	(*shutdown)(struct serdev_device *);
+ };
+ 

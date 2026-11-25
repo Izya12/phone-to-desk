@@ -1,0 +1,14 @@
+# Audio subsystem kernel patch series (OnePlus 7 GM1901 / guacamoleb)
+#
+# Format matches tools/bringup/apply_kernel_patches.py: each entry is a path
+# relative to patches/kernel/, so this file can be appended to
+# patches/kernel/series verbatim (or passed as --series patches/kernel/audio/series).
+#
+# Base tree: build/kernel-src = Linux 7.0.0 (linux-postmarketos-qcom-sm8150
+# v7.0.0-sm8150 class tree).
+#
+# Verified 2026-11-25 (offline): every patch applies with
+#   patch -p1 --dry-run --binary -d build/kernel-src -i <patch>
+# rc=0, and the whole series applies in order to a scratch copy (SERIES_OK).
+audio/0001-asoc-codecs-add-tfa9874-speaker-amplifier-driver.patch
+audio/0002-asoc-sm8150-map-every-slimbus-link.patch

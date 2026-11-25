@@ -1,0 +1,145 @@
+#!/bin/sh
+# Bring the SLPI SSC sensor chain up in the only order that works, then start
+# iio-sensor-proxy and wait until it has enumerated the sensors.
+#
+# Why a gate instead of plain OpenRC dependencies (REFPORT + hotdog evidence):
+#   * The sensor protection domain is created by the FIRST FastRPC attach
+#     (hexagonrpcd -s). A failed attach leaves the PD inert and the SLPI cannot
+#     be stopped/restarted hot, so hexagonrpcd must succeed on the first try.
+#     This script therefore never retries or restarts it.
+#   * The DSP reads its registry while attaching, so the registry import must
+#     finish first.
+#   * iio-sensor-proxy takes its D-Bus name before enumerating SSC. A claim
+#     that lands between the two is accepted and lost, so the proxy must be
+#     fully enumerated before a compositor claims sensors. Sway/Sxmo does not
+#     claim automatically (our helpers retry), but starting the proxy late and
+#     then verifying HasAccelerometer keeps this deterministic.
+#   * No userspace pd-mapper is used: this kernel has the in-kernel
+#     qcom_pd_mapper (OBSERVED: docs/debian-migration/qualcomm-services.md).
+#     If the Lead's kernel is missing the SM8150 SLPI domains, install
+#     pd-mapper-openrc and start it before this gate.
+#
+# OBSERVED/UPSTREAM: /dev/fastrpc-sdsp exists once the SLPI remoteproc is
+# running; the QRTR SSC service is QMI service 400 "Snapdragon Sensor Core".
+# All timings are bounded; the service is non-fatal for boot but reports
+# failure via rc-status and this log.
+#
+# Never run this script twice in one boot, and never restart
+# hexagonrpcd-sdsp: reboot the phone instead.
+
+logfile=/var/log/guacamoleb-sensors.log
+exec </dev/null >>"$logfile" 2>&1
+log() { printf '%s guacamoleb-sensor-chain: %s\n' "$(date '+%F %T')" "$*"; }
+
+uptime_s() { cut -d. -f1 /proc/uptime; }
+
+log "start (uptime $(uptime_s)s)"
+
+# 1. SLPI remoteproc must be running (auto_boot; DT must enable the node).
+i=0
+found=
+while [ "$i" -lt 60 ]; do
+	for r in /sys/class/remoteproc/remoteproc*; do
+		[ -e "$r/name" ] || continue
+		[ "$(cat "$r/name" 2>/dev/null)" = slpi ] || continue
+		found=$r
+		[ "$(cat "$r/state" 2>/dev/null)" = running ] && break 2
+	done
+	i=$((i + 1))
+	sleep 1
+done
+if [ -z "$found" ]; then
+	log "FAIL: no SLPI remoteproc node; the DT/backend is not bringing the sensor DSP up"
+	exit 1
+fi
+if [ "$(cat "$found/state" 2>/dev/null)" != running ]; then
+	log "FAIL: SLPI state is '$(cat "$found/state" 2>/dev/null)' after 60 s"
+	exit 1
+fi
+log "SLPI running at $(uptime_s)s ($found)"
+
+# 2. FastRPC channel.
+i=0
+while [ "$i" -lt 30 ] && [ ! -e /dev/fastrpc-sdsp ]; do
+	i=$((i + 1))
+	sleep 1
+done
+if [ ! -e /dev/fastrpc-sdsp ]; then
+	log "FAIL: /dev/fastrpc-sdsp did not appear after the SLPI came up"
+	exit 1
+fi
+log "/dev/fastrpc-sdsp present at $(uptime_s)s"
+
+# 3. Per-unit registry before the first attach.
+/usr/libexec/guacamoleb-sensors-registry || log "WARN: registry import reported an error (continuing)"
+
+# 4. The file server / PD creator. Start once, never restart.
+if rc-service hexagonrpcd-sdsp status >/dev/null 2>&1; then
+	log "hexagonrpcd-sdsp already running; leaving it alone"
+else
+	if ! rc-service hexagonrpcd-sdsp start >>"$logfile" 2>&1; then
+		log "FAIL: hexagonrpcd-sdsp failed to start (PD attach failed?) -> REBOOT, do not retry"
+		exit 1
+	fi
+	log "hexagonrpcd-sdsp started at $(uptime_s)s"
+fi
+
+# 5. Wait for the SSC service on QRTR (service 400). qrtr-lookup is optional;
+# fall back to a bounded delay when it is not installed.
+if command -v qrtr-lookup >/dev/null 2>&1; then
+	i=0
+	ok=
+	while [ "$i" -lt 30 ]; do
+		if qrtr-lookup 2>/dev/null | awk '$1 == 400 { found = 1 } END { exit !found }'; then
+			ok=1
+			break
+		fi
+		i=$((i + 1))
+		sleep 1
+	done
+	if [ -n "$ok" ]; then
+		log "SSC service 400 published at $(uptime_s)s"
+	else
+		log "WARN: SSC service 400 not listed by qrtr-lookup after 30 s (continuing)"
+	fi
+else
+	log "qrtr-lookup not installed; waiting 8 s for SSC registration"
+	sleep 8
+fi
+
+# 6. The D-Bus proxy. It is deliberately not in the default runlevel.
+if ! rc-service iio-sensor-proxy status >/dev/null 2>&1; then
+	rc-service iio-sensor-proxy start >>"$logfile" 2>&1 ||
+		log "WARN: iio-sensor-proxy failed to start"
+fi
+
+# 7. Wait for enumeration: HasAccelerometer/Get is the positive signal.
+sensor_prop() {
+	# $1 = property name; prints the value or nothing.
+	if command -v busctl >/dev/null 2>&1; then
+		busctl --system get-property net.hadess.SensorProxy \
+			/net/hadess/SensorProxy net.hadess.SensorProxy "$1" 2>/dev/null |
+			awk '{print $2}'
+	elif command -v gdbus >/dev/null 2>&1; then
+		gdbus call --system --dest net.hadess.SensorProxy \
+			--object-path /net/hadess/SensorProxy \
+			--method org.freedesktop.DBus.Properties.Get \
+			net.hadess.SensorProxy "$1" 2>/dev/null |
+			sed -n "s/^('\(.*\)',)$/\1/p"
+	fi
+}
+
+i=0
+while [ "$i" -lt 30 ]; do
+	[ "$(sensor_prop HasAccelerometer)" = true ] && break
+	i=$((i + 1))
+	sleep 1
+done
+accel=$(sensor_prop HasAccelerometer)
+light=$(sensor_prop HasAmbientLight)
+log "proxy capabilities: HasAccelerometer=${accel:-unknown} HasAmbientLight=${light:-unknown} at $(uptime_s)s"
+if [ "$accel" = true ]; then
+	exit 0
+fi
+log "FAIL: iio-sensor-proxy did not enumerate an accelerometer; sensors are not usable this boot"
+exit 1

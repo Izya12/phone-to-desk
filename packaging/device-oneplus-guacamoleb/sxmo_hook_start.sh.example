@@ -1,0 +1,32 @@
+#!/bin/sh
+# Example Sxmo start hook for the OnePlus 7 (GM1901).
+#
+# Install as ~/.config/sxmo/hooks/sxmo_hook_start.sh (executable) if the user
+# does not already have one. Sxmo runs this when the sway session starts, as
+# the session user - exactly the place where per-session daemons belong.
+#
+# What it starts:
+#   * guacamoleb-autorotate   - drives `swaymsg output DSI-1 transform` from
+#                               net.hadess.SensorProxy.AccelerometerOrientation
+#   * guacamoleb-autobrightness - drives the panel backlight from the SSC
+#                               ambient-light sensor
+# Both retry until iio-sensor-proxy is enumerated, so they are safe to start
+# before the OpenRC sensor gate has finished.
+#
+# Do NOT start hexagonrpcd here (it is owned by the OpenRC gate and must attach
+# exactly once per boot), and do not restart iio-sensor-proxy from a hook.
+#
+# Manual override of auto-brightness:
+#   touch /run/guacamoleb-autobrightness.off    # hold the current value
+#   rm /run/guacamoleb-autobrightness.off       # resume
+# Suggested Sxmo menu entry (user config, not shipped): run
+#   guacamoleb-autobrightness-toggle   # not implemented; use the touch/rm pair
+
+set -u
+
+# Avoid double starts when Sxmo restarts the hook.
+for d in guacamoleb-autorotate guacamoleb-autobrightness; do
+	if ! pgrep -f -x "/usr/libexec/$d" >/dev/null 2>&1; then
+		/usr/libexec/$d </dev/null >/dev/null 2>&1 &
+	fi
+done

@@ -1,0 +1,58 @@
+# STAGE 1 — mandatory network configuration for the USB NCM recovery link.
+#
+# This replaces the pmOS OpenRC service `unudhcpd.usb0`:
+#   OBSERVED pmOS command line:
+#     /usr/bin/unudhcpd -i usb0 -s 172.16.41.1 -c 172.16.42.2
+#   OBSERVED pmOS interface state:
+#     usb0: inet 172.16.42.1/16 brd 172.16.255.255 scope global usb0
+#
+# NOTE on the reference values: the address on the device is 172.16.42.1/16 and
+# the DHCP client address is 172.16.42.2, but pmOS' OpenRC unit passes
+# `-s 172.16.41.1` (a typo inside the same /16, coming from the OpenRC service
+# template default `UNUDHCPD_SERVER:-172.16.41.1`).  The initramfs version of the
+# same function correctly uses HOST_IP=172.16.42.1.  We reproduce the *working*
+# end state (device .42.1, client .42.2), not the typo.
+#
+# Install to: /etc/systemd/network/10-usb0.network
+# Enable:     systemctl enable --now systemd-networkd.service
+#
+# Pool arithmetic (systemd.network(5): PoolOffset is "the offset of the pool
+# from the start of subnet"; the subnet of 172.16.42.1/16 starts at 172.16.0.0):
+#   172.16.42.2 - 172.16.0.0 = 42*256 + 2 = 10754
+# so PoolOffset=10754 hands out 172.16.42.2 first — byte-identical to pmOS.
+
+[Match]
+Name=usb0
+
+[Network]
+Description=USB NCM recovery link (pmOS unudhcpd.usb0 replacement)
+Address=172.16.42.1/16
+DHCPServer=yes
+# The gadget may be bound before the cable/host is attached; configure anyway so
+# the link is ready the moment carrier appears (required for early recovery).
+ConfigureWithoutCarrier=yes
+LinkLocalAddressing=ipv6
+IPv6AcceptRA=no
+# No DAD on the /16 static address: documented caveat of ConfigureWithoutCarrier=
+# is that duplicate-address detection can hold the link out of the "configured"
+# state while there is no carrier.
+IPv6DuplicateAddressDetection=0
+# Never route the phone's traffic onto the USB link, and never let the DHCP
+# server offer itself as a default gateway to the PC.
+IPMasquerade=no
+LLMNR=no
+MulticastDNS=no
+
+[DHCPServer]
+PoolOffset=10754
+PoolSize=4
+# Start the DHCP server immediately instead of waiting for
+# systemd-networkd-persistent-storage.service to be ready for lease storage
+# (a minimal stage-1 rootfs may not have a writable lease directory yet).
+PersistLeases=no
+# EmitRouter=no: the PC keeps its own default route; it only gains an on-link
+# 172.16.0.0/16 route, which is all that is needed to reach 172.16.42.1:22.
+EmitRouter=no
+EmitDNS=no
+DefaultLeaseTimeSec=3600
+MaxLeaseTimeSec=7200

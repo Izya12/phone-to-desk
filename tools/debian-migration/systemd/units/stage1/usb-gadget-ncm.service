@@ -1,0 +1,48 @@
+# STAGE 1 — MANDATORY for first boot (USB NCM recovery path).
+#
+# Rationale (observed on the reference pmOS boot):
+#   * The reference gadget is created by the pmOS initramfs *before* switch_root
+#     (`/usr/share/initramfs/init_functions.sh:setup_usb_network_configfs()`),
+#     and the configfs state survives switch_root — the running system still has
+#     `/sys/kernel/config/usb_gadget/g1/UDC = a600000.usb`.
+#   * On the Debian rootfs there is NO local input device: the internal
+#     touchscreen is not bound by the M2 kernel DT, so the only ways in are
+#     BlueTooth HID (stage 2) or USB HID through the dock — and USB NCM SSH.
+#     Therefore the gadget + usb0 + DHCP server must be up before anything that
+#     can fail (networkd/NetworkManager/sshd), and must survive their failure.
+#
+# The unit is deliberately installed into sysinit.target to mirror the initramfs
+# timing.  It is *idempotent*: if the initramfs hook already built and bound the
+# gadget, `usb-gadget-ncm.sh up` exits immediately.
+#
+# If this unit fails, boot still continues (WantedBy target failures are
+# non-fatal) — but you lose the recovery console.  Check `journalctl -b -u
+# usb-gadget-ncm` over Wi-Fi.
+
+[Unit]
+Description=Qualcomm USB NCM recovery gadget (usb0, replaces pmOS initramfs gadget)
+Documentation=file:/usr/local/libexec/usb-gadget-ncm.sh
+# Same early-oneshot pattern as systemd-tmpfiles-setup.service:
+# local-fs.target < this unit < sysinit.target.
+DefaultDependencies=no
+After=local-fs.target
+Before=network-pre.target sysinit.target shutdown.target
+Wants=network-pre.target
+Conflicts=shutdown.target
+# /sys/class/udc must exist; the dwc3-qcom controller is built into the M2
+# kernel (CONFIG_USB_DWC3=y, CONFIG_USB_DWC3_QCOM=y), so it exists at boot.
+ConditionPathIsDirectory=/sys/class/udc
+
+[Service]
+Type=oneshot
+RemainAfterExit=yes
+ExecStart=/usr/local/libexec/usb-gadget-ncm.sh up
+ExecStop=/usr/local/libexec/usb-gadget-ncm.sh down
+TimeoutStartSec=30
+# Never restart-loop: a retry cannot help if the UDC/PHY is not there yet.
+Restart=no
+# Keep the gadget alive even if the rest of the boot fails.
+KillMode=none
+
+[Install]
+WantedBy=sysinit.target

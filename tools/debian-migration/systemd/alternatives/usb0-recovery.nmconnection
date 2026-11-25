@@ -1,0 +1,37 @@
+[Unit]
+# STAGE 2 — ALTERNATIVE ONLY.  Do not install this if you use
+# systemd-networkd + /etc/systemd/network/10-usb0.network (the recommended path).
+#
+# If systemd-networkd is unavailable in the staged rootfs, NetworkManager can run
+# the DHCP server itself in "shared" IPv4 mode (it spawns dnsmasq, which Debian's
+# network-manager package pulls in as dnsmasq-base).  Install this connection,
+# remove the "unmanaged-devices=interface-name:usb0" line from
+# /etc/NetworkManager/conf.d/10-unmanaged-usb0.conf, and enable NetworkManager.
+#
+# UNCERTAINTIES (UNTESTED on this unit — verify before trusting it):
+#   * shared mode derives the dnsmasq lease range from the interface address and
+#     prefix; with /16 the PC may receive an address other than 172.16.42.2.
+#     The device address (172.16.42.1) is what SSH targets, so a different client
+#     address is usually harmless — but it is not byte-identical to pmOS.
+#   * shared mode also enables IP forwarding/NAT helpers we explicitly do NOT
+#     want (IPMasquerade=no above), so check `nft list ruleset` afterwards.
+
+[connection]
+id=usb0-recovery
+uuid=3f0f8b1e-2c55-4a0e-9d13-6f7c1b2a4d90
+type=ethernet
+interface-name=usb0
+autoconnect=true
+# recovery link must never be used for general traffic
+never-default=true
+
+[ethernet]
+mac-address-blacklist=
+
+[ipv4]
+method=shared
+address1=172.16.42.1/16
+may-fail=false
+
+[ipv6]
+method=disabled

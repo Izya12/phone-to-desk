@@ -1,0 +1,113 @@
+--- a/drivers/input/rmi4/rmi_i2c.c
++++ b/drivers/input/rmi4/rmi_i2c.c
+@@ -8,6 +8,7 @@
+ #include <linux/rmi.h>
+ #include <linux/of.h>
+ #include <linux/delay.h>
++#include <linux/gpio/consumer.h>
+ #include <linux/regulator/consumer.h>
+ #include "rmi_driver.h"
+ 
+@@ -26,6 +27,7 @@
+  * @tx_buf_size: Size of the buffer
+  *
+  * @supplies: Array of voltage regulators
++ * @reset_gpio: Optional active-low hardware reset
+  * @startup_delay: Milliseconds to pause after powering up the regulators
+  */
+ struct rmi_i2c_xport {
+@@ -39,6 +41,7 @@
+ 	size_t tx_buf_size;
+ 
+ 	struct regulator_bulk_data supplies[2];
++	struct gpio_desc *reset_gpio;
+ 	u32 startup_delay;
+ };
+ 
+@@ -183,10 +186,23 @@
+ MODULE_DEVICE_TABLE(of, rmi_i2c_of_match);
+ #endif
+ 
++static void rmi_i2c_wait_ready(struct rmi_i2c_xport *rmi_i2c)
++{
++	if (rmi_i2c->reset_gpio) {
++		fsleep(10000);
++		gpiod_set_value_cansleep(rmi_i2c->reset_gpio, 0);
++		mutex_lock(&rmi_i2c->page_mutex);
++		rmi_i2c->page = -1; /* The hardware reset invalidated the cached page. */
++		mutex_unlock(&rmi_i2c->page_mutex);
++	}
++	msleep(rmi_i2c->startup_delay);
++}
++
+ static void rmi_i2c_regulator_bulk_disable(void *data)
+ {
+ 	struct rmi_i2c_xport *rmi_i2c = data;
+ 
++	gpiod_set_value_cansleep(rmi_i2c->reset_gpio, 1);
+ 	regulator_bulk_disable(ARRAY_SIZE(rmi_i2c->supplies),
+ 			       rmi_i2c->supplies);
+ }
+@@ -226,6 +242,12 @@
+ 			"adapter does not support required functionality\n");
+ 		return -ENODEV;
+ 	}
++
++	rmi_i2c->reset_gpio = devm_gpiod_get_optional(&client->dev, "reset",
++						    GPIOD_OUT_HIGH);
++	if (IS_ERR(rmi_i2c->reset_gpio))
++		return dev_err_probe(&client->dev, PTR_ERR(rmi_i2c->reset_gpio),
++				     "Failed to acquire reset GPIO\n");
+ 
+ 	rmi_i2c->supplies[0].supply = "vdd";
+ 	rmi_i2c->supplies[1].supply = "vio";
+@@ -249,10 +271,9 @@
+ 	of_property_read_u32(client->dev.of_node, "syna,startup-delay-ms",
+ 			     &rmi_i2c->startup_delay);
+ 
+-	msleep(rmi_i2c->startup_delay);
+-
+ 	rmi_i2c->client = client;
+ 	mutex_init(&rmi_i2c->page_mutex);
++	rmi_i2c_wait_ready(rmi_i2c);
+ 
+ 	rmi_i2c->xport.dev = &client->dev;
+ 	rmi_i2c->xport.proto_name = "i2c";
+@@ -297,8 +318,7 @@
+ 	if (ret)
+ 		dev_warn(dev, "Failed to resume device: %d\n", ret);
+ 
+-	regulator_bulk_disable(ARRAY_SIZE(rmi_i2c->supplies),
+-			       rmi_i2c->supplies);
++	rmi_i2c_regulator_bulk_disable(rmi_i2c);
+ 
+ 	return ret;
+ }
+@@ -314,7 +334,7 @@
+ 	if (ret)
+ 		return ret;
+ 
+-	msleep(rmi_i2c->startup_delay);
++	rmi_i2c_wait_ready(rmi_i2c);
+ 
+ 	ret = rmi_driver_resume(rmi_i2c->xport.rmi_dev, true);
+ 	if (ret)
+@@ -333,8 +353,7 @@
+ 	if (ret)
+ 		dev_warn(dev, "Failed to resume device: %d\n", ret);
+ 
+-	regulator_bulk_disable(ARRAY_SIZE(rmi_i2c->supplies),
+-			       rmi_i2c->supplies);
++	rmi_i2c_regulator_bulk_disable(rmi_i2c);
+ 
+ 	return 0;
+ }
+@@ -350,7 +369,7 @@
+ 	if (ret)
+ 		return ret;
+ 
+-	msleep(rmi_i2c->startup_delay);
++	rmi_i2c_wait_ready(rmi_i2c);
+ 
+ 	ret = rmi_driver_resume(rmi_i2c->xport.rmi_dev, false);
+ 	if (ret)

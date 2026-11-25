@@ -1,0 +1,28 @@
+# ~/.profile -- pmOS on OnePlus 7 (GM1901)
+# XFCE autostart on the local console only (tty1). Added 2026-11-22 at the
+# owner's request. SSH/pty logins are unaffected because the tty check fails.
+#
+# Escape hatches:
+#   * create ~/.xfce-autostart-disabled  -> console login drops to a shell
+#   * Ctrl+Alt+F2                         -> another getty while X runs on tty1
+#   * a failed X start also creates the marker and drops to a shell, so the
+#     getty cannot respawn-loop forever.
+
+case "$(tty 2>/dev/null)" in
+    /dev/tty1)
+        if [ -n "${DISPLAY:-}" ]; then
+            :   # already inside a graphical session
+        elif [ -e "$HOME/.xfce-autostart-disabled" ]; then
+            echo "XFCE autostart disabled ($HOME/.xfce-autostart-disabled present)."
+            echo "Remove that file and run 'startx' to enable it again."
+            exec /bin/sh -i
+        else
+            echo "Starting XFCE on tty1 (autostart)..."
+            if ! startx -- :0 -nolisten tcp vt1; then
+                echo "XFCE autostart failed; creating $HOME/.xfce-autostart-disabled" >&2
+                : > "$HOME/.xfce-autostart-disabled"
+                exec /bin/sh -i
+            fi
+        fi
+        ;;
+esac

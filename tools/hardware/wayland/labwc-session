@@ -1,0 +1,14 @@
+#!/bin/sh
+# Desktop session: labwc (wlroots stacking compositor, ships its own Xwayland).
+#
+# Same display requirements as the phone session:
+#   * WLR_DRM_NO_ATOMIC=1 -- the command-mode DSI panel does not update on the
+#     atomic path;
+#   * WLR_NO_HARDWARE_CURSORS=1 -- the DPU cursor plane renders as a stripe
+#     artifact on this panel.
+export WLR_DRM_NO_ATOMIC=1
+export WLR_NO_HARDWARE_CURSORS=1
+export XDG_CURRENT_DESKTOP=labwc
+export XDG_SESSION_TYPE=wayland
+export MOZ_ENABLE_WAYLAND=1
+exec labwc 2> "$HOME/.labwc-session.log"

@@ -1,0 +1,4 @@
+# Locales generated inside the GM1901 Debian rootfs (STAGE 1).
+# en_US.UTF-8 is the system default; ru_RU.UTF-8 is available for the desktop.
+en_US.UTF-8 UTF-8
+ru_RU.UTF-8 UTF-8

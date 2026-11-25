@@ -1,0 +1,542 @@
+#!/bin/sh
+# =============================================================================
+# Debian-13-on-GM1901 migration — custom initramfs PID 1
+#
+# File:        /init  (packed as the ramdisk of build/debian-rootfs/boot-debian-test.img)
+# Source of truth: tools/debian-migration/storage/initramfs/init
+# Companion:   docs/debian-migration/rootfs-storage-plan.md
+#
+# WHAT THIS DOES
+#   The Debian root filesystem is one sparse ext4 image file living inside the
+#   EXISTING postmarketOS root filesystem:
+#
+#       /dev/sda19            Android "userdata" partition (whole pmOS disk image)
+#         loop0   -P          nested pmOS GPT inside sda19
+#           loop0p1           ext2, pmOS /boot   (503 316 480 B)
+#           loop0p2           ext4, pmOS /       (243 049 881 600 B, ~207 GB free)
+#         loop1               /var/lib/debian/debian-root.img  (sparse ext4, ~20 GB)
+#
+#   This initramfs mounts that stack and switch_roots into the Debian image.
+#   It never writes to boot_a, never touches slot B and never reformats
+#   anything: the only device-side write is the ext4 journalling that the
+#   Debian rootfs itself performs through the nested loop.
+#
+# WHY THE OUTER PMOS FILESYSTEM IS MOUNTED READ-WRITE
+#   `losetup` opens the backing file. A file on a filesystem mounted read-only
+#   cannot be opened O_RDWR, so the kernel would create the loop device with
+#   LO_FLAGS_READ_ONLY and the Debian root would be forced read-only. There is
+#   no userspace workaround. Measured (lead, privileged container, 2026-11-22):
+#       outer dev: /dev/loop0 opts=ro,relatime
+#       inner dev: /dev/loop1
+#       mount: WARNING: source write-protected, mounted read-only.
+#       cannot create newroot/proof.txt: Read-only file system
+#   Therefore: outer rw + inner rw. The outer mount is then moved INSIDE the
+#   new root (default /mnt/debian-host) so the nested loop stays reachable and
+#   the mount is visible to the booted system instead of leaking as an
+#   unreachable mount under the deleted initramfs.
+#
+# FAILURE POLICY (never panic)
+#   Every failure prints a diagnostic block and drops to an interactive shell
+#   (PID 1 shell on the console). From there:
+#       exec /bin/sh /init --fallback     chain-boot the normal pmOS root
+#       poweroff -f | reboot -f           give up; a reboot returns to M2+pmOS
+#   Nothing is ever written by the failure path, so a failed boot is a no-op.
+#
+# CMDLINE (all optional except the ones marked *; the marker comes from the
+# proven M2 cmdline with `debian.*` tokens appended; total stays < 512 B):
+#   debian.marker=ID                 informational build ID
+#   *debian.image=PATH               image path relative to the outer root
+#                                    (default /var/lib/debian/debian-root.img)
+#   debian.outer=DEV                 force the container device (skips discovery)
+#   debian.host_mnt=PATH             where the outer fs reappears in the new
+#                                    root (default /mnt/debian-host)
+#   debian.sector_size=N             passed to losetup --sector-size
+#   debian.fallback                  do not boot Debian; chain-boot pmOS
+#   debian.recovery                  drop straight to the recovery shell
+#   debian.ro                        DIAGNOSTIC ONLY: mount outer+inner read-only
+#                                    and give a shell (no switch_root)
+#   debian.debug                     set -x and keep every message
+#   pmos_boot_uuid=UUID              pmOS /boot fs UUID   (validation + fallback)
+#   pmos_root_uuid=UUID              pmOS /      fs UUID  (validation + fallback)
+#   pmos_rootfsopts=OPTS             appended to rw for the pmOS fallback mount
+# =============================================================================
+
+set -u
+
+PATH=/bin:/sbin:/usr/bin:/usr/sbin
+export PATH
+
+LOG_TAG="[debian-rd]"
+DEFAULT_IMAGE="/var/lib/debian/debian-root.img"
+DEFAULT_HOST_MNT="/mnt/debian-host"
+OUTER_MNT="/outer"
+NEWROOT="/newroot"
+# Only partitions at least this large can hold the pmOS disk image (the real
+# one is 243 561 607 168 B). Used as a cheap prefilter before probing a device.
+MIN_CANDIDATE_BYTES=$((100 * 1024 * 1024 * 1024))
+
+# Filled in by the functions below.
+IMAGE_PATH="$DEFAULT_IMAGE"
+HOST_MNT="$DEFAULT_HOST_MNT"
+OUTER_DEV=""          # e.g. /dev/sda19
+OUTER_LOOP=""         # e.g. /dev/loop0
+OUTER_P2=""           # e.g. /dev/loop0p2
+INNER_LOOP=""         # e.g. /dev/loop1
+ROOT_UUID=""
+BOOT_UUID=""
+ROOTFSOPTS=""
+DEBUG=0
+MODE="debian"         # debian | fallback | recovery | ro
+
+# -----------------------------------------------------------------------------
+# logging / diagnostics
+# -----------------------------------------------------------------------------
+kmsg() {
+	# Kernel log, so the messages survive a hung console and land in pstore.
+	[ -e /dev/kmsg ] && printf '%s\n' "$*" > /dev/kmsg 2>/dev/null
+	return 0
+}
+
+log() {
+	printf '%s %s\n' "$LOG_TAG" "$*"
+	kmsg "$LOG_TAG $*"
+}
+
+warn() {
+	printf '%s WARNING: %s\n' "$LOG_TAG" "$*"
+	kmsg "$LOG_TAG WARNING: $*"
+}
+
+dump_state() {
+	# Everything an operator needs to understand a failed boot. Read-only.
+	{
+		echo "----- $LOG_TAG diagnostics -----"
+		echo "mode=$MODE image=$IMAGE_PATH outer_dev=$OUTER_DEV"
+		echo "outer_loop=$OUTER_LOOP outer_p2=$OUTER_P2 inner_loop=$INNER_LOOP"
+		echo "root_uuid=$ROOT_UUID boot_uuid=$BOOT_UUID"
+		echo "--- /proc/cmdline ---"
+		cat /proc/cmdline 2>/dev/null
+		echo "--- losetup -a ---"
+		losetup -a 2>/dev/null
+		echo "--- /proc/mounts ---"
+		cat /proc/mounts 2>/dev/null
+		echo "--- block devices ---"
+		ls -l /dev/block 2>/dev/null
+		for d in /sys/class/block/*; do
+			n="${d##*/}"
+			[ -e "$d/size" ] || continue
+			printf '%-12s %s sectors\n' "$n" "$(cat "$d/size" 2>/dev/null)"
+		done
+		echo "--- blkid of candidates ---"
+		for d in $OUTER_DEV "$OUTER_P2" "$INNER_LOOP"; do
+			[ -b "$d" ] && blkid "$d" 2>/dev/null
+		done
+		echo "----- end diagnostics -----"
+	} 2>&1
+	kmsg "$LOG_TAG diagnostics dumped to console"
+}
+
+# -----------------------------------------------------------------------------
+# recovery shell — the only thing a failed boot ever does
+# -----------------------------------------------------------------------------
+recovery_shell() {
+	# $* : one-line reason already logged by the caller.
+	echo
+	echo "=============================================================="
+	echo " $LOG_TAG BOOT FAILED — recovery shell"
+	echo "=============================================================="
+	echo " Nothing was written to the device. A plain reboot returns to"
+	echo " the normal M2 + postmarketOS boot; the Android boot_a image"
+	echo " and slot B are untouched."
+	echo
+	echo " Useful commands:"
+	echo "   exec /bin/sh /init --fallback      boot the pmOS root instead"
+	echo "   exec /bin/sh /init --recovery      restart this shell"
+	echo "   cat /proc/cmdline; losetup -a; cat /proc/mounts"
+	echo "   poweroff -f                        power off"
+	echo "   reboot -f                          reboot into M2 + pmOS"
+	echo "=============================================================="
+	echo
+	local tty=/dev/console
+	[ -c "$tty" ] || tty=/dev/tty0
+	while :; do
+		# Interactive shell as PID 1. loops forever: exiting the shell
+		# restarts it instead of panicking the kernel.
+		setsid sh -i <"$tty" >"$tty" 2>&1
+		echo "$LOG_TAG shell exited — restarting recovery shell"
+		sleep 1
+	done
+}
+
+die() {
+	log "FATAL: $*"
+	dump_state
+	recovery_shell "$*"
+}
+
+# -----------------------------------------------------------------------------
+# cmdline
+# -----------------------------------------------------------------------------
+# cmdline: stdin, wall: none
+cmdline_value() {
+	# $1 = token name; prints the value of the first "name=value" match.
+	sed -n "s/.*[[:space:]]$1=\([^[:space:]]*\).*/\1/p" /proc/cmdline 2>/dev/null | head -n 1
+}
+
+cmdline_flag() {
+	# $1 = token name; true if the bare token is present.
+	case " $(cat /proc/cmdline 2>/dev/null) " in
+		*" $1 "*) return 0 ;;
+	esac
+	return 1
+}
+
+parse_cmdline() {
+	local v
+	ROOT_UUID="$(cmdline_value pmos_root_uuid)"
+	BOOT_UUID="$(cmdline_value pmos_boot_uuid)"
+	ROOTFSOPTS="$(cmdline_value pmos_rootfsopts)"
+	v="$(cmdline_value debian.image)"
+	[ -n "$v" ] && IMAGE_PATH="$v"
+	v="$(cmdline_value debian.host_mnt)"
+	[ -n "$v" ] && HOST_MNT="$v"
+	v="$(cmdline_value debian.outer)"
+	[ -n "$v" ] && OUTER_DEV="$v"
+	if cmdline_flag debian.fallback; then MODE="fallback"; fi
+	if cmdline_flag debian.recovery; then MODE="recovery"; fi
+	if cmdline_flag debian.ro; then MODE="ro"; fi
+	if cmdline_flag debian.debug; then DEBUG=1; set -x; fi
+	log "mode=$MODE image=$IMAGE_PATH root_uuid=$ROOT_UUID boot_uuid=$BOOT_UUID"
+	log "marker=$(cmdline_value debian.marker)"
+}
+
+# -----------------------------------------------------------------------------
+# early mounts
+# -----------------------------------------------------------------------------
+mount_pseudo() {
+	mkdir -p /proc /sys /dev /tmp /outer "$NEWROOT" 2>/dev/null
+	# The kernel mounts devtmpfs itself when CONFIG_DEVTMPFS_MOUNT=y (it is),
+	# so tolerate "already mounted" for every one of these.
+	mountpoint -q /proc || mount -t proc -o nodev,noexec,nosuid proc /proc
+	mountpoint -q /sys  || mount -t sysfs -o nodev,noexec,nosuid sysfs /sys
+	mountpoint -q /dev  || mount -t devtmpfs -o mode=0755,nosuid dev /dev
+	mountpoint -q /proc || die "cannot mount /proc"
+	mountpoint -q /sys  || die "cannot mount /sys"
+	mountpoint -q /dev  || die "cannot mount /dev"
+	# busybox applets are packed as one binary; materialise the symlinks.
+	/bin/busybox --install -s 2>/dev/null || true
+}
+
+# -----------------------------------------------------------------------------
+# blkid helpers (busybox blkid: -o value -s TAG, with a parsing fallback)
+# -----------------------------------------------------------------------------
+blkid_field() {
+	# $1 = device, $2 = TAG (TYPE/UUID/LABEL)
+	local v
+	v="$(blkid -o value -s "$2" "$1" 2>/dev/null)"
+	if [ -n "$v" ]; then
+		printf '%s' "$v"
+	else
+		blkid "$1" 2>/dev/null | sed -n 's/.*'"$2"'="\([^"]*\)".*/\1/p'
+	fi
+}
+
+# -----------------------------------------------------------------------------
+# discovery: find the partition that holds the nested pmOS GPT
+# -----------------------------------------------------------------------------
+named_size() {
+	# $1 = /dev/NAME -> size in bytes, or 0
+	local s
+	s="$(cat "/sys/class/block/${1##*/}/size" 2>/dev/null)"
+	[ -n "$s" ] || s=0
+	echo $((s * 512))
+}
+
+probe_container() {
+	# $1 = candidate block device.
+	# Discover, WITHOUT WRITING, whether it contains the pmOS GPT: attach it
+	# read-only with -P and check that exactly the two expected subpartitions
+	# appear and that their filesystem UUIDs match the cmdline. On success set
+	# OUTER_LOOP/OUTER_P2/OUTER_DEV and return 0; otherwise detach and return 1.
+	local dev="$1" ldev p1 p2 t1 t2 u1 u2 sector=""
+	[ -b "$dev" ] || return 1
+	[ -n "$ROOT_UUID$BOOT_UUID" ] || log "no pmOS UUIDs on cmdline — validation is size/type only"
+	sector="$(cmdline_value debian.sector_size)"
+	if [ -n "$sector" ]; then
+		ldev="$(losetup -r -P --sector-size "$sector" -f --show "$dev" 2>/dev/null)"
+	else
+		ldev="$(losetup -r -P -f --show "$dev" 2>/dev/null)"
+	fi
+	[ -n "$ldev" ] || return 1
+	p1="${ldev}p1"
+	p2="${ldev}p2"
+	if [ ! -b "$p1" ] || [ ! -b "$p2" ]; then
+		losetup -d "$ldev" 2>/dev/null
+		return 1
+	fi
+	t1="$(blkid_field "$p1" TYPE)"
+	t2="$(blkid_field "$p2" TYPE)"
+	u1="$(blkid_field "$p1" UUID)"
+	u2="$(blkid_field "$p2" UUID)"
+	case "$t2" in ext2|ext3|ext4) ;; *) losetup -d "$ldev" 2>/dev/null; return 1 ;; esac
+	case "$t1" in ext2|ext3|ext4) ;; *) losetup -d "$ldev" 2>/dev/null; return 1 ;; esac
+	if [ -n "$ROOT_UUID" ] && [ "$u2" != "$ROOT_UUID" ]; then
+		losetup -d "$ldev" 2>/dev/null
+		return 1
+	fi
+	if [ -n "$BOOT_UUID" ] && [ "$u1" != "$BOOT_UUID" ]; then
+		losetup -d "$ldev" 2>/dev/null
+		return 1
+	fi
+	OUTER_DEV="$dev"
+	OUTER_LOOP="$ldev"
+	OUTER_P2="$p2"
+	log "found pmOS container on $dev -> $ldev (p2 uuid $u2, $(named_size "$p2") bytes)"
+	losetup -d "$ldev" 2>/dev/null  # re-attached read-write later
+	return 0
+}
+
+discover_outer() {
+	# Order of preference:
+	#   1. debian.outer= from the cmdline (deterministic, used on the device)
+	#   2. every partition >= MIN_CANDIDATE_BYTES (the real userdata is
+	#      243 GB; this finds it in one probe on any device without hardcoding
+	#      a kernel name)
+	#   3. every partition, unfiltered (safety net if the image is smaller)
+	#   4. the documented /dev/sda19 fallback
+	if [ -n "$OUTER_DEV" ]; then
+		log "outer device forced from cmdline: $OUTER_DEV"
+		probe_container "$OUTER_DEV" && return 0
+		die "debian.outer=$OUTER_DEV does not contain the pmOS GPT (UUIDs $BOOT_UUID/$ROOT_UUID)"
+	fi
+
+	local d n sz
+	for d in /sys/class/block/*; do
+		n="${d##*/}"
+		case "$n" in loop*|ram*|zram*) continue ;; esac
+		[ -e "$d/partition" ] || continue
+		sz="$(named_size "/dev/$n")"
+		[ "$sz" -ge "$MIN_CANDIDATE_BYTES" ] || continue
+		probe_container "/dev/$n" && return 0
+	done
+
+	log "size-filtered scan found nothing; scanning every partition"
+	for d in /sys/class/block/*; do
+		n="${d##*/}"
+		case "$n" in loop*|ram*|zram*) continue ;; esac
+		[ -e "$d/partition" ] || continue
+		probe_container "/dev/$n" && return 0
+	done
+
+	# Documented last resort for this unit: userdata is /dev/sda19 (OBSERVED in
+	# the read-only inventory). It is only a name hint — probe_container still
+	# validates the nested GPT and both filesystem UUIDs, so a name change or a
+	# different device cannot silently boot the wrong filesystem.
+	if [ -b /dev/sda19 ]; then
+		log "falling back to documented /dev/sda19"
+		probe_container /dev/sda19 && return 0
+	fi
+	die "no block device carrying the pmOS GPT was found (root_uuid=$ROOT_UUID)"
+}
+
+attach_outer_rw() {
+	# Attach the validated container READ-WRITE and mount loop0p2 rw.
+	# rw is mandatory: losetup on a file inside it must be able to open O_RDWR
+	# (see the header comment — a ro outer mount forces a ro Debian root).
+	local sector
+	sector="$(cmdline_value debian.sector_size)"
+	if [ -n "$sector" ]; then
+		OUTER_LOOP="$(losetup -P --sector-size "$sector" -f --show "$OUTER_DEV" 2>/dev/null)"
+	else
+		OUTER_LOOP="$(losetup -P -f --show "$OUTER_DEV" 2>/dev/null)"
+	fi
+	[ -n "$OUTER_LOOP" ] || die "losetup -P on $OUTER_DEV failed"
+	OUTER_P2="${OUTER_LOOP}p2"
+	[ -b "$OUTER_P2" ] || die "$OUTER_P2 did not appear after losetup -P"
+	mkdir -p "$OUTER_MNT"
+	mount -t ext4 -o rw,noatime "$OUTER_P2" "$OUTER_MNT" \
+		|| die "cannot mount $OUTER_P2 rw on $OUTER_MNT"
+	log "mounted outer pmOS root $OUTER_P2 rw on $OUTER_MNT"
+}
+
+# -----------------------------------------------------------------------------
+# Debian image: attach + mount
+# -----------------------------------------------------------------------------
+open_inner() {
+	local img="$OUTER_MNT$IMAGE_PATH" opts="rw,noatime"
+	[ -f "$img" ] || die "Debian image not found: $img (expected path $IMAGE_PATH)"
+	log "Debian image: $img ($(($(stat -c %s "$img" 2>/dev/null || echo 0) / 1024 / 1024)) MiB)"
+	if [ "$MODE" = "ro" ]; then opts="ro,noatime"; fi
+	INNER_LOOP="$(losetup -f --show "$img" 2>/dev/null)"
+	[ -n "$INNER_LOOP" ] || die "losetup on $img failed"
+	mount -t ext4 -o "$opts" "$INNER_LOOP" "$NEWROOT" || {
+		# A partitioned image is not the design, but mounting p1 is the only
+		# sane recovery if someone ever wraps the rootfs in a GPT.
+		log "plain mount failed; trying ${INNER_LOOP}p1"
+		losetup -d "$INNER_LOOP" 2>/dev/null
+		losetup -P -f --show "$img" >/dev/null 2>&1
+		INNER_LOOP="$(losetup -a 2>/dev/null | sed -n "s|^\(/dev/loop[0-9]*\):.*$img.*|\1|p" | head -n 1)"
+		[ -n "$INNER_LOOP" ] && [ -b "${INNER_LOOP}p1" ] || die "cannot mount Debian image $img"
+		mount -t ext4 -o "$opts" "${INNER_LOOP}p1" "$NEWROOT" \
+			|| die "cannot mount ${INNER_LOOP}p1 on $NEWROOT"
+	}
+	log "mounted Debian root $INNER_LOOP on $NEWROOT ($opts)"
+}
+
+verify_debian_root() {
+	# Refuse to switch_root into something that is not the Debian rootfs.
+	[ -x "$NEWROOT/sbin/init" ] || die "$NEWROOT/sbin/init missing — not a bootable rootfs"
+	if [ -f "$NEWROOT/etc/os-release" ]; then
+		if ! grep -q '^ID=debian' "$NEWROOT/etc/os-release"; then
+			warn "$NEWROOT/etc/os-release does not say ID=debian: $(grep '^ID=' "$NEWROOT/etc/os-release" 2>/dev/null)"
+		else
+			log "verified Debian rootfs: $(grep '^PRETTY_NAME=' "$NEWROOT/etc/os-release" 2>/dev/null)"
+		fi
+	else
+		warn "$NEWROOT/etc/os-release missing (continuing)"
+	fi
+}
+
+# -----------------------------------------------------------------------------
+# keeping the nested loop alive
+# -----------------------------------------------------------------------------
+expose_outer_mount() {
+	# Move the outer pmOS mount INSIDE the new root so that:
+	#   * the outer filesystem stays reachable (admins, e2fsck, journal tools);
+	#   * the mount is visible in the booted system instead of leaking as an
+	#     unreachable mount under the deleted initramfs;
+	#   * nothing has to guess where the nested loop's backing file lives.
+	# A failed move is not fatal: the loop device itself pins the backing file,
+	# so I/O keeps working, but shutdown cleanliness is lost — warn loudly.
+	local rel="${HOST_MNT#/}"
+	mkdir -p "$NEWROOT/$rel" 2>/dev/null || {
+		warn "cannot create $NEWROOT/$rel — outer mount stays in the initramfs"
+		return 0
+	}
+	if mount --move "$OUTER_MNT" "$NEWROOT/$rel"; then
+		log "outer pmOS root visible at $HOST_MNT inside the new root"
+	else
+		warn "mount --move $OUTER_MNT -> $NEWROOT/$rel failed; nested loop still backed by $INNER_LOOP"
+	fi
+	return 0
+}
+
+sync_everything() {
+	# Flush both stacked filesystems before the jump. The outer ext4 cannot be
+	# unmounted while the inner filesystem is mounted (its backing file is held
+	# open by the loop device -> EBUSY), so a synced-but-still-mounted outer fs
+	# is the strongest state reachable before switch_root.
+	sync
+	[ -e /proc/sys/vm/drop_caches ] && echo 1 > /proc/sys/vm/drop_caches 2>/dev/null
+	if [ -d "$NEWROOT" ]; then sync; fi
+	log "filesystems synced before switch_root"
+}
+
+move_api_mounts() {
+	# Move /dev /proc /sys into the new root, last thing before switch_root.
+	# busybox switch_root does not move them; it only skips mount points while
+	# deleting the old rootfs (switch_root.c: delete_contents() returns early
+	# when lstat().st_dev != rootdev), so the moved mounts are safe there.
+	mkdir -p "$NEWROOT/dev" "$NEWROOT/proc" "$NEWROOT/sys" 2>/dev/null || true
+	mount --move /dev  "$NEWROOT/dev"  || warn "cannot move /dev"
+	mount --move /proc "$NEWROOT/proc" || warn "cannot move /proc"
+	mount --move /sys  "$NEWROOT/sys"  || warn "cannot move /sys"
+}
+
+do_switch_root() {
+	EXEC_INIT=/sbin/init
+	log "switch_root $NEWROOT $EXEC_INIT"
+	exec switch_root "$NEWROOT" "$EXEC_INIT"
+	# Only reached if exec failed.
+	die "switch_root to $NEWROOT failed"
+}
+
+# -----------------------------------------------------------------------------
+# pmOS fallback: chain-boot the PROVEN root filesystem (no kexec needed)
+# -----------------------------------------------------------------------------
+chainboot_pmos() {
+	# This reproduces what the pmOS initramfs does right before its own
+	# switch_root (init_2nd.sh:106 `exec switch_root /sysroot /sbin/init`):
+	# mount the pmOS root rw, verify os-release, move the API mounts, switch.
+	# The Debian image is not touched at all.
+	log "FALLBACK: chain-booting the pmOS root filesystem"
+	if [ -z "$OUTER_P2" ] || [ ! -b "$OUTER_P2" ]; then
+		discover_outer
+		attach_outer_rw
+	fi
+	mountpoint -q "$OUTER_MNT" || mount -t ext4 -o rw,noatime "$OUTER_P2" "$OUTER_MNT" \
+		|| die "fallback: cannot mount $OUTER_P2 rw"
+	[ -f "$OUTER_MNT/usr/lib/os-release" ] || [ -x "$OUTER_MNT/sbin/init" ] \
+		|| die "fallback: $OUTER_P2 does not contain a root filesystem"
+	mkdir -p "$NEWROOT"
+	mount --move "$OUTER_MNT" "$NEWROOT" 2>/dev/null || {
+		# --move onto a plain directory works; if it does not, bind is enough
+		# for switch_root as long as /newroot is a mountpoint.
+		mount --bind "$OUTER_MNT" "$NEWROOT" || die "fallback: cannot expose pmOS root at $NEWROOT"
+	}
+	verify_pmos_root
+	sync
+	move_api_mounts
+	log "fallback: switch_root into pmOS"
+	exec switch_root "$NEWROOT" /sbin/init
+	die "fallback: switch_root failed"
+}
+
+verify_pmos_root() {
+	[ -x "$NEWROOT/sbin/init" ] || [ -L "$NEWROOT/sbin/init" ] \
+		|| die "fallback: $NEWROOT/sbin/init missing"
+	local rel
+	rel="$(cat "$NEWROOT/etc/os-release" 2>/dev/null | sed -n 's/^PRETTY_NAME=//p')"
+	[ -n "$rel" ] && log "fallback target: $rel"
+	return 0
+}
+
+# -----------------------------------------------------------------------------
+# main
+# -----------------------------------------------------------------------------
+main() {
+	# `exec /bin/sh /init --fallback` from the recovery shell re-enters here.
+	local arg
+	for arg in "$@"; do
+		case "$arg" in
+			--fallback) MODE="fallback" ;;
+			--recovery) MODE="recovery" ;;
+		esac
+	done
+
+	mount_pseudo
+	parse_cmdline
+	[ "$MODE" = "fallback" ] && chainboot_pmos
+
+	if [ "$MODE" = "recovery" ]; then
+		log "debian.recovery requested"
+		dump_state
+		recovery_shell
+	fi
+
+	discover_outer
+	attach_outer_rw
+	open_inner
+	verify_debian_root
+
+	if [ "$MODE" = "ro" ]; then
+		# Diagnostic path only. The inner filesystem is read-only because the
+		# kernel forced LO_FLAGS_READ_ONLY (backing file opened O_RDONLY on the
+		# ro outer mount), so this can never be a real boot.
+		log "debian.ro diagnostic mode: root is read-only; no switch_root"
+		dump_state
+		recovery_shell
+	fi
+
+	expose_outer_mount
+	sync_everything
+	move_api_mounts
+	do_switch_root
+}
+
+# PID 1 trap handling, mirroring the proven pmOS initramfs (init:12-14).
+trap 'halt -f' USR1
+trap 'poweroff -f' USR2
+trap 'reboot -f' TERM
+
+main "$@"

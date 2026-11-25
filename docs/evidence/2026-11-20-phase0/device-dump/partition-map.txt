@@ -1,0 +1,14 @@
+# partition name, block device, size_bytes (read as root from /sys/class/block/<dev>/size)
+boot_a,   /dev/block/sde11, 100663296
+boot_b,   /dev/block/sde39, 100663296
+dtbo_a,   /dev/block/sde18, 25165824
+dtbo_b,   /dev/block/sde46, 25165824
+vbmeta_a, /dev/block/sde17, 65536
+vbmeta_b, /dev/block/sde45, 65536
+system_a, /dev/block/sda13, 3640655872
+system_b, /dev/block/sda14, 3640655872
+vendor_a, /dev/block/sde16, 1073741824
+vendor_b, /dev/block/sde44, 1073741824
+metadata, /dev/block/sda17, 16777216
+misc,     /dev/block/sda3,  1048576
+userdata, /dev/block/sda19, 243561607168

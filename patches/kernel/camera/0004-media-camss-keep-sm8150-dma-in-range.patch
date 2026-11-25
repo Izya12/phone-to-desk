@@ -1,0 +1,36 @@
+From 3ac65f5b41b46840fa36353547e0969d48bb6e65 Mon Sep 17 00:00:00 2001
+From: camera-recon <camera@local>
+Date: Wed, 25 Nov 2026 22:06:15 +0500
+Subject: [PATCH] media: camss: keep sm8150 DMA inside the addressable range
+
+---
+ drivers/media/platform/qcom/camss/camss.c | 13 ++++++++++++-
+ 1 file changed, 12 insertions(+), 1 deletion(-)
+
+diff --git a/drivers/media/platform/qcom/camss/camss.c b/drivers/media/platform/qcom/camss/camss.c
+index 54038aa..1c8e163 100644
+--- a/drivers/media/platform/qcom/camss/camss.c
++++ b/drivers/media/platform/qcom/camss/camss.c
+@@ -5212,7 +5212,18 @@ static int camss_probe(struct platform_device *pdev)
+ 	if (ret < 0)
+ 		goto err_genpd_cleanup;
+ 
+-	ret = dma_set_mask_and_coherent(dev, 0xffffffff);
++	/*
++	 * The vendor device tree restricts the IFE context bank's IOVA region
++	 * to 0x07400000..0xe0000000. Linux allocates from the top of the 32-bit
++	 * space, which lands at 0xff000000 and above, outside it. On SM8150 the
++	 * write master then reports its transfer done without issuing a single
++	 * memory write, so keep allocations inside the range the hardware is
++	 * described as addressing.
++	 */
++	if (camss->res->version == CAMSS_8150)
++		ret = dma_set_mask_and_coherent(dev, DMA_BIT_MASK(31));
++	else
++		ret = dma_set_mask_and_coherent(dev, 0xffffffff);
+ 	if (ret)
+ 		goto err_genpd_cleanup;
+ 
+-- 
+2.56.1.windows.1
+

@@ -1,0 +1,11 @@
+Probing vendor boot image id construction
+==============================================================================
+image  : artifacts\device\2026-11-20-slot-b\boot_b.img
+stored : d8beceae87bfb28d4a1b704937740ffb41403c65
+content_end: 78893056  ARMd offset: 76  inner image: 50057904
+MATCHES: none of the probed constructions
+==============================================================================
+image  : artifacts\device\2026-11-20-slot-b\boot_a.img
+stored : a46f1f59fa155c72ba81c39db83eb3e92ec42168
+content_end: 76791808  ARMd offset: 76  inner image: 47958704
+MATCHES: none of the probed constructions

@@ -1,0 +1,228 @@
+[19:48:08.842] === Phase 3 read-only fastboot preflight, serial 37d5a1f7 ===
+[19:48:08.883] fastboot client: fastboot version 37.0.0-14910828
+Installed as C:\Users\Izya1\AppData\Local\Android\Sdk\platform-tools\fastboot.exe
+.Trim()
+[19:48:08.888] RUN  C:\Users\Izya1\AppData\Local\Android\Sdk\platform-tools\adb.exe -s 37d5a1f7 shell getprop ro.boot.slot_suffix; getprop ro.boot.verifiedbootstate;  getprop ro.lineage.version; getprop sys.boot_completed; getprop ro.boot.dtb_idx; getprop ro.boot.dtbo_idx
+[19:48:09.035] EXIT 0  ()
+_b
+orange
+22.2-20250504-NIGHTLY-guacamoleb
+1
+4
+1
+[19:48:09.054] RUN  C:\Users\Izya1\AppData\Local\Android\Sdk\platform-tools\adb.exe -s 37d5a1f7 shell dumpsys battery
+[19:48:09.130] EXIT 0  ()
+Current Battery Service state:
+  AC powered: false
+  USB powered: true
+  Wireless powered: false
+  Dock powered: false
+  Max charging current: 500000
+ Time when the latest updated value of the Max charging current was sent via battery changed broadcast: 0
+  Max charging voltage: 5000000
+  Charge counter: 3700000
+  status: 5
+  health: 2
+  present: true
+  level: 100
+  scale: 100
+  voltage: 4382
+ Time when the latest updated value of the voltage was sent via battery changed broadcast: 0
+ The last voltage value sent via the battery changed broadcast: 4382
+  temperature: 342
+  technology: Li-ion
+  Charging state: 0
+  Charging policy: 0
+  Capacity level: -1
+  Maximum capacity: 3588000
+  Design capacity: 0
+Current Battery Service state:
+  AC powered: false
+  USB powered: true
+  Wireless powered: false
+  Dock powered: false
+  Max charging current: 500000
+ Time when the latest updated value of the Max charging current was sent via battery changed broadcast: 0
+  Max charging voltage: 5000000
+  Charge counter: 3700000
+  status: 5
+  health: 2
+  present: true
+  level: 100
+  scale: 100
+  voltage: 4382
+ Time when the latest updated value of the voltage was sent via battery changed broadcast: 0
+ The last voltage value sent via the battery changed broadcast: 4382
+  temperature: 342
+  technology: Li-ion
+  Charging state: 0
+  Charging policy: 0
+  Capacity level: -1
+  Maximum capacity: 3588000
+  Design capacity: 0
+[19:48:09.136] battery level = 100 %
+[19:48:09.139] STATE CHANGE: Android -> ABL fastboot (adb reboot bootloader). No partition is written.
+[19:48:09.141] RUN  C:\Users\Izya1\AppData\Local\Android\Sdk\platform-tools\adb.exe -s 37d5a1f7 reboot bootloader
+[19:48:10.200] EXIT 0  ()
+
+[19:48:18.473] Fastboot interface visible for the verified serial
+[19:48:18.474] RUN  C:\Users\Izya1\AppData\Local\Android\Sdk\platform-tools\fastboot.exe -s 37d5a1f7 getvar current-slot
+[19:48:18.540] EXIT 0  (read-only getvar)
+current-slot: b
+Finished. Total time: 0.004s
+[19:48:18.545] RUN  C:\Users\Izya1\AppData\Local\Android\Sdk\platform-tools\fastboot.exe -s 37d5a1f7 getvar slot-count
+[19:48:18.588] EXIT 0  (read-only getvar)
+slot-count: 2
+Finished. Total time: 0.006s
+[19:48:18.590] RUN  C:\Users\Izya1\AppData\Local\Android\Sdk\platform-tools\fastboot.exe -s 37d5a1f7 getvar product
+[19:48:18.630] EXIT 0  (read-only getvar)
+product: msmnile
+Finished. Total time: 0.005s
+[19:48:18.632] RUN  C:\Users\Izya1\AppData\Local\Android\Sdk\platform-tools\fastboot.exe -s 37d5a1f7 getvar variant
+[19:48:18.669] EXIT 0  (read-only getvar)
+variant: SDM UFS
+Finished. Total time: 0.003s
+[19:48:18.672] RUN  C:\Users\Izya1\AppData\Local\Android\Sdk\platform-tools\fastboot.exe -s 37d5a1f7 getvar serialno
+[19:48:18.709] EXIT 0  (read-only getvar)
+serialno: 37d5a1f7
+Finished. Total time: 0.004s
+[19:48:18.712] RUN  C:\Users\Izya1\AppData\Local\Android\Sdk\platform-tools\fastboot.exe -s 37d5a1f7 getvar unlocked
+[19:48:18.749] EXIT 0  (read-only getvar)
+unlocked: yes
+Finished. Total time: 0.003s
+[19:48:18.751] RUN  C:\Users\Izya1\AppData\Local\Android\Sdk\platform-tools\fastboot.exe -s 37d5a1f7 getvar secure
+[19:48:18.791] EXIT 0  (read-only getvar)
+secure: yes
+Finished. Total time: 0.004s
+[19:48:18.793] RUN  C:\Users\Izya1\AppData\Local\Android\Sdk\platform-tools\fastboot.exe -s 37d5a1f7 getvar battery-voltage
+[19:48:18.832] EXIT 0  (read-only getvar)
+battery-voltage: 4326
+Finished. Total time: 0.003s
+[19:48:18.834] RUN  C:\Users\Izya1\AppData\Local\Android\Sdk\platform-tools\fastboot.exe -s 37d5a1f7 getvar battery-soc-ok
+[19:48:18.877] EXIT 0  (read-only getvar)
+battery-soc-ok: yes
+Finished. Total time: 0.003s
+[19:48:18.879] RUN  C:\Users\Izya1\AppData\Local\Android\Sdk\platform-tools\fastboot.exe -s 37d5a1f7 getvar max-download-size
+[19:48:18.922] EXIT 0  (read-only getvar)
+max-download-size: 805306368
+Finished. Total time: 0.005s
+[19:48:18.924] RUN  C:\Users\Izya1\AppData\Local\Android\Sdk\platform-tools\fastboot.exe -s 37d5a1f7 getvar is-userspace
+[19:48:18.971] EXIT 0  (read-only getvar)
+getvar:is-userspace                                FAILED (remote: 'GetVar Variable Not found')
+Finished. Total time: 0.006s
+[19:48:18.973] RUN  C:\Users\Izya1\AppData\Local\Android\Sdk\platform-tools\fastboot.exe -s 37d5a1f7 getvar has-slot:boot
+[19:48:19.017] EXIT 0  (read-only getvar)
+has-slot:boot: yes
+Finished. Total time: 0.004s
+[19:48:19.018] RUN  C:\Users\Izya1\AppData\Local\Android\Sdk\platform-tools\fastboot.exe -s 37d5a1f7 getvar has-slot:dtbo
+[19:48:19.061] EXIT 0  (read-only getvar)
+getvar:has-slot:dtbo                               FAILED (remote: 'GetVar Variable Not found')
+Finished. Total time: 0.004s
+[19:48:19.063] RUN  C:\Users\Izya1\AppData\Local\Android\Sdk\platform-tools\fastboot.exe -s 37d5a1f7 getvar has-slot:vbmeta
+[19:48:19.108] EXIT 0  (read-only getvar)
+getvar:has-slot:vbmeta                             FAILED (remote: 'GetVar Variable Not found')
+Finished. Total time: 0.005s
+[19:48:19.110] RUN  C:\Users\Izya1\AppData\Local\Android\Sdk\platform-tools\fastboot.exe -s 37d5a1f7 getvar has-slot:userdata
+[19:48:19.158] EXIT 0  (read-only getvar)
+getvar:has-slot:userdata                           FAILED (remote: 'GetVar Variable Not found')
+Finished. Total time: 0.005s
+[19:48:19.160] RUN  C:\Users\Izya1\AppData\Local\Android\Sdk\platform-tools\fastboot.exe -s 37d5a1f7 getvar partition-type:boot_a
+[19:48:19.206] EXIT 0  (read-only getvar)
+partition-type:boot_a: raw
+Finished. Total time: 0.005s
+[19:48:19.208] RUN  C:\Users\Izya1\AppData\Local\Android\Sdk\platform-tools\fastboot.exe -s 37d5a1f7 getvar partition-size:boot_a
+[19:48:19.254] EXIT 0  (read-only getvar)
+partition-size:boot_a:  0x6000000
+Finished. Total time: 0.005s
+[19:48:19.256] RUN  C:\Users\Izya1\AppData\Local\Android\Sdk\platform-tools\fastboot.exe -s 37d5a1f7 getvar partition-type:dtbo_a
+[19:48:19.298] EXIT 0  (read-only getvar)
+partition-type:dtbo_a: raw
+Finished. Total time: 0.005s
+[19:48:19.300] RUN  C:\Users\Izya1\AppData\Local\Android\Sdk\platform-tools\fastboot.exe -s 37d5a1f7 getvar partition-size:dtbo_a
+[19:48:19.344] EXIT 0  (read-only getvar)
+partition-size:dtbo_a:  0x1800000
+Finished. Total time: 0.005s
+[19:48:19.345] RUN  C:\Users\Izya1\AppData\Local\Android\Sdk\platform-tools\fastboot.exe -s 37d5a1f7 getvar partition-type:vbmeta_a
+[19:48:19.389] EXIT 0  (read-only getvar)
+partition-type:vbmeta_a: raw
+Finished. Total time: 0.005s
+[19:48:19.391] RUN  C:\Users\Izya1\AppData\Local\Android\Sdk\platform-tools\fastboot.exe -s 37d5a1f7 getvar partition-size:vbmeta_a
+[19:48:19.434] EXIT 0  (read-only getvar)
+partition-size:vbmeta_a:  0x10000
+Finished. Total time: 0.005s
+[19:48:19.435] RUN  C:\Users\Izya1\AppData\Local\Android\Sdk\platform-tools\fastboot.exe -s 37d5a1f7 getvar partition-type:boot_b
+[19:48:19.482] EXIT 0  (read-only getvar)
+partition-type:boot_b: raw
+Finished. Total time: 0.006s
+[19:48:19.483] RUN  C:\Users\Izya1\AppData\Local\Android\Sdk\platform-tools\fastboot.exe -s 37d5a1f7 getvar partition-size:boot_b
+[19:48:19.524] EXIT 0  (read-only getvar)
+partition-size:boot_b:  0x6000000
+Finished. Total time: 0.006s
+[19:48:19.526] RUN  C:\Users\Izya1\AppData\Local\Android\Sdk\platform-tools\fastboot.exe -s 37d5a1f7 getvar partition-type:dtbo_b
+[19:48:19.578] EXIT 0  (read-only getvar)
+partition-type:dtbo_b: raw
+Finished. Total time: 0.007s
+[19:48:19.579] RUN  C:\Users\Izya1\AppData\Local\Android\Sdk\platform-tools\fastboot.exe -s 37d5a1f7 getvar partition-size:dtbo_b
+[19:48:19.620] EXIT 0  (read-only getvar)
+partition-size:dtbo_b:  0x1800000
+Finished. Total time: 0.006s
+[19:48:19.621] RUN  C:\Users\Izya1\AppData\Local\Android\Sdk\platform-tools\fastboot.exe -s 37d5a1f7 getvar partition-type:userdata
+[19:48:19.663] EXIT 0  (read-only getvar)
+partition-type:userdata: f2fs
+Finished. Total time: 0.005s
+[19:48:19.664] RUN  C:\Users\Izya1\AppData\Local\Android\Sdk\platform-tools\fastboot.exe -s 37d5a1f7 getvar partition-size:userdata
+[19:48:19.704] EXIT 0  (read-only getvar)
+partition-size:userdata:  0x38B5673000
+Finished. Total time: 0.005s
+[19:48:19.705] RUN  C:\Users\Izya1\AppData\Local\Android\Sdk\platform-tools\fastboot.exe -s 37d5a1f7 getvar partition-size:system
+[19:48:19.744] EXIT 0  (read-only getvar)
+partition-size:system:  0xD9000000
+Finished. Total time: 0.005s
+[19:48:19.745] RUN  C:\Users\Izya1\AppData\Local\Android\Sdk\platform-tools\fastboot.exe -s 37d5a1f7 getvar partition-size:metadata
+[19:48:19.785] EXIT 0  (read-only getvar)
+partition-size:metadata:  0x1000000
+Finished. Total time: 0.005s
+{
+  "current-slot": "current-slot: b\r\nFinished. Total time: 0.004s",
+  "slot-count": "slot-count: 2\r\nFinished. Total time: 0.006s",
+  "product": "product: msmnile\r\nFinished. Total time: 0.005s",
+  "variant": "variant: SDM UFS\r\nFinished. Total time: 0.003s",
+  "serialno": "serialno: 37d5a1f7\r\nFinished. Total time: 0.004s",
+  "unlocked": "unlocked: yes\r\nFinished. Total time: 0.003s",
+  "secure": "secure: yes\r\nFinished. Total time: 0.004s",
+  "battery-voltage": "battery-voltage: 4326\r\nFinished. Total time: 0.003s",
+  "battery-soc-ok": "battery-soc-ok: yes\r\nFinished. Total time: 0.003s",
+  "max-download-size": "max-download-size: 805306368\r\nFinished. Total time: 0.005s",
+  "is-userspace": "getvar:is-userspace                                FAILED (remote: 'GetVar Variable Not found')\r\nFinished. Total time: 0.006s",
+  "has-slot:boot": "has-slot:boot: yes\r\nFinished. Total time: 0.004s",
+  "has-slot:dtbo": "getvar:has-slot:dtbo                               FAILED (remote: 'GetVar Variable Not found')\r\nFinished. Total time: 0.004s",
+  "has-slot:vbmeta": "getvar:has-slot:vbmeta                             FAILED (remote: 'GetVar Variable Not found')\r\nFinished. Total time: 0.005s",
+  "has-slot:userdata": "getvar:has-slot:userdata                           FAILED (remote: 'GetVar Variable Not found')\r\nFinished. Total time: 0.005s",
+  "partition-type:boot_a": "partition-type:boot_a: raw\r\nFinished. Total time: 0.005s",
+  "partition-size:boot_a": "partition-size:boot_a:  0x6000000\r\nFinished. Total time: 0.005s",
+  "partition-type:dtbo_a": "partition-type:dtbo_a: raw\r\nFinished. Total time: 0.005s",
+  "partition-size:dtbo_a": "partition-size:dtbo_a:  0x1800000\r\nFinished. Total time: 0.005s",
+  "partition-type:vbmeta_a": "partition-type:vbmeta_a: raw\r\nFinished. Total time: 0.005s",
+  "partition-size:vbmeta_a": "partition-size:vbmeta_a:  0x10000\r\nFinished. Total time: 0.005s",
+  "partition-type:boot_b": "partition-type:boot_b: raw\r\nFinished. Total time: 0.006s",
+  "partition-size:boot_b": "partition-size:boot_b:  0x6000000\r\nFinished. Total time: 0.006s",
+  "partition-type:dtbo_b": "partition-type:dtbo_b: raw\r\nFinished. Total time: 0.007s",
+  "partition-size:dtbo_b": "partition-size:dtbo_b:  0x1800000\r\nFinished. Total time: 0.006s",
+  "partition-type:userdata": "partition-type:userdata: f2fs\r\nFinished. Total time: 0.005s",
+  "partition-size:userdata": "partition-size:userdata:  0x38B5673000\r\nFinished. Total time: 0.005s",
+  "partition-size:system": "partition-size:system:  0xD9000000\r\nFinished. Total time: 0.005s",
+  "partition-size:metadata": "partition-size:metadata:  0x1000000\r\nFinished. Total time: 0.005s"
+}
+[19:48:19.804] SAFETY CHECK PASS: no flash/erase/set_active/oem/boot command was issued
+[19:48:19.805] STATE CHANGE: ABL fastboot -> Android (fastboot reboot). No partition is written.
+[19:48:19.806] RUN  C:\Users\Izya1\AppData\Local\Android\Sdk\platform-tools\fastboot.exe -s 37d5a1f7 reboot
+[19:48:19.843] EXIT 0  ()
+Rebooting                                          OKAY [  0.002s]
+Finished. Total time: 0.002s
+[19:48:35.109] Android returned over ADB
+[19:48:35.110] RUN  C:\Users\Izya1\AppData\Local\Android\Sdk\platform-tools\adb.exe -s 37d5a1f7 shell getprop ro.boot.slot_suffix; getprop sys.boot_completed; getprop ro.lineage.version
+[19:48:35.181] EXIT 0  ()
+_b
+
+22.2-20250504-NIGHTLY-guacamoleb
+[19:48:35.182] Preflight evidence: C:\AI\phone-to-desk\tools\phase3\out\preflight-20261120-194808
