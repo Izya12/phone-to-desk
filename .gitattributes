@@ -1,1 +1,18 @@
+# Keep Linux line endings on checkout: these scripts run on the device and on
+# Linux build hosts, so a CRLF checkout would break them (and change hashes).
+* text=auto eol=lf
+
+# Byte-exact artifacts: never normalise or diff as text.
+*.dtb binary
+*.bin binary
+*.img binary
+*.zip binary
+*.gz binary
+*.xz binary
+*.zst binary
+*.ko binary
+*.png binary
+*.jpg binary
+*.jpeg binary
+
 graphify-out/graph.json merge=graphify
