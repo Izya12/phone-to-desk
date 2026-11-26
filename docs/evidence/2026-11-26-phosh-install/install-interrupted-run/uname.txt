@@ -1,0 +1,1 @@
+Linux gm1901 7.0.0-sm8150-subsys-m2 #1 SMP PREEMPT Thu Nov 26 03:55:33 UTC 2026 aarch64 GNU/Linux

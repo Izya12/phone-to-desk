@@ -3,8 +3,10 @@
 Owner request: install Phosh with all components for comfortable work (recorded
 in [docs/phosh-install-plan.md](../../phosh-install-plan.md)).
 
-Status: **PREPARED, NOT EXECUTED** — the privileged apk transaction needs the
-owner's interactive sudo; see the plan §6/§8.
+Status: **PREPARED** — the offline plan and scripts for the install that was
+then executed on 2026-11-26 08:50 UTC. Execution result, deviations and the
+lock-screen screenshot: [docs/phosh-install-plan.md](../../phosh-install-plan.md)
+and [evidence/2026-11-26-phosh-install](../2026-11-26-phosh-install/README.md).
 
 ## What was observed / verified in this preparation
 

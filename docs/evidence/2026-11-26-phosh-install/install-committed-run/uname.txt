@@ -1,0 +1,1 @@
+Linux gm1901 7.0.0-sm8150-panel #6 SMP PREEMPT Wed Nov 25 14:47:13 UTC 2026 aarch64 GNU/Linux

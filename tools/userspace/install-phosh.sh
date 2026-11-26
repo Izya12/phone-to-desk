@@ -69,8 +69,11 @@ say() { echo "== $*"; echo "== $*" >&3; }
 warn() { echo "WARN: $*"; echo "WARN: $*" >&3; }
 die() { echo "ABORT: $*"; echo "ABORT: $*" >&3; exit "${2:-1}"; }
 run() {
-    if ! "$@" >>"$LOG" 2>&1; then
-        rc=$?
+    set +e
+    "$@" >>"$LOG" 2>&1
+    rc=$?
+    set -e
+    if [ "$rc" -ne 0 ]; then
         echo "FAILED (rc=$rc): $*" >>"$LOG"
         echo "FAILED (rc=$rc): $*  — see $LOG" >&3
         exit "$rc"
@@ -139,8 +142,13 @@ bluez_ver=$(apk policy bluez 2>/dev/null | awk '$1 ~ /^[0-9]/ {v=$1} END {sub(":
 say "bluez pin bump to $bluez_ver (required by gnome-bluetooth -> obexd-enhanced)"
 
 say "installing Phosh, GNOME apps and bluez $bluez_ver"
+# --force-overwrite: postmarketos-ui-phosh ships usr/share/applications/
+# mimeapps.list, which sxmo-utils also owns (observed file conflict on the
+# first run: "trying to overwrite ... owned by sxmo-utils"). The file holds
+# default MIME associations; the Phosh version is intended while Phosh is the
+# active UI, and `apk fix sxmo-utils` restores the SXMO one on rollback.
 # shellcheck disable=SC2086
-run apk add --no-interactive $PKGS \
+run apk add --no-interactive --force-overwrite $PKGS \
     "bluez=$bluez_ver" "bluez-libs=$bluez_ver" "bluez-openrc=$bluez_ver"
 
 # -------------------------------------------------------------- post-install --

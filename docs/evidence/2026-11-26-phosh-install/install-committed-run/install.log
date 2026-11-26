@@ -1,0 +1,623 @@
+== Phosh install on gm1901 at 2026-11-26T08:46:47Z
+== log: /home/pmos/phosh-install/20261126T084647Z/install.log
+== preflight
+== free on /: 207805 MiB
+== battery: 99% (no partition write expected; install only)
+== recording before state
+== apk update
+2026-11-25 14:43:51.384328+00:00 [https://ftp.halifax.rwth-aachen.de/postmarketos/main]
+v20260805-7472-g8426635ac1d [https://mirror.yandex.ru/mirrors/alpine/edge/main]
+v20260805-7477-ga80494df89a [https://mirror.yandex.ru/mirrors/alpine/edge/community]
+v20260805-7483-g2b0cc37bdc3 [https://mirror.yandex.ru/mirrors/alpine/edge/testing]
+OK: 36769 distinct packages available
+== bluez pin bump to 5.88-r0 (required by gnome-bluetooth -> obexd-enhanced)
+== installing Phosh, GNOME apps and bluez 5.88-r0
+(  1/440) Upgrading dbus (1.16.4-r0 -> 1.16.4-r1)
+(  2/440) Upgrading dbus-daemon-launch-helper (1.16.4-r0 -> 1.16.4-r1)
+(  3/440) Upgrading bluez (5.87-r0 -> 5.88-r0)
+(  4/440) Upgrading bluez-libs (5.87-r0 -> 5.88-r0)
+(  5/440) Upgrading bluez-openrc (5.87-r0 -> 5.88-r0)
+(  6/440) Installing callaudiod-libs (0.1.99-r0)
+(  7/440) Installing callaudiocli (0.1.99-r0)
+(  8/440) Installing hwloc (2.15.0-r0)
+(  9/440) Installing onetbb (2023.2.0-r0)
+( 10/440) Installing blake3-libs (1.8.7-r1)
+( 11/440) Installing libfyaml (0.9.6-r1)
+( 12/440) Installing appstream-compose (1.2.1-r0)
+( 13/440) Installing openexr-libiex (3.4.15-r0)
+( 14/440) Installing openexr-libilmthread (3.4.15-r0)
+( 15/440) Installing imath (3.2.2-r1)
+( 16/440) Installing libdeflate (1.26-r0)
+( 17/440) Installing openexr-libopenexrcore (3.4.15-r0)
+( 18/440) Installing openexr-libopenexr (3.4.15-r0)
+( 19/440) Installing cfitsio (4.7.0-r0)
+( 20/440) Installing cgif (0.5.4-r0)
+( 21/440) Installing libexif (0.6.26-r0)
+( 22/440) Installing libimagequant (4.4.1-r0)
+( 23/440) Installing openjpeg (2.5.4-r2)
+( 24/440) Installing vips (8.18.7-r1)
+( 25/440) Installing appstream (1.2.1-r0)
+  Executing appstream-1.2.1-r0.post-install
+  * ✔ Metadata cache was updated successfully.
+( 26/440) Installing libpulse-mainloop-glib (17.0-r10)
+( 27/440) Installing callaudiod (0.1.99-r0)
+( 28/440) Purging polkit (128-r0)
+( 29/440) Purging polkit-noelogind-libs (128-r0)
+( 30/440) Installing polkit-elogind-libs (128-r0)
+( 31/440) Installing polkit-elogind (128-r0)
+( 32/440) Installing sofia-sip-linphone (1.13.45-r1)
+( 33/440) Installing adwaita-fonts-sans (51.0-r0)
+( 34/440) Installing adwaita-fonts-mono (51.0-r0)
+( 35/440) Installing adwaita-fonts (51.0-r0)
+( 36/440) Installing hicolor-icon-theme (0.18-r0)
+( 37/440) Installing gtk-update-icon-cache (3.24.52-r0)
+( 38/440) Installing iso-codes (4.20.1-r0)
+( 39/440) Installing soundtouch (2.4.1-r0)
+( 40/440) Installing libraw1394 (2.1.2-r5)
+( 41/440) Installing libdc1394 (2.2.7-r0)
+( 42/440) Installing tslib (1.24-r0)
+( 43/440) Installing directfb (1.7.7-r8)
+( 44/440) Installing faac (1.31.1-r0)
+( 45/440) Installing faad2-libs (2.11.2-r0)
+( 46/440) Installing flite (2.2-r7)
+( 47/440) Installing gsm (1.0.24-r0)
+( 48/440) Installing libmodplug (0.8.9.0-r3)
+( 49/440) Installing neon (0.36.0-r0)
+( 50/440) Installing openal-soft-libs (1.25.2-r2)
+( 51/440) Installing openh264 (2.6.0-r0)
+( 52/440) Installing librtmp (2.4_git20190330-r5)
+( 53/440) Installing spandsp (0.0.6-r5)
+( 54/440) Installing libsrtp (2.8.0-r0)
+( 55/440) Installing vo-aacenc (0.1.3-r3)
+( 56/440) Installing vo-amrwbenc (0.1.3-r3)
+( 57/440) Installing libxkbcommon-x11 (1.13.2-r0)
+( 58/440) Installing libzbar (0.23.93-r2)
+( 59/440) Installing gst-plugins-bad (1.28.9-r0)
+( 60/440) Installing harfbuzz-subset (14.2.1-r0)
+( 61/440) Installing gtk4.0 (4.24.1-r0)
+( 62/440) Installing libadwaita (1.10.0-r0)
+( 63/440) Installing sound-theme-freedesktop (0.8-r2)
+( 64/440) Installing libcanberra (0.30-r12)
+( 65/440) Installing libcanberra-pulse (0.30-r12)
+( 66/440) Installing libcanberra-gstreamer (0.30-r12)
+( 67/440) Installing libcanberra-gtk3 (0.30-r12)
+( 68/440) Installing libgpg-error (1.61-r0)
+( 69/440) Installing libgcrypt (1.12.4-r0)
+( 70/440) Installing gcr-base (3.41.2-r3)
+( 71/440) Installing gcr (3.41.2-r3)
+( 72/440) Installing gnome-keyring (51.1-r0)
+( 73/440) Installing gnome-keyring-pam (51.1-r0)
+( 74/440) Installing gcr4-base (4.4.0.1-r1)
+( 75/440) Installing keyutils-libs (1.6.3-r4)
+( 76/440) Installing krb5-conf (1.0-r2)
+( 77/440) Installing libverto (0.3.2-r2)
+( 78/440) Installing krb5-libs (1.22.3-r0)
+( 79/440) Installing rest1 (0.9.1-r1)
+( 80/440) Installing libsecret (0.21.7-r0)
+( 81/440) Installing gnome-online-accounts (3.58.1-r0)
+( 82/440) Installing gweather-locations (2026.2-r0)
+( 83/440) Installing geocode-glib (3.26.4-r5)
+( 84/440) Installing libgweather4 (4.6.0-r0)
+( 85/440) Installing libical (3.0.20-r1)
+( 86/440) Installing gdbm (1.26-r0)
+( 87/440) Installing libsasl (2.1.28-r9)
+( 88/440) Installing libldap (2.6.15-r0)
+( 89/440) Installing xdg-dbus-proxy (0.1.9-r0)
+( 90/440) Installing libavif (1.4.2-r0)
+( 91/440) Installing enchant2-libs (2.8.15-r0)
+( 92/440) Installing harfbuzz-icu (14.2.1-r0)
+( 93/440) Installing hyphen (2.8.8-r3)
+( 94/440) Installing vips-jxl (8.18.7-r1)
+( 95/440) Installing hidapi (0.15.0-r0)
+( 96/440) Installing libmanette (0.2.13-r0)
+( 97/440) Installing libxslt (1.1.43-r4)
+( 98/440) Installing webkit2gtk-6.0 (2.54.2-r2)
+( 99/440) Installing evolution-data-server (3.62.0-r4)
+(100/440) Installing feedbackd-device-themes (0.8.9-r0)
+(101/440) Installing gmobile (0.7.5-r0)
+(102/440) Installing gsound (1.0.3-r3)
+(103/440) Installing feedbackd (0.8.10-r0)
+  Executing feedbackd-0.8.10-r0.pre-install
+(104/440) Installing libgee (0.20.8-r1)
+(105/440) Installing dbus-glib (0.116-r0)
+(106/440) Installing telepathy-glib (0.24.2-r3)
+(107/440) Installing folks (0.15.12-r2)
+(108/440) Installing gom-pyc (0.5.6-r0)
+(109/440) Installing gom (0.5.6-r0)
+(110/440) Installing mozjs (140.17.0-r0)
+(111/440) Installing gjs (1.90.1-r0)
+(112/440) Installing libpeas2 (2.2.1-r0)
+(113/440) Installing calls (51.1-r0)
+(114/440) Installing heimdal-libs (7.8.0-r5)
+(115/440) Installing cyrus-sasl (2.1.28-r9)
+(116/440) Installing cyrus-sasl-scram (2.1.28-r9)
+(117/440) Installing libidn (1.44-r0)
+(118/440) Installing purple-xmpp (2.14.14-r0)
+(119/440) Installing purple-carbons (0.2.3-r0)
+(120/440) Installing libsignal-protocol-c (2.3.3-r3)
+(121/440) Installing axc (0.3.7-r2)
+(122/440) Installing mxml (3.3.1-r0)
+(123/440) Installing libomemo (0.8.1-r0)
+(124/440) Installing purple-lurch (0.7.0-r2)
+(125/440) Installing libpurple (2.14.14-r0)
+(126/440) Installing purple-xmpp-http-upload (0.2.4-r1)
+(127/440) Installing olm (3.2.16-r2)
+(128/440) Installing libcmatrix (0.0.4-r0)
+(129/440) Installing libgnome-desktop-4 (51.0-r0)
+(130/440) Installing gtksourceview5 (5.22.0-r0)
+(131/440) Installing chatty (0.8.9-r19)
+(132/440) Installing gnome-keyring-openrc (51.1-r0)
+(133/440) Installing cyrus-sasl-openrc (2.1.28-r9)
+(134/440) Installing ffmpeg7-libavutil (7.1.5-r3)
+(135/440) Installing ffmpeg7-libswresample (7.1.5-r3)
+(136/440) Installing ffmpeg7-libavcodec (7.1.5-r3)
+(137/440) Installing scudo-malloc (23.1.6-r0)
+(138/440) Installing firefox-esr (153.8.0-r0)
+(139/440) Installing gnome-calculator (51.1-r0)
+(140/440) Installing gnome-calendar (51.0-r0)
+(141/440) Installing gnome-clocks (51.0-r0)
+(142/440) Installing libgtop (2.41.3-r1)
+(143/440) Installing vte3-profile (0.84.1-r5)
+(144/440) Installing vte3-gtk4 (0.84.1-r5)
+(145/440) Installing gnome-console (51.0-r0)
+(146/440) Installing libglycin-gtk4 (2.2.6-r0)
+(147/440) Installing libportal (0.11.0-r1)
+(148/440) Installing libportal-gtk4 (0.11.0-r1)
+(149/440) Installing libqrencode (4.1.1-r3)
+(150/440) Installing gnome-contacts (51.0-r0)
+(151/440) Installing gptfdisk (1.0.10-r1)
+(152/440) Installing libatasmart (0.19-r4)
+(153/440) Installing libbytesize (2.12-r1)
+(154/440) Installing ndctl-libs (80-r1)
+(155/440) Installing libnvme (1.16.2-r0)
+(156/440) Installing libblockdev (3.5.0-r0)
+(157/440) Installing udisks2-libs (2.11.0-r2)
+(158/440) Installing udisks2 (2.11.0-r2)
+(159/440) Installing udisks2-openrc (2.11.0-r2)
+(160/440) Installing libhandy1 (1.8.3-r0)
+(161/440) Installing cracklib-words (2.10.3-r1)
+(162/440) Installing cracklib (2.10.3-r1)
+(163/440) Installing libpwquality (1.4.5-r6)
+(164/440) Installing gnome-disk-utility (46.1-r2)
+(165/440) Installing gnome-app-list (2026.08-r0)
+(166/440) Installing gnome-software-lib (51.1-r0)
+(167/440) Installing gnome-software (51.1-r0)
+(168/440) Installing py3-certifi (2026.10.23-r0)
+(169/440) Installing py3-certifi-pyc (2026.10.23-r0)
+(170/440) Installing py3-charset-normalizer (3.5.1-r0)
+(171/440) Installing py3-charset-normalizer-pyc (3.5.1-r0)
+(172/440) Installing py3-idna (3.20-r0)
+(173/440) Installing py3-idna-pyc (3.20-r0)
+(174/440) Installing py3-urllib3 (2.8.0-r0)
+(175/440) Installing py3-urllib3-pyc (2.8.0-r0)
+(176/440) Installing py3-requests (2.34.2-r0)
+(177/440) Installing py3-requests-pyc (2.34.2-r0)
+(178/440) Installing alpine-appstream-downloader (0.6-r4)
+(179/440) Installing apk-polkit-rs (3.0.2-r0)
+  Executing apk-polkit-rs-3.0.2-r0.post-install
+  * apk-polkit-rs should be running for the service to be available for
+  * GNOME Software. Please run:
+  * "rc-update add apk-polkit-server default && rc-service apk-polkit-server start"
+  * if you want GNOME Software to work with APK
+(180/440) Installing apk-polkit-rs-openrc (3.0.2-r0)
+(181/440) Installing gnome-software-plugin-apk2 (0.0.3-r1)
+(182/440) Installing libsigc++3 (3.8.1-r0)
+(183/440) Installing glibmm (2.90.0-r0)
+(184/440) Installing cairomm (1.18.1-r0)
+(185/440) Installing pangomm (2.56.2-r0)
+(186/440) Installing gtkmm4 (4.24.0-r0)
+(187/440) Installing gnome-system-monitor (51.1-r0)
+(188/440) Installing libeditorconfig (0.12.11-r0)
+(189/440) Installing libspelling (0.4.11-r0)
+(190/440) Installing gnome-text-editor (51.0-r0)
+(191/440) Installing gnome-weather (50.0-r0)
+(192/440) Installing libheif-openjpeg (1.23.7-r0)
+(193/440) Installing libheif-openh264 (1.23.7-r0)
+(194/440) Installing vips-heif (8.18.7-r1)
+(195/440) Installing gnome-online-accounts-lang (3.58.1-r0)
+(196/440) Installing gtk4.0-lang (4.24.1-r0)
+(197/440) Installing gnome-calendar-lang (51.0-r0)
+(198/440) Installing libbytesize-lang (2.12-r1)
+(199/440) Installing gnome-text-editor-lang (51.0-r0)
+(200/440) Installing gst-plugins-bad-lang (1.28.9-r0)
+(201/440) Installing gnome-console-lang (51.0-r0)
+(202/440) Installing gnome-keyring-lang (51.1-r0)
+(203/440) Installing webkit2gtk-6.0-lang (2.54.2-r2)
+(204/440) Installing gnome-weather-lang (50.0-r0)
+(205/440) Installing gweather-locations-lang (2026.2-r0)
+(206/440) Installing libhandy1-lang (1.8.3-r0)
+(207/440) Installing libgweather4-lang (4.6.0-r0)
+(208/440) Installing libspelling-lang (0.4.11-r0)
+(209/440) Installing udisks2-lang (2.11.0-r2)
+(210/440) Installing evolution-data-server-lang (3.62.0-r4)
+(211/440) Installing libpwquality-lang (1.4.5-r6)
+(212/440) Installing vips-lang (8.18.7-r1)
+(213/440) Installing gnome-system-monitor-lang (51.1-r0)
+(214/440) Installing libpeas2-lang (2.2.1-r0)
+(215/440) Installing chatty-lang (0.8.9-r19)
+(216/440) Installing folks-lang (0.15.12-r2)
+(217/440) Installing gtksourceview5-lang (5.22.0-r0)
+(218/440) Installing libgtop-lang (2.41.3-r1)
+(219/440) Installing libadwaita-lang (1.10.0-r0)
+(220/440) Installing gnome-disk-utility-lang (46.1-r2)
+(221/440) Installing gcr-lang (3.41.2-r3)
+(222/440) Installing calls-lang (51.1-r0)
+(223/440) Installing iso-codes-lang (4.20.1-r0)
+(224/440) Installing gnome-calculator-lang (51.1-r0)
+(225/440) Installing gnome-contacts-lang (51.0-r0)
+(226/440) Installing appstream-lang (1.2.1-r0)
+(227/440) Installing gnome-software-lang (51.1-r0)
+(228/440) Installing libsecret-lang (0.21.7-r0)
+(229/440) Installing gnome-clocks-lang (51.0-r0)
+(230/440) Installing loupe (51.2-r0)
+(231/440) Installing loupe-lang (51.2-r0)
+(232/440) Installing desktop-file-utils (0.28-r0)
+(233/440) Installing libstemmer (3.1.1-r0)
+(234/440) Installing libtinysparql (3.12.0-r0)
+(235/440) Installing tinysparql (3.12.0-r0)
+(236/440) Installing tinysparql-lang (3.12.0-r0)
+(237/440) Installing exempi-libs (2.6.6-r0)
+(238/440) Installing inih-inireader (62-r0)
+(239/440) Installing exiv2-libs (0.28.9-r0)
+(240/440) Installing gexiv2-0.16 (0.16.2-r0)
+(241/440) Installing libgsf (1.14.60-r1)
+(242/440) Installing libgsf-lang (1.14.60-r1)
+(243/440) Installing hwdata-pnp (0.413-r0)
+(244/440) Installing hwdata-net (0.413-r0)
+(245/440) Installing hwdata (0.413-r0)
+(246/440) Installing osinfo-db (20260812-r0)
+(247/440) Installing libosinfo (1.12.0-r0)
+(248/440) Installing libosinfo-lang (1.12.0-r0)
+(249/440) Installing poppler (25.12.0-r1)
+(250/440) Installing poppler-glib (25.12.0-r1)
+(251/440) Installing vips-poppler (8.18.7-r1)
+(252/440) Installing totem-pl-parser (3.26.7-r0)
+(253/440) Installing totem-pl-parser-lang (3.26.7-r0)
+(254/440) Installing localsearch (3.12.0-r1)
+  Installing file to etc/xdg/autostart/localsearch-3.desktop.apk-new
+(255/440) Installing localsearch-lang (3.12.0-r1)
+(256/440) Installing libcloudproviders (0.4.2-r0)
+(257/440) Installing gnome-autoar (0.5.2-r0)
+(258/440) Installing nautilus (51.1-r0)
+(259/440) Installing nautilus-lang (51.1-r0)
+(260/440) Installing djvulibre-libs (3.5.30-r0)
+(261/440) Installing papers-libs (51.1-r0)
+(262/440) Installing papers (51.1-r0)
+(263/440) Installing papers-lang (51.1-r0)
+(264/440) Installing papers-nautilus (51.1-r0)
+(265/440) Installing eudev-hwids (9999.3.2.14-r7)
+(266/440) Installing feedbackd-udev (0.8.10-r0)
+(267/440) Installing gmobile-udev (0.7.5-r0)
+(268/440) Installing cellbroadcastd-libs (0.0.3-r2)
+(269/440) Installing cellbroadcastd (0.0.3-r2)
+(270/440) Installing feedbackd-media-roles (0.8.10-r0)
+(271/440) Installing phosh-schemas (0.59.0-r1)
+(272/440) Installing bash (5.3.9-r2)
+  Installing file to etc/bash/bashrc.apk-new
+  Installing file to etc/profile.d/00-bashrc.sh.apk-new
+  Executing bash-5.3.9-r2.post-install
+(273/440) Installing dbus-x11 (1.16.4-r1)
+(274/440) Installing accountsservice (26.27.3-r0)
+(275/440) Installing accountsservice-lang (26.27.3-r0)
+(276/440) Installing libcolord (1.4.8-r4)
+(277/440) Installing libgusb (0.4.9-r1)
+(278/440) Installing colord (1.4.8-r4)
+  Executing colord-1.4.8-r4.pre-install
+(279/440) Installing colord-udev (1.4.8-r4)
+(280/440) Installing colord-lang (1.4.8-r4)
+(281/440) Installing cups-pk-helper (0.2.7-r3)
+(282/440) Installing cups-pk-helper-lang (0.2.7-r3)
+(283/440) Installing libgsystemservice (0.3.0-r0)
+(284/440) Installing libaccountsservice (26.27.3-r0)
+(285/440) Installing dconf (51.0-r0)
+(286/440) Installing libassuan (3.0.2-r0)
+(287/440) Installing pinentry (1.3.2-r0)
+  Executing pinentry-1.3.2-r0.post-install
+(288/440) Installing gnupg-gpgconf (2.5.22-r0)
+(289/440) Installing libksba (1.7.0-r0)
+(290/440) Installing npth (1.8-r0)
+(291/440) Installing gnupg-dirmngr (2.5.22-r0)
+(292/440) Installing gnupg-keyboxd (2.5.22-r0)
+(293/440) Installing gpg (2.5.22-r0)
+(294/440) Installing gpg-agent (2.5.22-r0)
+(295/440) Installing gpgsm (2.5.22-r0)
+(296/440) Installing gpgme (2.3.1-r0)
+(297/440) Installing ostree (2026.4-r0)
+(298/440) Installing flatpak-libs (1.18.4-r0)
+(299/440) Installing malcontent-libs (0.14.0-r2)
+(300/440) Installing malcontent (0.14.0-r2)
+(301/440) Installing malcontent-lang (0.14.0-r2)
+(302/440) Installing openrc-settingsd (1.5.0-r3)
+  Executing openrc-settingsd-1.5.0-r3.post-install
+  * openrc-settingsd should be running for the services to be available.
+  * Please run: "rc-update add openrc-settingsd default && rc-service openrc-settingsd start"
+(303/440) Installing openrc-settingsd-openrc (1.5.0-r3)
+  Installing file to etc/conf.d/openrc-settingsd.apk-new
+  Installing file to etc/init.d/openrc-settingsd.apk-new
+(304/440) Installing setxkbmap (1.3.5-r0)
+(305/440) Installing colord-gtk (0.3.1-r0)
+(306/440) Installing colord-gtk-lang (0.3.1-r0)
+(307/440) Installing libgnome-bg-4 (51.0-r0)
+(308/440) Installing gnome-bluetooth-libs (47.2-r0)
+(309/440) Installing libgnome-qr-4 (51.0-r0)
+(310/440) Installing py3-gobject3 (3.58.1-r0)
+(311/440) Installing py3-gobject3-pyc (3.58.1-r0)
+(312/440) Installing py3-gobject3-atspi (2.62.1-r0)
+(313/440) Installing py3-gobject3-atspi-pyc (2.62.1-r0)
+(314/440) Installing libdbusmenu-glib (16.04.0-r6)
+(315/440) Installing libdbusmenu-gtk3 (16.04.0-r6)
+(316/440) Installing ibus (1.5.35-r0)
+  Installing file to etc/dconf/db/ibus.d/00-upstream-settings.apk-new
+  Installing file to etc/dconf/profile/ibus.apk-new
+  Installing file to etc/xdg/Xwayland-session.d/10-ibus-x11.apk-new
+  Executing ibus-1.5.35-r0.post-install
+(317/440) Installing ibus-gtk3 (1.5.35-r0)
+(318/440) Installing ibus-pyc (1.5.35-r0)
+(319/440) Installing ibus-gtk4 (1.5.35-r0)
+(320/440) Installing ibus-lang (1.5.35-r0)
+(321/440) Installing libnma-common (1.10.6-r4)
+(322/440) Installing libnma-gtk4 (1.10.6-r4)
+(323/440) Installing talloc (2.4.4-r1)
+(324/440) Installing tevent (0.17.1-r1)
+(325/440) Installing samba-util-libs (4.23.10-r0)
+(326/440) Installing lmdb (0.9.36-r0)
+(327/440) Installing ldb (4.23.10-r0)
+(328/440) Installing libwbclient (4.23.10-r0)
+(329/440) Installing libauth-samba (4.23.10-r0)
+(330/440) Installing samba-client-libs (4.23.10-r0)
+(331/440) Installing samba-libs (4.23.10-r0)
+(332/440) Installing libsmbclient (4.23.10-r0)
+(333/440) Installing libwacom (2.17.0-r2)
+  Executing libwacom-2.17.0-r2.post-install
+(334/440) Installing libwacom-udev (2.17.0-r2)
+(335/440) Installing gnome-control-center (51.1-r0)
+  Executing gnome-control-center-51.1-r0.pre-install
+  * 
+  * Note that the privacy settings in GNOME settings isn't respected by geoclue
+  * for applications that are not sandboxed (running in flatpak), so it will
+  * provide location information to any application that asks it, and will not
+  * show any applications BUT ones run via flatpak
+  * 
+  * This is working as intended by geoclue upstream[1] and applications that
+  * are not sandboxed have other methods of acquiring information provided
+  * by geoclue
+  * 
+  * GNOME settings also tracks what they want to do with their privacy panel
+  * in regards to the problem above here[2]
+  * 
+  * [1] https://gitlab.freedesktop.org/geoclue/geoclue/issues/111
+  * [2] https://gitlab.gnome.org/GNOME/gnome-control-center/-/issues/805
+  * 
+(336/440) Installing gnome-control-center-lang (51.1-r0)
+(337/440) Installing alsa-plugins-pulse (1.2.12-r3)
+  Installing file to etc/alsa/conf.d/99-pulseaudio-default.conf.apk-new
+(338/440) Installing gnome-session (48.0-r5)
+(339/440) Installing gnome-session-lang (48.0-r5)
+(340/440) Installing gnome-settings-daemon (51.1-r0)
+  Installing file to etc/xdg/Xwayland-session.d/00-xrdb.apk-new
+  Installing file to etc/xdg/autostart/org.gnome.SettingsDaemon.A11ySettings.desktop.apk-new
+  Installing file to etc/xdg/autostart/org.gnome.SettingsDaemon.Color.desktop.apk-new
+  Installing file to etc/xdg/autostart/org.gnome.SettingsDaemon.Datetime.desktop.apk-new
+  Installing file to etc/xdg/autostart/org.gnome.SettingsDaemon.Housekeeping.desktop.apk-new
+  Installing file to etc/xdg/autostart/org.gnome.SettingsDaemon.Keyboard.desktop.apk-new
+  Installing file to etc/xdg/autostart/org.gnome.SettingsDaemon.MediaKeys.desktop.apk-new
+  Installing file to etc/xdg/autostart/org.gnome.SettingsDaemon.Power.desktop.apk-new
+  Installing file to etc/xdg/autostart/org.gnome.SettingsDaemon.PrintNotifications.desktop.apk-new
+  Installing file to etc/xdg/autostart/org.gnome.SettingsDaemon.Rfkill.desktop.apk-new
+  Installing file to etc/xdg/autostart/org.gnome.SettingsDaemon.ScreensaverProxy.desktop.apk-new
+  Installing file to etc/xdg/autostart/org.gnome.SettingsDaemon.Sharing.desktop.apk-new
+  Installing file to etc/xdg/autostart/org.gnome.SettingsDaemon.Smartcard.desktop.apk-new
+  Installing file to etc/xdg/autostart/org.gnome.SettingsDaemon.Sound.desktop.apk-new
+  Installing file to etc/xdg/autostart/org.gnome.SettingsDaemon.UsbProtection.desktop.apk-new
+  Installing file to etc/xdg/autostart/org.gnome.SettingsDaemon.Wwan.desktop.apk-new
+  Installing file to etc/xdg/autostart/org.gnome.SettingsDaemon.XSettings.desktop.apk-new
+(341/440) Installing gnome-settings-daemon-udev (51.1-r0)
+(342/440) Installing gnome-settings-daemon-lang (51.1-r0)
+(343/440) Installing gnome-shell-schemas (51.1-r0)
+(344/440) Installing phoc-schemas (0.59.0-r0)
+(345/440) Installing mutter-schemas (51.1-r0)
+(346/440) Installing phoc (0.59.0-r0)
+(347/440) Installing phoc-lang (0.59.0-r0)
+(348/440) Installing hunspell-en-us (2020.12.07-r4)
+(349/440) Installing stevia-schemas (0.59.0-r0)
+(350/440) Installing libhunspell (1.7.3-r0)
+(351/440) Installing tinyxml (2.6.2-r6)
+(352/440) Installing presage (0.9.1-r3)
+  Installing file to etc/presage.xml.apk-new
+(353/440) Installing uim (1.9.9-r0)
+(354/440) Installing uim-lang (1.9.9-r0)
+(355/440) Installing uim-gtk3 (1.9.9-r0)
+(356/440) Installing anthy (9100h-r4)
+  Installing file to etc/anthy-conf.apk-new
+(357/440) Installing uim-anthy (1.9.9-r0)
+(358/440) Installing uim-gtk4 (1.9.9-r0)
+(359/440) Installing stevia (0.59.0-r0)
+(360/440) Installing stevia-lang (0.59.0-r0)
+(361/440) Installing gspell (1.14.5-r0)
+(362/440) Installing gspell-lang (1.14.5-r0)
+(363/440) Installing evince-libs (48.5-r0)
+(364/440) Installing qrcodegen (1.8.0-r0)
+(365/440) Installing phosh (0.59.0-r1)
+(366/440) Installing phosh-lang (0.59.0-r1)
+(367/440) Installing greetd (0.10.3-r12)
+  Executing greetd-0.10.3-r12.pre-install
+(368/440) Installing greetd-openrc (0.10.3-r12)
+  Installing file to etc/conf.d/greetd.apk-new
+  Installing file to etc/init.d/greetd.apk-new
+(369/440) Installing greetd-phrog-schemas (0.53.0-r0)
+(370/440) Installing libphosh (0.59.0-r1)
+(371/440) Installing greetd-phrog (0.53.0-r0)
+  Installing file to etc/phrog/greetd-config.toml.apk-new
+(372/440) Installing phosh-wallpapers (0.55.0-r1)
+(373/440) Installing gcr4 (4.4.0.1-r1)
+(374/440) Installing gcr4-lang (4.4.0.1-r1)
+(375/440) Installing gcr-ssh-agent (4.4.0.1-r1)
+  Installing file to etc/profile.d/30-gcr-ssh-agent.sh.apk-new
+  Installing file to etc/xdg/autostart/gcr-ssh-agent.desktop.apk-new
+(376/440) Installing glycin-heif (2.2.6-r0)
+(377/440) Installing glycin-jxl (2.2.6-r0)
+(378/440) Installing glycin-loaders-all (2.2.6-r0)
+(379/440) Installing glycin-thumbnailer (2.2.6-r0)
+(380/440) Installing gnome-backgrounds (51.0.1-r0)
+(381/440) Installing py3-dbus (1.4.0-r1)
+(382/440) Installing py3-dbus-pyc (1.4.0-r1)
+(383/440) Installing obex-capabilities (0.2.1-r10)
+(384/440) Installing obex-capabilities-pyc (0.2.1-r10)
+(385/440) Installing obexd-enhanced (5.88-r0)
+(386/440) Installing gnome-bluetooth (47.2-r0)
+(387/440) Installing gnome-bluetooth-udev (47.2-r0)
+(388/440) Installing gnome-bluetooth-lang (47.2-r0)
+(389/440) Installing libavc1394 (0.5.4-r3)
+(390/440) Installing libdv (1.0.0-r8)
+(391/440) Installing libiec61883 (1.2.0-r4)
+(392/440) Installing opencore-amr (0.1.6-r1)
+(393/440) Installing speex (1.2.1-r2)
+(394/440) Installing libshout (2.4.6-r4)
+(395/440) Installing libtag (2.2.1-r0)
+(396/440) Installing wavpack-libs (5.9.0-r0)
+(397/440) Installing gst-plugins-good (1.28.9-r0)
+(398/440) Installing gst-plugins-good-lang (1.28.9-r0)
+(399/440) Installing gst-audio-thumbnailer (1.1.0-r1)
+(400/440) Installing gst-video-thumbnailer (1.1.0-r1)
+(401/440) Installing gst-thumbnailers (1.1.0-r1)
+(402/440) Installing postmarketos-artwork-wallpapers (26.06-r3)
+(403/440) Installing postmarketos-artwork-wallpapers-gnome (26.06-r3)
+(404/440) Installing power-profiles-daemon (0.30-r1)
+(405/440) Installing phosh-portalsconf (0.59.0-r1)
+(406/440) Installing xdg-user-dirs-gtk (0.16-r0)
+  Installing file to etc/xdg/autostart/user-dirs-update-gtk.desktop.apk-new
+(407/440) Installing xdg-user-dirs-gtk-lang (0.16-r0)
+(408/440) Installing gnome-app-provider-gnome-software (14-r1)
+(409/440) Installing postmarketos-base-ui-gnome (14-r1)
+(410/440) Installing postmarketos-base-ui-gnome-openrc (14-r1)
+  Executing postmarketos-base-ui-gnome-openrc-14-r1.post-install
+  *  * rc-update: apk-polkit-server already installed in runlevel `default'; skipping
+  *  * rc-update: bluetooth already installed in runlevel `default'; skipping
+  *  * rc-update: service `cupsd' does not exist
+  *  * rc-update: elogind already installed in runlevel `default'; skipping
+  *  * rc-update: iio-sensor-proxy already installed in runlevel `default'; skipping
+  *  * rc-update: modemmanager already installed in runlevel `default'; skipping
+  *  * rc-update: networkmanager already installed in runlevel `default'; skipping
+(411/440) Installing postmarketos-base-ui-gnome-mobile (2-r0)
+(412/440) Installing postmarketos-base-ui-gnome-mobile-udev (2-r0)
+(413/440) Installing postmarketos-base-ui-qt-tweaks (67-r0)
+  Installing file to etc/profile.d/qt-mobile-controls.sh.apk-new
+(414/440) Installing postmarketos-base-ui-qt-wayland (67-r0)
+  Installing file to etc/profile.d/qt-wayland.sh.apk-new
+(415/440) Installing umtprd (1.8.1-r0)
+(416/440) Installing umtprd-openrc (1.8.1-r0)
+  Installing file to etc/conf.d/umtprd.apk-new
+  Installing file to etc/init.d/umtprd.apk-new
+(417/440) Installing usb-signaller (0.4.3-r0)
+(418/440) Installing usb-signaller-openrc (0.4.3-r0)
+  Installing file to etc/init.d/usb-signaller.apk-new
+  Installing file to etc/init.d/usb-signaller-developer-mode.apk-new
+  Installing file to etc/init.d/usb-signaller-mtp-mode.apk-new
+  Installing file to etc/init.d/usb-signaller-tethering-mode.apk-new
+(419/440) Installing usb-moded-notify (0.4.2-r2)
+(420/440) Installing usb-moded-notify-openrc (0.4.2-r2)
+  Installing file to etc/user/init.d/usb-moded-notify.apk-new
+(421/440) Installing postmarketos-usb-moded-default-profile-developer (11-r0)
+(422/440) Installing postmarketos-usb-moded (11-r0)
+  Installing file to etc/umtprd/umtprd.conf.apk-new
+(423/440) Installing postmarketos-usb-moded-openrc (11-r0)
+  Executing postmarketos-usb-moded-openrc-11-r0.post-install
+  *  * rc-update: usb-signaller already installed in runlevel `default'; skipping
+(424/440) Installing sound-theme-phosh (0.55.0-r1)
+(425/440) Installing py3-docopt (0.6.2-r12)
+(426/440) Installing py3-docopt-pyc (0.6.2-r12)
+(427/440) Installing py3-yaml (6.0.3-r2)
+(428/440) Installing py3-yaml-pyc (6.0.3-r2)
+(429/440) Installing udiskie (2.7.0-r1)
+(430/440) Installing udiskie-pyc (2.7.0-r1)
+(431/440) Installing udiskie-lang (2.7.0-r1)
+(432/440) Installing xdg-desktop-portal-phosh (0.58.0-r0)
+(433/440) Installing xdg-desktop-portal-phosh-lang (0.58.0-r0)
+(434/440) Installing postmarketos-ui-phosh (34-r0)
+ERROR: postmarketos-ui-phosh-34-r0: trying to overwrite usr/share/applications/mimeapps.list owned by sxmo-utils-1.18.1-r5.
+  Executing postmarketos-ui-phosh-34-r0.post-install
+(435/440) Installing postmarketos-ui-phosh-default-osk (34-r0)
+(436/440) Installing postmarketos-ui-phosh-openrc (34-r0)
+  Installing file to etc/xdg/autostart/udiskie.desktop.apk-new
+  Executing postmarketos-ui-phosh-openrc-34-r0.post-install
+  *  * service greetd added to runlevel default
+(437/440) Installing openssh-client-common (10.6_p2-r0)
+  Installing file to etc/ssh/moduli.apk-new
+  Installing file to etc/ssh/ssh_config.apk-new
+(438/440) Installing openssh-client-default (10.6_p2-r0)
+(439/440) Installing seahorse (47.0.1-r2)
+(440/440) Installing seahorse-lang (47.0.1-r2)
+Executing busybox-1.38.0-r8.trigger
+Executing dbus-1.16.4-r1.trigger
+Executing glib-2.90.0-r0.trigger
+Executing fontconfig-2.18.1-r0.trigger
+Executing shared-mime-info-2.4-r7.trigger
+Executing gtk-update-icon-cache-3.24.52-r0.trigger
+Executing gtk+3.0-3.24.52-r0.trigger
+Executing cracklib-2.10.3-r1.trigger
+Executing desktop-file-utils-0.28-r0.trigger
+Executing postmarketos-mkinitfs-2.12.2-r0.trigger
+* 08:47:10.083289 Generating for kernel version: 7.0.0-sm8150
+* 08:47:10.083377 Output directory: /boot
+* 08:47:10.083385 Unknown or no compression format set, using zstd
+* 08:47:10.083392 == Generating initramfs ==
+* 08:47:10.083400 - Using compression format zstd with level "default"
+* 08:47:10.083439 - Searching for directories specified in /usr/share/mkinitfs/dirs
+* 08:47:10.083514 -- Creating directories from: /usr/share/mkinitfs/dirs/00-initramfs-base.dirs
+* 08:47:10.083600 - Searching for directories specified in /etc/mkinitfs/dirs
+* 08:47:10.083648 - Searching for file lists from /usr/share/mkinitfs/files
+* 08:47:10.083720 -- Including files from: /usr/share/mkinitfs/files/00-initramfs-base.files
+* 08:47:10.084514 --- Unable to find optional path, skipping...
+* 08:47:10.090429 -- Including files from: /usr/share/mkinitfs/files/10-wireless-regdb.files
+* 08:47:10.090632 -- Including files from: /usr/share/mkinitfs/files/postmarketos-base.files
+* 08:47:10.090797 - Searching for file lists from /etc/mkinitfs/files
+* 08:47:10.090847 - Searching for hook scripts from /usr/share/mkinitfs/hooks
+* 08:47:10.090893 - Searching for hook scripts from /etc/mkinitfs/hooks
+* 08:47:10.090937 - Searching for hook scripts from /usr/share/mkinitfs/hooks-cleanup
+* 08:47:10.090961 -- Unable to find dir, skipping...
+* 08:47:10.090974 - Searching for hook scripts from /etc/mkinitfs/hooks-cleanup
+* 08:47:10.090996 -- Unable to find dir, skipping...
+* 08:47:10.091291 - Searching for kernel modules from /usr/share/mkinitfs/modules
+* 08:47:10.091360 -- Including modules from: /usr/share/mkinitfs/modules/00-default.modules
+* 08:47:10.122035 - Searching for kernel modules from /etc/mkinitfs/modules
+* 08:47:10.124661 - Searching for file lists from /usr/share/mkinitfs/files-extra
+* 08:47:10.124844 -- Including files from: /usr/share/mkinitfs/files-extra/00-initramfs-extra-base.files
+* 08:47:10.168735 -- Including files from: /usr/share/mkinitfs/files-extra/30-postmarketos-bootsplash.files
+* 08:47:10.208636 - Searching for file lists from /etc/mkinitfs/files-extra
+* 08:47:10.208735 - Searching for hook scripts from /usr/share/mkinitfs/hooks-extra
+* 08:47:10.208820 - Searching for hook scripts from /etc/mkinitfs/hooks-extra
+* 08:47:10.209347 - Searching for kernel modules from /usr/share/mkinitfs/modules-extra
+* 08:47:10.209453 -- Including modules from: /usr/share/mkinitfs/modules-extra/00-default-extra.modules
+* 08:47:10.213310 - Searching for kernel modules from /etc/mkinitfs/modules-extra
+* 08:47:10.850397 initramfs completed in: 0.77s
+* 08:47:10.850443 == Using boot-deploy to finalize/install files ==
+* ==> Running hooks
+* ==> kernel: device-tree blob operations
+* ==> kernel: appending device-tree stage-a/sm8150-oneplus-guacamoleb
+* ==> initramfs: creating boot.img
+* Parsing /usr/lib/kernel-cmdline.d/00-base.conf
+* Parsing /usr/lib/kernel-cmdline.d/20-plymouth.conf
+* systemd-boot: systemd-boot EFI app or powervm-boot not found, skipping
+* ==> Checking free space at /boot
+* ... OK!
+* ==> Installing: /boot/initramfs
+* ==> Installing: /boot/sm8150-oneplus-guacamoleb.dtb
+* ==> Installing: /boot/boot.img
+* 08:47:12.261560 boot-deploy completed in: 1.41s
+* 08:47:12.273601 mkinitfs completed in: 2.19s
+Executing eudev-9999.3.2.14-r7.trigger
+Executing eudev-hwids-9999.3.2.14-r7.trigger
+Executing esystemd-sysusers-262-r0.trigger
+* Running systemd-sysusers...
+* Creating group 'malcontent-timer-ext-agent' with GID 993.
+* Creating user 'malcontent-timer-ext-agent' (Malcontent (Parental Controls) Timer Extension Agent) with UID 993 and GID 993.
+* Creating group 'malcontent-timerd' with GID 992.
+* Creating user 'malcontent-timerd' (Malcontent (Parental Controls) Timer Daemon) with UID 992 and GID 992.
+* Creating group 'malcontent-webd' with GID 991.
+* Creating user 'malcontent-webd' (Malcontent (Parental Controls) Web Filtering Daemon) with UID 991 and GID 991.
+Executing esystemd-tmpfiles-262-r0.trigger
+* Running systemd-tmpfiles --create...
+Executing phosh-0.59.0-r1.trigger
+Executing mkfontscale-1.2.4-r0.trigger
+1 error; 2492.2 MiB in 1274 packages
+FAILED (rc=0): apk add --no-interactive postmarketos-ui-phosh gnome-text-editor nautilus gnome-console gnome-calculator gnome-calendar gnome-clocks gnome-weather gnome-contacts calls callaudiod chatty loupe papers gnome-system-monitor gnome-disk-utility seahorse firefox-esr gnome-software gnome-software-plugin-apk2 bluez=5.88-r0 bluez-libs=5.88-r0 bluez-openrc=5.88-r0

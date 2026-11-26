@@ -2801,3 +2801,52 @@ dropped to a console and the input/display peripherals looked dead.
 - **Next:** run the installed `gdb` on hexagonrpcd (`tools/bringup/debug-hexagonrpcd-backtrace.sh`)
   during a candidate boot to get the crashing function/line; keep the device on
   the M2 baseline otherwise.
+
+## 2026-11-26 — Phosh desktop installed (owner request); first attempt interrupted by a reboot
+
+- **Owner request:** install Phosh with all components for comfortable work.
+  Plan, result table and rollback: [docs/phosh-install-plan.md](phosh-install-plan.md).
+- **OBSERVED (final state):** 1274 packages (from 843), rootfs 6.2 GiB used;
+  `~/.session-mode=phosh`, tinydm default session `phosh.desktop`;
+  `phoc`, `phosh`, `gnome-session-binary`, `phosh-osk-stevia` and the GNOME
+  app set running; internal DSI-1 enabled and the 1080×2340 Phosh lock screen
+  rendered (screenshot:
+  [evidence/2026-11-26-phosh-install/phosh-1.png](evidence/2026-11-26-phosh-install/phosh-1.png)).
+  bluez 5.87→5.88, dbus 1.16.4-r0→r1, `polkit`→`polkit-elogind`. SXMO on sway
+  stays installed as the fallback session.
+- **OBSERVED (first attempt, INTERRUPTED):** on the RAM-booted
+  `7.0.0-sm8150-subsys-m2` kernel the device rebooted at ~08:43 during
+  `apk add` (~step 353/440). apk rolled back (db stayed at 843 packages);
+  partial files remained and `greetd` had been added to the default runlevel
+  (removed manually). `boot_a` fingerprint unchanged (`0e064b96…aa20c6`);
+  pstore console buffer had no panic/Oops line, so the reboot cause is
+  UNTESTED. The install was redone on the validated M2 `boot_a` kernel
+  `7.0.0-sm8150-panel #6`.
+- **OBSERVED (solver):** plain install is blocked by stale bluez 5.87 world
+  pins (`gnome-bluetooth` → `obexd-enhanced` → `bluez~5.88`); fixed by pinning
+  bluez 5.88 in the same transaction. The real transaction then hit a file
+  conflict on `usr/share/applications/mimeapps.list` (owned by `sxmo-utils`),
+  repaired with `--force-overwrite` + `apk fix --force-overwrite
+  postmarketos-ui-phosh`.
+- **OBSERVED (runtime):** the lock screen blanked the panel ~65 s after session
+  start (DPMS off, connector disabled, backlight 1023). Agent set
+  `gsettings set org.gnome.desktop.session idle-delay 0`; the screen then stayed
+  on (>75 s verified). gnome-session logs benign non-systemd fallback warnings;
+  phoc logs a 3 s layout-transaction timeout at startup but renders correctly.
+- **OBSERVED (subsystems on the M2 kernel, not a Phosh regression):** no modem
+  (`mmcli -L` → "No modems were found") and no ALSA card (`/proc/asound/cards`
+  empty) — PipeWire/WirePlumber/pipewire-pulse and callaudiod run without
+  hardware, so Calls/Chatty have no backend and phosh logs Gvc-CRITICALs;
+  Bluetooth `hci0` and Wi-Fi work. Audio/telephony require the subsystem
+  candidate kernel (`build/bringup-kernel-m2/boot-subsystems-m2.img`, RAM-boot
+  only) under its own authorization.
+- **OBSERVED (safety):** `boot_a` 64 MiB fingerprint identical before/after all
+  runs (`0e064b96d44dc9c9856f13fd6c9a6f55a0dab26776d5c1fb0022ea8589aa20c6`);
+  `/boot/boot.img` unchanged (`f45f8b2a…`). No partition write.
+- **Scripts:** [tools/userspace/install-phosh.sh](../tools/userspace/install-phosh.sh),
+  [tools/userspace/phosh-rollback.sh](../tools/userspace/phosh-rollback.sh);
+  both staged on the device at `/home/pmos/`.
+- **NEXT:** owner unlocks the lock screen and checks touch, keyboard, audio,
+  Calls/SMS and the browser; decide the idle/blank policy; test the SXMO
+  rollback (UNTESTED); decide whether the SXMO-only OpenRC helpers
+  (`guacamoleb-session-fix`, `guacamoleb-powerkey`) should be retuned for Phosh.
