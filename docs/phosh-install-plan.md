@@ -270,6 +270,20 @@ incidents. No boot partition was written at any point.
   `gfx.webrender.software=true`, `layers.acceleration.disabled=true`,
   `webgl.disabled=true`. Rendering is slower but keeps Firefox off the
   unstable GPU. Remove `user.js` to revert.
+* **No sound on the running M2 kernel (OBSERVED 2026-11-26 17:24 UTC).**
+  Volume keys open Phosh's volume slider but nothing plays, including Firefox
+  video. `/proc/asound/cards` is `--- no soundcards ---` (only `/dev/snd/timer`),
+  and the M2 device tree has the audio nodes disabled (`slim-ngd@171c0000` =
+  `disabled`, ADSP remoteprocs `disabled`, `/sound` without
+  `compatible`/`status`), so no codec/SLIMbus/ADSP can bind — this is a kernel
+  limitation, not Phosh/Firefox. Audio was owner-confirmed only on the test
+  kernel `7.0.0-sm8150-subsys-m2` (RAM-boot image
+  `build/bringup-kernel-m2/boot-subsystems-m2.img`, 25 862 144 B, sha256
+  `6e99ee94213ac8f62c178e39959892789c81b8a13d7e28117bd52f5d3333db22`), which is
+  a separate `fastboot boot` hardware session that needs explicit owner
+  authorization and is not yet a permanent image.
+  Workaround without kernel work: **Bluetooth headphones/speakers** — PipeWire's
+  `bluez5` plugin and WirePlumber are running, so an A2DP sink can be created.
 * The agent could not unlock by input injection: a raw `/dev/uinput` device is
   accepted for typing into the session, but it does not wake a DPMS-off panel
   (phosh blanked the output while locked), so lockscreen tests could not be

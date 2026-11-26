@@ -3025,3 +3025,29 @@ dropped to a console and the input/display peripherals looked dead.
 - New/changed files:
   [tools/userspace/phosh-lock.sh](../tools/userspace/phosh-lock.sh),
   [tools/userspace/guacamoleb-wake-key.py](../tools/userspace/guacamoleb-wake-key.py).
+
+## 2026-11-26 — No sound: the running M2 kernel has no audio subsystem; BT audio is the only software workaround
+
+- **Owner report:** volume keys work (Phosh shows the volume slider) but there is
+  no sound; a video in Firefox is silent.
+- **OBSERVED (current boot, kernel `7.0.0-sm8150-panel`):**
+  `/proc/asound/cards` = `--- no soundcards ---`; `/dev/snd` has only `timer`;
+  dmesg has no WCD934x/SLIMbus/ADSP probes; ALSA/PipeWire/WirePlumber run fine
+  (wireplumber, pipewire-pulse, Firefox are PipeWire clients) but there are no
+  sinks. In the M2 device tree the audio nodes are **disabled**:
+  `/sys/firmware/devicetree/base/soc@0/slim-ngd@171c0000/status` = `disabled`,
+  the ADSP remoteproc nodes are `disabled`, and `/sound` has no
+  `compatible`/`status`. Loading `snd-soc-sm8150` cannot help because the codec
+  (WCD934x) and SLIMbus/ADSP nodes are not enabled.
+- **UPSTREAM/OBSERVED (previous hardware session):** audio works only on the
+  test kernel `7.0.0-sm8150-subsys-m2` (RAM-booted image
+  `build/bringup-kernel-m2/boot-subsystems-m2.img`, 25 862 144 B,
+  sha256 `6e99ee94…`): a 20 s 1 kHz tone was owner-confirmed audible through the
+  speakers (`QUAT_MI2S_RX Audio Mixer MultiMedia1` + both TFA9874 unmuted).
+  Restoring built-in sound therefore means another `fastboot boot` hardware
+  session with the subsystem image (RAM boot only, no flash, explicit owner
+  authorization required) — and that test kernel/config still needs work before
+  it can be a permanent boot image.
+- **Workaround available now:** PipeWire's `bluez5` SPA plugin and WirePlumber
+  are installed and running, so Bluetooth headphones/speakers can provide the
+  audio sink without any kernel change (A2DP). Not yet tried on this unit.
