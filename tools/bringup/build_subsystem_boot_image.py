@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Assemble a GM1901 candidate boot image: installed baseline + new kernel/DTB.
 
-The verified installed boot_a image (DP-2p, SHA-256 45055780…) is the baseline.
+Accepted baselines: the DP-2p image (SHA-256 45055780…) and the validated\nM2 SXMO image (SHA-256 fe0896ec…); their header, cmdline and initramfs are\npreserved and only the kernel payload is replaced.
 Its legacy Android header (v0, page 4096, no second stage), cmdline and
 initramfs are preserved; only the kernel payload is replaced by
 `Image.gz + new DTB` (the layout the Qualcomm ABL hands to the kernel).
@@ -24,7 +24,10 @@ import sys
 from pathlib import Path
 
 PAGE = 4096
-BASELINE_SHA = "45055780f4757f4d70e6d3a4e785891199a7e243b49c468c561b4f9968035df2"
+BASELINE_SHAS = {
+    "45055780f4757f4d70e6d3a4e785891199a7e243b49c468c561b4f9968035df2",  # DP-2p
+    "fe0896ecb7be3067122f448b9a47d30584816fa8b4685f5d6d297d482bdd9244",  # M2 SXMO
+}
 FDT_MAGIC = b"\xd0\x0d\xfe\xed"
 
 
@@ -53,7 +56,7 @@ def find_trailing_dtb(payload: bytes):
 def main(baseline: str, kernel_path: str, dtb_path: str, out_path: str) -> int:
     base = Path(baseline).read_bytes()
     base_hash = sha(base)
-    if base_hash != BASELINE_SHA:
+    if base_hash not in BASELINE_SHAS:
         raise SystemExit("baseline image SHA-256 mismatch: %s" % base_hash)
     if base[:8] != b"ANDROID!":
         raise SystemExit("not an Android boot image")
