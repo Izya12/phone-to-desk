@@ -165,6 +165,8 @@ syntax-checked with the phone's `busybox ash`).
 # from the PC (key auth, Wi-Fi SSH) — the owner types this:
 ssh pmos@10.187.1.109
 sudo sh /home/pmos/install-phosh.sh   # ~406 MiB download, one apk transaction
+# ...or configure only and start Phosh later (reboot / DM restart):
+sudo sh /home/pmos/install-phosh.sh --no-restart
 ```
 
 The script logs to `/home/pmos/phosh-install/<UTC-stamp>/install.log` and prints

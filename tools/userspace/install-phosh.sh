@@ -77,7 +77,22 @@ run() {
     fi
 }
 
-[ "$(id -u)" -eq 0 ] || { echo "run as root: sudo sh $0" >&3; exit 1; }
+[ "$(id -u)" -eq 0 ] || { echo "run as root: sudo sh $0 [--no-restart]" >&3; exit 1; }
+
+# --no-restart: install and configure only; the current session keeps running
+# and Phosh starts on the next display-manager restart or reboot.
+RESTART_SESSION=1
+for arg in "$@"; do
+    case "$arg" in
+        --no-restart) RESTART_SESSION=0 ;;
+        -h|--help)
+            echo "usage: sudo sh $0 [--no-restart]" >&3
+            echo "  --no-restart  configure the Phosh session without restarting the display manager" >&3
+            exit 0
+            ;;
+        *) echo "unknown argument: $arg (see --help)" >&3; exit 1 ;;
+    esac
+done
 
 say "Phosh install on $(hostname) at $(date -u +%FT%TZ)"
 say "log: $LOG"
@@ -211,6 +226,13 @@ say "boot_a unchanged: $after_a"
 say "/boot/boot.img: $(cut -d' ' -f1 "$LOG_DIR/boot-img-after.sha256") (rebuilt in /boot only; no flash)"
 
 # --------------------------------------------------------- session restart --
+if [ "$RESTART_SESSION" -eq 0 ]; then
+    say "configured for Phosh; NOT restarting the display manager (--no-restart)"
+    say "start Phosh now with: sudo rc-service tinydm restart   (or on the next reboot)"
+    chown -R pmos:pmos "$LOG_ROOT" 2>/dev/null || true
+    exit 0
+fi
+
 kill_session_procs() {
     pkill -TERM -u pmos -x phosh 2>/dev/null || true
     pkill -TERM -u pmos -x phoc 2>/dev/null || true
