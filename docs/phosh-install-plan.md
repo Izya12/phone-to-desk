@@ -243,6 +243,33 @@ incidents. No boot partition was written at any point.
   dismisses the lock **without a PAM prompt** (documented security trade-off);
   the clean fix remains a proper logind session (greetd+Phrog) so idle/wake
   works as designed. Remote wake from SSH: `sh /home/pmos/phosh-wake.sh`.
+* **Bluetooth was missing from Settings (OBSERVED/FIXED 2026-11-26
+  11:47–11:52 UTC).** BlueZ 5.88 was running and paired devices worked, but
+  Settings → Bluetooth showed "No Bluetooth Found". Cause: **20 files under
+  `/etc/xdg/autostart/` were 0 bytes** (all `org.gnome.SettingsDaemon.*` plus
+  `gcr-ssh-agent`, `udiskie`, `user-dirs-update-gtk`, `localsearch-3`): the
+  interrupted install left the old files truncated and the new contents in
+  adjacent `.apk-new` files. gnome-session therefore logged "could not be
+  parsed or references a missing TryExec binary" and started **none** of the
+  gnome-settings-daemon components; `phosh.session` requires
+  `org.gnome.SettingsDaemon.Rfkill` and the Settings Bluetooth panel needs it.
+  Repair:
+  [tools/userspace/repair-broken-autostart.sh](../tools/userspace/repair-broken-autostart.sh)
+  restores every 0-byte `.desktop` from its `.apk-new` copy; after a session
+  restart all 18 gsd components ran and Settings → Bluetooth shows the adapter
+  and devices ([before](evidence/2026-11-26-phosh-install/cc-bt2.png),
+  [after](evidence/2026-11-26-phosh-install/cc-bt5.png)).
+* **Firefox switched to software rendering (OBSERVED 2026-11-26 11:49 UTC).**
+  Firefox had no profile yet. Created
+  `~/.mozilla/firefox/hkjf1hs2.default-release/user.js` (and kept in
+  `software.default`) with `gfx.webrender.software=true`,
+  `gfx.canvas.accelerated=false`, `layers.acceleration.disabled=true`,
+  `webgl.disabled=true`, hardware video decoding off
+  ([tools/userspace/firefox-software-user.js](../tools/userspace/firefox-software-user.js)).
+  Verified after a headless start: `prefs.js` contains
+  `gfx.webrender.software=true`, `layers.acceleration.disabled=true`,
+  `webgl.disabled=true`. Rendering is slower but keeps Firefox off the
+  unstable GPU. Remove `user.js` to revert.
 * The agent could not unlock by input injection: a raw `/dev/uinput` device is
   accepted for typing into the session, but it does not wake a DPMS-off panel
   (phosh blanked the output while locked), so lockscreen tests could not be

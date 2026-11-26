@@ -2969,3 +2969,35 @@ dropped to a console and the input/display peripherals looked dead.
   (greetd+Phrog). Remote wake: `sh /home/pmos/phosh-wake.sh` over SSH.
 - Evidence: [docs/evidence/2026-11-26-phosh-install/wake-test.png](evidence/2026-11-26-phosh-install/wake-test.png)
   (panel back on after the remote wake).
+
+## 2026-11-26 — Settings Bluetooth fixed (truncated autostart files); Firefox on software rendering
+
+- **OBSERVED:** BlueZ 5.88 was running, the controller was powered and paired
+  devices worked, but Settings → Bluetooth showed "No Bluetooth Found" and no
+  device list. `gnome-bluetooth`/the BT panel need
+  `org.gnome.SettingsDaemon.Rfkill`, which was not running.
+- **Cause (OBSERVED):** **20 files under `/etc/xdg/autostart` were 0 bytes**
+  (all `org.gnome.SettingsDaemon.*` plus `gcr-ssh-agent`, `udiskie`,
+  `user-dirs-update-gtk`, `localsearch-3`). The interrupted install left the old
+  files truncated and the correct content in adjacent `.apk-new` files, so
+  gnome-session logged "could not be parsed or references a missing TryExec
+  binary" and started none of the gsd components.
+- **FIXED:** new
+  [tools/userspace/repair-broken-autostart.sh](../tools/userspace/repair-broken-autostart.sh)
+  restores every 0-byte `.desktop` from its `.apk-new` copy (20 files). After a
+  session restart all 18 gsd components start and Settings → Bluetooth shows
+  the adapter and the paired devices
+  ([before](evidence/2026-11-26-phosh-install/cc-bt2.png),
+  [after](evidence/2026-11-26-phosh-install/cc-bt5.png)); the gnome-session
+  warnings are gone.
+- **Firefox:** no profile existed. Created `user.js` with software-rendering
+  prefs in `~/.mozilla/firefox/hkjf1hs2.default-release/` (copy also in
+  `software.default`; template in
+  [tools/userspace/firefox-software-user.js](../tools/userspace/firefox-software-user.js)):
+  `gfx.webrender.software=true`, `gfx.canvas.accelerated=false`,
+  `layers.acceleration.disabled=true`, `webgl.disabled=true`, hardware video
+  decoding off. Verified: `prefs.js` contains those prefs after a headless
+  start. Slower, but keeps Firefox off the unstable GPU; delete `user.js` to
+  revert.
+- The Phosh session was restarted to pick up the restored gsd components; PIN,
+  the power-wake helper and the other fixes stayed in place.
