@@ -1,28 +1,36 @@
 #!/bin/sh
 # guacamoleb-session-fix - keep the SXMO session visible and its bar alive.
 #
-# Owner-observed 2026-11-26: after a session (re)start the DSI panel could stay
-# blanked (fbcon blank level 4) and swaybar's sxmobar status child could die,
-# leaving the bar empty. The session may also be restarted by tinydm after a
-# crash, and the one-shot version of this service only ran at boot.
+# Owner-observed 2026-11-26:
+#   * after a session (re)start the DSI panel could stay blanked (fbcon blank
+#     level 4) even though sway was running;
+#   * swaybar's `sxmobar` status child dies shortly after session start on
+#     every boot, leaving "[error reading from status command]" in the bar
+#     until `swaymsg reload`;
+#   * an empty /run/user/10000/sxmo.state leaves SXMO's state machine with an
+#     empty stage, so the power/volume hooks never run and buttons look dead.
 #
-# A second failure mode was an empty /run/user/10000/sxmo.state: SXMO's state
-# machine then transitions to an empty stage, the power/volume hooks never run,
-# and the buttons look dead. If the state file stays empty while a sway session
-# is running, this loop restores the "unlock" stage.
-#
-# This loop runs for the whole uptime: whenever a sway session socket appears
-# (including after a restart), it unblanks the framebuffer, reloads sway (which
-# respawns swaybar + sxmobar) and re-applies the SXMO key bindings.
+# This loop runs for the whole uptime and repairs all three conditions:
+# unblanks the framebuffer, reloads sway (which respawns swaybar/sxmobar) when
+# the session starts OR when sxmobar has died, and restores the "unlock" stage
+# when the state file stays empty.
 
 set -u
 RUNDIR=/run/user/10000
 statef="$RUNDIR/sxmo.state"
 last=""
 empty=0
+last_reload=0
 
 log() {
 	printf '%s %s\n' "$(date '+%Y-%m-%d %H:%M:%S')" "$*" >>/var/log/guacamoleb-session-fix.log 2>/dev/null || true
+}
+
+reload_bar() {
+	sock="$1"
+	su pmos -s /bin/sh -c "XDG_RUNTIME_DIR=$RUNDIR SWAYSOCK=$sock swaymsg reload" >/dev/null 2>&1 || true
+	su pmos -s /bin/sh -c "XDG_RUNTIME_DIR=$RUNDIR SWAYSOCK=$sock sxmo_swayinitconf.sh" >/dev/null 2>&1 || true
+	last_reload=$(date +%s)
 }
 
 # Capture session crashes: sway/swaybar cores land in /var/lib/coredumps.
@@ -40,8 +48,7 @@ while :; do
 	if [ -n "$sock" ] && [ "$sock" != "$last" ]; then
 		log "new sway session: $sock"
 		echo 0 >/sys/class/graphics/fb0/blank 2>/dev/null || true
-		su pmos -s /bin/sh -c "XDG_RUNTIME_DIR=$RUNDIR SWAYSOCK=$sock swaymsg reload" >/dev/null 2>&1 || true
-		su pmos -s /bin/sh -c "XDG_RUNTIME_DIR=$RUNDIR SWAYSOCK=$sock sxmo_swayinitconf.sh" >/dev/null 2>&1 || true
+		reload_bar "$sock"
 		last="$sock"
 		empty=0
 	elif [ -z "$sock" ] && [ -n "$last" ]; then
@@ -50,12 +57,20 @@ while :; do
 		empty=0
 	fi
 
+	# sxmobar dies shortly after session start; respawn it via a sway reload.
+	if [ -n "$last" ] && ! pgrep -x sxmobar >/dev/null 2>&1; then
+		now=$(date +%s)
+		if [ $((now - last_reload)) -ge 20 ]; then
+			log "sxmobar is not running; reloading swaybar"
+			reload_bar "$last"
+		fi
+	fi
+
 	# Repair a stuck empty SXMO state after ~10 s without a valid stage.
-	if [ -n "$last" ] && [ -f "$statef" ] && [ ! -s "$statef" ]; then
+	if [ -n "$last" ] && { [ ! -e "$statef" ] || [ ! -s "$statef" ]; }; then
 		empty=$((empty + 1))
 		if [ "$empty" -ge 2 ]; then
 			su pmos -s /bin/sh -c "printf unlock > $statef" >/dev/null 2>&1 || true
-			su pmos -s /bin/sh -c "XDG_RUNTIME_DIR=$RUNDIR SWAYSOCK=$last sxmo_state.sh get" >/dev/null 2>&1 || true
 			log "repaired empty sxmo.state -> unlock"
 			empty=0
 		fi

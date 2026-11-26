@@ -1,0 +1,4 @@
+=== stop service ===
+ * WARNING: hexagonrpcd-sdsp is already stopped
+=== gdb batch (30s) ===
+Starting /usr/bin/hexagonrpcd (INIT_ATTACH_SNS) on /dev/fastrpc-sdsp

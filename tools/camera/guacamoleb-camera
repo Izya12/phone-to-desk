@@ -1,0 +1,49 @@
+#!/bin/sh
+# guacamoleb-camera - take one RAW10 photo with the IMX586 and turn it into JPEG.
+#
+# The mainline CAMSS + libcamera "simple" pipeline exposes only a raw stream
+# (no ISP viewfinder yet), so a normal camera app cannot be used. This helper
+# captures one RAW10 frame, converts it half-resolution to PPM with
+# raw10topnm, encodes JPEG with cjpeg (fallbacks: ImageMagick, ffmpeg) and opens
+# the result with imv.
+set -eu
+PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
+export PATH
+
+OUTDIR="${HOME}/Pictures"
+mkdir -p "$OUTDIR"
+STAMP="$(date +%Y%m%d-%H%M%S)"
+RAW="/tmp/guacamoleb-camera-${STAMP}.raw"
+PPM="/tmp/guacamoleb-camera-${STAMP}.ppm"
+JPEG="${OUTDIR}/camera-${STAMP}.jpg"
+CAMERA="/base/soc@0/cci@ac4a000/i2c-bus@1/camera@1a"
+
+cleanup() {
+	rm -f "$RAW" "$PPM"
+}
+trap cleanup EXIT
+
+echo "Capturing from ${CAMERA} ..."
+cam -c "$CAMERA" --stream role=raw --capture=1 --file="$RAW" >/dev/null 2>&1
+if [ ! -s "$RAW" ]; then
+	echo "camera capture failed" >&2
+	exit 1
+fi
+
+raw10topnm "$RAW" "$PPM"
+
+if command -v cjpeg >/dev/null 2>&1; then
+	cjpeg -quality 92 -outfile "$JPEG" "$PPM"
+elif command -v magick >/dev/null 2>&1; then
+	magick "$PPM" -quality 92 "$JPEG"
+elif command -v convert >/dev/null 2>&1; then
+	convert "$PPM" -quality 92 "$JPEG"
+else
+	echo "no JPEG encoder (cjpeg/ImageMagick) found" >&2
+	exit 1
+fi
+echo "Saved ${JPEG}"
+
+if command -v imv >/dev/null 2>&1; then
+	exec imv "$JPEG"
+fi

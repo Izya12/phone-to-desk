@@ -1,0 +1,8 @@
+[Desktop Entry]
+Type=Application
+Name=Camera (raw)
+Comment=Capture one photo with the IMX586 (RAW10 -> JPEG) and open it
+Exec=/usr/local/bin/guacamoleb-camera
+Icon=camera-photo
+Terminal=false
+Categories=Graphics;Photography;

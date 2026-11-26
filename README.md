@@ -31,7 +31,7 @@ path. [Hardware support roadmap](docs/hardware-support-roadmap.md) ·
 | Device | OnePlus 7 GM1901, `guacamoleb`, Snapdragon 855 / SM8150 |
 | Device serial | `37d5a1f7` |
 | Linux location | Slot A only; slot B is protected |
-| Kernel | `7.0.0-sm8150-panel #5` |
+| Kernel | Slot A baseline `7.0.0-sm8150-panel #6` (backed up, see `artifacts/backups/2026-11-26-working-m2/`); subsystem candidate `7.0.0-sm8150-subsys-m2` RAM-booted with `fastboot boot` only |
 | Rootfs | postmarketOS edge, OpenRC, writable UFS rootfs |
 | Internal display | DSI-1, 1080×2340, connected/enabled |
 | External display | DP-1, 2560×1080, connected/enabled through USB-C dock |
@@ -40,6 +40,60 @@ path. [Hardware support roadmap](docs/hardware-support-roadmap.md) ·
 | Desktop | Sxmo on sway (phone mode) / labwc with Xwayland (desktop mode); Xorg and XFCE removed |
 | Network | USB NCM `172.16.42.1`; Wi-Fi `wlan0`, DHCP and SSH verified |
 | Rollback | Authorized slot-A image only; never switch slots |
+
+### Work state on 2026-11-26
+
+Full detail: [status summary](docs/evidence/2026-11-26-status-summary.md).
+
+**Done and observed on this unit**
+
+- M2 SXMO baseline works and is backed up: boot image, rootfs config snapshot
+  and package list in `artifacts/backups/2026-11-26-working-m2/` (short test,
+  see caveat below).
+- Subsystem candidate (`-subsys-m2` kernel, M2 DTB base) RAM boots with a
+  **working SXMO session on the internal panel**: panel module, backlight,
+  touch, volume keys, power wake and a live status bar.
+- **Camera:** IMX586 captures 4000×3000 RAW10; a small helper app
+  (**Camera (raw)** in the SXMO menu, `guacamoleb-camera`) saves a JPEG to
+  `~/Pictures/` and opens it. Owner confirmed the app works.
+- **Audio:** card `O7 [OnePlus 7]`, 8 `QUAT_MI2S_RX Audio Mixer` controls,
+  1 kHz tone played through `hw:0,0` without error.
+- **Modem:** SLPI/ADSP/modem remoteprocs run; ModemManager lists
+  `[QUALCOMM INCORPORATED] 0` (no SIM inserted, so cellular is untested).
+- **Session robustness:** `guacamoleb-session-fix` now unblanks the panel,
+  reloads sway when `sxmobar` dies (status bar self-heals) and repairs an empty
+  `sxmo.state`; `~/.profile` no longer latches `~/.autostart-disabled` after a
+  transient failure. Power key is owned by `guacamoleb-powerkey` and
+  `logind` ignores it.
+
+**Open / failed**
+
+- **Sensors (ALS, accelerometer, gyro, magnetometer): FAILED.** QRTR service
+  400 and the SSC PD are up, but `hexagonrpcd` segfaults while processing the
+  registry; `libssc` never enumerates a sensor, so auto-brightness and
+  auto-rotate are blocked. The `sns_reg_ctrl` metadata file was added on the
+  device, and a gdb run did not reproduce the crash within 3 minutes — the
+  failure is still unexplained. [Sensors recon](docs/sensors/recon.md)
+- **Front camera IMX471:** chip-ID probe fails with `-EIO`; 5 MP depth camera
+  is unmodelled.
+- **Camera quality:** the mainline pipeline exposes RAW only — no ISP, no
+  preview, no auto-exposure/white balance yet; the helper app output is a
+  half-resolution demosaic and looks dark/green on this unit.
+- **Long-run stability:** the M2 baseline snapshot was tested ~30 minutes
+  only; no hours-long or suspend/resume run has been recorded.
+- **Panel driver** is still packaged as an out-of-tree module for the
+  `-subsys` kernel; it is not yet a regular kernel patch.
+
+**Next**
+
+1. Debug the `hexagonrpcd` fault (gdb with the SSC registry interaction,
+   compare against the nura reference file-service behaviour).
+2. Fix the IMX471 power sequence; model the depth camera later.
+3. Move the panel driver into `patches/kernel/` and ship the Adreno firmware
+   in the device package.
+4. Long-run SXMO stability run, then a permanent image decision (needs owner
+   authorization and a fastboot test before any flash).
+
 
 ## Completed work
 
@@ -68,11 +122,13 @@ path. [Hardware support roadmap](docs/hardware-support-roadmap.md) ·
 | Wayland phone session | Sxmo on sway on the internal panel: legacy DRM, software cursor, deviceprofile without root, volume-key navigation | [`docs/evidence/2026-11-25-sxmo-phone-session-result.md`](docs/evidence/2026-11-25-sxmo-phone-session-result.md) | **OBSERVED** |
 | Desktop session | labwc with Xwayland driving both DSI-1 and the docked DP-1 output | [`docs/bringup-journal.md`](docs/bringup-journal.md) | **OBSERVED** |
 | Subsystem display | `-subsys` kernel + DTB: DSI panel driver module loaded, `card0-DSI-1 connected/enabled`, backlight works, owner confirmed the boot log on screen | [`docs/evidence/2026-11-26-hardware-session-002/README.md`](docs/evidence/2026-11-26-hardware-session-002/README.md) | **OBSERVED** |
-| Subsystem cameras | CAMSS probes after removing two remote-endless endpoints; main IMX586 binds and captures 4000×3000 RAW at ~30 fps; front IMX471 fails chip-ID (`-EIO`), 5 MP depth camera unmodelled | [`docs/evidence/2026-11-26-hardware-session-002/README.md`](docs/evidence/2026-11-26-hardware-session-002/README.md) | **PARTIAL** (main OBSERVED, front FAILED) |
-| Subsystem audio | Card `O7 [OnePlus 7]`, UCM2 HiFi verb, TFA9874 x2 unmuted and quiet playback without error after a `snd_soc_sm8150` reload; boot-time probe order still wrong, audibility not yet owner-confirmed | [`docs/evidence/2026-11-26-hardware-session-002/README.md`](docs/evidence/2026-11-26-hardware-session-002/README.md) | **PARTIAL** |
-| Subsystem sensors | SSC firmware/PD and hexagonrpcd registry write work, but libssc never enumerates a sensor (`Unknown`); auto-brightness and auto-rotate blocked | [`docs/evidence/2026-11-26-hardware-session-002/README.md`](docs/evidence/2026-11-26-hardware-session-002/README.md), [`docs/sensors/recon.md`](docs/sensors/recon.md) | **FAILED** |
+| Subsystem cameras | CAMSS probes; main IMX586 binds and captures 4000×3000 RAW10 (simple-pipeline capture, ~15 MB/frame); a **Camera (raw)** helper app converts a frame to JPEG and opens it; front IMX471 fails chip-ID (`-EIO`), 5 MP depth camera unmodelled; no ISP/AE/AWB yet | [`docs/evidence/2026-11-26-hardware-session-004/README.md`](docs/evidence/2026-11-26-hardware-session-004/README.md), `tools/camera/` | **PARTIAL** (main OBSERVED, front FAILED) |
+| Camera helper app | `guacamoleb-camera` + `raw10topnm` + `cjpeg`, SXMO menu entry **Camera (raw)**; owner confirmed it opens and saves a JPEG | `tools/camera/guacamoleb-camera`, `artifacts/camera-test-photo.jpg` | **OBSERVED** |
+| Subsystem audio | Card `O7 [OnePlus 7]`, UCM2 HiFi verb, 8 `QUAT_MI2S_RX Audio Mixer` controls, TFA9874 x2; 1 kHz tone played via `hw:0,0` without error on the candidate boot; owner heard audio earlier | [`docs/evidence/2026-11-26-hardware-session-004/README.md`](docs/evidence/2026-11-26-hardware-session-004/README.md) | **PARTIAL** |
+| Subsystem sensors | SSC firmware/PD and QRTR service 400 up; `sns_reg_ctrl` metadata added; `hexagonrpcd` still segfaults during registry processing and `libssc` never enumerates a sensor (`Unknown`); a 3-minute gdb run did not reproduce the crash | [`docs/evidence/2026-11-26-hardware-session-004/README.md`](docs/evidence/2026-11-26-hardware-session-004/README.md), [`docs/sensors/recon.md`](docs/sensors/recon.md) | **FAILED** |
+| SXMO session robustness | Session watchdog unblanks the panel, reloads sway when `sxmobar` dies (bar self-heal) and repairs an empty `sxmo.state`; `~/.profile` no longer latches `~/.autostart-disabled`; stale sway holding `/dev/dri/card0` documented as the restart trap | `packaging/device-oneplus-guacamoleb/guacamoleb-session-fix*`, `tools/hardware/wayland/profile` | **OBSERVED** |
 | Working baseline snapshot | M2 SXMO image on slot A with a live SXMO/sway session, working touch/buttons/power-wake/status bar; **short test only (~30 min), no long-run stability claim**; boot image and rootfs config snapshot backed up | [`docs/evidence/2026-11-26-working-snapshot/README.md`](docs/evidence/2026-11-26-working-snapshot/README.md) | **OBSERVED (short)** |
-| Subsystem modem | ModemManager detects the modem over QRTR, IPA driver loaded; `failed: sim-missing` (no SIM), so cellular is untestable this session | [`docs/evidence/2026-11-26-hardware-session-002/README.md`](docs/evidence/2026-11-26-hardware-session-002/README.md) | **PARTIAL** |
+| Subsystem modem | ModemManager detects the modem over QRTR (`[QUALCOMM INCORPORATED] 0`), IPA driver loaded, SLPI/ADSP/modem remoteprocs running; no SIM, so registration/data are untestable | [`docs/evidence/2026-11-26-hardware-session-004/README.md`](docs/evidence/2026-11-26-hardware-session-004/README.md) | **PARTIAL** |
 
 ## Offline subsystem implementation (2026-11-25)
 
@@ -125,11 +181,11 @@ means no claim is made.
 | Bluetooth | ✅ Working | QCA controller, UART13, BlueZ | HID keyboard/mouse paired and connected; broader audio profiles not claimed |
 | Battery gauge | ✅ Working | PM8150B fuel gauge | Percentage, voltage, temperature and charge state observed |
 | Charging through dock | ⚠️ Partial | PM8150B / dock power path | Owner observed slow charging through the dock. Charge rate and behavior under sustained load still need measurement. |
-| Audio | 🛠️ WIP | SLIMbus WCD9340 + 2× NXP TFA9874 on QUATERNARY MI2S + QDSP6 ADSP | Offline implementation complete: DT fragment, two kernel patches (TFA9874 codec, SLIMbus multi-link map) and a packaged UCM2 profile; the ADSP firmware (`ADSP.HT.5.0.1-00196`, UNTESTED boot) is in the firmware APK. No ALSA card can appear until that package is installed on the device; speaker and microphone playback remain **UNTESTED**. [Audio recon](docs/audio/recon.md) |
-| Brightness Sensor (ambient light) | 🛠️ WIP | SLPI SSC ALS = **STK2232** (OBSERVED from the per-unit persist registry; see sensor recon §8) → hexagonrpcd/libssc → iio-sensor-proxy; backlight `/sys/class/backlight/ae94000.dsi.0` | Offline implementation: DT/table/patch for the SLPI path plus a session auto-brightness daemon package. No mainline IIO driver exists for the part; no ALS sample or auto-brightness behaviour observed on this unit — **UNTESTED**. [Brightness section](docs/sensors/recon.md) |
-| Cameras | 🛠️ WIP | SM8150 CAMSS + 2× CCI + C-PHY, Sony IMX586 (main), Sony IMX471 (front), LC898217XC AF | Offline implementation: 17 ported kernel patches and a 3-slot DT fragment. The 5 MP depth camera model is unknown and has no driver (slot disabled). No native Linux capture evidence — **UNTESTED**. [Camera recon](docs/cameras/recon.md) |
-| Modem / cellular data | 🛠️ WIP | MPSS PAS + QRTR + IPA v4.1 (`rmnet_ipa0`) | MPSS/GLINK already run for Wi-Fi; added IPA DT enable (TrustZone GSI loader), bounded `gsi_trans_commit_wait` and the IPA v4.1 AP_MODEM_TX mapping fix, plus QRTR/ModemManager packaging. `ipa_fws.mbn` has now been extracted from the vendor image and hashed into the firmware bundle; SIM/registration/data remain **UNTESTED**. [Modem recon](docs/modem/recon.md) |
-| Sensors / auto-rotate | 🛠️ WIP | SLPI sensor DSP (SSC) + FastRPC; LSM6DSM accelerometer/gyro, MMC5603x magnetometer, STK2232 ALS (per-unit persist registry OBSERVED) | Offline implementation: one FastRPC kernel patch, SLPI DT fragment (reserved pool, `qcom,vmids`), and the hexagonrpcd + libssc + iio-sensor-proxy userspace chain with a guacamoleb mount matrix. `slpi.mdt` + bNN and the firmware/device packages are installed; exact part list OBSERVED from the per-unit `persist` registry (STK2232, LSM6DSM, MMC5603x). No native Linux physical validation — **UNTESTED**. [Sensors recon](docs/sensors/recon.md) |
+| Audio | 🛠️ WIP | SLIMbus WCD9340 + 2× NXP TFA9874 on QUATERNARY MI2S + QDSP6 ADSP | **OBSERVED on the `-subsys-m2` candidate:** card `O7 [OnePlus 7]` with 8 `QUAT_MI2S_RX Audio Mixer` controls; a 1 kHz tone played through `hw:0,0` without error and the owner heard audio in an earlier session. UCM2 profile and TFA9874 bring-up are in the device package; route switching across speaker/earpiece/mic and call audio remain **UNTESTED**. [Audio recon](docs/audio/recon.md) |
+| Brightness Sensor (ambient light) | ❌ Not working | SLPI SSC ALS = **STK2232** (OBSERVED from the per-unit persist registry; see sensor recon §8) → hexagonrpcd/libssc → iio-sensor-proxy; backlight `/sys/class/backlight/ae94000.dsi.0` | SSC PD and QRTR service 400 are up, but `hexagonrpcd` segfaults and `libssc` never enumerates a sensor, so no ALS sample or auto-brightness behaviour is possible yet — **FAILED**. [Brightness section](docs/sensors/recon.md) |
+| Cameras | 🛠️ WIP | SM8150 CAMSS + 2× CCI + C-PHY, Sony IMX586 (main), Sony IMX471 (front), LC898217XC AF | **OBSERVED:** main IMX586 captures 4000×3000 RAW10; the **Camera (raw)** helper app saves a JPEG to `~/Pictures/` and opens it (owner-confirmed). Front IMX471 fails chip-ID (`-EIO`), the 5 MP depth camera is unmodelled and its port disabled. No ISP/AE/AWB/preview yet. [Camera recon](docs/cameras/recon.md) |
+| Modem / cellular data | 🛠️ WIP | MPSS PAS + QRTR + IPA v4.1 (`rmnet_ipa0`) | **OBSERVED:** SLPI/ADSP/modem remoteprocs running, IPA driver loaded, ModemManager lists `[QUALCOMM INCORPORATED] 0`. No SIM is inserted, so registration and data remain **UNTESTED**. [Modem recon](docs/modem/recon.md) |
+| Sensors / auto-rotate | ❌ Not working | SLPI sensor DSP (SSC) + FastRPC; LSM6DSM accelerometer/gyro, MMC5603x magnetometer, STK2232 ALS (per-unit persist registry OBSERVED) | SSC PD is up and the serviced registry is writable, `sns_reg_ctrl` metadata added, but `hexagonrpcd` segfaults while processing the registry; `libssc`/iio-sensor-proxy enumerate nothing, so auto-rotate and auto-brightness are blocked — **FAILED**. Needs a working `hexagonrpcd` run under gdb/registry tracing. [Sensors recon](docs/sensors/recon.md) |
 | Vibration / haptics | ⏳ Not tested | AW8697 candidate path | No native Linux actuator test recorded |
 | NFC | ⏳ Not tested | NXP NCI candidate path | No tag-read evidence |
 | Permanent installation | ⚠️ Partial | Authorized `boot_a` deployment only | Native Linux is deployed on slot A; final long-run and recovery claims remain open |

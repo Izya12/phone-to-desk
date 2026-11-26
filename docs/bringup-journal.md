@@ -2773,3 +2773,31 @@ dropped to a console and the input/display peripherals looked dead.
   holds `/dev/dri/card0`; the subsystem stack is *not* in this baseline (its
   candidate image stays `build/bringup-kernel-m2/boot-subsystems-m2.img`,
   `6e99ee94…`, for `fastboot boot` only).
+
+## 2026-11-26 — subsystem candidate on M2 base boots with SXMO (session 004)
+
+- **No flash:** `fastboot boot build/bringup-kernel-m2/boot-subsystems-m2.img`
+  (sha256 `6e99ee94…`, kernel `7.0.0-sm8150-subsys-m2`, DTB `e161f6c7…`).
+- **OBSERVED working on this RAM boot:** panel driver loaded (DI-1 connected,
+  backlight 1023), SXMO/sway with a live status bar and lock screen, touch and
+  power/volume keys, IMX586 raw capture (4000x3000, 15 024 000 B), audio card
+  `O7` with 8 `QUAT_MI2S_RX` mixer controls and a 1 kHz tone played, SLPI/ADSP/
+  modem remoteprocs running and ModemManager listing the modem
+  (`[QUALCOMM INCORPORATED] 0`). Screenshots:
+  `docs/evidence/2026-11-26-hardware-session-004/screen-final.png`.
+- **Session bugs fixed on rootfs:** stale sway holding `/dev/dri/card0` made new
+  sessions fail `Resource busy` (old session must be killed before restarting
+  tinydm); `~/.profile` no longer latches `~/.autostart-disabled` automatically;
+  `guacamoleb-session-fix` now reloads sway whenever `sxmobar` dies (bar
+  respawn) and repairs an empty `sxmo.state` to `unlock`.
+- **Sensors still FAILED:** `hexagonrpcd 0.4.0-r17` survives briefly and then
+  segfaults while the DSP processes the registry; adding the missing
+  `sns_reg_ctrl` metadata file and symlink did not change the failure
+  (`Could not read file: Is a directory`, missing `/proc/oppoVersion/modemType`,
+  then `Segmentation fault`). The 0005 namespace patch was dropped: the nura
+  0001 patch already maps `/persist/sensors/registry` to the writable
+  `/usr/share/qcom/.../sensors` directory, so our extra mapping was redundant
+  and did not apply cleanly on top of it.
+- **Next:** run the installed `gdb` on hexagonrpcd (`tools/bringup/debug-hexagonrpcd-backtrace.sh`)
+  during a candidate boot to get the crashing function/line; keep the device on
+  the M2 baseline otherwise.

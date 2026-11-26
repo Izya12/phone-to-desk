@@ -57,7 +57,9 @@ if [ "$need_import" = 1 ]; then
 fi
 
 # hexagonrpcd can only open existing files; the DSP rewrites these.
-for f in sns_reg_version file1 file2; do
+# sns_reg_ctrl is read by the SM8150 SSC firmware as well (it exists on the
+# persist partition); create it next to the other metadata files.
+for f in sns_reg_version sns_reg_ctrl file1 file2; do
 	[ -f "$dst/$f" ] || : > "$dst/$f"
 done
 

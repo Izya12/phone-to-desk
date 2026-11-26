@@ -1,0 +1,21 @@
+=== final candidate state ===
+7.0.0-sm8150-subsys-m2
+ 05:56:38 up 11 min,  0 users,  load average: 0.26, 0.20, 0.10
+/sys/class/drm/card0-DSI-1/status=connected
+/sys/class/backlight/ae94000.dsi.0/brightness=1023
+/sys/class/graphics/fb0/blank=0
+10677 sxmo_swayinit.s
+10808 sway
+15847 sxmobar
+remoteproc0: slpi running
+remoteproc1: modem running
+remoteproc2: adsp running
+    /org/freedesktop/ModemManager1/Modem/0 [QUALCOMM INCORPORATED] 0
+8
+Available cameras:
+1: Internal back camera (/base/soc@0/cci@ac4a000/i2c-bus@1/camera@1a)
+ * status: stopped
+ * status: started
+unlock
+99
+-rw-r--r-- 1 pmos pmos 2038841 Nov 26 05:56 /tmp/cand-final.png
