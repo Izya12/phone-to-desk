@@ -1,0 +1,1278 @@
+NOTE: Consider running apk upgrade with --prune and/or --available.
+The following packages are no longer available from a repository:
+  device-oneplus-guacamoleb
+  device-oneplus-guacamoleb-openrc
+  firmware-oneplus-guacamoleb libhexagonrpc
+The following packages will be REMOVED:
+  polkit (128-r0)
+  polkit-noelogind-libs (128-r0)
+The following NEW packages will be installed:
+  accountsservice (26.27.3-r0)
+  accountsservice-lang (26.27.3-r0)
+  adwaita-fonts (51.0-r0)
+  adwaita-fonts-mono (51.0-r0)
+  adwaita-fonts-sans (51.0-r0)
+  alpine-appstream-downloader (0.6-r4)
+  alsa-plugins-pulse (1.2.12-r3)
+  anthy (9100h-r4)
+  apk-polkit-rs (3.0.2-r0)
+  apk-polkit-rs-openrc (3.0.2-r0)
+  appstream (1.2.1-r0)
+  appstream-compose (1.2.1-r0)
+  appstream-lang (1.2.1-r0)
+  axc (0.3.7-r2)
+  bash (5.3.9-r2)
+  blake3-libs (1.8.7-r1)
+  cairomm (1.18.1-r0)
+  callaudiocli (0.1.99-r0)
+  callaudiod (0.1.99-r0)
+  callaudiod-libs (0.1.99-r0)
+  calls (51.1-r0)
+  calls-lang (51.1-r0)
+  cellbroadcastd (0.0.3-r2)
+  cellbroadcastd-libs (0.0.3-r2)
+  cfitsio (4.7.0-r0)
+  cgif (0.5.4-r0)
+  chatty (0.8.9-r19)
+  chatty-lang (0.8.9-r19)
+  colord (1.4.8-r4)
+  colord-gtk (0.3.1-r0)
+  colord-gtk-lang (0.3.1-r0)
+  colord-lang (1.4.8-r4)
+  colord-udev (1.4.8-r4)
+  cracklib (2.10.3-r1)
+  cracklib-words (2.10.3-r1)
+  cups-pk-helper (0.2.7-r3)
+  cups-pk-helper-lang (0.2.7-r3)
+  cyrus-sasl (2.1.28-r9)
+  cyrus-sasl-openrc (2.1.28-r9)
+  cyrus-sasl-scram (2.1.28-r9)
+  dbus-glib (0.116-r0)
+  dbus-x11 (1.16.4-r1)
+  dconf (51.0-r0)
+  desktop-file-utils (0.28-r0)
+  directfb (1.7.7-r8)
+  djvulibre-libs (3.5.30-r0)
+  enchant2-libs (2.8.15-r0)
+  eudev-hwids (9999.3.2.14-r7)
+  evince-libs (48.5-r0)
+  evolution-data-server (3.62.0-r4)
+  evolution-data-server-lang (3.62.0-r4)
+  exempi-libs (2.6.6-r0)
+  exiv2-libs (0.28.9-r0)
+  faac (1.31.1-r0)
+  faad2-libs (2.11.2-r0)
+  feedbackd (0.8.10-r0)
+  feedbackd-device-themes (0.8.9-r0)
+  feedbackd-media-roles (0.8.10-r0)
+  feedbackd-udev (0.8.10-r0)
+  ffmpeg7-libavcodec (7.1.5-r3)
+  ffmpeg7-libavutil (7.1.5-r3)
+  ffmpeg7-libswresample (7.1.5-r3)
+  firefox-esr (153.8.0-r0)
+  flatpak-libs (1.18.4-r0)
+  flite (2.2-r7)
+  folks (0.15.12-r2)
+  folks-lang (0.15.12-r2)
+  gcr (3.41.2-r3)
+  gcr-base (3.41.2-r3)
+  gcr-lang (3.41.2-r3)
+  gcr-ssh-agent (4.4.0.1-r1)
+  gcr4 (4.4.0.1-r1)
+  gcr4-base (4.4.0.1-r1)
+  gcr4-lang (4.4.0.1-r1)
+  gdbm (1.26-r0)
+  geocode-glib (3.26.4-r5)
+  gexiv2-0.16 (0.16.2-r0)
+  gjs (1.90.1-r0)
+  glibmm (2.90.0-r0)
+  glycin-heif (2.2.6-r0)
+  glycin-jxl (2.2.6-r0)
+  glycin-loaders-all (2.2.6-r0)
+  glycin-thumbnailer (2.2.6-r0)
+  gmobile (0.7.5-r0)
+  gmobile-udev (0.7.5-r0)
+  gnome-app-list (2026.08-r0)
+  gnome-app-provider-gnome-software (14-r1)
+  gnome-autoar (0.5.2-r0)
+  gnome-backgrounds (51.0.1-r0)
+  gnome-bluetooth (47.2-r0)
+  gnome-bluetooth-lang (47.2-r0)
+  gnome-bluetooth-libs (47.2-r0)
+  gnome-bluetooth-udev (47.2-r0)
+  gnome-calculator (51.1-r0)
+  gnome-calculator-lang (51.1-r0)
+  gnome-calendar (51.0-r0)
+  gnome-calendar-lang (51.0-r0)
+  gnome-clocks (51.0-r0)
+  gnome-clocks-lang (51.0-r0)
+  gnome-console (51.0-r0)
+  gnome-console-lang (51.0-r0)
+  gnome-contacts (51.0-r0)
+  gnome-contacts-lang (51.0-r0)
+  gnome-control-center (51.1-r0)
+  gnome-control-center-lang (51.1-r0)
+  gnome-disk-utility (46.1-r2)
+  gnome-disk-utility-lang (46.1-r2)
+  gnome-keyring (51.1-r0)
+  gnome-keyring-lang (51.1-r0)
+  gnome-keyring-openrc (51.1-r0)
+  gnome-keyring-pam (51.1-r0)
+  gnome-online-accounts (3.58.1-r0)
+  gnome-online-accounts-lang (3.58.1-r0)
+  gnome-session (48.0-r5)
+  gnome-session-lang (48.0-r5)
+  gnome-settings-daemon (51.1-r0)
+  gnome-settings-daemon-lang (51.1-r0)
+  gnome-settings-daemon-udev (51.1-r0)
+  gnome-shell-schemas (51.1-r0)
+  gnome-software (51.1-r0)
+  gnome-software-lang (51.1-r0)
+  gnome-software-lib (51.1-r0)
+  gnome-software-plugin-apk2 (0.0.3-r1)
+  gnome-system-monitor (51.1-r0)
+  gnome-system-monitor-lang (51.1-r0)
+  gnome-text-editor (51.0-r0)
+  gnome-text-editor-lang (51.0-r0)
+  gnome-weather (50.0-r0)
+  gnome-weather-lang (50.0-r0)
+  gnupg-dirmngr (2.5.22-r0)
+  gnupg-gpgconf (2.5.22-r0)
+  gnupg-keyboxd (2.5.22-r0)
+  gom (0.5.6-r0)
+  gom-pyc (0.5.6-r0)
+  gpg (2.5.22-r0)
+  gpg-agent (2.5.22-r0)
+  gpgme (2.3.1-r0)
+  gpgsm (2.5.22-r0)
+  gptfdisk (1.0.10-r1)
+  greetd (0.10.3-r12)
+  greetd-openrc (0.10.3-r12)
+  greetd-phrog (0.53.0-r0)
+  greetd-phrog-schemas (0.53.0-r0)
+  gsm (1.0.24-r0)
+  gsound (1.0.3-r3)
+  gspell (1.14.5-r0)
+  gspell-lang (1.14.5-r0)
+  gst-audio-thumbnailer (1.1.0-r1)
+  gst-plugins-bad (1.28.9-r0)
+  gst-plugins-bad-lang (1.28.9-r0)
+  gst-plugins-good (1.28.9-r0)
+  gst-plugins-good-lang (1.28.9-r0)
+  gst-thumbnailers (1.1.0-r1)
+  gst-video-thumbnailer (1.1.0-r1)
+  gtk-update-icon-cache (3.24.52-r0)
+  gtk4.0 (4.24.1-r0)
+  gtk4.0-lang (4.24.1-r0)
+  gtkmm4 (4.24.0-r0)
+  gtksourceview5 (5.22.0-r0)
+  gtksourceview5-lang (5.22.0-r0)
+  gweather-locations (2026.2-r0)
+  gweather-locations-lang (2026.2-r0)
+  harfbuzz-icu (14.2.1-r0)
+  harfbuzz-subset (14.2.1-r0)
+  heimdal-libs (7.8.0-r5)
+  hicolor-icon-theme (0.18-r0)
+  hidapi (0.15.0-r0)
+  hunspell-en-us (2020.12.07-r4)
+  hwdata (0.413-r0)
+  hwdata-net (0.413-r0)
+  hwdata-pnp (0.413-r0)
+  hwloc (2.15.0-r0)
+  hyphen (2.8.8-r3)
+  ibus (1.5.35-r0)
+  ibus-gtk3 (1.5.35-r0)
+  ibus-gtk4 (1.5.35-r0)
+  ibus-lang (1.5.35-r0)
+  ibus-pyc (1.5.35-r0)
+  imath (3.2.2-r1)
+  inih-inireader (62-r0)
+  iso-codes (4.20.1-r0)
+  iso-codes-lang (4.20.1-r0)
+  keyutils-libs (1.6.3-r4)
+  krb5-conf (1.0-r2)
+  krb5-libs (1.22.3-r0)
+  ldb (4.23.10-r0)
+  libaccountsservice (26.27.3-r0)
+  libadwaita (1.10.0-r0)
+  libadwaita-lang (1.10.0-r0)
+  libassuan (3.0.2-r0)
+  libatasmart (0.19-r4)
+  libauth-samba (4.23.10-r0)
+  libavc1394 (0.5.4-r3)
+  libavif (1.4.2-r0)
+  libblockdev (3.5.0-r0)
+  libbytesize (2.12-r1)
+  libbytesize-lang (2.12-r1)
+  libcanberra (0.30-r12)
+  libcanberra-gstreamer (0.30-r12)
+  libcanberra-gtk3 (0.30-r12)
+  libcanberra-pulse (0.30-r12)
+  libcloudproviders (0.4.2-r0)
+  libcmatrix (0.0.4-r0)
+  libcolord (1.4.8-r4)
+  libdbusmenu-glib (16.04.0-r6)
+  libdbusmenu-gtk3 (16.04.0-r6)
+  libdc1394 (2.2.7-r0)
+  libdeflate (1.26-r0)
+  libdv (1.0.0-r8)
+  libeditorconfig (0.12.11-r0)
+  libexif (0.6.26-r0)
+  libfyaml (0.9.6-r1)
+  libgcrypt (1.12.4-r0)
+  libgee (0.20.8-r1)
+  libglycin-gtk4 (2.2.6-r0)
+  libgnome-bg-4 (51.0-r0)
+  libgnome-desktop-4 (51.0-r0)
+  libgnome-qr-4 (51.0-r0)
+  libgpg-error (1.61-r0)
+  libgsf (1.14.60-r1)
+  libgsf-lang (1.14.60-r1)
+  libgsystemservice (0.3.0-r0)
+  libgtop (2.41.3-r1)
+  libgtop-lang (2.41.3-r1)
+  libgusb (0.4.9-r1)
+  libgweather4 (4.6.0-r0)
+  libgweather4-lang (4.6.0-r0)
+  libhandy1 (1.8.3-r0)
+  libhandy1-lang (1.8.3-r0)
+  libheif-openh264 (1.23.7-r0)
+  libheif-openjpeg (1.23.7-r0)
+  libhunspell (1.7.3-r0)
+  libical (3.0.20-r1)
+  libidn (1.44-r0)
+  libiec61883 (1.2.0-r4)
+  libimagequant (4.4.1-r0)
+  libksba (1.7.0-r0)
+  libldap (2.6.15-r0)
+  libmanette (0.2.13-r0)
+  libmodplug (0.8.9.0-r3)
+  libnma-common (1.10.6-r4)
+  libnma-gtk4 (1.10.6-r4)
+  libnvme (1.16.2-r0)
+  libomemo (0.8.1-r0)
+  libosinfo (1.12.0-r0)
+  libosinfo-lang (1.12.0-r0)
+  libpeas2 (2.2.1-r0)
+  libpeas2-lang (2.2.1-r0)
+  libphosh (0.59.0-r1)
+  libportal (0.11.0-r1)
+  libportal-gtk4 (0.11.0-r1)
+  libpulse-mainloop-glib (17.0-r10)
+  libpurple (2.14.14-r0)
+  libpwquality (1.4.5-r6)
+  libpwquality-lang (1.4.5-r6)
+  libqrencode (4.1.1-r3)
+  libraw1394 (2.1.2-r5)
+  librtmp (2.4_git20190330-r5)
+  libsasl (2.1.28-r9)
+  libsecret (0.21.7-r0)
+  libsecret-lang (0.21.7-r0)
+  libshout (2.4.6-r4)
+  libsigc++3 (3.8.1-r0)
+  libsignal-protocol-c (2.3.3-r3)
+  libsmbclient (4.23.10-r0)
+  libspelling (0.4.11-r0)
+  libspelling-lang (0.4.11-r0)
+  libsrtp (2.8.0-r0)
+  libstemmer (3.1.1-r0)
+  libtag (2.2.1-r0)
+  libtinysparql (3.12.0-r0)
+  libverto (0.3.2-r2)
+  libwacom (2.17.0-r2)
+  libwacom-udev (2.17.0-r2)
+  libwbclient (4.23.10-r0)
+  libxkbcommon-x11 (1.13.2-r0)
+  libxslt (1.1.43-r4)
+  libzbar (0.23.93-r2)
+  lmdb (0.9.36-r0)
+  localsearch (3.12.0-r1)
+  localsearch-lang (3.12.0-r1)
+  loupe (51.2-r0)
+  loupe-lang (51.2-r0)
+  malcontent (0.14.0-r2)
+  malcontent-lang (0.14.0-r2)
+  malcontent-libs (0.14.0-r2)
+  mozjs (140.17.0-r0)
+  mutter-schemas (51.1-r0)
+  mxml (3.3.1-r0)
+  nautilus (51.1-r0)
+  nautilus-lang (51.1-r0)
+  ndctl-libs (80-r1)
+  neon (0.36.0-r0)
+  npth (1.8-r0)
+  obex-capabilities (0.2.1-r10)
+  obex-capabilities-pyc (0.2.1-r10)
+  obexd-enhanced (5.88-r0)
+  olm (3.2.16-r2)
+  onetbb (2023.2.0-r0)
+  openal-soft-libs (1.25.2-r2)
+  opencore-amr (0.1.6-r1)
+  openexr-libiex (3.4.15-r0)
+  openexr-libilmthread (3.4.15-r0)
+  openexr-libopenexr (3.4.15-r0)
+  openexr-libopenexrcore (3.4.15-r0)
+  openh264 (2.6.0-r0)
+  openjpeg (2.5.4-r2)
+  openrc-settingsd (1.5.0-r3)
+  openrc-settingsd-openrc (1.5.0-r3)
+  openssh-client-common (10.6_p2-r0)
+  openssh-client-default (10.6_p2-r0)
+  osinfo-db (20260812-r0)
+  ostree (2026.4-r0)
+  pangomm (2.56.2-r0)
+  papers (51.1-r0)
+  papers-lang (51.1-r0)
+  papers-libs (51.1-r0)
+  papers-nautilus (51.1-r0)
+  phoc (0.59.0-r0)
+  phoc-lang (0.59.0-r0)
+  phoc-schemas (0.59.0-r0)
+  phosh (0.59.0-r1)
+  phosh-lang (0.59.0-r1)
+  phosh-portalsconf (0.59.0-r1)
+  phosh-schemas (0.59.0-r1)
+  phosh-wallpapers (0.55.0-r1)
+  pinentry (1.3.2-r0)
+  polkit-elogind (128-r0)
+  polkit-elogind-libs (128-r0)
+  poppler (25.12.0-r1)
+  poppler-glib (25.12.0-r1)
+  postmarketos-artwork-wallpapers (26.06-r3)
+  postmarketos-artwork-wallpapers-gnome (26.06-r3)
+  postmarketos-base-ui-gnome (14-r1)
+  postmarketos-base-ui-gnome-mobile (2-r0)
+  postmarketos-base-ui-gnome-mobile-udev (2-r0)
+  postmarketos-base-ui-gnome-openrc (14-r1)
+  postmarketos-base-ui-qt-tweaks (67-r0)
+  postmarketos-base-ui-qt-wayland (67-r0)
+  postmarketos-ui-phosh (34-r0)
+  postmarketos-ui-phosh-default-osk (34-r0)
+  postmarketos-ui-phosh-openrc (34-r0)
+  postmarketos-usb-moded (11-r0)
+  postmarketos-usb-moded-default-profile-developer (11-r0)
+  postmarketos-usb-moded-openrc (11-r0)
+  power-profiles-daemon (0.30-r1)
+  presage (0.9.1-r3)
+  purple-carbons (0.2.3-r0)
+  purple-lurch (0.7.0-r2)
+  purple-xmpp (2.14.14-r0)
+  purple-xmpp-http-upload (0.2.4-r1)
+  py3-certifi (2026.10.23-r0)
+  py3-certifi-pyc (2026.10.23-r0)
+  py3-charset-normalizer (3.5.1-r0)
+  py3-charset-normalizer-pyc (3.5.1-r0)
+  py3-dbus (1.4.0-r1)
+  py3-dbus-pyc (1.4.0-r1)
+  py3-docopt (0.6.2-r12)
+  py3-docopt-pyc (0.6.2-r12)
+  py3-gobject3 (3.58.1-r0)
+  py3-gobject3-atspi (2.62.1-r0)
+  py3-gobject3-atspi-pyc (2.62.1-r0)
+  py3-gobject3-pyc (3.58.1-r0)
+  py3-idna (3.20-r0)
+  py3-idna-pyc (3.20-r0)
+  py3-requests (2.34.2-r0)
+  py3-requests-pyc (2.34.2-r0)
+  py3-urllib3 (2.8.0-r0)
+  py3-urllib3-pyc (2.8.0-r0)
+  py3-yaml (6.0.3-r2)
+  py3-yaml-pyc (6.0.3-r2)
+  qrcodegen (1.8.0-r0)
+  rest1 (0.9.1-r1)
+  samba-client-libs (4.23.10-r0)
+  samba-libs (4.23.10-r0)
+  samba-util-libs (4.23.10-r0)
+  scudo-malloc (23.1.6-r0)
+  seahorse (47.0.1-r2)
+  seahorse-lang (47.0.1-r2)
+  setxkbmap (1.3.5-r0)
+  sofia-sip-linphone (1.13.45-r1)
+  sound-theme-freedesktop (0.8-r2)
+  sound-theme-phosh (0.55.0-r1)
+  soundtouch (2.4.1-r0)
+  spandsp (0.0.6-r5)
+  speex (1.2.1-r2)
+  stevia (0.59.0-r0)
+  stevia-lang (0.59.0-r0)
+  stevia-schemas (0.59.0-r0)
+  talloc (2.4.4-r1)
+  telepathy-glib (0.24.2-r3)
+  tevent (0.17.1-r1)
+  tinysparql (3.12.0-r0)
+  tinysparql-lang (3.12.0-r0)
+  tinyxml (2.6.2-r6)
+  totem-pl-parser (3.26.7-r0)
+  totem-pl-parser-lang (3.26.7-r0)
+  tslib (1.24-r0)
+  udiskie (2.7.0-r1)
+  udiskie-lang (2.7.0-r1)
+  udiskie-pyc (2.7.0-r1)
+  udisks2 (2.11.0-r2)
+  udisks2-lang (2.11.0-r2)
+  udisks2-libs (2.11.0-r2)
+  udisks2-openrc (2.11.0-r2)
+  uim (1.9.9-r0)
+  uim-anthy (1.9.9-r0)
+  uim-gtk3 (1.9.9-r0)
+  uim-gtk4 (1.9.9-r0)
+  uim-lang (1.9.9-r0)
+  umtprd (1.8.1-r0)
+  umtprd-openrc (1.8.1-r0)
+  usb-moded-notify (0.4.2-r2)
+  usb-moded-notify-openrc (0.4.2-r2)
+  usb-signaller (0.4.3-r0)
+  usb-signaller-openrc (0.4.3-r0)
+  vips (8.18.7-r1)
+  vips-heif (8.18.7-r1)
+  vips-jxl (8.18.7-r1)
+  vips-lang (8.18.7-r1)
+  vips-poppler (8.18.7-r1)
+  vo-aacenc (0.1.3-r3)
+  vo-amrwbenc (0.1.3-r3)
+  vte3-gtk4 (0.84.1-r5)
+  vte3-profile (0.84.1-r5)
+  wavpack-libs (5.9.0-r0)
+  webkit2gtk-6.0 (2.54.2-r2)
+  webkit2gtk-6.0-lang (2.54.2-r2)
+  xdg-dbus-proxy (0.1.9-r0)
+  xdg-desktop-portal-phosh (0.58.0-r0)
+  xdg-desktop-portal-phosh-lang (0.58.0-r0)
+  xdg-user-dirs-gtk (0.16-r0)
+  xdg-user-dirs-gtk-lang (0.16-r0)
+The following packages will be upgraded:
+  dbus (1.16.4-r0 -> 1.16.4-r1)
+  dbus-daemon-launch-helper (1.16.4-r0 -> 1.16.4-r1)
+Need to download 405.1 MiB of packages.
+After this operation, 1045.4 MiB of additional disk space will be used.
+Downloading 391 packages...
+(  1/391) Downloading dbus-1.16.4-r1
+(  2/391) Downloading dbus-daemon-launch-helper-1.16.4-r1
+(  3/391) Downloading callaudiod-libs-0.1.99-r0
+(  4/391) Downloading callaudiocli-0.1.99-r0
+(  5/391) Downloading hwloc-2.15.0-r0
+(  6/391) Downloading onetbb-2023.2.0-r0
+(  7/391) Downloading blake3-libs-1.8.7-r1
+(  8/391) Downloading libfyaml-0.9.6-r1
+(  9/391) Downloading appstream-compose-1.2.1-r0
+( 10/391) Downloading openexr-libiex-3.4.15-r0
+( 11/391) Downloading openexr-libilmthread-3.4.15-r0
+( 12/391) Downloading imath-3.2.2-r1
+( 13/391) Downloading libdeflate-1.26-r0
+( 14/391) Downloading openexr-libopenexrcore-3.4.15-r0
+( 15/391) Downloading openexr-libopenexr-3.4.15-r0
+( 16/391) Downloading cfitsio-4.7.0-r0
+( 17/391) Downloading cgif-0.5.4-r0
+( 18/391) Downloading libimagequant-4.4.1-r0
+( 19/391) Downloading vips-8.18.7-r1
+( 20/391) Downloading appstream-1.2.1-r0
+( 21/391) Downloading libpulse-mainloop-glib-17.0-r10
+( 22/391) Downloading callaudiod-0.1.99-r0
+( 23/391) Downloading polkit-elogind-libs-128-r0
+( 24/391) Downloading polkit-elogind-128-r0
+( 25/391) Downloading sofia-sip-linphone-1.13.45-r1
+( 26/391) Downloading adwaita-fonts-sans-51.0-r0
+( 27/391) Downloading adwaita-fonts-mono-51.0-r0
+( 28/391) Downloading soundtouch-2.4.1-r0
+( 29/391) Downloading libraw1394-2.1.2-r5
+( 30/391) Downloading libdc1394-2.2.7-r0
+( 31/391) Downloading tslib-1.24-r0
+( 32/391) Downloading directfb-1.7.7-r8
+( 33/391) Downloading faac-1.31.1-r0
+( 34/391) Downloading faad2-libs-2.11.2-r0
+( 35/391) Downloading gsm-1.0.24-r0
+( 36/391) Downloading libmodplug-0.8.9.0-r3
+( 37/391) Downloading neon-0.36.0-r0
+( 38/391) Downloading openal-soft-libs-1.25.2-r2
+( 39/391) Downloading openh264-2.6.0-r0
+( 40/391) Downloading librtmp-2.4_git20190330-r5
+( 41/391) Downloading spandsp-0.0.6-r5
+( 42/391) Downloading libsrtp-2.8.0-r0
+( 43/391) Downloading vo-aacenc-0.1.3-r3
+( 44/391) Downloading vo-amrwbenc-0.1.3-r3
+( 45/391) Downloading libxkbcommon-x11-1.13.2-r0
+( 46/391) Downloading libzbar-0.23.93-r2
+( 47/391) Downloading gst-plugins-bad-1.28.9-r0
+( 48/391) Downloading harfbuzz-subset-14.2.1-r0
+( 49/391) Downloading gtk4.0-4.24.1-r0
+( 50/391) Downloading libadwaita-1.10.0-r0
+( 51/391) Downloading sound-theme-freedesktop-0.8-r2
+( 52/391) Downloading libcanberra-0.30-r12
+( 53/391) Downloading libcanberra-pulse-0.30-r12
+( 54/391) Downloading libcanberra-gstreamer-0.30-r12
+( 55/391) Downloading libcanberra-gtk3-0.30-r12
+( 56/391) Downloading gcr4-base-4.4.0.1-r1
+( 57/391) Downloading keyutils-libs-1.6.3-r4
+( 58/391) Downloading krb5-conf-1.0-r2
+( 59/391) Downloading libverto-0.3.2-r2
+( 60/391) Downloading krb5-libs-1.22.3-r0
+( 61/391) Downloading rest1-0.9.1-r1
+( 62/391) Downloading gnome-online-accounts-3.58.1-r0
+( 63/391) Downloading gweather-locations-2026.2-r0
+( 64/391) Downloading geocode-glib-3.26.4-r5
+( 65/391) Downloading libgweather4-4.6.0-r0
+( 66/391) Downloading libical-3.0.20-r1
+( 67/391) Downloading gdbm-1.26-r0
+( 68/391) Downloading libsasl-2.1.28-r9
+( 69/391) Downloading libldap-2.6.15-r0
+( 70/391) Downloading vips-jxl-8.18.7-r1
+( 71/391) Downloading webkit2gtk-6.0-2.54.2-r2
+( 72/391) Downloading evolution-data-server-3.62.0-r4
+( 73/391) Downloading feedbackd-device-themes-0.8.9-r0
+( 74/391) Downloading gmobile-0.7.5-r0
+( 75/391) Downloading gsound-1.0.3-r3
+( 76/391) Downloading feedbackd-0.8.10-r0
+( 77/391) Downloading libgee-0.20.8-r1
+( 78/391) Downloading dbus-glib-0.116-r0
+( 79/391) Downloading telepathy-glib-0.24.2-r3
+( 80/391) Downloading folks-0.15.12-r2
+( 81/391) Downloading gom-pyc-0.5.6-r0
+( 82/391) Downloading gom-0.5.6-r0
+( 83/391) Downloading mozjs-140.17.0-r0
+( 84/391) Downloading gjs-1.90.1-r0
+( 85/391) Downloading libpeas2-2.2.1-r0
+( 86/391) Downloading calls-51.1-r0
+( 87/391) Downloading heimdal-libs-7.8.0-r5
+( 88/391) Downloading cyrus-sasl-2.1.28-r9
+( 89/391) Downloading cyrus-sasl-scram-2.1.28-r9
+( 90/391) Downloading libidn-1.44-r0
+( 91/391) Downloading purple-xmpp-2.14.14-r0
+( 92/391) Downloading purple-carbons-0.2.3-r0
+( 93/391) Downloading libsignal-protocol-c-2.3.3-r3
+( 94/391) Downloading axc-0.3.7-r2
+( 95/391) Downloading mxml-3.3.1-r0
+( 96/391) Downloading libomemo-0.8.1-r0
+( 97/391) Downloading purple-lurch-0.7.0-r2
+( 98/391) Downloading libpurple-2.14.14-r0
+( 99/391) Downloading purple-xmpp-http-upload-0.2.4-r1
+(100/391) Downloading olm-3.2.16-r2
+(101/391) Downloading libcmatrix-0.0.4-r0
+(102/391) Downloading libgnome-desktop-4-51.0-r0
+(103/391) Downloading gtksourceview5-5.22.0-r0
+(104/391) Downloading chatty-0.8.9-r19
+(105/391) Downloading cyrus-sasl-openrc-2.1.28-r9
+(106/391) Downloading ffmpeg7-libavutil-7.1.5-r3
+(107/391) Downloading ffmpeg7-libswresample-7.1.5-r3
+(108/391) Downloading ffmpeg7-libavcodec-7.1.5-r3
+(109/391) Downloading scudo-malloc-23.1.6-r0
+(110/391) Downloading firefox-esr-153.8.0-r0
+(111/391) Downloading gnome-calculator-51.1-r0
+(112/391) Downloading gnome-calendar-51.0-r0
+(113/391) Downloading gnome-clocks-51.0-r0
+(114/391) Downloading vte3-profile-0.84.1-r5
+(115/391) Downloading vte3-gtk4-0.84.1-r5
+(116/391) Downloading gnome-console-51.0-r0
+(117/391) Downloading libglycin-gtk4-2.2.6-r0
+(118/391) Downloading libportal-0.11.0-r1
+(119/391) Downloading libportal-gtk4-0.11.0-r1
+(120/391) Downloading libqrencode-4.1.1-r3
+(121/391) Downloading gnome-contacts-51.0-r0
+(122/391) Downloading gptfdisk-1.0.10-r1
+(123/391) Downloading libatasmart-0.19-r4
+(124/391) Downloading libbytesize-2.12-r1
+(125/391) Downloading ndctl-libs-80-r1
+(126/391) Downloading libnvme-1.16.2-r0
+(127/391) Downloading libblockdev-3.5.0-r0
+(128/391) Downloading udisks2-libs-2.11.0-r2
+(129/391) Downloading udisks2-2.11.0-r2
+(130/391) Downloading udisks2-openrc-2.11.0-r2
+(131/391) Downloading libhandy1-1.8.3-r0
+(132/391) Downloading cracklib-words-2.10.3-r1
+(133/391) Downloading cracklib-2.10.3-r1
+(134/391) Downloading libpwquality-1.4.5-r6
+(135/391) Downloading gnome-disk-utility-46.1-r2
+(136/391) Downloading gnome-app-list-2026.08-r0
+(137/391) Downloading gnome-software-lib-51.1-r0
+(138/391) Downloading gnome-software-51.1-r0
+(139/391) Downloading py3-certifi-2026.10.23-r0
+(140/391) Downloading py3-certifi-pyc-2026.10.23-r0
+(141/391) Downloading py3-charset-normalizer-3.5.1-r0
+(142/391) Downloading py3-charset-normalizer-pyc-3.5.1-r0
+(143/391) Downloading py3-idna-3.20-r0
+(144/391) Downloading py3-idna-pyc-3.20-r0
+(145/391) Downloading py3-urllib3-2.8.0-r0
+(146/391) Downloading py3-urllib3-pyc-2.8.0-r0
+(147/391) Downloading py3-requests-2.34.2-r0
+(148/391) Downloading py3-requests-pyc-2.34.2-r0
+(149/391) Downloading alpine-appstream-downloader-0.6-r4
+(150/391) Downloading apk-polkit-rs-3.0.2-r0
+(151/391) Downloading apk-polkit-rs-openrc-3.0.2-r0
+(152/391) Downloading gnome-software-plugin-apk2-0.0.3-r1
+(153/391) Downloading libsigc++3-3.8.1-r0
+(154/391) Downloading glibmm-2.90.0-r0
+(155/391) Downloading cairomm-1.18.1-r0
+(156/391) Downloading pangomm-2.56.2-r0
+(157/391) Downloading gtkmm4-4.24.0-r0
+(158/391) Downloading gnome-system-monitor-51.1-r0
+(159/391) Downloading libeditorconfig-0.12.11-r0
+(160/391) Downloading libspelling-0.4.11-r0
+(161/391) Downloading gnome-text-editor-51.0-r0
+(162/391) Downloading gnome-weather-50.0-r0
+(163/391) Downloading libheif-openh264-1.23.7-r0
+(164/391) Downloading vips-heif-8.18.7-r1
+(165/391) Downloading gnome-online-accounts-lang-3.58.1-r0
+(166/391) Downloading gtk4.0-lang-4.24.1-r0
+(167/391) Downloading gnome-calendar-lang-51.0-r0
+(168/391) Downloading libbytesize-lang-2.12-r1
+(169/391) Downloading gnome-text-editor-lang-51.0-r0
+(170/391) Downloading gst-plugins-bad-lang-1.28.9-r0
+(171/391) Downloading gnome-console-lang-51.0-r0
+(172/391) Downloading webkit2gtk-6.0-lang-2.54.2-r2
+(173/391) Downloading gnome-weather-lang-50.0-r0
+(174/391) Downloading gweather-locations-lang-2026.2-r0
+(175/391) Downloading libhandy1-lang-1.8.3-r0
+(176/391) Downloading libgweather4-lang-4.6.0-r0
+(177/391) Downloading libspelling-lang-0.4.11-r0
+(178/391) Downloading udisks2-lang-2.11.0-r2
+(179/391) Downloading evolution-data-server-lang-3.62.0-r4
+(180/391) Downloading libpwquality-lang-1.4.5-r6
+(181/391) Downloading vips-lang-8.18.7-r1
+(182/391) Downloading gnome-system-monitor-lang-51.1-r0
+(183/391) Downloading libpeas2-lang-2.2.1-r0
+(184/391) Downloading chatty-lang-0.8.9-r19
+(185/391) Downloading folks-lang-0.15.12-r2
+(186/391) Downloading gtksourceview5-lang-5.22.0-r0
+(187/391) Downloading libadwaita-lang-1.10.0-r0
+(188/391) Downloading gnome-disk-utility-lang-46.1-r2
+(189/391) Downloading calls-lang-51.1-r0
+(190/391) Downloading gnome-calculator-lang-51.1-r0
+(191/391) Downloading gnome-contacts-lang-51.0-r0
+(192/391) Downloading appstream-lang-1.2.1-r0
+(193/391) Downloading gnome-software-lang-51.1-r0
+(194/391) Downloading gnome-clocks-lang-51.0-r0
+(195/391) Downloading loupe-51.2-r0
+(196/391) Downloading loupe-lang-51.2-r0
+(197/391) Downloading libstemmer-3.1.1-r0
+(198/391) Downloading libtinysparql-3.12.0-r0
+(199/391) Downloading tinysparql-3.12.0-r0
+(200/391) Downloading tinysparql-lang-3.12.0-r0
+(201/391) Downloading exempi-libs-2.6.6-r0
+(202/391) Downloading inih-inireader-62-r0
+(203/391) Downloading exiv2-libs-0.28.9-r0
+(204/391) Downloading gexiv2-0.16-0.16.2-r0
+(205/391) Downloading hwdata-pnp-0.413-r0
+(206/391) Downloading hwdata-net-0.413-r0
+(207/391) Downloading osinfo-db-20260812-r0
+(208/391) Downloading libosinfo-1.12.0-r0
+(209/391) Downloading libosinfo-lang-1.12.0-r0
+(210/391) Downloading vips-poppler-8.18.7-r1
+(211/391) Downloading totem-pl-parser-3.26.7-r0
+(212/391) Downloading totem-pl-parser-lang-3.26.7-r0
+(213/391) Downloading localsearch-3.12.0-r1
+(214/391) Downloading localsearch-lang-3.12.0-r1
+(215/391) Downloading libcloudproviders-0.4.2-r0
+(216/391) Downloading gnome-autoar-0.5.2-r0
+(217/391) Downloading nautilus-51.1-r0
+(218/391) Downloading nautilus-lang-51.1-r0
+(219/391) Downloading djvulibre-libs-3.5.30-r0
+(220/391) Downloading papers-libs-51.1-r0
+(221/391) Downloading papers-51.1-r0
+(222/391) Downloading papers-lang-51.1-r0
+(223/391) Downloading papers-nautilus-51.1-r0
+(224/391) Downloading eudev-hwids-9999.3.2.14-r7
+(225/391) Downloading feedbackd-udev-0.8.10-r0
+(226/391) Downloading gmobile-udev-0.7.5-r0
+(227/391) Downloading cellbroadcastd-libs-0.0.3-r2
+(228/391) Downloading cellbroadcastd-0.0.3-r2
+(229/391) Downloading feedbackd-media-roles-0.8.10-r0
+(230/391) Downloading phosh-schemas-0.59.0-r1
+(231/391) Downloading bash-5.3.9-r2
+(232/391) Downloading dbus-x11-1.16.4-r1
+(233/391) Downloading accountsservice-26.27.3-r0
+(234/391) Downloading accountsservice-lang-26.27.3-r0
+(235/391) Downloading libgusb-0.4.9-r1
+(236/391) Downloading colord-1.4.8-r4
+(237/391) Downloading colord-udev-1.4.8-r4
+(238/391) Downloading colord-lang-1.4.8-r4
+(239/391) Downloading cups-pk-helper-0.2.7-r3
+(240/391) Downloading cups-pk-helper-lang-0.2.7-r3
+(241/391) Downloading libgsystemservice-0.3.0-r0
+(242/391) Downloading libaccountsservice-26.27.3-r0
+(243/391) Downloading dconf-51.0-r0
+(244/391) Downloading libassuan-3.0.2-r0
+(245/391) Downloading pinentry-1.3.2-r0
+(246/391) Downloading gnupg-gpgconf-2.5.22-r0
+(247/391) Downloading libksba-1.7.0-r0
+(248/391) Downloading npth-1.8-r0
+(249/391) Downloading gnupg-dirmngr-2.5.22-r0
+(250/391) Downloading gnupg-keyboxd-2.5.22-r0
+(251/391) Downloading gpg-2.5.22-r0
+(252/391) Downloading gpg-agent-2.5.22-r0
+(253/391) Downloading gpgsm-2.5.22-r0
+(254/391) Downloading gpgme-2.3.1-r0
+(255/391) Downloading ostree-2026.4-r0
+(256/391) Downloading flatpak-libs-1.18.4-r0
+(257/391) Downloading malcontent-libs-0.14.0-r2
+(258/391) Downloading malcontent-0.14.0-r2
+(259/391) Downloading malcontent-lang-0.14.0-r2
+(260/391) Downloading openrc-settingsd-1.5.0-r3
+(261/391) Downloading openrc-settingsd-openrc-1.5.0-r3
+(262/391) Downloading setxkbmap-1.3.5-r0
+(263/391) Downloading colord-gtk-0.3.1-r0
+(264/391) Downloading colord-gtk-lang-0.3.1-r0
+(265/391) Downloading libgnome-bg-4-51.0-r0
+(266/391) Downloading gnome-bluetooth-libs-47.2-r0
+(267/391) Downloading libgnome-qr-4-51.0-r0
+(268/391) Downloading py3-gobject3-3.58.1-r0
+(269/391) Downloading py3-gobject3-pyc-3.58.1-r0
+(270/391) Downloading py3-gobject3-atspi-2.62.1-r0
+(271/391) Downloading py3-gobject3-atspi-pyc-2.62.1-r0
+(272/391) Downloading ibus-1.5.35-r0
+(273/391) Downloading ibus-gtk3-1.5.35-r0
+(274/391) Downloading ibus-pyc-1.5.35-r0
+(275/391) Downloading ibus-gtk4-1.5.35-r0
+(276/391) Downloading ibus-lang-1.5.35-r0
+(277/391) Downloading libnma-common-1.10.6-r4
+(278/391) Downloading libnma-gtk4-1.10.6-r4
+(279/391) Downloading talloc-2.4.4-r1
+(280/391) Downloading tevent-0.17.1-r1
+(281/391) Downloading samba-util-libs-4.23.10-r0
+(282/391) Downloading lmdb-0.9.36-r0
+(283/391) Downloading ldb-4.23.10-r0
+(284/391) Downloading libwbclient-4.23.10-r0
+(285/391) Downloading libauth-samba-4.23.10-r0
+(286/391) Downloading samba-client-libs-4.23.10-r0
+(287/391) Downloading samba-libs-4.23.10-r0
+(288/391) Downloading libsmbclient-4.23.10-r0
+(289/391) Downloading libwacom-2.17.0-r2
+(290/391) Downloading libwacom-udev-2.17.0-r2
+(291/391) Downloading gnome-control-center-51.1-r0
+(292/391) Downloading gnome-control-center-lang-51.1-r0
+(293/391) Downloading alsa-plugins-pulse-1.2.12-r3
+(294/391) Downloading gnome-session-48.0-r5
+(295/391) Downloading gnome-session-lang-48.0-r5
+(296/391) Downloading gnome-settings-daemon-51.1-r0
+(297/391) Downloading gnome-settings-daemon-udev-51.1-r0
+(298/391) Downloading gnome-settings-daemon-lang-51.1-r0
+(299/391) Downloading gnome-shell-schemas-51.1-r0
+(300/391) Downloading phoc-schemas-0.59.0-r0
+(301/391) Downloading mutter-schemas-51.1-r0
+(302/391) Downloading phoc-0.59.0-r0
+(303/391) Downloading phoc-lang-0.59.0-r0
+(304/391) Downloading hunspell-en-us-2020.12.07-r4
+(305/391) Downloading stevia-schemas-0.59.0-r0
+(306/391) Downloading libhunspell-1.7.3-r0
+(307/391) Downloading tinyxml-2.6.2-r6
+(308/391) Downloading presage-0.9.1-r3
+(309/391) Downloading uim-1.9.9-r0
+(310/391) Downloading uim-lang-1.9.9-r0
+(311/391) Downloading uim-gtk3-1.9.9-r0
+(312/391) Downloading anthy-9100h-r4
+(313/391) Downloading uim-anthy-1.9.9-r0
+(314/391) Downloading uim-gtk4-1.9.9-r0
+(315/391) Downloading stevia-0.59.0-r0
+(316/391) Downloading stevia-lang-0.59.0-r0
+(317/391) Downloading gspell-1.14.5-r0
+(318/391) Downloading gspell-lang-1.14.5-r0
+(319/391) Downloading evince-libs-48.5-r0
+(320/391) Downloading qrcodegen-1.8.0-r0
+(321/391) Downloading phosh-0.59.0-r1
+(322/391) Downloading phosh-lang-0.59.0-r1
+(323/391) Downloading greetd-0.10.3-r12
+(324/391) Downloading greetd-openrc-0.10.3-r12
+(325/391) Downloading greetd-phrog-schemas-0.53.0-r0
+(326/391) Downloading libphosh-0.59.0-r1
+(327/391) Downloading greetd-phrog-0.53.0-r0
+(328/391) Downloading phosh-wallpapers-0.55.0-r1
+(329/391) Downloading gcr4-4.4.0.1-r1
+(330/391) Downloading gcr4-lang-4.4.0.1-r1
+(331/391) Downloading gcr-ssh-agent-4.4.0.1-r1
+(332/391) Downloading glycin-heif-2.2.6-r0
+(333/391) Downloading glycin-jxl-2.2.6-r0
+(334/391) Downloading glycin-thumbnailer-2.2.6-r0
+(335/391) Downloading gnome-backgrounds-51.0.1-r0
+(336/391) Downloading py3-dbus-1.4.0-r1
+(337/391) Downloading py3-dbus-pyc-1.4.0-r1
+(338/391) Downloading obex-capabilities-0.2.1-r10
+(339/391) Downloading obex-capabilities-pyc-0.2.1-r10
+(340/391) Downloading obexd-enhanced-5.88-r0
+(341/391) Downloading gnome-bluetooth-47.2-r0
+(342/391) Downloading gnome-bluetooth-udev-47.2-r0
+(343/391) Downloading gnome-bluetooth-lang-47.2-r0
+(344/391) Downloading libavc1394-0.5.4-r3
+(345/391) Downloading libdv-1.0.0-r8
+(346/391) Downloading libiec61883-1.2.0-r4
+(347/391) Downloading opencore-amr-0.1.6-r1
+(348/391) Downloading speex-1.2.1-r2
+(349/391) Downloading libshout-2.4.6-r4
+(350/391) Downloading libtag-2.2.1-r0
+(351/391) Downloading wavpack-libs-5.9.0-r0
+(352/391) Downloading gst-plugins-good-1.28.9-r0
+(353/391) Downloading gst-plugins-good-lang-1.28.9-r0
+(354/391) Downloading gst-audio-thumbnailer-1.1.0-r1
+(355/391) Downloading gst-video-thumbnailer-1.1.0-r1
+(356/391) Downloading postmarketos-artwork-wallpapers-26.06-r3
+(357/391) Downloading postmarketos-artwork-wallpapers-gnome-26.06-r3
+(358/391) Downloading power-profiles-daemon-0.30-r1
+(359/391) Downloading phosh-portalsconf-0.59.0-r1
+(360/391) Downloading xdg-user-dirs-gtk-0.16-r0
+(361/391) Downloading xdg-user-dirs-gtk-lang-0.16-r0
+(362/391) Downloading postmarketos-base-ui-gnome-14-r1
+(363/391) Downloading postmarketos-base-ui-gnome-openrc-14-r1
+(364/391) Downloading postmarketos-base-ui-gnome-mobile-udev-2-r0
+(365/391) Downloading postmarketos-base-ui-qt-tweaks-67-r0
+(366/391) Downloading postmarketos-base-ui-qt-wayland-67-r0
+(367/391) Downloading umtprd-1.8.1-r0
+(368/391) Downloading umtprd-openrc-1.8.1-r0
+(369/391) Downloading usb-signaller-0.4.3-r0
+(370/391) Downloading usb-signaller-openrc-0.4.3-r0
+(371/391) Downloading usb-moded-notify-0.4.2-r2
+(372/391) Downloading usb-moded-notify-openrc-0.4.2-r2
+(373/391) Downloading postmarketos-usb-moded-default-profile-developer-11-r0
+(374/391) Downloading postmarketos-usb-moded-11-r0
+(375/391) Downloading postmarketos-usb-moded-openrc-11-r0
+(376/391) Downloading sound-theme-phosh-0.55.0-r1
+(377/391) Downloading py3-docopt-0.6.2-r12
+(378/391) Downloading py3-docopt-pyc-0.6.2-r12
+(379/391) Downloading py3-yaml-6.0.3-r2
+(380/391) Downloading py3-yaml-pyc-6.0.3-r2
+(381/391) Downloading udiskie-2.7.0-r1
+(382/391) Downloading udiskie-pyc-2.7.0-r1
+(383/391) Downloading udiskie-lang-2.7.0-r1
+(384/391) Downloading xdg-desktop-portal-phosh-0.58.0-r0
+(385/391) Downloading xdg-desktop-portal-phosh-lang-0.58.0-r0
+(386/391) Downloading postmarketos-ui-phosh-34-r0
+(387/391) Downloading postmarketos-ui-phosh-openrc-34-r0
+(388/391) Downloading openssh-client-common-10.6_p2-r0
+(389/391) Downloading openssh-client-default-10.6_p2-r0
+(390/391) Downloading seahorse-47.0.1-r2
+(391/391) Downloading seahorse-lang-47.0.1-r2
+Proceeding with upgrade...
+(  1/437) Upgrading dbus (1.16.4-r0 -> 1.16.4-r1)
+(  2/437) Upgrading dbus-daemon-launch-helper (1.16.4-r0 -> 1.16.4-r1)
+(  3/437) Installing callaudiod-libs (0.1.99-r0)
+(  4/437) Installing callaudiocli (0.1.99-r0)
+(  5/437) Installing hwloc (2.15.0-r0)
+(  6/437) Installing onetbb (2023.2.0-r0)
+(  7/437) Installing blake3-libs (1.8.7-r1)
+(  8/437) Installing libfyaml (0.9.6-r1)
+(  9/437) Installing appstream-compose (1.2.1-r0)
+( 10/437) Installing openexr-libiex (3.4.15-r0)
+( 11/437) Installing openexr-libilmthread (3.4.15-r0)
+( 12/437) Installing imath (3.2.2-r1)
+( 13/437) Installing libdeflate (1.26-r0)
+( 14/437) Installing openexr-libopenexrcore (3.4.15-r0)
+( 15/437) Installing openexr-libopenexr (3.4.15-r0)
+( 16/437) Installing cfitsio (4.7.0-r0)
+( 17/437) Installing cgif (0.5.4-r0)
+( 18/437) Installing libexif (0.6.26-r0)
+( 19/437) Installing libimagequant (4.4.1-r0)
+( 20/437) Installing openjpeg (2.5.4-r2)
+( 21/437) Installing vips (8.18.7-r1)
+( 22/437) Installing appstream (1.2.1-r0)
+( 23/437) Installing libpulse-mainloop-glib (17.0-r10)
+( 24/437) Installing callaudiod (0.1.99-r0)
+( 25/437) Purging polkit (128-r0)
+( 26/437) Purging polkit-noelogind-libs (128-r0)
+( 27/437) Installing polkit-elogind-libs (128-r0)
+( 28/437) Installing polkit-elogind (128-r0)
+( 29/437) Installing sofia-sip-linphone (1.13.45-r1)
+( 30/437) Installing adwaita-fonts-sans (51.0-r0)
+( 31/437) Installing adwaita-fonts-mono (51.0-r0)
+( 32/437) Installing adwaita-fonts (51.0-r0)
+( 33/437) Installing hicolor-icon-theme (0.18-r0)
+( 34/437) Installing gtk-update-icon-cache (3.24.52-r0)
+( 35/437) Installing iso-codes (4.20.1-r0)
+( 36/437) Installing soundtouch (2.4.1-r0)
+( 37/437) Installing libraw1394 (2.1.2-r5)
+( 38/437) Installing libdc1394 (2.2.7-r0)
+( 39/437) Installing tslib (1.24-r0)
+( 40/437) Installing directfb (1.7.7-r8)
+( 41/437) Installing faac (1.31.1-r0)
+( 42/437) Installing faad2-libs (2.11.2-r0)
+( 43/437) Installing flite (2.2-r7)
+( 44/437) Installing gsm (1.0.24-r0)
+( 45/437) Installing libmodplug (0.8.9.0-r3)
+( 46/437) Installing neon (0.36.0-r0)
+( 47/437) Installing openal-soft-libs (1.25.2-r2)
+( 48/437) Installing openh264 (2.6.0-r0)
+( 49/437) Installing librtmp (2.4_git20190330-r5)
+( 50/437) Installing spandsp (0.0.6-r5)
+( 51/437) Installing libsrtp (2.8.0-r0)
+( 52/437) Installing vo-aacenc (0.1.3-r3)
+( 53/437) Installing vo-amrwbenc (0.1.3-r3)
+( 54/437) Installing libxkbcommon-x11 (1.13.2-r0)
+( 55/437) Installing libzbar (0.23.93-r2)
+( 56/437) Installing gst-plugins-bad (1.28.9-r0)
+( 57/437) Installing harfbuzz-subset (14.2.1-r0)
+( 58/437) Installing gtk4.0 (4.24.1-r0)
+( 59/437) Installing libadwaita (1.10.0-r0)
+( 60/437) Installing sound-theme-freedesktop (0.8-r2)
+( 61/437) Installing libcanberra (0.30-r12)
+( 62/437) Installing libcanberra-pulse (0.30-r12)
+( 63/437) Installing libcanberra-gstreamer (0.30-r12)
+( 64/437) Installing libcanberra-gtk3 (0.30-r12)
+( 65/437) Installing libgpg-error (1.61-r0)
+( 66/437) Installing libgcrypt (1.12.4-r0)
+( 67/437) Installing gcr-base (3.41.2-r3)
+( 68/437) Installing gcr (3.41.2-r3)
+( 69/437) Installing gnome-keyring (51.1-r0)
+( 70/437) Installing gnome-keyring-pam (51.1-r0)
+( 71/437) Installing gcr4-base (4.4.0.1-r1)
+( 72/437) Installing keyutils-libs (1.6.3-r4)
+( 73/437) Installing krb5-conf (1.0-r2)
+( 74/437) Installing libverto (0.3.2-r2)
+( 75/437) Installing krb5-libs (1.22.3-r0)
+( 76/437) Installing rest1 (0.9.1-r1)
+( 77/437) Installing libsecret (0.21.7-r0)
+( 78/437) Installing gnome-online-accounts (3.58.1-r0)
+( 79/437) Installing gweather-locations (2026.2-r0)
+( 80/437) Installing geocode-glib (3.26.4-r5)
+( 81/437) Installing libgweather4 (4.6.0-r0)
+( 82/437) Installing libical (3.0.20-r1)
+( 83/437) Installing gdbm (1.26-r0)
+( 84/437) Installing libsasl (2.1.28-r9)
+( 85/437) Installing libldap (2.6.15-r0)
+( 86/437) Installing xdg-dbus-proxy (0.1.9-r0)
+( 87/437) Installing libavif (1.4.2-r0)
+( 88/437) Installing enchant2-libs (2.8.15-r0)
+( 89/437) Installing harfbuzz-icu (14.2.1-r0)
+( 90/437) Installing hyphen (2.8.8-r3)
+( 91/437) Installing vips-jxl (8.18.7-r1)
+( 92/437) Installing hidapi (0.15.0-r0)
+( 93/437) Installing libmanette (0.2.13-r0)
+( 94/437) Installing libxslt (1.1.43-r4)
+( 95/437) Installing webkit2gtk-6.0 (2.54.2-r2)
+( 96/437) Installing evolution-data-server (3.62.0-r4)
+( 97/437) Installing feedbackd-device-themes (0.8.9-r0)
+( 98/437) Installing gmobile (0.7.5-r0)
+( 99/437) Installing gsound (1.0.3-r3)
+(100/437) Installing feedbackd (0.8.10-r0)
+(101/437) Installing libgee (0.20.8-r1)
+(102/437) Installing dbus-glib (0.116-r0)
+(103/437) Installing telepathy-glib (0.24.2-r3)
+(104/437) Installing folks (0.15.12-r2)
+(105/437) Installing gom-pyc (0.5.6-r0)
+(106/437) Installing gom (0.5.6-r0)
+(107/437) Installing mozjs (140.17.0-r0)
+(108/437) Installing gjs (1.90.1-r0)
+(109/437) Installing libpeas2 (2.2.1-r0)
+(110/437) Installing calls (51.1-r0)
+(111/437) Installing heimdal-libs (7.8.0-r5)
+(112/437) Installing cyrus-sasl (2.1.28-r9)
+(113/437) Installing cyrus-sasl-scram (2.1.28-r9)
+(114/437) Installing libidn (1.44-r0)
+(115/437) Installing purple-xmpp (2.14.14-r0)
+(116/437) Installing purple-carbons (0.2.3-r0)
+(117/437) Installing libsignal-protocol-c (2.3.3-r3)
+(118/437) Installing axc (0.3.7-r2)
+(119/437) Installing mxml (3.3.1-r0)
+(120/437) Installing libomemo (0.8.1-r0)
+(121/437) Installing purple-lurch (0.7.0-r2)
+(122/437) Installing libpurple (2.14.14-r0)
+(123/437) Installing purple-xmpp-http-upload (0.2.4-r1)
+(124/437) Installing olm (3.2.16-r2)
+(125/437) Installing libcmatrix (0.0.4-r0)
+(126/437) Installing libgnome-desktop-4 (51.0-r0)
+(127/437) Installing gtksourceview5 (5.22.0-r0)
+(128/437) Installing chatty (0.8.9-r19)
+(129/437) Installing gnome-keyring-openrc (51.1-r0)
+(130/437) Installing cyrus-sasl-openrc (2.1.28-r9)
+(131/437) Installing ffmpeg7-libavutil (7.1.5-r3)
+(132/437) Installing ffmpeg7-libswresample (7.1.5-r3)
+(133/437) Installing ffmpeg7-libavcodec (7.1.5-r3)
+(134/437) Installing scudo-malloc (23.1.6-r0)
+(135/437) Installing firefox-esr (153.8.0-r0)
+(136/437) Installing gnome-calculator (51.1-r0)
+(137/437) Installing gnome-calendar (51.0-r0)
+(138/437) Installing gnome-clocks (51.0-r0)
+(139/437) Installing libgtop (2.41.3-r1)
+(140/437) Installing vte3-profile (0.84.1-r5)
+(141/437) Installing vte3-gtk4 (0.84.1-r5)
+(142/437) Installing gnome-console (51.0-r0)
+(143/437) Installing libglycin-gtk4 (2.2.6-r0)
+(144/437) Installing libportal (0.11.0-r1)
+(145/437) Installing libportal-gtk4 (0.11.0-r1)
+(146/437) Installing libqrencode (4.1.1-r3)
+(147/437) Installing gnome-contacts (51.0-r0)
+(148/437) Installing gptfdisk (1.0.10-r1)
+(149/437) Installing libatasmart (0.19-r4)
+(150/437) Installing libbytesize (2.12-r1)
+(151/437) Installing ndctl-libs (80-r1)
+(152/437) Installing libnvme (1.16.2-r0)
+(153/437) Installing libblockdev (3.5.0-r0)
+(154/437) Installing udisks2-libs (2.11.0-r2)
+(155/437) Installing udisks2 (2.11.0-r2)
+(156/437) Installing udisks2-openrc (2.11.0-r2)
+(157/437) Installing libhandy1 (1.8.3-r0)
+(158/437) Installing cracklib-words (2.10.3-r1)
+(159/437) Installing cracklib (2.10.3-r1)
+(160/437) Installing libpwquality (1.4.5-r6)
+(161/437) Installing gnome-disk-utility (46.1-r2)
+(162/437) Installing gnome-app-list (2026.08-r0)
+(163/437) Installing gnome-software-lib (51.1-r0)
+(164/437) Installing gnome-software (51.1-r0)
+(165/437) Installing py3-certifi (2026.10.23-r0)
+(166/437) Installing py3-certifi-pyc (2026.10.23-r0)
+(167/437) Installing py3-charset-normalizer (3.5.1-r0)
+(168/437) Installing py3-charset-normalizer-pyc (3.5.1-r0)
+(169/437) Installing py3-idna (3.20-r0)
+(170/437) Installing py3-idna-pyc (3.20-r0)
+(171/437) Installing py3-urllib3 (2.8.0-r0)
+(172/437) Installing py3-urllib3-pyc (2.8.0-r0)
+(173/437) Installing py3-requests (2.34.2-r0)
+(174/437) Installing py3-requests-pyc (2.34.2-r0)
+(175/437) Installing alpine-appstream-downloader (0.6-r4)
+(176/437) Installing apk-polkit-rs (3.0.2-r0)
+(177/437) Installing apk-polkit-rs-openrc (3.0.2-r0)
+(178/437) Installing gnome-software-plugin-apk2 (0.0.3-r1)
+(179/437) Installing libsigc++3 (3.8.1-r0)
+(180/437) Installing glibmm (2.90.0-r0)
+(181/437) Installing cairomm (1.18.1-r0)
+(182/437) Installing pangomm (2.56.2-r0)
+(183/437) Installing gtkmm4 (4.24.0-r0)
+(184/437) Installing gnome-system-monitor (51.1-r0)
+(185/437) Installing libeditorconfig (0.12.11-r0)
+(186/437) Installing libspelling (0.4.11-r0)
+(187/437) Installing gnome-text-editor (51.0-r0)
+(188/437) Installing gnome-weather (50.0-r0)
+(189/437) Installing libheif-openjpeg (1.23.7-r0)
+(190/437) Installing libheif-openh264 (1.23.7-r0)
+(191/437) Installing vips-heif (8.18.7-r1)
+(192/437) Installing gnome-online-accounts-lang (3.58.1-r0)
+(193/437) Installing gtk4.0-lang (4.24.1-r0)
+(194/437) Installing gnome-calendar-lang (51.0-r0)
+(195/437) Installing libbytesize-lang (2.12-r1)
+(196/437) Installing gnome-text-editor-lang (51.0-r0)
+(197/437) Installing gst-plugins-bad-lang (1.28.9-r0)
+(198/437) Installing gnome-console-lang (51.0-r0)
+(199/437) Installing gnome-keyring-lang (51.1-r0)
+(200/437) Installing webkit2gtk-6.0-lang (2.54.2-r2)
+(201/437) Installing gnome-weather-lang (50.0-r0)
+(202/437) Installing gweather-locations-lang (2026.2-r0)
+(203/437) Installing libhandy1-lang (1.8.3-r0)
+(204/437) Installing libgweather4-lang (4.6.0-r0)
+(205/437) Installing libspelling-lang (0.4.11-r0)
+(206/437) Installing udisks2-lang (2.11.0-r2)
+(207/437) Installing evolution-data-server-lang (3.62.0-r4)
+(208/437) Installing libpwquality-lang (1.4.5-r6)
+(209/437) Installing vips-lang (8.18.7-r1)
+(210/437) Installing gnome-system-monitor-lang (51.1-r0)
+(211/437) Installing libpeas2-lang (2.2.1-r0)
+(212/437) Installing chatty-lang (0.8.9-r19)
+(213/437) Installing folks-lang (0.15.12-r2)
+(214/437) Installing gtksourceview5-lang (5.22.0-r0)
+(215/437) Installing libgtop-lang (2.41.3-r1)
+(216/437) Installing libadwaita-lang (1.10.0-r0)
+(217/437) Installing gnome-disk-utility-lang (46.1-r2)
+(218/437) Installing gcr-lang (3.41.2-r3)
+(219/437) Installing calls-lang (51.1-r0)
+(220/437) Installing iso-codes-lang (4.20.1-r0)
+(221/437) Installing gnome-calculator-lang (51.1-r0)
+(222/437) Installing gnome-contacts-lang (51.0-r0)
+(223/437) Installing appstream-lang (1.2.1-r0)
+(224/437) Installing gnome-software-lang (51.1-r0)
+(225/437) Installing libsecret-lang (0.21.7-r0)
+(226/437) Installing gnome-clocks-lang (51.0-r0)
+(227/437) Installing loupe (51.2-r0)
+(228/437) Installing loupe-lang (51.2-r0)
+(229/437) Installing desktop-file-utils (0.28-r0)
+(230/437) Installing libstemmer (3.1.1-r0)
+(231/437) Installing libtinysparql (3.12.0-r0)
+(232/437) Installing tinysparql (3.12.0-r0)
+(233/437) Installing tinysparql-lang (3.12.0-r0)
+(234/437) Installing exempi-libs (2.6.6-r0)
+(235/437) Installing inih-inireader (62-r0)
+(236/437) Installing exiv2-libs (0.28.9-r0)
+(237/437) Installing gexiv2-0.16 (0.16.2-r0)
+(238/437) Installing libgsf (1.14.60-r1)
+(239/437) Installing libgsf-lang (1.14.60-r1)
+(240/437) Installing hwdata-pnp (0.413-r0)
+(241/437) Installing hwdata-net (0.413-r0)
+(242/437) Installing hwdata (0.413-r0)
+(243/437) Installing osinfo-db (20260812-r0)
+(244/437) Installing libosinfo (1.12.0-r0)
+(245/437) Installing libosinfo-lang (1.12.0-r0)
+(246/437) Installing poppler (25.12.0-r1)
+(247/437) Installing poppler-glib (25.12.0-r1)
+(248/437) Installing vips-poppler (8.18.7-r1)
+(249/437) Installing totem-pl-parser (3.26.7-r0)
+(250/437) Installing totem-pl-parser-lang (3.26.7-r0)
+(251/437) Installing localsearch (3.12.0-r1)
+(252/437) Installing localsearch-lang (3.12.0-r1)
+(253/437) Installing libcloudproviders (0.4.2-r0)
+(254/437) Installing gnome-autoar (0.5.2-r0)
+(255/437) Installing nautilus (51.1-r0)
+(256/437) Installing nautilus-lang (51.1-r0)
+(257/437) Installing djvulibre-libs (3.5.30-r0)
+(258/437) Installing papers-libs (51.1-r0)
+(259/437) Installing papers (51.1-r0)
+(260/437) Installing papers-lang (51.1-r0)
+(261/437) Installing papers-nautilus (51.1-r0)
+(262/437) Installing eudev-hwids (9999.3.2.14-r7)
+(263/437) Installing feedbackd-udev (0.8.10-r0)
+(264/437) Installing gmobile-udev (0.7.5-r0)
+(265/437) Installing cellbroadcastd-libs (0.0.3-r2)
+(266/437) Installing cellbroadcastd (0.0.3-r2)
+(267/437) Installing feedbackd-media-roles (0.8.10-r0)
+(268/437) Installing phosh-schemas (0.59.0-r1)
+(269/437) Installing bash (5.3.9-r2)
+(270/437) Installing dbus-x11 (1.16.4-r1)
+(271/437) Installing accountsservice (26.27.3-r0)
+(272/437) Installing accountsservice-lang (26.27.3-r0)
+(273/437) Installing libcolord (1.4.8-r4)
+(274/437) Installing libgusb (0.4.9-r1)
+(275/437) Installing colord (1.4.8-r4)
+(276/437) Installing colord-udev (1.4.8-r4)
+(277/437) Installing colord-lang (1.4.8-r4)
+(278/437) Installing cups-pk-helper (0.2.7-r3)
+(279/437) Installing cups-pk-helper-lang (0.2.7-r3)
+(280/437) Installing libgsystemservice (0.3.0-r0)
+(281/437) Installing libaccountsservice (26.27.3-r0)
+(282/437) Installing dconf (51.0-r0)
+(283/437) Installing libassuan (3.0.2-r0)
+(284/437) Installing pinentry (1.3.2-r0)
+(285/437) Installing gnupg-gpgconf (2.5.22-r0)
+(286/437) Installing libksba (1.7.0-r0)
+(287/437) Installing npth (1.8-r0)
+(288/437) Installing gnupg-dirmngr (2.5.22-r0)
+(289/437) Installing gnupg-keyboxd (2.5.22-r0)
+(290/437) Installing gpg (2.5.22-r0)
+(291/437) Installing gpg-agent (2.5.22-r0)
+(292/437) Installing gpgsm (2.5.22-r0)
+(293/437) Installing gpgme (2.3.1-r0)
+(294/437) Installing ostree (2026.4-r0)
+(295/437) Installing flatpak-libs (1.18.4-r0)
+(296/437) Installing malcontent-libs (0.14.0-r2)
+(297/437) Installing malcontent (0.14.0-r2)
+(298/437) Installing malcontent-lang (0.14.0-r2)
+(299/437) Installing openrc-settingsd (1.5.0-r3)
+(300/437) Installing openrc-settingsd-openrc (1.5.0-r3)
+(301/437) Installing setxkbmap (1.3.5-r0)
+(302/437) Installing colord-gtk (0.3.1-r0)
+(303/437) Installing colord-gtk-lang (0.3.1-r0)
+(304/437) Installing libgnome-bg-4 (51.0-r0)
+(305/437) Installing gnome-bluetooth-libs (47.2-r0)
+(306/437) Installing libgnome-qr-4 (51.0-r0)
+(307/437) Installing py3-gobject3 (3.58.1-r0)
+(308/437) Installing py3-gobject3-pyc (3.58.1-r0)
+(309/437) Installing py3-gobject3-atspi (2.62.1-r0)
+(310/437) Installing py3-gobject3-atspi-pyc (2.62.1-r0)
+(311/437) Installing libdbusmenu-glib (16.04.0-r6)
+(312/437) Installing libdbusmenu-gtk3 (16.04.0-r6)
+(313/437) Installing ibus (1.5.35-r0)
+(314/437) Installing ibus-gtk3 (1.5.35-r0)
+(315/437) Installing ibus-pyc (1.5.35-r0)
+(316/437) Installing ibus-gtk4 (1.5.35-r0)
+(317/437) Installing ibus-lang (1.5.35-r0)
+(318/437) Installing libnma-common (1.10.6-r4)
+(319/437) Installing libnma-gtk4 (1.10.6-r4)
+(320/437) Installing talloc (2.4.4-r1)
+(321/437) Installing tevent (0.17.1-r1)
+(322/437) Installing samba-util-libs (4.23.10-r0)
+(323/437) Installing lmdb (0.9.36-r0)
+(324/437) Installing ldb (4.23.10-r0)
+(325/437) Installing libwbclient (4.23.10-r0)
+(326/437) Installing libauth-samba (4.23.10-r0)
+(327/437) Installing samba-client-libs (4.23.10-r0)
+(328/437) Installing samba-libs (4.23.10-r0)
+(329/437) Installing libsmbclient (4.23.10-r0)
+(330/437) Installing libwacom (2.17.0-r2)
+(331/437) Installing libwacom-udev (2.17.0-r2)
+(332/437) Installing gnome-control-center (51.1-r0)
+(333/437) Installing gnome-control-center-lang (51.1-r0)
+(334/437) Installing alsa-plugins-pulse (1.2.12-r3)
+(335/437) Installing gnome-session (48.0-r5)
+(336/437) Installing gnome-session-lang (48.0-r5)
+(337/437) Installing gnome-settings-daemon (51.1-r0)
+(338/437) Installing gnome-settings-daemon-udev (51.1-r0)
+(339/437) Installing gnome-settings-daemon-lang (51.1-r0)
+(340/437) Installing gnome-shell-schemas (51.1-r0)
+(341/437) Installing phoc-schemas (0.59.0-r0)
+(342/437) Installing mutter-schemas (51.1-r0)
+(343/437) Installing phoc (0.59.0-r0)
+(344/437) Installing phoc-lang (0.59.0-r0)
+(345/437) Installing hunspell-en-us (2020.12.07-r4)
+(346/437) Installing stevia-schemas (0.59.0-r0)
+(347/437) Installing libhunspell (1.7.3-r0)
+(348/437) Installing tinyxml (2.6.2-r6)
+(349/437) Installing presage (0.9.1-r3)
+(350/437) Installing uim (1.9.9-r0)
+(351/437) Installing uim-lang (1.9.9-r0)
+(352/437) Installing uim-gtk3 (1.9.9-r0)
+(353/437) Installing anthy (9100h-r4)
+(354/437) Installing uim-anthy (1.9.9-r0)
+(355/437) Installing uim-gtk4 (1.9.9-r0)
+(356/437) Installing stevia (0.59.0-r0)
+(357/437) Installing stevia-lang (0.59.0-r0)
+(358/437) Installing gspell (1.14.5-r0)
+(359/437) Installing gspell-lang (1.14.5-r0)
+(360/437) Installing evince-libs (48.5-r0)
+(361/437) Installing qrcodegen (1.8.0-r0)
+(362/437) Installing phosh (0.59.0-r1)
+(363/437) Installing phosh-lang (0.59.0-r1)
+(364/437) Installing greetd (0.10.3-r12)
+(365/437) Installing greetd-openrc (0.10.3-r12)
+(366/437) Installing greetd-phrog-schemas (0.53.0-r0)
+(367/437) Installing libphosh (0.59.0-r1)
+(368/437) Installing greetd-phrog (0.53.0-r0)
+(369/437) Installing phosh-wallpapers (0.55.0-r1)
+(370/437) Installing gcr4 (4.4.0.1-r1)
+(371/437) Installing gcr4-lang (4.4.0.1-r1)
+(372/437) Installing gcr-ssh-agent (4.4.0.1-r1)
+(373/437) Installing glycin-heif (2.2.6-r0)
+(374/437) Installing glycin-jxl (2.2.6-r0)
+(375/437) Installing glycin-loaders-all (2.2.6-r0)
+(376/437) Installing glycin-thumbnailer (2.2.6-r0)
+(377/437) Installing gnome-backgrounds (51.0.1-r0)
+(378/437) Installing py3-dbus (1.4.0-r1)
+(379/437) Installing py3-dbus-pyc (1.4.0-r1)
+(380/437) Installing obex-capabilities (0.2.1-r10)
+(381/437) Installing obex-capabilities-pyc (0.2.1-r10)
+(382/437) Installing obexd-enhanced (5.88-r0)
+(383/437) Installing gnome-bluetooth (47.2-r0)
+(384/437) Installing gnome-bluetooth-udev (47.2-r0)
+(385/437) Installing gnome-bluetooth-lang (47.2-r0)
+(386/437) Installing libavc1394 (0.5.4-r3)
+(387/437) Installing libdv (1.0.0-r8)
+(388/437) Installing libiec61883 (1.2.0-r4)
+(389/437) Installing opencore-amr (0.1.6-r1)
+(390/437) Installing speex (1.2.1-r2)
+(391/437) Installing libshout (2.4.6-r4)
+(392/437) Installing libtag (2.2.1-r0)
+(393/437) Installing wavpack-libs (5.9.0-r0)
+(394/437) Installing gst-plugins-good (1.28.9-r0)
+(395/437) Installing gst-plugins-good-lang (1.28.9-r0)
+(396/437) Installing gst-audio-thumbnailer (1.1.0-r1)
+(397/437) Installing gst-video-thumbnailer (1.1.0-r1)
+(398/437) Installing gst-thumbnailers (1.1.0-r1)
+(399/437) Installing postmarketos-artwork-wallpapers (26.06-r3)
+(400/437) Installing postmarketos-artwork-wallpapers-gnome (26.06-r3)
+(401/437) Installing power-profiles-daemon (0.30-r1)
+(402/437) Installing phosh-portalsconf (0.59.0-r1)
+(403/437) Installing xdg-user-dirs-gtk (0.16-r0)
+(404/437) Installing xdg-user-dirs-gtk-lang (0.16-r0)
+(405/437) Installing gnome-app-provider-gnome-software (14-r1)
+(406/437) Installing postmarketos-base-ui-gnome (14-r1)
+(407/437) Installing postmarketos-base-ui-gnome-openrc (14-r1)
+(408/437) Installing postmarketos-base-ui-gnome-mobile (2-r0)
+(409/437) Installing postmarketos-base-ui-gnome-mobile-udev (2-r0)
+(410/437) Installing postmarketos-base-ui-qt-tweaks (67-r0)
+(411/437) Installing postmarketos-base-ui-qt-wayland (67-r0)
+(412/437) Installing umtprd (1.8.1-r0)
+(413/437) Installing umtprd-openrc (1.8.1-r0)
+(414/437) Installing usb-signaller (0.4.3-r0)
+(415/437) Installing usb-signaller-openrc (0.4.3-r0)
+(416/437) Installing usb-moded-notify (0.4.2-r2)
+(417/437) Installing usb-moded-notify-openrc (0.4.2-r2)
+(418/437) Installing postmarketos-usb-moded-default-profile-developer (11-r0)
+(419/437) Installing postmarketos-usb-moded (11-r0)
+(420/437) Installing postmarketos-usb-moded-openrc (11-r0)
+(421/437) Installing sound-theme-phosh (0.55.0-r1)
+(422/437) Installing py3-docopt (0.6.2-r12)
+(423/437) Installing py3-docopt-pyc (0.6.2-r12)
+(424/437) Installing py3-yaml (6.0.3-r2)
+(425/437) Installing py3-yaml-pyc (6.0.3-r2)
+(426/437) Installing udiskie (2.7.0-r1)
+(427/437) Installing udiskie-pyc (2.7.0-r1)
+(428/437) Installing udiskie-lang (2.7.0-r1)
+(429/437) Installing xdg-desktop-portal-phosh (0.58.0-r0)
+(430/437) Installing xdg-desktop-portal-phosh-lang (0.58.0-r0)
+(431/437) Installing postmarketos-ui-phosh (34-r0)
+(432/437) Installing postmarketos-ui-phosh-default-osk (34-r0)
+(433/437) Installing postmarketos-ui-phosh-openrc (34-r0)
+(434/437) Installing openssh-client-common (10.6_p2-r0)
+(435/437) Installing openssh-client-default (10.6_p2-r0)
+(436/437) Installing seahorse (47.0.1-r2)
+(437/437) Installing seahorse-lang (47.0.1-r2)
+OK: 1274 packages, 2134 dirs, 22590 files, 2492.2 MiB

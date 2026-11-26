@@ -283,7 +283,14 @@ Use an administrative shell in the test environment if device permissions requir
 
 ## Phase 5 — Desktop and peripherals
 
-Use **Xfce** for the first full session. Once DRM/KMS produces a picture, build an Xfce profile from the compatible pmaports revision or add its packages to the verified system. Configure a regular user, graphical login, keyboard layouts and networking. Keep Wi-Fi SSH available. If the graphical build exceeds the RAM boot limit, save the minimal test results and develop a volatile or external-root desktop test that keeps the dock available. Keep Phase 6 pending until the desktop gate passes.
+Use **Phosh** for the full session (owner decision 2026-11-26; Xfce was the
+earlier candidate and is superseded). Phosh is the phone-native GNOME shell and
+matches the 1080×2340 touch panel and on-screen keyboard. The prepared install
+(package set, solver fix, session wiring, rollback) is
+[docs/phosh-install-plan.md](docs/phosh-install-plan.md); SXMO on sway remains
+the validated fallback session. Once DRM/KMS produces a picture, add the Phosh
+profile to the verified system. Configure a regular user, graphical login,
+keyboard layouts and networking. Keep Wi-Fi SSH available. If the graphical build exceeds the RAM boot limit, save the minimal test results and develop a volatile or external-root desktop test that keeps the dock available. Keep Phase 6 pending until the desktop gate passes.
 
 On the monitor, open a terminal and editor, type and save text in Russian and English, and check mouse movement and scrolling. Run normal networked applications for an hour while recording battery charge and temperature. Disconnect and reconnect the dock. If HDMI audio is required, play a test file through the selected HDMI output.
 
