@@ -32,3 +32,4 @@ camera/0015-media-lc898217xc-documented-ready-transaction.patch
 camera/0016-media-qcom-camss-hold-vfe-required-opp.patch
 camera/0017-dt-bindings-i2c-add-sm8150-cci.patch
 camera/0018-media-camss-adapt-sm8150-tables-to-7.0-api.patch
+panel/0001-input-rmi4-add-i2c-reset-gpio.patch

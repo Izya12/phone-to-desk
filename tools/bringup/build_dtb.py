@@ -22,7 +22,7 @@ import sys
 
 ROOT = pathlib.Path(__file__).resolve().parents[2]
 DTS = ROOT / "dts" / "guacamoleb" / "sm8150-oneplus-guacamoleb.dts"
-BASE_DTB = ROOT / "build" / "panel-dtb" / "sm8150-oneplus-guacamoleb-panel.dtb"
+BASE_DTB = ROOT / "build" / "m2-sxmo" / "dtb"
 ALLOW = ROOT / "dts" / "guacamoleb" / "allowlist.json"
 
 # (path, required properties) that must exist in the produced DTB.

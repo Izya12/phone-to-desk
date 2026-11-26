@@ -734,6 +734,16 @@
 		#size-cells = <0x02>;
 		ranges;
 
+		ramoops@a9800000 {
+			ecc-size = <0x00>;
+			pmsg-size = <0x200000>;
+			ftrace-size = <0x40000>;
+			console-size = <0x40000>;
+			record-size = <0x40000>;
+			reg = <0x00 0xa9800000 0x00 0x400000>;
+			compatible = "ramoops";
+		};
+
 		memory@85700000 {
 			reg = <0x00 0x85700000 0x00 0x600000>;
 			no-map;
@@ -1028,7 +1038,7 @@
 			#address-cells = <0x02>;
 			#size-cells = <0x02>;
 			ranges;
-			status = "disabled";
+			status = "okay";
 
 			i2c@880000 {
 				compatible = "qcom,geni-i2c";
@@ -1159,6 +1169,7 @@
 			};
 
 			i2c@890000 {
+				clock-frequency = <0x186a0>;
 				compatible = "qcom,geni-i2c";
 				reg = <0x00 0x890000 0x00 0x4000>;
 				clock-names = "se";
@@ -1170,7 +1181,24 @@
 				interrupts = <0x00 0x25d 0x04>;
 				#address-cells = <0x01>;
 				#size-cells = <0x00>;
-				status = "disabled";
+				status = "okay";
+
+				typec-mux@42 {
+					orientation-switch;
+					mode-switch;
+					pinctrl-0 = <0x110>;
+					pinctrl-names = "default";
+					reg = <0x42>;
+					compatible = "fcs,fsa4480";
+
+					port {
+
+						endpoint {
+							remote-endpoint = <0x112>;
+							phandle = <0x111>;
+						};
+					};
+				};
 			};
 
 			spi@890000 {
@@ -1531,7 +1559,7 @@
 			dma-channel-mask = <0xfa>;
 			iommus = <0x2c 0x7b6 0x00>;
 			#dma-cells = <0x03>;
-			status = "disabled";
+			status = "okay";
 			phandle = <0x4b>;
 		};
 
@@ -1558,7 +1586,32 @@
 				interrupts = <0x00 0x175 0x04>;
 				#address-cells = <0x01>;
 				#size-cells = <0x00>;
-				status = "disabled";
+				status = "okay";
+
+				touchscreen@20 {
+					compatible = "syna,rmi4-i2c";
+					reg = <0x20>;
+					interrupt-parent = <0x5c>;
+					interrupts = <0x7a 0x08>;
+					pinctrl-names = "default";
+					pinctrl-0 = <0x113 0x114>;
+					vdd-supply = <0x115>;
+					vio-supply = <0x116>;
+					reset-gpios = <0x5c 0x36 0x01>;
+					syna,startup-delay-ms = <0x64>;
+					#address-cells = <0x01>;
+					#size-cells = <0x00>;
+
+					rmi4-f11@11 {
+						reg = <0x11>;
+						syna,sensor-type = <0x01>;
+					};
+
+					rmi4-f12@12 {
+						reg = <0x12>;
+						syna,sensor-type = <0x01>;
+					};
+				};
 			};
 
 			spi@c80000 {
@@ -2105,11 +2158,12 @@
 			nvmem-cells = <0x76>;
 			nvmem-cell-names = "speed_bin";
 			#cooling-cells = <0x02>;
-			status = "disabled";
+			status = "okay";
 			phandle = <0x100>;
 
 			zap-shader {
 				memory-region = <0x77>;
+				firmware-name = "qcom/sm8150/oneplus7/a640_zap.mdt";
 			};
 
 			opp-table {
@@ -2166,7 +2220,7 @@
 			power-domain-names = "cx", "gx";
 			iommus = <0x73 0x05 0x400>;
 			operating-points-v2 = <0x79>;
-			status = "disabled";
+			status = "okay";
 			phandle = <0x75>;
 
 			opp-table {
@@ -2216,6 +2270,15 @@
 			wakeup-parent = <0x7a>;
 			gpio-reserved-ranges = <0x00 0x04 0x7e 0x04>;
 			phandle = <0x5c>;
+
+			fsa-usbc-ana-en {
+				phandle = <0x110>;
+				output-low;
+				bias-disable;
+				drive-strength = <0x02>;
+				function = "gpio";
+				pins = "gpio100";
+			};
 
 			panel-te-default-state {
 				phandle = <0x10f>;
@@ -2652,6 +2715,23 @@
 					drive-strength = <0x08>;
 					bias-pull-up;
 				};
+			};
+
+			touch-irq-state {
+				pins = "gpio122";
+				function = "gpio";
+				input-enable;
+				bias-disable;
+				drive-strength = <0x08>;
+				phandle = <0x113>;
+			};
+
+			touch-reset-state {
+				pins = "gpio54";
+				function = "gpio";
+				bias-pull-up;
+				drive-strength = <0x08>;
+				phandle = <0x114>;
 			};
 		};
 
@@ -3805,7 +3885,7 @@
 				#sound-dai-cells = <0x00>;
 				operating-points-v2 = <0xc4>;
 				power-domains = <0x6f 0x09>;
-				status = "disabled";
+				status = "okay";
 
 				ports {
 					#address-cells = <0x01>;
@@ -3824,6 +3904,7 @@
 						reg = <0x01>;
 
 						endpoint {
+							data-lanes = <0x00 0x01>;
 							remote-endpoint = <0xc6>;
 							phandle = <0xb0>;
 						};
@@ -4188,6 +4269,15 @@
 					interrupt-controller;
 					#interrupt-cells = <0x02>;
 					phandle = <0xce>;
+
+					volume-keys-state {
+						pins = "gpio6", "gpio7";
+						function = "normal";
+						bias-pull-up;
+						input-enable;
+						power-source = <0x01>;
+						phandle = <0x117>;
+					};
 				};
 			};
 
@@ -4237,9 +4327,26 @@
 						power-role = "dual";
 						compatible = "usb-c-connector";
 
+						altmodes {
+
+							displayport {
+								vdo = <0x1c46>;
+								svid = [ff 01];
+							};
+						};
+
 						ports {
 							#size-cells = <0x00>;
 							#address-cells = <0x01>;
+
+							port@2 {
+								reg = <0x02>;
+
+								endpoint {
+									remote-endpoint = <0x111>;
+									phandle = <0x112>;
+								};
+							};
 
 							port@1 {
 								reg = <0x01>;
@@ -4926,9 +5033,10 @@
 				};
 
 				ldo17 {
-					regulator-min-microvolt = <0x2b9440>;
+					regulator-min-microvolt = <0x2de600>;
 					regulator-max-microvolt = <0x2de600>;
 					regulator-initial-mode = <0x03>;
+					phandle = <0x115>;
 				};
 			};
 
@@ -6022,5 +6130,35 @@
 		constant-charge-voltage-max-microvolt = <0x3e8fa0>;
 		constant-charge-current-max-microamp = <0xf4240>;
 		phandle = <0xd1>;
+	};
+
+	regulator-touch-vio {
+		compatible = "regulator-fixed";
+		regulator-name = "touch-vio";
+		regulator-min-microvolt = <0x1b7740>;
+		regulator-max-microvolt = <0x1b7740>;
+		gpio = <0x5c 0x77 0x00>;
+		enable-active-high;
+		phandle = <0x116>;
+	};
+
+	gpio-keys {
+		compatible = "gpio-keys";
+		pinctrl-names = "default";
+		pinctrl-0 = <0x117>;
+
+		volume-up {
+			label = "volume-up";
+			linux,code = <0x73>;
+			gpios = <0xce 0x06 0x01>;
+			debounce-interval = <0x0f>;
+		};
+
+		volume-down {
+			label = "volume-down";
+			linux,code = <0x72>;
+			gpios = <0xce 0x07 0x01>;
+			debounce-interval = <0x0f>;
+		};
 	};
 };
