@@ -16,6 +16,10 @@ runs).
 | `install-committed-run/` | Second attempt (08:46:47Z). Committed 1274 packages (2492.2 MiB) but exited 1 on the `usr/share/applications/mimeapps.list` conflict with `sxmo-utils`. Has before/after package lists, world lists, `boot_a` before/after fingerprints. |
 | `install-restart-run/` | Final run (08:50:24Z) with display-manager restart. Exit 0; `phosh`/`phoc` running; `boot_a` unchanged. |
 | `phosh-1.png` | Screenshot of the internal DSI panel via `grim` at 09:04 UTC: Phosh lock screen (1080×2340), sha256 `b1fbd92666af565062e00d172ae98b33fb993adc954e5cafc43e8d8bc3731e7d`. |
+| `phosh-passcode.png` | The numeric "Enter Passcode" keypad after the swipe-up (owner's report), sha256 `1b2e1dcc79aa77fdee5347241c50a46b862e41d51394415d136dcaa7b3411d0d`. |
+| `phosh-desktop.png` | Unlocked Phosh app grid (Search apps, Calls/Chatty/Contacts, Calculator, Calendar, Clocks, Console, Disks, Document Viewer, Files, Image Viewer, Passwords, Settings, Software, Text Editor, Weather), 09:26 UTC. |
+| `osk4.png` | On-screen keyboard (Stevia) working in `gnome-text-editor` — proves the OSK stack is functional; the lockscreen keyboard button is the remaining defect. |
+| `uinput-test.png` | Diagnostic `/dev/uinput` keyboard injection into `foot` (`echo uiok`), used to probe the lockscreen; typing works into the session.
 
 ## Key observed facts
 

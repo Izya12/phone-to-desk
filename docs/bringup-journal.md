@@ -2850,3 +2850,38 @@ dropped to a console and the input/display peripherals looked dead.
   Calls/SMS and the browser; decide the idle/blank policy; test the SXMO
   rollback (UNTESTED); decide whether the SXMO-only OpenRC helpers
   (`guacamoleb-session-fix`, `guacamoleb-powerkey`) should be retuned for Phosh.
+
+## 2026-11-26 — Phosh lockscreen keyboard defect; numeric PIN workaround
+
+- **Owner report:** after swiping up, the Phosh lock screen shows only the
+  numeric "Enter Passcode" keypad; its keyboard button does nothing, so the
+  alphanumeric account password could not be entered.
+- **OBSERVED:** the OSK stack is healthy outside the lock screen. phoc provides
+  `zwp_input_method_v2`; Stevia owns `sm.puri.OSK0`; `SetVisible(true)` flips
+  its `Visible` property. With `gnome-text-editor` focused, Stevia presented the
+  full keyboard (evidence:
+  [evidence/2026-11-26-phosh-install/osk4.png](evidence/2026-11-26-phosh-install/osk4.png)).
+  The lockscreen button (`btn_keyboard`, bottom row left of `0`) only resets the
+  PIN entry's `im-module` and focuses it (`src/lockscreen.c`,
+  `osk_button_clicked_cb` → `focus_pin_entry`), and in Phosh 0.59.0-r1 + Stevia
+  0.59.0 that does not raise the OSK. Remaining defect is specific to the
+  lockscreen path; needs upstream investigation.
+- **Workaround applied:** `pmos` password set to a temporary 6-digit PIN
+  **`123456`** (`chpasswd`, verified via `sudo`); `require-unlock=true`,
+  `idle-delay=0`. The numeric keypad now unlocks, and the on-screen keyboard
+  works inside applications. Change the PIN with `passwd` (old PIN `123456`).
+- **OBSERVED side effect (own goal):** installing `py3-atspi` for remote
+  AT-SPI diagnostics re-solved the world and upgraded ~50 packages —
+  openrc 0.63.2→0.64.1, apk-tools 3.0.10→3.0.11, `postmarketos-base-ui` 66→67,
+  `sxmo-utils` r5→r6, glib, dbus-libs, gstreamer, ffmpeg libs, yt-dlp — 1274 →
+  1279 packages. `py3-atspi` was removed afterwards; the running Phosh session
+  stayed up. `apk fix --simulate` only wants to reinstall `sxmo-utils` (the
+  known `mimeapps.list` ownership conflict with `postmarketos-ui-phosh`). A
+  cold boot after this upgrade is UNTESTED.
+- **SAFETY:** `boot_a` 64 MiB fingerprint still
+  `0e064b96d44dc9c9856f13fd6c9a6f55a0dab26776d5c1fb0022ea8589aa20c6`; the
+  mkinitfs/boot-deploy triggers rebuilt only `/boot` (`/boot/boot.img`
+  `37f53566…`), no partition was written.
+- **NEXT:** investigate the lockscreen OSK issue upstream; decide the final
+  PIN/password; test cold reboot and the SXMO rollback under their own
+  authorization.

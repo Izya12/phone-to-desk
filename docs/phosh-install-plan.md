@@ -149,15 +149,45 @@ incidents. No boot partition was written at any point.
 
 ## 8. Deviations, owner notes and follow-ups
 
-* **Unlock**: swipe up. Phosh shows its numeric "Enter Passcode" keypad first
-  (bottom row: keyboard button, `0`, backspace). The account password is
-  alphanumeric, so tap the **keyboard icon left of `0`** — that opens the full
-  on-screen keyboard (Stevia) for the text password — then "Unlock". The agent
-  could not unlock (no input injection path is configured on the phone; a raw
-  `/dev/uinput` device is not udev-tagged, so phoc/libinput ignores it — tested
-  and rejected). Alternatives if wanted: set a digits-only PIN for the account
-  (also changes the sudo password) or `gsettings set
-  mobi.phosh.shell.lockscreen require-unlock false` (swipe-only unlock).
+* **Unlock — lockscreen OSK does not come up; a numeric PIN is now set.**
+  OBSERVED 2026-11-26 09:17–09:40 UTC:
+  * Swiping up shows Phosh's numeric "Enter Passcode" keypad; the account
+    password was alphanumeric (`pmos`), so the keypad alone cannot unlock.
+  * The keypad's keyboard button (icon left of `0`) calls
+    `focus_pin_entry(self, TRUE)` in `src/lockscreen.c`: it resets the entry's
+    `im-module` to the default and focuses it, expecting the input method
+    (Stevia) to present the OSK. **Pressing it did not bring up the OSK**
+    (owner report).
+  * The OSK itself works: with the session unlocked, `gnome-text-editor`
+    focused its text view and Stevia presented the full keyboard
+    ([screenshot](evidence/2026-11-26-phosh-install/osk4.png)); phoc provides
+    `zwp_input_method_v2`, Stevia owns `sm.puri.OSK0`, and a direct
+    `sm.puri.OSK0.SetVisible(true)` succeeds (property flips to `true`).
+    The remaining defect is specific to the lockscreen button path
+    (Phosh 0.59.0-r1 + Stevia 0.59.0); it needs upstream investigation.
+  * **Workaround applied:** the `pmos` account password is now a temporary
+    6-digit PIN **`123456`** (`chpasswd`, verified with `sudo`), so the numeric
+    keypad unlocks the phone and gives access to the working keyboard inside
+    the session. `require-unlock` is back to `true`, `idle-delay` is `0`
+    (the panel does not blank).
+    Change the PIN with `passwd` (old PIN `123456`) or Settings → Users.
+    Restore an alphanumeric password only together with an OSK fix.
+  * Diagnostics used: `py3-atspi` + AT-SPI inspection and a raw `/dev/uinput`
+    keyboard (typing works: [uinput-test.png](evidence/2026-11-26-phosh-install/uinput-test.png);
+    `SetVisible`/OSK evidence: `osk4.png`). `py3-atspi` was removed afterwards.
+* **Unplanned package upgrade during diagnostics** (OBSERVED, own goal):
+  installing `py3-atspi` (and its removal) re-solved the world and upgraded
+  ~50 packages (openrc 0.63.2→0.64.1, apk-tools 3.0.10→3.0.11,
+  `postmarketos-base-ui` 66→67, `sxmo-utils` r5→r6, glib, dbus-libs,
+  gstreamer, ffmpeg libs, …); 1274→1279 packages. The running Phosh session
+  stayed up, `apk fix --simulate` only wants to reinstall `sxmo-utils` (the
+  known `mimeapps.list` ownership conflict with `postmarketos-ui-phosh`, it
+  would fail to overwrite again). A cold reboot has not been performed since;
+  recommend checking it at the next authorized reboot.
+* The agent could not unlock by input injection: a raw `/dev/uinput` device is
+  accepted for typing into the session, but it does not wake a DPMS-off panel
+  (phosh blanked the output while locked), so lockscreen tests could not be
+  completed remotely. Physical touch/keyboard wake is expected; UNTESTED.
 * **Idle/blanking**: with the default `idle-delay=300`, the lock screen blanked
   the panel after ~65 s of no input (DPMS off, connector disabled, backlight
   still 1023). During bring-up the agent set
