@@ -2637,3 +2637,30 @@ panel node). Final hashes: panel DTB
   list (compare hexagonrpcd file-service behaviour against the nura reference);
   kernel-side panel driver patch; boot-time audio card reload fix; confirm
   speaker audibility with the owner; then run permanent deployment checks.
+
+## 2026-11-26 — rollback to the validated M2 SXMO image (owner report: console only)
+
+The owner reported the phone unusable after the subsystem image was left on
+`boot_a`: no desktop (console only), many boot errors, and no way to use the
+touchscreen, volume keys, Bluetooth or HDMI. Root cause: the subsystem image was
+assembled on the **DP-2p minimal DTB** (GPU `disabled`, no RMI4 touchscreen, no
+`gpio-keys`), not on the validated M2 DTB used by the SXMO session. That DTB is
+correct for the DP-2p bring-up but cannot start a Wayland session, so `~/.profile`
+dropped to a console and the input/display peripherals looked dead.
+
+- Recovered by flashing the validated image
+  `build/hardware-gm1901/boot-m2-sxmo-vol.img` (sha256 `fe0896ec…`,
+  25 853 952 B) back to `boot_a` (dd + read-back hash match) and rebooting.
+- Verified after boot: `7.0.0-sm8150-panel`, GPU `okay`, `card0-DSI-1` +
+  `card0-DP-1`, backlight 1023, `Synaptics S3706B` and `gpio-keys` input
+  devices, SXMO/sway session running on tty1, 3 dmesg error lines.
+- Rootfs preparations before the rollback: removed `~/.autostart-disabled`,
+  dropped the subsys-only panel module from `/etc/modules`, removed
+  `guacamoleb-sensors`/`guacamoleb-radio` from the default runlevel.
+- The subsystem image itself is preserved: `build/bringup-kernel/boot-subsystems.img`
+  sha256 `f9860bb4…` (kernel `7.0.0-sm8150-subsys`, DTB `0806721b…`).
+  Do **not** flash it to `boot_a` again.
+- **Lesson / next rule:** subsystem DT work must be rebased on the M2 SXMO DTB
+  source (GPU/GMU okay, RMI4 touchscreen, gpio-keys, DP) instead of the DP-2p
+  baseline DTB, and validated with `fastboot boot` only until the desktop,
+  touchscreen, volume keys, Bluetooth and HDMI are re-verified on that base.
