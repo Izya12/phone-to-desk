@@ -84,7 +84,7 @@ apk info -L device-oneplus-guacamoleb
 # 3. kernel/DT image from the Lead: build/... boot image whose DTB contains
 #    sound/q6afe/q6asm/WCD934x/TFA9874 (audio), SLPI remoteproc + fastrpc pool +
 #    qcom,vmids (sensors), IPA node (data), camss/cci (cameras).
-#    Candidate: build/bringup-kernel/boot-subsystems.img sha256 e7f528a9…
+#    Candidate: build/bringup-kernel/boot-subsystems.img sha256 4a497653…
 #    Record its sha256 and the DTB sha256.
 
 # 4. local userspace packages (REFORT patches):

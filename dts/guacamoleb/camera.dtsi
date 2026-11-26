@@ -407,7 +407,7 @@
 		 *   SLAVE_EBI_CH0=1, and camnoc_virt: HF0_UNCOMP=0 -> UNCOMP slave=3.
 		 */
 		interconnects =
-			<&{/soc@0/interconnect@1740000} 0 0	/* MASTER_AMPSS_M0, gem_noc */
+			<&{/soc@0/interconnect@9680000} 0 0	/* MASTER_AMPSS_M0, gem_noc */
 			 &{/soc@0/interconnect@1500000} 8 0>,	/* SLAVE_CAMERA_CFG, config_noc */
 			<&{/soc@0/interconnect@1740000} 1 0	/* MASTER_CAMNOC_HF0, mmss_noc */
 			 &{/soc@0/interconnect@163a000} 1 0>,	/* SLAVE_EBI_CH0, mc_virt */
@@ -435,17 +435,13 @@
 			#address-cells = <1>;
 			#size-cells = <0>;
 
-			/* port 0 = CSIPHY0: second rear (5 MP depth), no
-			 * mainline driver yet - endpoint disabled so CAMSS does
-			 * not wait for a sensor that cannot bind. */
-			port@0 {
-				reg = <0>;
-				camss_ep0: endpoint {
-					status = "disabled";
-					data-lanes = <0 1>;
-					remote-endpoint = <&cam1_ep>;
-				};
-			};
+			/* port 0 = CSIPHY0: second rear (5 MP depth) is not
+			 * modelled at all. Even a disabled endpoint with no
+			 * remote endpoint makes v4l2_async_nf_add_fwnode_remote
+			 * return -ENOTCONN, which fails the whole CAMSS probe;
+			 * remove the port until a driver exists for that sensor. */
+
+			/* port 1 = CSIPHY1: main rear IMX586, 3-trio C-PHY.
 
 			/* port 1 = CSIPHY1: main rear IMX586, 3-trio C-PHY.
 			 * C-PHY is REFPORT (nura 7 Pro main camera on the same
@@ -459,24 +455,17 @@
 				};
 			};
 
-			/* port 2 = CSIPHY2: front IMX471, 4-lane D-PHY (REFPORT). */
-			port@2 {
-				reg = <2>;
-				camss_ep2: endpoint {
-					bus-type = <4>;	/* MEDIA_BUS_TYPE_CSI2_DPHY */
-					data-lanes = <0 1 2 3>;
-					remote-endpoint = <&cam2_ep>;
-				};
-			};
+			/* port 2 = CSIPHY2: front IMX471 is temporarily not
+			 * modelled. The sensor does not answer its I2C chip-ID
+			 * read (-EIO) with the inferred power-up sequence, and a
+			 * pending async endpoint blocks the whole CAMSS notifier,
+			 * leaving even the working main sensor unlinked. Restore
+			 * this port and the camera@10 node once the front power
+			 * sequence is proven. */
 
-			/* port 3 = CSIPHY3: unused on GM1901. */
-			port@3 {
-				reg = <3>;
-				camss_ep3: endpoint {
-					status = "disabled";
-					data-lanes = <0 1>;
-				};
-			};
+			/* port 3 = CSIPHY3: unused on GM1901 - no endpoint node.
+			 * (An endpoint without a remote-endpoint fails CAMSS probe
+			 * with -ENOTCONN, see port 0 above.) */
 		};
 	};
 };
@@ -517,38 +506,8 @@
 			clock-frequency = <1000000>;	/* REFPORT; INFERRED */
 			#address-cells = <1>;
 			#size-cells = <0>;
-
-			/* Slot 1: second rear camera, CSIPHY0, MCLK0.
-			 * UNTESTED: sensor identity is not established (no
-			 * mainline driver; see docs/cameras/recon.md). The
-			 * node is disabled and its compatible is a placeholder
-			 * that MUST be replaced after a powered chip-ID read. */
-			camera@10 {
-				compatible = "galaxycore,gc5035"; /* PLACEHOLDER - unproven */
-				reg = <0x10>;
-				status = "disabled";
-				orientation = <1>;
-				rotation = <90>;
-				clocks = <&{/soc@0/clock-controller@ad00000} 83>; /* MCLK0_CLK */
-				assigned-clocks = <&{/soc@0/clock-controller@ad00000} 83>;
-				assigned-clock-rates = <19200000>;
-				vio-supply = <&{/soc@0/rsc@18200000/pm8150l-rpmh-regulators/ldo1}>;
-				vana-supply = <&{/soc@0/rsc@18200000/pm8150l-rpmh-regulators/bob}>;
-				vdig-supply = <&cam1_vdig_vreg>;
-				reset-gpios = <&{/soc@0/pinctrl@3100000} 28 1>; /* ACTIVE_LOW, UNTESTED */
-				vana-enable-gpios = <&{/soc@0/pinctrl@3100000} 148 0>;
-				pinctrl-names = "default";
-				pinctrl-0 = <&cam_mclk0 &cam1_reset &cam1_vana>;
-
-				port {
-					cam1_ep: endpoint {
-						bus-type = <4>;
-						data-lanes = <0 1>;
-						link-frequencies = <0 400000000>; /* INFERRED */
-						remote-endpoint = <&camss_ep0>;
-					};
-				};
-			};
+			/* empty: the second rear sensor is not modelled yet. See
+			 * the note on CSIPHY port 0 in the camss node. */
 		};
 
 		i2c-bus@1 {
@@ -603,7 +562,7 @@
 					cam0_ep: endpoint {
 						bus-type = <1>;	/* C-PHY */
 						data-lanes = <0 1 2>;
-						link-frequencies = <0 698000000>; /* REFPORT 698 MHz */
+						link-frequencies = <0 698395833>; /* IMX586_LINK_FREQ (driver requires exact value) */
 						remote-endpoint = <&camss_ep1>;
 					};
 				};
@@ -639,37 +598,10 @@
 			clock-frequency = <1000000>;	/* REFPORT; INFERRED */
 			#address-cells = <1>;
 			#size-cells = <0>;
-
-			/* Slot 2: front IMX471, CSIPHY2, MCLK2, CCI1 master 0.
-			 * The stock wiring is OBSERVED; the sensor is INFERRED
-			 * to be the IMX471 (same 16 MP part as the 7 Pro front
-			 * module). Driver: patch 0013. UNTESTED. */
-			camera@10 {
-				compatible = "sony,imx471";
-				reg = <0x10>;
-				status = "okay";
-				orientation = <0>;
-				rotation = <90>;
-				clocks = <&{/soc@0/clock-controller@ad00000} 87>; /* MCLK2_CLK */
-				assigned-clocks = <&{/soc@0/clock-controller@ad00000} 87>;
-				assigned-clock-rates = <19200000>;
-				vio-supply = <&{/soc@0/rsc@18200000/pm8150l-rpmh-regulators/ldo1}>;
-				vana-supply = <&{/soc@0/rsc@18200000/pm8150l-rpmh-regulators/bob}>;
-				vdig-supply = <&cam2_vdig_vreg>;
-				reset-gpios = <&{/soc@0/pinctrl@3100000} 12 1>;	/* ACTIVE_LOW */
-				vana-enable-gpios = <&{/soc@0/spmi@c440000/pmic@4/gpio@c000} 12 1>; /* ACTIVE_LOW */
-				pinctrl-names = "default";
-				pinctrl-0 = <&cam_mclk2 &cam2_reset &cam2_vana_state>;
-
-				port {
-					cam2_ep: endpoint {
-						bus-type = <4>;	/* D-PHY */
-						data-lanes = <0 1 2 3>;
-						link-frequencies = <0 525000000>; /* REFPORT 525 MHz */
-						remote-endpoint = <&camss_ep2>;
-					};
-				};
-			};
+			/* Front IMX471 is not modelled yet: it returns -EIO on its
+			 * chip-ID read (INFERRED power-up sequence), and an endpoint
+			 * that never binds blocks the CAMSS async notifier for every
+			 * sensor. See the note on CSIPHY port 2 in the camss node. */
 		};
 
 		i2c-bus@1 {

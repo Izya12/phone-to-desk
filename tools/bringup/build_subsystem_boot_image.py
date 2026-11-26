@@ -3,12 +3,16 @@
 
 The verified installed boot_a image (DP-2p, SHA-256 45055780…) is the baseline.
 Its legacy Android header (v0, page 4096, no second stage), cmdline and
-initramfs are preserved byte-for-byte; only the kernel payload is replaced by
-`Image.gz + new DTB` (the same layout the bootloader hands to the kernel).
+initramfs are preserved; only the kernel payload is replaced by
+`Image.gz + new DTB` (the layout the Qualcomm ABL hands to the kernel).
+
+USB/ABL layout (mkbootimg v0): every blob is page aligned and the header sizes
+are the unpadded file sizes:
+    [ 1 page header ][ kernel + DTB ][ pad to page ][ ramdisk ][ pad to page ]
 
 This tool never writes the device and never changes slot state. The resulting
-image is a CANDIDATE: flashing it requires a separate, explicit owner
-authorization (docs/m2-deployment-runbook.md gate rules).
+image is a CANDIDATE: flashing or `fastboot boot` requires a separately
+authorized hardware session.
 
 Usage:
     build_subsystem_boot_image.py BASELINE_IMG IMAGE.gz DTB OUT_IMG
@@ -26,6 +30,11 @@ FDT_MAGIC = b"\xd0\x0d\xfe\xed"
 
 def sha(data: bytes) -> str:
     return hashlib.sha256(data).hexdigest()
+
+
+def pad(data: bytes, page: int = PAGE) -> bytes:
+    rem = len(data) % page
+    return data if rem == 0 else data + b"\x00" * (page - rem)
 
 
 def find_trailing_dtb(payload: bytes):
@@ -53,11 +62,19 @@ def main(baseline: str, kernel_path: str, dtb_path: str, out_path: str) -> int:
         struct.unpack_from("<9I", base, 8)
     if version != 0 or page != PAGE or ssize != 0:
         raise SystemExit("unexpected boot header (need legacy v0/page4096/no second)")
+    if (page + ((ksize + page - 1) // page) * page) > len(base):
+        raise SystemExit("baseline kernel area out of range")
 
-    kernel_payload = base[PAGE:PAGE + ksize]
+    old_kernel_area = page + ((ksize + page - 1) // page) * page
+    kernel_payload = base[page:page + ksize]
     prefix_len, old_dtb = find_trailing_dtb(kernel_payload)
+    ramdisk = base[old_kernel_area:old_kernel_area + rsize]
+    if len(ramdisk) != rsize:
+        raise SystemExit("baseline ramdisk truncated")
     if kernel_payload[:2] != b"\x1f\x8b":
         raise SystemExit("baseline kernel prefix is not gzip")
+    if ramdisk[:4] != b"\x28\xb5\x2f\xfd" and ramdisk[:2] != b"\x1f\x8b":
+        raise SystemExit("baseline ramdisk is neither zstd nor gzip")
 
     new_kernel = Path(kernel_path).read_bytes()
     new_dtb = Path(dtb_path).read_bytes()
@@ -68,20 +85,22 @@ def main(baseline: str, kernel_path: str, dtb_path: str, out_path: str) -> int:
     if struct.unpack_from(">I", new_dtb, 4)[0] != len(new_dtb):
         raise SystemExit("new DTB totalsize != file size")
 
-    new_payload = new_kernel + new_dtb
+    payload = new_kernel + new_dtb
     header = bytearray(base[:PAGE])
-    struct.pack_into("<I", header, 8, len(new_payload))
+    struct.pack_into("<I", header, 8, len(payload))
+    out = bytes(header) + pad(payload) + pad(ramdisk)
 
-    out = bytes(header) + new_payload + base[PAGE + ksize:]
     out_path = Path(out_path)
     out_path.write_bytes(out)
 
-    print("baseline   %s (%d bytes, %s)" % (Path(baseline).name, len(base), base_hash[:16]))
-    print("old payload %d bytes (gzip prefix %d + dtb %d %s)"
-          % (len(kernel_payload), prefix_len, len(old_dtb), sha(old_dtb)[:16]))
+    print("baseline    %s (%d bytes, %s)" % (Path(baseline).name, len(base), base_hash[:16]))
+    print("old kernel  %d bytes (gzip %d + dtb %d %s), ramdisk %d bytes"
+          % (len(kernel_payload), prefix_len, len(old_dtb), sha(old_dtb)[:16], rsize))
     print("new kernel  %d bytes %s" % (len(new_kernel), sha(new_kernel)[:16]))
     print("new dtb     %d bytes %s" % (len(new_dtb), sha(new_dtb)[:16]))
-    print("output      %s (%d bytes)" % (out_path, len(out)))
+    print("layout      header %d + kernel-aligned %d + ramdisk %d + pad %d = %d"
+          % (PAGE, len(pad(payload)), len(ramdisk), len(pad(ramdisk)), len(out)))
+    print("output      %s" % out_path)
     print("output sha256 %s" % sha(out))
     return 0
 

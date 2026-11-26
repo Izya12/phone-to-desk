@@ -22,7 +22,7 @@
 
 pkgname=device-oneplus-guacamoleb
 pkgver=1
-pkgrel=0
+pkgrel=4
 pkgdesc="OnePlus 7 (GM1901) userspace: audio UCM, SSC sensors, modem and camera integration"
 url="https://github.com/oneplus7-postmarketos/oneplus7-postmarketos"
 license="MIT"
@@ -78,7 +78,6 @@ source="
 	guacamoleb-autorotate
 	guacamoleb-autobrightness
 	sxmo_hook_start.sh.example
-	10-fastrpc.rules
 	61-guacamoleb-accel-mount-matrix.rules
 	90-guacamoleb-backlight.rules
 	70-guacamoleb-camera.rules
@@ -100,15 +99,19 @@ package() {
 	# ---- Audio: UCM2 ----------------------------------------------------
 	# Mainline machine driver sound/soc/qcom/sm8150.c sets
 	#   card->driver_name = "sm8150", card->name = "snd-sm8150"
+	# but qcom_snd_parse_of() overrides card->name with the DT `model`
+	# property. On this unit the card reports as
+	#   card 0: O7 [OnePlus 7], driver "sm8150"
 	# so ALSA's UCM2 lookup path is
-	#   /usr/share/alsa/ucm2/conf.d/sm8150/snd-sm8150.conf
-	# (dir = card driver, file = card shortname). Confirm on hardware with
-	# `aplay -l` / `alsaucm -c sm8150 list _verbs`; if the card is renamed the
-	# file must be renamed to match.
+	#   /usr/share/alsa/ucm2/conf.d/sm8150/OnePlus 7.conf
+	# (dir = card driver, file = card shortname, spaces allowed). OBSERVED
+	# in the 2026-11-26 hardware session: `alsaucm -c "OnePlus 7" list
+	# _verbs` only works with this file name; with snd-sm8150.conf the
+	# lookup fails with "failed to import sm8150 use case configuration -2".
 	install -Dm644 "$srcdir"/HiFi.conf \
 		"$pkgdir"/usr/share/alsa/ucm2/OnePlus/guacamoleb/HiFi.conf
 	install -Dm644 "$srcdir"/guacamoleb.conf \
-		"$pkgdir"/usr/share/alsa/ucm2/conf.d/sm8150/snd-sm8150.conf
+		"$pkgdir"/usr/share/alsa/ucm2/conf.d/sm8150/OnePlus 7.conf
 
 	# ---- Sensors: served tree for hexagonrpcd ---------------------------
 	# Layout follows the reference port and hexagonrpcd's own conventions:
@@ -166,10 +169,10 @@ package() {
 		"$pkgdir"/usr/share/hexagonrpcd/hexagonrpcd-sdsp.conf
 
 	# ---- Sensors: udev --------------------------------------------------
-	# fastrpc user/group access to /dev/fastrpc-*; the same rule ships in
-	# hexagonrpcd, repeated here so the device package is self-sufficient.
-	install -Dm644 "$srcdir"/10-fastrpc.rules \
-		"$pkgdir"/usr/lib/udev/rules.d/10-fastrpc.rules
+	# The fastrpc /dev node permissions rule (10-fastrpc.rules) is provided by
+	# hexagonrpcd-udev, which is a hard dependency; shipping a second copy here
+	# conflicts on the same path (apk refuses to overwrite another package's
+	# file), so only the distro rule is used.
 	# Mount matrix: REFPORT value copied for now (180 deg about Z) and clearly
 	# marked UNTESTED; gate S4 of docs/sensors/hardware-plan.md decides the
 	# final matrix.
@@ -239,7 +242,6 @@ b4f2d62b514d869f05cf447539ae546464e476c3f19c5775781c7e608e9d6bc879b620f4f58a339b
 5fa9b6940a7b4154004c8a3a6c29dcb99e1bd534a180d087aed094929db500befdf7fb2ffbc1682b37d36d4135bc8a6340cbcf5bf8515340736c428cd5ad22a7  guacamoleb-autorotate
 54680a5e28ae246514fd75c65d72a905d75ddcdbab7227a4292f911f01f392713adc3655b0c4b2aa085cccab5a372a66cdec884289b3d1c96711c3eeb1eae63e  guacamoleb-autobrightness
 936e4b2969af7da9dc215300cbbf23f933cca1240ed9a551828420bfa8d18aabd4b0342e5cdd4029ddadd6d120b473b2e7cfa9eb13fae2eb219de95fe6f16f23  sxmo_hook_start.sh.example
-706e227849d206f65b3dc906dcfdaa88cac5a3fe41371185270649e4df09f4a26bcfdeb4918be2a0d60ce663683993dad651c10abb894775bb0f4837c3963ff2  10-fastrpc.rules
 5130f64a8fe324c14e6737bd211c65ee19e3c681f1afe18d8827e4a3c5295a374fb60fb6ad565b3542c7a5795b3a4c33d2447af7ae2b50deff8fe913abc10000  61-guacamoleb-accel-mount-matrix.rules
 9b71fac4ada020352733891377f6cb62babf0f2705a8b09bb8e1a009f192a92c046ab781d78aa45c591a3d3e25ffbc371c54c515ac2c2d09744e1fa9683009b9  90-guacamoleb-backlight.rules
 773d6ae2b4b41d2efed56de4c8314f41ee9c381f78944a0d7d00c27f3ce8c284097111943c5a3baaf2e43e1ebdf061038f0e69c4b000891e6caa9805fb08c791  70-guacamoleb-camera.rules

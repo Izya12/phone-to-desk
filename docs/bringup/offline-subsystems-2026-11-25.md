@@ -117,10 +117,11 @@ toolchain `pmos-kbuild:7.0`, clang/LLD 19.1.7).
 | effective config | `f538c8cc6213b50555fe2a6ece5050e0dd5791c2c8ff718cb638f174f12fdb17` |
 | module tree | 832 modules (`.ko.gz`, 217 MiB installed); tarball `modules-7.0.0-sm8150-subsys.tar.gz` 213.4 MiB, SHA-256 `e9897fe97d63bf2443a30d26bba4076185968e291f983372f3198628447034f7` |
 | config/module checks | PASS — 28/28 required config symbols, 15/15 required modules present (`build/bringup-kernel/verify.json`) |
-| candidate boot image | `build/bringup-kernel/boot-subsystems.img`, SHA-256 `e7f528a9b4d1a3b13e0fdac6c35ba929f54c81f2a73df3a9a40bbd02683a6acf` (27 599 870 B), assembled from the installed DP-2p baseline `45055780…` preserving its header, cmdline and initramfs; **not flashed, no slot change** |
+| candidate boot image | `build/bringup-kernel/boot-subsystems.img`, SHA-256 `4a4976535602003ae087092cbfcf3bcb61a36a3d223280e53af26d03d639642e` (27 602 944 B), page-aligned ABL layout, assembled from the installed DP-2p baseline `45055780…` preserving header, cmdline and initramfs; **not flashed, no slot change** |
+| hardware session 001 | 2026-11-26: firmware package + 832-module `-subsys` tree + device package installed on the running unit over Wi-Fi; per-unit `persist/sensors/registry` dumped read-only (STK2232 ALS/PS, LSM6DSM accel/gyro, MMC5603x mag). Boot test pending USB attachment — see [evidence](../evidence/2026-11-26-hardware-session-001/README.md) |
 | firmware bundle | 92 files, SHA-256 `197ac65caff18554d2b5a5baf5408655719fd659c7eb972a5ed6f8df9c48024f`; ADSP.HT.5.0.1-00196-SM8150-1, SLPI.HY.2.2-00121-SM8150AZL-1, CDSP.HT.2.0.1-00172-SM8150-2; `ipa_fws.mbn` + 5 PD `.jsn`; verified Wi-Fi/modem merged |
 | firmware APK | `firmware-oneplus-guacamoleb-20261125-r0.apk`, 48.33 MiB, SHA-256 `30820824dafbf0f3c43c66c9746c62dfb561c46c385c5da4b9f6972b6ef000bf` (107 package entries; `adsp.mdt`, `slpi.mbn`, `ipa_fws.mbn`, `modem.mdt`, ath10k verified inside) |
-| device APK | `device-oneplus-guacamoleb-1-r0.apk`, 3.42 MiB, SHA-256 `0c57ea3afedcb46a986c71b650006e79ff2c2d8fe993275868f2cb0ae5625fec` (152 entries; UCM at `conf.d/sm8150/snd-sm8150.conf`, sensor tree + sdsp, udev rules, daemons) |
+| device APK | r3 `device-oneplus-guacamoleb-1-r3.apk` (main `f5524a9c…`, openrc `54cf355f…`); UCM at `conf.d/sm8150/snd-sm8150.conf`, sensor tree + sdsp, udev rules, daemons; installed on the device 2026-11-26 |
 
 Required modules that must be present for the five rows: `qcom-camss`,
 `i2c-qcom-cci`, `camcc-sm8150`, `imx586`, `imx471`, `lc898217xc`,

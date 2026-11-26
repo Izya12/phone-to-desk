@@ -1,53 +1,103 @@
 {
-  "_comment": [
-    "Allowlist for tools/bringup/fdt_compare.py.",
-    "Baseline: build/panel-dtb/sm8150-oneplus-guacamoleb-panel.dtb (the verified",
-    "installed working DTB). Everything listed here is an intentional subsystem",
-    "addition (audio, sensors/brightness, modem, cameras); any other difference",
-    "makes the offline DTB build fail.",
-    "Keep this file in sync with dts/guacamoleb/*.dtsi."
+ "_comment": [
+  "Allowlist for tools/bringup/fdt_compare.py.",
+  "Baseline: build/panel-dtb/sm8150-oneplus-guacamoleb-panel.dtb (the verified",
+  "installed working DTB). Everything listed here is an intentional subsystem",
+  "addition (audio, sensors/brightness, modem, cameras); any other difference",
+  "makes the offline DTB build fail.",
+  "Keep this file in sync with dts/guacamoleb/*.dtsi."
+ ],
+ "added_prefixes": [
+  "/sound",
+  "/soc@0/slim-ngd@171c0000",
+  "/soc@0/geniqup@8c0000/i2c@890000/audio-codec",
+  "/soc@0/pinctrl@3100000/quat-mi2s",
+  "/soc@0/pinctrl@3100000/wcd-intr-default-state",
+  "/soc@0/pinctrl@3100000/cci",
+  "/soc@0/pinctrl@3100000/cam",
+  "/soc@0/spmi@c440000/pmic@4/gpio@c000/cam",
+  "/soc@0/remoteproc@17300000/glink-edge/apr/apr-service@4/dais/dai@22",
+  "/soc@0/remoteproc@17300000/glink-edge/apr/apr-service@7/dais/dai@",
+  "/soc@0/remoteproc@2400000/glink-edge/fastrpc/compute-cb@",
+  "/soc@0/remoteproc@2400000/glink-edge/qrtr",
+  "/soc@0/camss",
+  "/soc@0/cci",
+  "/soc@0/spmi@c440000/pmic@5/led-controller@d300",
+  "/regulator-cam",
+  "/reserved-memory/fastrpc-shared-pool",
+  "/soc@0/sram@146bf000"
+ ],
+ "added_paths": [],
+ "removed_prefixes": [],
+ "changed_props": {
+  "/soc@0/remoteproc@17300000": [
+   "status"
   ],
-  "added_prefixes": [
-    "/sound",
-    "/soc@0/slim-ngd@171c0000",
-    "/soc@0/geniqup@8c0000/i2c@890000/audio-codec",
-    "/soc@0/pinctrl@3100000/quat-mi2s",
-    "/soc@0/pinctrl@3100000/wcd-intr-default-state",
-    "/soc@0/pinctrl@3100000/cci",
-    "/soc@0/pinctrl@3100000/cam",
-    "/soc@0/spmi@c440000/pmic@4/gpio@c000/cam",
-    "/soc@0/remoteproc@17300000/glink-edge/apr/apr-service@4/dais/dai@22",
-    "/soc@0/remoteproc@17300000/glink-edge/apr/apr-service@7/dais/dai@",
-    "/soc@0/remoteproc@2400000/glink-edge/fastrpc/compute-cb@",
-    "/soc@0/remoteproc@2400000/glink-edge/qrtr",
-    "/soc@0/camss",
-    "/soc@0/cci",
-    "/soc@0/spmi@c440000/pmic@5/led-controller@d300",
-    "/regulator-cam",
-    "/reserved-memory/fastrpc-shared-pool"
+  "/soc@0/remoteproc@2400000": [
+   "status"
   ],
-  "added_paths": [],
-  "removed_prefixes": [],
-  "changed_props": {
-    "/soc@0/remoteproc@17300000": ["status"],
-    "/soc@0/remoteproc@2400000": ["status"],
-    "/soc@0/remoteproc@8300000": ["status"],
-    "/soc@0/ipa@1e00000": ["status"],
-    "/soc@0/slim-ngd@171c0000": ["status"],
-    "/soc@0/geniqup@8c0000": ["status"],
-    "/soc@0/geniqup@8c0000/i2c@890000": ["status"],
-    "/soc@0/spmi@c440000/pmic@5/led-controller@d300": ["status"],
-    "/chosen": ["stdout-path"]
-  },
-  "added_props": {
-    "/soc@0/remoteproc@17300000": ["firmware-name"],
-    "/soc@0/remoteproc@2400000": ["firmware-name"],
-    "/soc@0/remoteproc@8300000": ["firmware-name"],
-    "/soc@0/ipa@1e00000": ["firmware-name", "memory-region", "qcom,gsi-loader"],
-    "/soc@0/remoteproc@2400000/glink-edge/fastrpc": ["memory-region", "qcom,vmids"],
-    "/soc@0/remoteproc@17300000/glink-edge/fastrpc": ["memory-region", "qcom,vmids"],
-    "/soc@0/geniqup@8c0000/i2c@890000": ["clock-frequency"],
-    "/sound": ["compatible", "model", "status", "pinctrl-names", "pinctrl-0", "audio-routing"]
-  },
-  "ignore_props": ["phandle"]
+  "/soc@0/remoteproc@8300000": [
+   "status"
+  ],
+  "/soc@0/ipa@1e00000": [
+   "status"
+  ],
+  "/soc@0/slim-ngd@171c0000": [
+   "status"
+  ],
+  "/soc@0/geniqup@8c0000": [
+   "status"
+  ],
+  "/soc@0/geniqup@8c0000/i2c@890000": [
+   "status"
+  ],
+  "/soc@0/spmi@c440000/pmic@5/led-controller@d300": [
+   "status"
+  ],
+  "/chosen": [
+   "stdout-path"
+  ]
+ },
+ "added_props": {
+  "/soc@0/remoteproc@17300000": [
+   "firmware-name"
+  ],
+  "/soc@0/remoteproc@2400000": [
+   "firmware-name"
+  ],
+  "/soc@0/remoteproc@8300000": [
+   "firmware-name"
+  ],
+  "/soc@0/ipa@1e00000": [
+   "firmware-name",
+   "memory-region",
+   "qcom,gsi-loader"
+  ],
+  "/soc@0/remoteproc@2400000/glink-edge/fastrpc": [
+   "memory-region",
+   "qcom,vmids"
+  ],
+  "/soc@0/remoteproc@17300000/glink-edge/fastrpc": [
+   "memory-region",
+   "qcom,vmids"
+  ],
+  "/soc@0/geniqup@8c0000/i2c@890000": [
+   "clock-frequency"
+  ],
+  "/sound": [
+   "compatible",
+   "model",
+   "status",
+   "pinctrl-names",
+   "pinctrl-0",
+   "audio-routing"
+  ],
+  "/soc@0/spmi@c440000/pmic@0/pon@800": [
+   "mode-bootloader",
+   "mode-recovery"
+  ]
+ },
+ "ignore_props": [
+  "phandle"
+ ]
 }

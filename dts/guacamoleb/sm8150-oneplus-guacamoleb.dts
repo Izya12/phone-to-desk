@@ -20,3 +20,4 @@
 /include/ "sensors.dtsi"
 /include/ "modem.dtsi"
 /include/ "camera.dtsi"
+/include/ "reboot.dtsi"

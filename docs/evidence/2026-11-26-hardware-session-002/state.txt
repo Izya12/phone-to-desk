@@ -1,0 +1,150 @@
+=== identity ===
+Linux gm1901 7.0.0-sm8150-subsys #2 SMP PREEMPT Wed Nov 25 17:58:49 UTC 2026 aarch64 GNU/Linux
+quiet splash plymouth.ignore-serial-consoles plymouth.prefer-fbcon pmos_boot_uuid=2c7390a1-0a2c-45ac-a723-457f7fd3dd65 pmos_root_uuid=1068bfc7-40ba-43ec-89d3-d3be21571a70 pmos_rootfsopts=defaults lk_version=V1.0 androidboot.startupmode=dc_charger androidboot.mode=normal printk.disable_uart=1 phx_rus_conf.main_on=1 phx_rus_conf.recovery_method=2 phx_rus_conf.kernel_time=240 phx_rus_conf.android_time=250 smooth_soc_switch=0 simcardnum.doublesim=1 androidboot.prjname=18857 esim.status=0 androidboot.verifiedbootstate=orange androidboot.keymaster=1 root=PARTUUID=764f4c5b-a2ed-45b4-c3f4-0ddd12fc7187 androidboot.bootdevice=1d84000.ufshc androidboot.fstab_suffix=default androidboot.serialno=37d5a1f7 androidboot.baseband=msm msm_drm.dsi_display0=dsi_samsung_s6e3fc2x01_cmd_display: androidboot.slot_suffix=_a skip_initramfs rootwait ro init=/init panel_type=normal androidboot.mode=normal androidboot.recoveryreason=000 androidboot.project_codename=guacamoleb androidboot.hw_version=14 androidboot.rf_version=1 androidboot.prj_version=18857 androidboot.platform_id=339 androidboot.platform_name=SM8150 androidboot.startupmode=dc_charger androidboot.enable_dm_verity=1 androidboot.at_location=factory androidboot.power_cut_test=1 androidboot.secboot=enabled androidboot.battery.absent=false androidboot.rpmb_enable=true androidboot.type=sdebug debug androidboot.prmec=true androidboot.opcarrier=none androidboot.oplus.brand=OnePlus androidboot.cust=0
+=== drm/backlight ===
+card0
+card0-DSI-1
+card0-Writeback-1
+renderD128
+version
+connected
+enabled
+1023
+1023
+=== modules ===
+Module                  Size  Used by
+nft_reject_inet        12288  1
+nft_reject             12288  1 nft_reject_inet
+nf_reject_ipv6         16384  1 nft_reject_inet
+nf_reject_ipv4         12288  1 nft_reject_inet
+nft_ct                 16384  3
+nf_conntrack          122880  1 nft_ct
+nf_defrag_ipv6         20480  1 nf_conntrack
+nf_defrag_ipv4         12288  1 nf_conntrack
+nf_tables             249856  133 nft_ct,nft_reject_inet,nft_reject
+nfnetlink              20480  1 nf_tables
+algif_hash             12288  1
+algif_skcipher         12288  1
+bnep                   24576  2
+zram                   32768  1
+zsmalloc               28672  1 zram
+ipv6                  483328  29 nf_reject_ipv6
+uhid                   16384  0
+uinput                 20480  0
+snd_soc_wcd934x       262144  1
+snd_soc_wcd_common     12288  1 snd_soc_wcd934x
+snd_soc_wcd_mbhc       28672  1 snd_soc_wcd934x
+snd_soc_wcd_classh     16384  1 snd_soc_wcd934x
+q6asm_dai              36864  1
+wcd934x                12288  0
+q6routing             385024  2 q6asm_dai
+q6afe_clocks           12288  0
+q6afe_dai              77824  1
+regmap_slimbus         12288  2 snd_soc_wcd934x,wcd934x
+lc898217xc             12288  1
+hci_uart               81920  0
+imx586                 16384  0
+q6adm                  16384  1 q6routing
+q6asm                  28672  1 q6asm_dai
+btqca                  16384  1 hci_uart
+snd_q6dsp_common       45056  4 q6asm,q6afe_dai,q6afe_clocks,q6adm
+q6afe                  20480  3 q6afe_dai,q6afe_clocks,q6adm
+btbcm                  20480  1 hci_uart
+fastrpc                32768  0
+q6core                 12288  3 q6asm,q6afe,q6adm
+bluetooth             561152  25 btqca,hci_uart,btbcm,bnep
+rpmsg_ctrl             12288  0
+qrtr_smd               12288  0
+qcom_pd_mapper         24576  0
+qcom_camss            589824  0
+snd_soc_sm8150         12288  0
+snd_soc_tfa9874        12288  2
+snd_soc_qcom_common    12288  1 snd_soc_sm8150
+videobuf2_v4l2         28672  1 qcom_camss
+snd_soc_core          258048  9 snd_soc_sm8150,snd_soc_qcom_common,q6routing,q6afe_dai,q6asm_dai,snd_soc_tfa9874,snd_soc_wcd_mbhc,snd_soc_wcd934x,snd_soc_wcd_classh
+videobuf2_dma_sg       16384  1 qcom_camss
+ath10k_snoc            49152  0
+videobuf2_memops       12288  1 videobuf2_dma_sg
+ecdh_generic           16384  2 bluetooth
+videobuf2_common       65536  4 qcom_camss,videobuf2_v4l2,videobuf2_dma_sg,videobuf2_memops
+ecc                    45056  1 ecdh_generic
+ath10k_core           466944  1 ath10k_snoc
+snd_compress           20480  1 snd_soc_core
+evdev                  20480  1
+leds_qcom_flash        16384  0
+snd_pcm               139264  5 q6afe_dai,snd_compress,q6asm_dai,snd_soc_core,snd_soc_wcd934x
+v4l2_fwnode            20480  3 qcom_camss,imx586
+v4l2_flash_led_class    12288  1 leds_qcom_flash
+v4l2_async             20480  5 v4l2_fwnode,v4l2_flash_led_class,qcom_camss,imx586,lc898217xc
+videodev              278528  7 v4l2_async,v4l2_fwnode,v4l2_flash_led_class,qcom_camss,videobuf2_v4l2,imx586,lc898217xc
+snd_timer              36864  1 snd_pcm
+rtc_pm8xxx             12288  1
+panel_oneplus_guacamoleb    16384  0
+snd                    90112  6 snd_soc_sm8150,snd_soc_qcom_common,snd_timer,snd_compress,snd_soc_core,snd_pcm
+soundwire_bus        1134592  2 snd_soc_sm8150,snd_soc_wcd_common
+=== audio ===
+ 0 [O7             ]: sm8150 - OnePlus 7
+                      OnePlus 7
+8
+=== sensors ===
+ 2820 root      0:00 supervise-daemon iio-sensor-proxy --start --respawn-delay 2 --respawn-max 5 --respawn-period 1800 /usr/libexec/iio-sensor-proxy --
+ 2821 root      0:00 /usr/libexec/iio-sensor-proxy
+  Service Version Instance Node  Port
+      400       1        0    9    12 Snapdragon Sensor Core service
+b false
+b false
+=== modem ===
+usb0             UP             6e:8e:3a:45:16:4f <BROADCAST,MULTICAST,UP,LOWER_UP> 
+rmnet_ipa0       DOWN           <> 
+wlan0            UP             da:13:4c:9a:2f:82 <BROADCAST,MULTICAST,UP,LOWER_UP> 
+           |      equipment id: 861229043960031
+  Status   |             state: [31mfailed[0m
+           |     failed reason: [31msim-missing[0m
+           |       power state: off
+  SIM      |    sim slot paths: slot 1: none
+=== camera ===
+[0:02:35.497261605] [4060]  INFO Awb awb.cpp:213 No AWB algorithm specified, using grey world
+[0:02:35.497294053] [4060]  WARN Awb awb_grey.cpp:49 Failed to parse 'colourGains' parameter from tuning file; manual colour temperature will not work properly
+[0:02:35.497693689] [4060]  INFO Camera camera_manager.cpp:223 Adding camera '/base/soc@0/cci@ac4a000/i2c-bus@1/camera@1a' for pipeline handler simple
+Available cameras:
+1: Internal back camera (/base/soc@0/cci@ac4a000/i2c-bus@1/camera@1a)
+Media controller API version 7.0.0
+
+Media device information
+------------------------
+driver          qcom-camss
+model           Qualcomm Camera Subsystem
+serial          
+bus info        platform:acb3000.camss
+hw revision     0x0
+driver version  7.0.0
+
+Device topology
+- entity 1: msm_csiphy0 (2 pads, 2 links, 0 routes)
+            type V4L2 subdev subtype Unknown flags 0
+            device node name /dev/v4l-subdev0
+	pad0: SINK
+		[stream:0 fmt:UYVY8_1X16/1920x1080 field:none colorspace:srgb]
+	pad1: SOURCE
+		[stream:0 fmt:UYVY8_1X16/1920x1080 field:none colorspace:srgb]
+		-> "msm_csid0":0 []
+		-> "msm_csid1":0 []
+
+- entity 4: msm_csiphy1 (2 pads, 3 links, 0 routes)
+            type V4L2 subdev subtype Unknown flags 0
+            device node name /dev/v4l-subdev1
+	pad0: SINK
+		[stream:0 fmt:SRGGB10_1X10/4000x3000 field:none colorspace:srgb]
+		<- "imx586 4-001a":0 [ENABLED,IMMUTABLE]
+	pad1: SOURCE
+		[stream:0 fmt:SRGGB10_1X10/4000x3000 field:none colorspace:srgb]
+		-> "msm_csid0":0 [ENABLED]
+		-> "msm_csid1":0 []
+
+- entity 7: msm_csiphy2 (2 pads, 2 links, 0 routes)
+            type V4L2 subdev subtype Unknown flags 0
+            device node name /dev/v4l-subdev2
+	pad0: SINK
+		[stream:0 fmt:UYVY8_1X16/1920x1080 field:none colorspace:srgb]
+	pad1: SOURCE
+		[stream:0 fmt:UYVY8_1X16/1920x1080 field:none colorspace:srgb]

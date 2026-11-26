@@ -22,9 +22,9 @@ Sources:
 | Function | Path | State on this unit | Best evidence |
 |---|---|---|---|
 | Accelerometer + gyro (LSM6DSM) | SLPI SSC → FastRPC → hexagonrpcd → libssc → iio-sensor-proxy | No driver, no DT, no firmware installed; path proven on REFPORT | REFPORT VERIFIED (Phosh auto-rotate) |
-| Ambient light (STK3x3x-family ALS — see §7; earlier TCS3701 inference) | same SSC path, `als` | same; **no mainline driver of any kind** | REFPORT VERIFIED (Phosh auto-brightness), part identity corrected by §7 |
-| Proximity (SX932x SAR, ALS prox) | same SSC path | same; proximity reported but never stimulated on REFPORT | REFPORT partial / UNTESTED |
-| Magnetometer (MMC5603x or AK0991x) | same SSC path | part not identified on this unit | REFPORT partial |
+| Ambient light (STK2232 ALS — OBSERVED 2026-11-26, §8) | same SSC path, `als` | no mainline driver; part identified from the per-unit persist registry | REFPORT VERIFIED (auto-brightness); part identity OBSERVED on this unit |
+| Proximity (SX932x SAR / STK2232 prox) | same SSC path | proximity reported but never stimulated on REFPORT | REFPORT partial / UNTESTED |
+| Magnetometer (MMC5603x — OBSERVED 2026-11-26, §8) | same SSC path | part identified from the per-unit persist registry | REFPORT partial; identity OBSERVED on this unit |
 | Any AP-visible IIO/input sensor | — | none exists in the installed DT | OBSERVED |
 
 **The AP-side contract is identical to the reference port.** The uncertain part is
@@ -202,7 +202,7 @@ AP device tree, and the stock SSC config/registry live on the `vendor` and
 | Part | Function | Transport (DSP-owned) | IRQ | Rail |
 |---|---|---|---|---|
 | LSM6DSM (`sns_lsm6dsm`) | accelerometer + gyroscope | SPI instance 2, CS0, 9.6 MHz | 132 | `sensor_vddio` |
-| TCS3701 (`sns_tcs3701`) | ambient light + proximity | I2C instance 3, slave `0x39`, 400 kHz | 117 | `sensor_vdd`/`sensor_vddio` |
+| STK2232 (`sns_stk2232`) — **supersedes the REFPORT TCS3701 row** | ambient light + proximity | I2C instance 3, `slave_config` 87, 400 kHz (OEM config) | 117 | `sensor_vdd`/`sensor_vddio` |
 | MMC5603x (`sns_mmc5603x`) | magnetometer | I2C instance 1, slave `0x30` | — | same |
 | AK0991x (`sns_ak0991x`) | magnetometer alternative observed on hotdog at `0x0c` | I2C instance 1 | — | same |
 | SX9324/SX932x (`sns_sx932x`) | SAR (proximity, on-change) | I2C instance 3 | — | same |
@@ -445,8 +445,8 @@ What the configs say:
 | Sensor | Evidence | Identity state |
 |---|---|---|
 | Accel + gyro | `lsm6dsm_0.json`, `lsm6dsm_0_8g/16g.json`, `msmnile_lsm6dsm.json` | **LSM6DSM** (unchanged, now OBSERVED in OEM config) |
-| Magnetometer | `mmc5603nj_0.json`, `msmnile_mmc5603nj.json` (an AK0991x config also ships) | **MMC5603NJ** most likely; registry decides |
-| ALS + proximity | `stk3331_0.json`, `msmnile_stk2232_0.json`, `msmnile_stk2x2x.json`, `msmnile_stk2x3x.json`, and `devinfo_0.json` carries **`stk3x3x_0/1_platform.ps.fac_cal`** factory-calibration keys | **STK3x3x family** (Sensortek). The shared vendor image also ships `tcs3701.json` / `msmnile_tcs3701.json`, but no board calibration keys for it — so the earlier TCS3701 assumption is **not supported** for this unit |
+| Magnetometer | per-unit persist registry: `mmc5603x_0_platform.mag.fac_cal_3.corr_mat` is a real non-identity matrix; the ak0991x matrix is the identity placeholder (OBSERVED 2026-11-26, §8) | **MMC5603x** (OBSERVED) |
+| ALS + proximity | per-unit persist registry: `devinfo.als` / `devinfo.ps` point at `stk2232_0_platform.als/ps.fac_cal` (OBSERVED 2026-11-26, §8); vendor image also ships stk2232/stk2x2x/stk2x3x configs | **STK2232** (Sensortek), **OBSERVED**; the earlier TCS3701 assumption from the 7 Pro is refuted for this unit |
 | SAR / other | `sx932x_0.json`, `ak991x_*.json`, `bmi160_0.json` | configs present in the shared image; not asserted for GM1901 |
 
 Consequences:
@@ -455,10 +455,74 @@ Consequences:
   consumes whichever SSC `als` sensor the registry exposes, and the
   auto-brightness daemon writes the same backlight. Only the part name in docs
   changes.
-* **Still required**: the per-unit `persist/sensors/registry` read (owner-
-  authorized, read-only) to learn the exact serviced sensor list and part IDs.
-  Until then ALS identity is INFERRED as STK3x3x-family and everything hardware
-  is UNTESTED.
+* **Done 2026-11-26**: the per-unit `persist/sensors/registry` was read
+  read-only (owner-authorized, `debugfs`, never mounted); it confirms
+  **STK2232** ALS/PS, **LSM6DSM** accel/gyro and **MMC5603x** magnetometer.
+  See §8. Everything hardware remains UNTESTED until the SSC actually
+  enumerates on a booted subsystem kernel.
 * The SLPI **version** note still applies: the extracted set is
   `SLPI.HY.2.2-00121`; if the SSC does not bring up the sensors, retry with an
   OOS 11 SLPI (`2.2-00083`), per the reference-port observation.
+
+## 8. Per-unit persist registry (OBSERVED 2026-11-26)
+
+`/dev/disk/by-partlabel/persist` was opened **read-only** with `debugfs`
+(no mount) on the running device and `/sensors/registry` was dumped into
+`/tmp`; the 442-file, 118 KiB tree is archived at
+`artifacts/evidence/2026-11-26-persist-registry/`. This is per-unit factory
+calibration data, i.e. the strongest offline part-identity evidence available.
+
+The four `devinfo.*` files name the calibration path the board actually uses:
+
+| File | `cal_path` | Part |
+|---|---|---|
+| `devinfo.als` | `stk2232_0_platform.als.fac_cal` | **STK2232** ambient light |
+| `devinfo.ps` | `stk2232_0_platform.ps.fac_cal` | **STK2232** proximity |
+| `devinfo.gsensor` | `lsm6dsm_0_platform.accel.fac_cal.bias` | **LSM6DSM** accelerometer |
+| `devinfo.gyro` | `lsm6dsm_0_platform.gyro.fac_cal.bias` | **LSM6DSM** gyroscope |
+
+Magnetometer: `mmc5603x_0_platform.mag.fac_cal_3.corr_mat` holds a real
+non-identity per-unit correction matrix
+(`0.9681, 0.2494, 0.0210; 0.1494, 1.2202, -0.0124; 0.1793, -0.1458, 1.1901`),
+while `ak0991x_0_platform.mag.fac_cal_2.corr_mat` is the identity placeholder
+→ **MMC5603x** is the calibrated part.
+
+`registry/sns_reg_config` also lists the SSC config files selected for this
+build (`msmnile_lsm6dsm_0.json`, `msmnile_stk2232_0.json`, `mmc5603x_0.json`,
+`msmnile_sx9324.json`, …); SX9324 SAR config exists but the part is not
+asserted present here.
+
+Consequences for the userspace package:
+
+* The sensor registry import in `guacamoleb-sensors-registry` reads exactly this
+  tree, and the served root `project_info` (18857) matches the stock value, so
+  the SSC should load the same configuration the stock firmware used.
+* `iio-sensor-proxy` will expose `AmbientLightLevel`, accelerometer,
+  gyroscope and magnetometer; the auto-rotate mount matrix and
+  auto-brightness tuning remain the only INFERRED/UNTESTED user-space pieces.
+* If the extracted LineageOS SLPI (`2.2-00121`) does not enumerate these
+  sensors, regenerate the firmware bundle from an OOS 11 OTA (`2.2-00083`) as
+  noted above; that is a firmware-image variable, not a registry mismatch.
+
+Hardware status: part identities **OBSERVED**, all sensor functions still
+**UNTESTED** on a booted subsystem kernel.
+
+## 2026-11-26 hardware result (session 002)
+
+- The SSC path is up end to end at the firmware level: SLPI remoteproc running,
+  `/dev/fastrpc-sdsp`, QRTR service 400 ("Snapdragon Sensor Core service"),
+  and the DSP writes its registry through hexagonrpcd
+  (`/var/lib/guacamoleb/sensors/registry/sns_reg_config`, 7 255 B of JSON).
+- The userspace file server matters: with the distro read-only
+  `hexagonrpcd 0.4.0-r3` the DSP cannot write `sns_reg_version`, and with the
+  hotdog patch set it dies with `Unsupported handle: 4294967295`. The nura
+  patch set (writable files + fremove + 64 KiB listener input + extended
+  frename, built here as `0.4.0-r17`) keeps running and serves the registry,
+  but `ssccli` and `iio-sensor-proxy` still fail every sensor with
+  `UNKNOWN`/`HasAccelerometer=false`. The remaining suspect is the
+  hexagonrpcd directory/readdir emulation (`Could not read file: Is a
+  directory`) or a missing SSC "registry ready" handshake; compare with the
+  nura reference once its exact libssc/hexagonrpcd pair is reproduced.
+- **Status:** sensors FAILED on 2026-11-26; auto-brightness and auto-rotate
+  remain blocked. Do not restart hexagonrpcd after it has attached to the
+  sensor PD - the PD is created on the first attach only.

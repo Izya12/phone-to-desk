@@ -1,0 +1,42 @@
+/*
+ * Reboot reasons for the OnePlus 7 (guacamoleb).
+ *
+ * Adds the two pieces mainline needs so that `reboot bootloader` from Linux
+ * reaches the Qualcomm ABL:
+ *   - the PON `mode-bootloader`/`mode-recovery` values, consumed by the
+ *     qcom-pon reboot-mode driver (it writes PON_SOFT_RB_SPARE before reset);
+ *   - the IMEM `reboot-mode@65c` syscon that ABL reads the reason from.
+ *
+ * REFPORT (guacamole_nura base_guacamole_working.dts) uses exactly these
+ * values: PON 2/1, IMEM magic 0x77665500 (bootloader) and 0x77665502
+ * (recovery). Without them a software reboot always lands in normal boot, so
+ * the RAM-boot dev loop could only be re-entered with a physical key combo.
+ *
+ * OBSERVED on this unit: scm already carries `qcom,dload-mode = <&tcsr 0x13000>`
+ * in the baseline DT (prevents the download-mode cookie from being armed while
+ * Wi-Fi is active).
+ */
+/ {
+	soc@0 {
+		sram@146bf000 {
+			compatible = "qcom,sm8150-imem", "syscon", "simple-mfd";
+			reg = <0x0 0x146bf000 0x0 0x1000>;
+			#address-cells = <1>;
+			#size-cells = <1>;
+			ranges = <0x0 0x0 0x146bf000 0x1000>;
+
+			reboot-mode@65c {
+				compatible = "syscon-reboot-mode";
+				reg = <0x65c 0x4>;
+				offset = <0x65c>;
+				mode-bootloader = <0x77665500>;
+				mode-recovery = <0x77665502>;
+			};
+		};
+	};
+};
+
+&{/soc@0/spmi@c440000/pmic@0/pon@800} {
+	mode-bootloader = <0x2>;
+	mode-recovery = <0x1>;
+};

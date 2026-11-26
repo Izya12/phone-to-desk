@@ -2548,3 +2548,92 @@ panel node). Final hashes: panel DTB
 - **Next:** install the two APKs plus the candidate kernel module tree on slot
   A (owner-authorized), then run the gates in order. Everything remains
   **UNTESTED** on hardware.
+
+## 2026-11-26 00:18–00:35 local — hardware session 001 (installs + registry, no boot)
+
+- **Authorization:** owner authorized the on-device work and provided the sudo
+  password for this session. Session used the existing Wi-Fi SSH path
+  (`10.187.1.109`); **no USB write, no flash, no reboot**; slot A keeps the
+  DP-2p image.
+- **OBSERVED pre-flight:** running `7.0.0-sm8150-panel #6`; only
+  `remoteproc0` = modem; no ADSP/SLPI/CDSP nodes; IIO is only the three PMIC
+  ADCs; no ALSA card, no V4L2 nodes, no LED class; battery 99 %.
+- **OBSERVED sensor identity (new):** `persist/sensors/registry` was read
+  read-only with `debugfs` (never mounted) and archived (442 files,
+  `artifacts/evidence/2026-11-26-persist-registry/`). `devinfo.als`/`devinfo.ps`
+  point at **STK2232** calibration, `devinfo.gsensor`/`devinfo.gyro` at
+  **LSM6DSM**; MMC5603x has a real per-unit mag correction matrix while the
+  AK0991x matrix is the identity placeholder. This **refutes the earlier
+  TCS3701 assumption** (which came from the 7 Pro reference port). Docs:
+  `docs/sensors/recon.md` §8.
+- **Installed (OBSERVED):** firmware APK `20261125-r0` (`adsp.mdt`,
+  `slpi.mbn`, `ipa_fws.mbn` hashes verified on the device); the 832-module
+  `7.0.0-sm8150-subsys` tree (`depmod` clean); device package r3
+  (`f5524a9c…`) with repo dependencies (hexagonrpcd, qrtr, msm-modem,
+  modemmanager, libcamera-tools, …). `guacamoleb-sensors`/`guacamoleb-radio`
+  are enabled for the next boot.
+- **Incident, resolved:** the device-package upgrade purged 9 packages that the
+  old repo device package had pulled in as dependencies (kernel package,
+  `linux-firmware-ath10k`, `soc-qcom`, `bootmac`, `bluez-*`, `swclock-offset`,
+  `mkbootimg-osm0sis`). Kernel modules for the running kernel were untouched;
+  the needed packages were reinstalled, `mkinitfs`/`boot-deploy` verified, and
+  `apk fix` reports a clean state. Also fixed a duplicate
+  `10-fastrpc.rules` conflict (now owned by `hexagonrpcd-udev`; device package
+  r3 no longer ships it).
+- **Boot candidate corrected:** ABL v0 images page-align both kernel and
+  ramdisk; the first draft mis-placed the ramdisk. Fixed
+  `tools/bringup/build_subsystem_boot_image.py`, re-verified layout and set the
+  candidate to `boot-subsystems.img` sha256 `4a497653…` (27 602 944 B).
+- **Blocked:** the phone is not attached as a USB device (`adb devices` empty),
+  so `fastboot boot` (preferred, writes nothing) cannot run yet.
+- Evidence: [hardware session 001](evidence/2026-11-26-hardware-session-001/README.md).
+- **Next:** owner attaches USB and enters fastboot; then `fastboot boot
+  boot-subsystems.img`, autorotate/brightness/audio/SSC checks per the plans,
+  plain power-cycle back to the untouched slot-A image on any failure.
+
+## 2026-11-26 — subsystem hardware session 002 (slot A, flashed candidate)
+
+- **Image:** `7.0.0-sm8150-subsys` (Image.gz `95c3c041...`), DTB
+  `0806721b...` 110 218 B, boot image `f9860bb4...` 27 598 848 B. Flashed to
+  `boot_a` after RAM-boot validation; `fastboot set_active a` re-enabled slot
+  A after ABL had fallen back to slot-B Android recovery (retry counter).
+  Slot B was booted by ABL but never written.
+- **Display OBSERVED:** the `-subsys` kernel config lacks the guacamoleb panel
+  driver (a local Kconfig symbol), so the panel was dark. Built
+  `build/panel-module/panel-oneplus-guacamoleb.c` as an out-of-tree module for
+  `7.0.0-sm8150-subsys` and installed it to
+  `/lib/modules/7.0.0-sm8150-subsys/extra/`; `/etc/modules` loads it at boot.
+  `card0-DSI-1 connected/enabled`, backlight `1023/1023`, owner confirmed the
+  boot log on screen. Proper fix: carry the driver as a kernel patch and build
+  it with the kernel instead of shipping a rootfs module.
+- **Cameras OBSERVED (main):** CAMSS failed with `-ENOTCONN` because two
+  `ports` endpoints had no `remote-endpoint`
+  (`v4l2_async_nf_add_fwnode_remote()`). Removed ports 0/2/3 and the front
+  5 MP/IMX471 nodes; CAMSS now probes (`/dev/media0`) and the main IMX586
+  binds; `cam --stream role=raw --capture=2` produced two 4000x3000 SRGGB10
+  frames (~30 fps). Front IMX471 still fails its chip-ID read (`-EIO`); its
+  node is removed until the power sequence is proven. The two exact
+  link-frequency fixes (`698395833` / `525262500`) were needed for the
+  drivers' HW-config checks.
+- **Audio PARTIAL:** card `O7 [OnePlus 7]` (driver `sm8150`), UCM2 file must be
+  `conf.d/sm8150/OnePlus 7.conf` (the DT `model` overrides card->name); after
+  reloading `snd_soc_sm8150` the `QUAT_MI2S_RX Audio Mixer MultiMedia*`
+  controls appear, both TFA9874 report "OxygenOS speaker profile prepared" and
+  "unmuted", and a quiet 440 Hz WAV plays. Root fix: probe ordering (speaker
+  DAI link missing at first probe) or a boot-time card reload. Physical
+  audibility still to be confirmed by the owner.
+- **Sensors FAILED:** SSC PD is up (QRTR service 400), hexagonrpcd r17 (nura
+  patch set: writable files, fremove, listener 64 KiB, frename) stays alive
+  and the DSP writes its registry (`sns_reg_config`, 7 255 B), but libssc
+  fails every sensor with `Unable to initialize ... sensor: UNKNOWN`;
+  `HasAccelerometer`/`HasAmbientLight` stay false. Older variants die with
+  `Unsupported handle` (hotdog patch set) or `Unexpected buffer count`.
+  Auto-brightness and auto-rotate stay blocked behind this.
+- **Modem PARTIAL:** ModemManager detects the Qualcomm modem over QRTR,
+  state `failed: sim-missing` (no SIM fitted); IPA driver loaded, `rmnet_ipa0`
+  present. Cellular cannot be tested without a SIM.
+- Evidence: [hardware session 002](evidence/2026-11-26-hardware-session-002/README.md).
+- **Next:** fix front-camera power sequence; find why libssc gets no sensor
+  list (compare hexagonrpcd file-service behaviour against the nura reference);
+  kernel-side panel driver patch; boot-time audio card reload fix; confirm
+  speaker audibility with the owner; then run permanent deployment checks.

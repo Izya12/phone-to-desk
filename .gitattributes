@@ -16,3 +16,8 @@
 *.jpeg binary
 
 graphify-out/graph.json merge=graphify
+
+# Raw device captures (dmesg, state dumps, logs) stay byte-exact: line endings are
+# part of the recorded evidence, so do not normalise them on commit or checkout.
+docs/evidence/**/*.txt -text
+docs/evidence/**/*.log -text

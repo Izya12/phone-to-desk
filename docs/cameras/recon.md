@@ -279,3 +279,29 @@ Still missing / open:
 * No firmware extraction, no vendor blobs, no vendor userspace reuse
   (`camera.qcom.so` / `com.qti.sensor.*.so` are proprietary and architecturally
   incompatible with CAMSS).
+
+## 2026-11-26 hardware result (session 002)
+
+- **CAMSS probe fix (OBSERVED):** the whole `qcom-camss` probe failed with
+  `-ENOTCONN` because the `ports` node had endpoints without a
+  `remote-endpoint` (the disabled 5 MP depth port and the unused port 3).
+  `v4l2_async_nf_add_fwnode_remote()` returns `-ENOTCONN` for such an endpoint,
+  and `camss_parse_ports()` propagates it, so no `/dev/media0` was ever
+  created. Removing those endpoint nodes makes CAMSS probe and create
+  `/dev/media0` with CSIPHY/CSID/VFE entities.
+- **Main camera (OBSERVED):** IMX586 at CCI0 bus 1 address 0x1a binds as
+  `imx586 4-001a`; the async notifier links
+  `msm_csiphy1 -> msm_csid0 -> msm_vfe0_rdi0` with `ENABLED` links.
+  `cam --camera "/base/soc@0/cci@ac4a000/i2c-bus@1/camera@1a"
+  --stream role=raw --capture=2 --file=/tmp/cam-test.raw` produced two
+  4000x3000 SRGGB10 frames (15 024 000 B each, ~30 fps). Driver requires the
+  exact link frequency 698 395 833 Hz; 698 000 000 fails its HW-config check.
+- **Front camera (FAILED):** IMX471 at `3-0010` fails its chip-ID read with
+  `-EIO` even after the CAMSS clocks/regulators are up, so either the reset/
+  VANA GPIOs or the supplies in the inferred power sequence are wrong. Its
+  endpoint was removed: a pending endpoint blocks the async notifier and
+  therefore *all* cameras. Restore it only after a powered chip-ID read.
+- **5 MP depth camera (UNTESTED):** no mainline driver and no confirmed part
+  number; port 0 and the placeholder node are removed.
+- **AF actuator:** `lc898217xc 2-0072` binds ("actuator ready") but autofocus
+  itself is libcamera/userspace work and is untested.
