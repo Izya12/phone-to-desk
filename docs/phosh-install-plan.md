@@ -184,6 +184,26 @@ incidents. No boot partition was written at any point.
   known `mimeapps.list` ownership conflict with `postmarketos-ui-phosh`, it
   would fail to overwrite again). A cold reboot has not been performed since;
   recommend checking it at the next authorized reboot.
+* **Power button blanked the phone and it could not be woken (OBSERVED
+  2026-11-26 ~09:45–09:58 UTC).** Owner pressed the power button: gsd-power's
+  `power-button-action` was `suspend`, so it blanked the panel (DPMS off,
+  DSI-1 disabled) and locked the session, and neither touch nor injected input
+  woke it. Root cause: the session is started by **tinydm autologin, which does
+  not create a logind session** (gnome-session logs "Could not get session
+  path for session"), so Phosh/gsd-power idle handling cannot wake the output.
+  Recovery: stop tinydm, kill the leftover phosh/phoc/stevia/autologin
+  processes, start tinydm again (a fresh session comes up unlocked); a plain
+  `rc-service tinydm restart` is not enough because the old compositor keeps
+  the DRM master and the new session fails.
+  Mitigation applied (persistent in the `pmos` dconf and runlevel):
+  `org.gnome.settings-daemon.plugins.power power-button-action 'nothing'`,
+  `idle-dim false`, `sleep-inactive-ac-type/battery-type 'nothing'` with
+  timeouts 0, `org.gnome.desktop.session idle-delay 0`, and the SXMO-only
+  `guacamoleb-powerkey` daemon removed from the default runlevel / stopped.
+  The panel no longer blanks on its own and the power button does not
+  lock/suspend. Proper long-term fix: start Phosh through **greetd+Phrog**
+  (PAM/logind session) instead of tinydm so idle blank/wake works; that is a
+  separate, testable change.
 * The agent could not unlock by input injection: a raw `/dev/uinput` device is
   accepted for typing into the session, but it does not wake a DPMS-off panel
   (phosh blanked the output while locked), so lockscreen tests could not be

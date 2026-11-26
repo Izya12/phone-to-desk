@@ -2885,3 +2885,34 @@ dropped to a console and the input/display peripherals looked dead.
 - **NEXT:** investigate the lockscreen OSK issue upstream; decide the final
   PIN/password; test cold reboot and the SXMO rollback under their own
   authorization.
+
+## 2026-11-26 — Power button blanked Phosh and could not be woken; blanking disabled
+
+- **Owner report:** keyboard worked once and the system was unlocked with the
+  password, then pressing the power button locked the screen and the phone
+  stopped reacting (black panel).
+- **OBSERVED:** the running session was locked with `DPMS Off` /
+  `card0-DSI-1 enabled=disabled` while phosh/phoc were alive; gsd-power's
+  `power-button-action` was `suspend`, so the power button blanked and locked
+  the session. Wake did not work because the session is launched by tinydm
+  autologin, which does not create a logind session (gnome-session:
+  "Could not get session path for session"), so Phosh/gsd-power idle handling
+  cannot turn the output back on.
+- **Recovery OBSERVED:** `rc-service tinydm restart` alone is not enough — the
+  old phoc keeps the DRM master and the respawned session fails ("can't access
+  tty", phosh exits); tinydm then hits its respawn limit and stops. The working
+  sequence is: `rc-service tinydm stop`, kill the leftover
+  phosh/phoc/stevia/phosh-session/autologin processes, `rc-service tinydm
+  start`; the fresh session comes up unlocked with the panel on.
+- **Mitigation applied (persistent):** gsd-power `power-button-action='nothing'`,
+  `idle-dim=false`, `sleep-inactive-{ac,battery}-type='nothing'` and timeouts
+  0, `org.gnome.desktop.session idle-delay=0`; the SXMO-only
+  `guacamoleb-powerkey` daemon was stopped and removed from the default
+  runlevel. The panel no longer blanks by itself and the power button no longer
+  locks/suspends.
+- **Proper fix (follow-up):** start Phosh through greetd+Phrog (PAM/logind
+  session) instead of tinydm, so systemd-logind idle/blank/wake works as
+  designed; requires its own test window.
+- Evidence: [evidence/2026-11-26-phosh-install/desk-now.png](evidence/2026-11-26-phosh-install/desk-now.png)
+  (lockscreen keypad with the new numeric PIN being entered, touch responsive
+  again).
