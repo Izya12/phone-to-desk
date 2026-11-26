@@ -1,0 +1,21 @@
+#!/sbin/openrc-run
+# GM1901 Phosh session prep: free the DRM card and require a seat.
+#
+# After an unclean reboot (observed 2026-11-26) the boot-splash daemon
+# plymouthd can stay alive and keep /dev/dri/card0 + DRM master, so phoc fails
+# with "connector DSI-1: Failed to set DPMS property: Permission denied" and
+# the Phosh session never starts. Kill it before tinydm starts. The seatd
+# dependency is also declared here as a safeguard for phoc's libseat backend.
+description="GM1901: release DRM from plymouthd before the Phosh session"
+depend() {
+    before tinydm
+    after seatd elogind dbus
+    need localmount
+}
+start() {
+    ebegin "Stopping a lingering plymouthd (DRM master)"
+    pkill -x plymouthd 2>/dev/null || true
+    sleep 1
+    pkill -KILL -x plymouthd 2>/dev/null || true
+    eend 0
+}

@@ -2916,3 +2916,30 @@ dropped to a console and the input/display peripherals looked dead.
 - Evidence: [evidence/2026-11-26-phosh-install/desk-now.png](evidence/2026-11-26-phosh-install/desk-now.png)
   (lockscreen keypad with the new numeric PIN being entered, touch responsive
   again).
+
+## 2026-11-26 — Second spontaneous reboot; post-reboot Phosh blocked by a lingering plymouthd
+
+- **OBSERVED:** the phone rebooted by itself while in use at ~10:00 UTC. The
+  previous shutdown was unclean (pmsg: ext4 `recovering journal`, orphaned
+  inodes); the boot after it logs 10 `arm-smmu … Unhandled context fault`
+  entries (~1.38 s) and a `[dpu error] … frame done timeout` (~8.9 s); the
+  pre-reboot session log ends with Firefox's GPU `Detect DeviceReset`. This is
+  the known kernel/GPU/display instability, not a Phosh defect.
+- **OBSERVED (post-reboot session failure):** `plymouthd` (boot splash, pid
+  174) stayed alive and kept `/dev/dri/card0` + DRM master. phoc then logged
+  `connector DSI-1: Failed to set DPMS property: Permission denied` and
+  gnome-session/phosh never came up; one attempt also failed with
+  `No backend was able to open a seat` (seatd not ready).
+- **FIXED:** killed the lingering `plymouthd`; added OpenRC service
+  `guacamoleb-phosh-prep` ([tools/userspace/guacamoleb-phosh-prep.initd](../tools/userspace/guacamoleb-phosh-prep.initd))
+  that kills a leftover plymouthd before tinydm (in the default runlevel), and
+  `rc_need=seatd` in `/etc/conf.d/tinydm`. Session recovered with the usual
+  clean sequence: stop tinydm, kill leftover phosh/phoc/stevia/autologin,
+  start tinydm. phosh/phoc/stevia/gnome-session up, panel on, lock screen
+  showing.
+- **SAFETY:** `boot_a` fingerprint still `0e064b96…aa20c6`; no flash, no
+  partition writes.
+- **NEXT:** if the spontaneous reboot repeats, capture the panic with a
+  non-quiet console or a persistent pstore dmesg record; consider software
+  rendering for Firefox to reduce GPU resets. Evidence:
+  [docs/evidence/2026-11-26-reboot-2](evidence/2026-11-26-reboot-2/README.md).

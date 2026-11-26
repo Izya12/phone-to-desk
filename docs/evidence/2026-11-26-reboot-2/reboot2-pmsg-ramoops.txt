@@ -1,0 +1,35 @@
+  ❬❬ PMOS STAGE 1 ❭❭
+initramfs version: 3.12.7-r0
+  ❬❬ PMOS STAGE 2 ❭❭
+Setting framebuffer mode to: U:1080x2340p-0
+couldn't open /dev/input/: No such file or directory
+couldn't open /dev/input/: No such file or directory
+Trying to mount subpartitions for 10 seconds...
+Mount subpartitions of /dev/sda19
+Not resizing root partition (/dev/loop0p2): no free space left
+Auto-repair and check 'ext' filesystem (/dev/loop0p2)
+pmOS_root: recovering journal
+pmOS_root: Clearing orphaned inode 237857 (uid=0, gid=0, mode=0100644, size=48716)
+pmOS_root: Clearing orphaned inode 7487 (uid=0, gid=0, mode=0100755, size=199016)
+pmOS_root: Clearing orphaned inode 7411 (uid=0, gid=0, mode=0100755, size=67472)
+pmOS_root: Clearing orphaned inode 7153 (uid=0, gid=0, mode=0100755, size=67472)
+pmOS_root: Clearing orphaned inode 7820 (uid=0, gid=0, mode=0100644, size=38)
+pmOS_root: Clearing orphaned inode 237603 (uid=0, gid=0, mode=0100644, size=157740)
+pmOS_root: Clearing orphaned inode 5209 (uid=0, gid=0, mode=0100755, size=133096)
+pmOS_root: Clearing orphaned inode 5194 (uid=0, gid=0, mode=0100755, size=69472)
+pmOS_root: Clearing orphaned inode 5201 (uid=0, gid=0, mode=0100755, size=67240)
+pmOS_root: Clearing orphaned inode 5197 (uid=0, gid=0, mode=0100755, size=67632)
+pmOS_root: Clearing orphaned inode 237602 (uid=0, gid=0, mode=0100644, size=157836)
+pmOS_root: Clearing orphaned inode 236133 (uid=0, gid=0, mode=0100755, size=1408616)
+pmOS_root: Clearing orphaned inode 8173 (uid=0, gid=0, mode=0100755, size=198408)
+pmOS_root: Clearing orphaned inode 6426 (uid=0, gid=0, mode=0100755, size=133184)
+pmOS_root: Clearing orphaned inode 6442 (uid=0, gid=0, mode=0100755, size=132856)
+pmOS_root: clean, 44782/26715872 files, 3169378/59338350 blocks
+Resize 'ext4' root filesystem (/dev/loop0p2)
+modprobe: FATAL: Module ext4 not found in directory /lib/modules/7.0.0-sm8150-panel
+resize2fs 1.47.4 (6-Mar-2025)
+The filesystem is already 59338350 (4k) blocks long.  Nothing to do!
+
+Mount root partition (/dev/loop0p2) to /sysroot (read-write) with options defaults
+modprobe: FATAL: Module ext4 not found in directory /lib/modules/7.0.0-sm8150-panel
+Switching root

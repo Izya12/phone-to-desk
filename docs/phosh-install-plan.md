@@ -204,6 +204,25 @@ incidents. No boot partition was written at any point.
   lock/suspend. Proper long-term fix: start Phosh through **greetd+Phrog**
   (PAM/logind session) instead of tinydm so idle blank/wake works; that is a
   separate, testable change.
+* **Spontaneous reboot and a boot-time Phosh failure (OBSERVED 2026-11-26
+  10:00 UTC).** The phone rebooted by itself while in use. The previous
+  shutdown was unclean (ext4 `recovering journal` in the pmsg log), the boot
+  after it logs 10 `arm-smmu … Unhandled context fault` entries and a
+  `[dpu error] … frame done timeout`, and the pre-reboot session log ends with
+  Firefox's GPU `Detect DeviceReset` — consistent with the known unresolved
+  GPU/display instability (not a Phosh bug, but it makes Phosh sessions die).
+  After the reboot the Phosh session could not start: **`plymouthd` kept
+  `/dev/dri/card0`/DRM master**, so phoc logged
+  `connector DSI-1: Failed to set DPMS property: Permission denied` and
+  gnome-session/phosh never came up; one attempt also hit a seatd race
+  (`No backend was able to open a seat`).
+  Fixes applied: killed the lingering plymouthd; new OpenRC service
+  [tools/userspace/guacamoleb-phosh-prep.initd](../tools/userspace/guacamoleb-phosh-prep.initd)
+  (kills a leftover plymouthd before tinydm; in the default runlevel); and
+  `rc_need=seatd` in `/etc/conf.d/tinydm`. The session then started normally.
+  Evidence: [docs/evidence/2026-11-26-reboot-2](evidence/2026-11-26-reboot-2/README.md).
+  Reboot cause remains kernel/GPU-level; the next step if it repeats is a
+  non-quiet console / persistent pstore dmesg capture.
 * The agent could not unlock by input injection: a raw `/dev/uinput` device is
   accepted for typing into the session, but it does not wake a DPMS-off panel
   (phosh blanked the output while locked), so lockscreen tests could not be
