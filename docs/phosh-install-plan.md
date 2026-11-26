@@ -223,6 +223,26 @@ incidents. No boot partition was written at any point.
   Evidence: [docs/evidence/2026-11-26-reboot-2](evidence/2026-11-26-reboot-2/README.md).
   Reboot cause remains kernel/GPU-level; the next step if it repeats is a
   non-quiet console / persistent pstore dmesg capture.
+* **Power key blanks the panel and nothing wakes it; power is now wake-only
+  (OBSERVED 2026-11-26 11:19–11:26 UTC).** A short power press makes Phosh lock
+  the screen; about 26–30 s later phoc logs `connector DSI-1: Turning off` and
+  the panel stays black. Touch, `V+`/`V-` and further power presses do not
+  unblank it; the only observed recovery is
+  `org.gnome.ScreenSaver.SetActive(false)` (written as
+  [tools/userspace/phosh-wake.sh](../tools/userspace/phosh-wake.sh)) or a
+  session restart. Root cause: the tinydm session has no logind session, so
+  Phosh/gsd-power cannot handle idle/wake.
+  Fix applied: the `guacamoleb-wake-key` OpenRC service
+  ([tools/userspace/guacamoleb-wake-key.py](../tools/userspace/guacamoleb-wake-key.py),
+  [initd](../tools/userspace/guacamoleb-wake-key.initd)) grabs
+  `/dev/input/event0` (pm8941_pwrkey) so Phosh never sees the power key, and on
+  a press it unblanks the panel if it is off. The power button is now
+  **wake-only**: pressing it with the panel on does nothing. A long power hold
+  still resets the phone at the PMIC level (hardware).
+  Limitations: the wake call uses Phosh's screen-saver interface, which also
+  dismisses the lock **without a PAM prompt** (documented security trade-off);
+  the clean fix remains a proper logind session (greetd+Phrog) so idle/wake
+  works as designed. Remote wake from SSH: `sh /home/pmos/phosh-wake.sh`.
 * The agent could not unlock by input injection: a raw `/dev/uinput` device is
   accepted for typing into the session, but it does not wake a DPMS-off panel
   (phosh blanked the output while locked), so lockscreen tests could not be

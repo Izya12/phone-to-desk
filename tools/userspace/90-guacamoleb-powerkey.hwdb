@@ -1,0 +1,9 @@
+# GM1901 (OnePlus 7) — keep software power-button handling off the PMIC power key.
+# Phosh/phoc blanks the DSI panel on a short power press and this Phosh build
+# (tinydm autologin, no logind session) cannot wake the panel back up. Remap
+# KEY_POWER (0x74) on pm8941_pwrkey to an unused key; a long power hold still
+# resets the phone at the PMIC level.
+evdev:name:pm8941_pwrkey:*
+ KEYBOARD_KEY_74=f20
+evdev:name:pm8941_pwrkey
+ KEYBOARD_KEY_74=f20

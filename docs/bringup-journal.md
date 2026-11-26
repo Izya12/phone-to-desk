@@ -2943,3 +2943,29 @@ dropped to a console and the input/display peripherals looked dead.
   non-quiet console or a persistent pstore dmesg record; consider software
   rendering for Firefox to reduce GPU resets. Evidence:
   [docs/evidence/2026-11-26-reboot-2](evidence/2026-11-26-reboot-2/README.md).
+
+## 2026-11-26 — Power key blanked the panel; power turned into a wake-only button
+
+- **Owner report:** screen black, phone does not react to power/V+/V-/touch.
+  **OBSERVED:** the phone was alive (uptime unchanged, phosh/phoc/stevia
+  running) with `DPMS Off` / `card0-DSI-1 enabled=disabled`; the only way to
+  get the panel back was `org.gnome.ScreenSaver.SetActive(false)`
+  (`tools/userspace/phosh-wake.sh`).
+- **Root cause (OBSERVED/INFERRED):** a short power press makes Phosh lock the
+  screen; 26–30 s later phoc logs `connector DSI-1: Turning off`. Touch, the
+  volume keys and further power presses do not unblank it — the tinydm session
+  has no logind session, so Phosh/gsd-power cannot run idle/wake handling.
+  `/sys/class/drm/card0-DSI-1/dpms` is read-only (0444) for root, so the panel
+  cannot be forced on from userspace either.
+- **Fix applied:** new OpenRC service `guacamoleb-wake-key`
+  ([tools/userspace/guacamoleb-wake-key.py](../tools/userspace/guacamoleb-wake-key.py),
+  [initd](../tools/userspace/guacamoleb-wake-key.initd)) grabs
+  `/dev/input/event0` (pm8941_pwrkey) with `EVIOCGRAB`, so Phosh never sees the
+  power key; on a press it runs `/home/pmos/phosh-wake.sh` if the panel is off.
+  The power button is now wake-only (pressing it with the panel on does
+  nothing). A long power hold still resets the phone at the PMIC level.
+- **Limitation:** the wake call uses Phosh's screen-saver interface which also
+  dismisses the lock without a PAM prompt; proper fix is a real logind session
+  (greetd+Phrog). Remote wake: `sh /home/pmos/phosh-wake.sh` over SSH.
+- Evidence: [docs/evidence/2026-11-26-phosh-install/wake-test.png](evidence/2026-11-26-phosh-install/wake-test.png)
+  (panel back on after the remote wake).
