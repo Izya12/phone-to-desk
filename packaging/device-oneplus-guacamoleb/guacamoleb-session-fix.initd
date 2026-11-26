@@ -1,0 +1,16 @@
+#!/sbin/openrc-run
+# guacamoleb-session-fix - keep the SXMO session visible and its bar alive.
+#
+# Watches for sway (re)starts, unblanks the DSI panel, reloads sway so that
+# swaybar/sxmobar come back, and re-applies the SXMO key bindings. Also keeps
+# the console framebuffer unblanked when the session is down.
+
+description="Keep the SXMO session visible and its status bar alive"
+supervisor=supervise-daemon
+name="guacamoleb-session-fix"
+command=/usr/libexec/guacamoleb-session-fix
+respawn_delay=2
+respawn_max=0
+depend() {
+	after tinydm elogind
+}

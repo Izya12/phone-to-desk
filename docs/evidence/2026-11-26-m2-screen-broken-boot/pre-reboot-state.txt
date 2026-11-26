@@ -1,0 +1,105 @@
+=== identity ===
+Linux gm1901 7.0.0-sm8150-panel #6 SMP PREEMPT Wed Nov 25 14:47:13 UTC 2026 aarch64 GNU/Linux
+ 05:09:39 up 26 min,  0 users,  load average: 0.39, 0.20, 0.12
+=== cmdline panel ===
+msm_drm.dsi_display0=dsi_samsung_s6e3fc2x01_cmd_display:
+androidboot.slot_suffix=_a
+panel_type=normal
+=== drm ===
+/sys/class/drm/card0-DSI-1/status=connected
+/sys/class/drm/card0-DSI-1/enabled=enabled
+/sys/class/drm/card0-DSI-1/dpms=On
+1023
+1023
+0
+=== wlopm / outputs ===
+[sudo: authenticate] Password: 
+ERROR: WAYLAND_DISPLAY is not set.
+    "name": "DSI-1",
+    "dpms": true,
+    "power": true,
+    "current_mode": {
+=== session procs ===
+ 1232 S    sxmo_aligned_sleep 60
+ 1234 S    sxmo_aligned_sleep 60
+ 3078 S    {sxmo_soundmonit} /bin/sh /usr/bin/sxmo_soundmonitor.sh
+ 3080 S    {sxmo_soundmonit} /bin/sh /usr/bin/sxmo_soundmonitor.sh
+ 3161 S    {sxmo_run_aligne} /bin/sh /usr/sbin/sxmo_run_aligned.sh 60 sxmo_hook_statusbar.sh periodics
+ 3242 S    bonsaid -t /home/pmos/.config/sxmo/bonsai_tree.json
+ 3255 S    {sxmo_autosuspen} /bin/sh /usr/bin/sxmo_autosuspend.sh
+ 3414 S    {sxmo_modemmonit} /bin/sh /usr/bin/sxmo_modemmonitor.sh
+ 3418 S    {sxmo_modemmonit} /bin/sh /usr/bin/sxmo_modemmonitor.sh
+ 3420 S    {sxmo_modemmonit} /bin/sh /usr/bin/sxmo_modemmonitor.sh
+ 3423 S    {sxmo_modemmonit} /bin/sh /usr/bin/sxmo_modemmonitor.sh
+ 3424 S    {sxmo_run_aligne} /bin/sh /usr/sbin/sxmo_run_aligned.sh 300 sxmo_modem.sh checkfornewtexts
+=== dmesg panel/dsi ===
+[    1.329807]  __drm_fb_helper_restore_fbdev_mode_unlocked+0x58/0xb0
+[    1.329813]  drm_fb_helper_set_par+0x30/0x40
+[    1.329847]  __drm_fb_helper_initial_config_and_unlock+0x48c/0x5f8
+[    1.329852]  drm_fb_helper_initial_config+0x34/0x4c
+[    1.329857]  drm_fbdev_client_hotplug+0x70/0xc8
+[    1.329860]  drm_client_register+0x50/0x94
+[    1.329865]  drm_fbdev_client_setup+0xc0/0x1b4
+[    1.329871]  drm_client_setup+0x8c/0xdc
+[    1.329877]  msm_drm_kms_post_init+0x2c/0x3c
+[    1.329881]  msm_drm_init+0x1b8/0x1c0
+[    1.329886]  msm_drm_bind+0x34/0x40
+[    1.405206] dsi_err_worker: status=4
+[    1.454770] dsi_err_worker: status=4
+[    1.502377] dsi_err_worker: status=4
+[    1.502558] dsi_err_worker: status=4
+[    1.502917] dsi_err_worker: status=4
+[    1.503225] dsi_err_worker: status=4
+[    1.503524] dsi_err_worker: status=4
+[    1.585721] dsi_err_worker: status=4
+[    1.585896] dsi_err_worker: status=4
+[    1.586113] dsi_err_worker: status=4
+[    1.728354] msm_dpu ae01000.display-controller: [drm] fb0: msmdrmfb frame buffer device
+[    1.738880]     panel_type=normal
+[    6.772369] [pmOS-rd]: modprobe: FATAL: Module ext4 not found in directory /lib/modules/7.0.0-sm8150-panel
+[    6.795403] [pmOS-rd]: modprobe: FATAL: Module ext4 not found in directory /lib/modules/7.0.0-sm8150-panel
+=== session logs ===
+Sxmo is not running
+Unable to find suitable status led
+/usr/sbin/sxmo_swayinit.sh: /usr/sbin/sxmo_init.sh: line 18: xrdb: not found
+2026-11-26 04:46:00 - [main.c:328] Could not find config for output DSI-1 ((null) (null))
+cat: /run/user/10000/sxmo.state: No such file or directory
+Unable to read data file: File or directory not found
+Failed to get source information: No such entity
+cat: /run/user/10000/sxmo.state: No such file or directory
+04:46:02 sxmo_state.sh: transitioning to stage unlock
+04:46:02 sxmo_state.sh: this state is not suspendable
+error received from superd:
+failed to start
+04:46:04 sxmo_migrate.sh: All configuration files are up to date
+2026-11-26 04:46:18 - [main.c:328] Could not find config for output DSI-1 ((null) (null))
+00:01:26.581 [ERROR] [sway/ipc-server.c:205] IPC Client socket error, removing client
+2026-11-26 04:47:26 - [main.c:328] Could not find config for output DSI-1 ((null) (null))
+00:04:23.202 [ERROR] [swaybar/bar.c:465] Wayland display poll error
+2026-11-26 04:51:49 - [main.c:328] Could not find config for output DSI-1 ((null) (null))
+--- tinydm ---
+[
+  {
+    "success": true
+  }
+]
+[
+  {
+    "success": true
+  }
+]
+[
+  {
+    "success": true
+  }
+]
+[
+  {
+    "success": true
+  }
+]
+total 8
+drwxr-xr-x  2 pmos pmos 4096 Nov 26 01:56 .
+drwx------ 10 pmos pmos 4096 Nov 25 15:48 ..
+-rw-r--r--  1 pmos pmos    0 Nov 26 04:44 sxmo.noidle
+-rw-r--r--  1 pmos pmos    0 Nov 26 04:44 sxmo.nosuspend

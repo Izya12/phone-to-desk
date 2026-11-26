@@ -69,10 +69,14 @@ source="
 	$pkgname-openrc.post-install
 	HiFi.conf
 	guacamoleb.conf
+	90-guacamoleb-logind.conf
 	hexagonrpcd-sdsp.conf
 	guacamoleb-sensors.initd
 	guacamoleb-sensors-registry
 	guacamoleb-sensor-chain
+	guacamoleb-session-fix.initd
+	guacamoleb-powerkey
+	guacamoleb-powerkey.initd
 	guacamoleb-radio.initd
 	guacamoleb-modem-status
 	guacamoleb-autorotate
@@ -112,6 +116,23 @@ package() {
 		"$pkgdir"/usr/share/alsa/ucm2/OnePlus/guacamoleb/HiFi.conf
 	install -Dm644 "$srcdir"/guacamoleb.conf \
 		"$pkgdir"/usr/share/alsa/ucm2/conf.d/sm8150/OnePlus 7.conf
+
+	# ---- Power keys: SXMO owns them, not elogind -----------------------
+	# Owner-observed 2026-11-26: a single short power press shut the phone
+	# down while a SXMO session was running. The openrc post-install also
+	# patches /etc/elogind/logind.conf in case this elogind build does not
+	# read logind.conf.d drop-ins.
+	install -Dm644 "$srcdir"/90-guacamoleb-logind.conf \
+		"$pkgdir"/etc/elogind/logind.conf.d/90-guacamoleb-logind.conf
+
+	# ---- Power key wake daemon ------------------------------------------
+	# SXMO off-loads the panel with wlopm, and with HandlePowerKey=ignore
+	# a missing sway binding left the phone unable to wake. This daemon
+	# reads the PMIC power key directly and turns the session back on.
+	install -Dm755 "$srcdir"/guacamoleb-powerkey \
+		"$pkgdir"/usr/libexec/guacamoleb-powerkey
+	install -Dm755 "$srcdir"/guacamoleb-session-fix \
+		"$pkgdir"/usr/libexec/guacamoleb-session-fix
 
 	# ---- Sensors: served tree for hexagonrpcd ---------------------------
 	# Layout follows the reference port and hexagonrpcd's own conventions:
@@ -226,13 +247,17 @@ openrc() {
 		"$subpkgdir"/etc/init.d/guacamoleb-sensors
 	install -Dm755 "$srcdir"/guacamoleb-radio.initd \
 		"$subpkgdir"/etc/init.d/guacamoleb-radio
+	install -Dm755 "$srcdir"/guacamoleb-session-fix.initd \
+		"$subpkgdir"/etc/init.d/guacamoleb-session-fix
+	install -Dm755 "$srcdir"/guacamoleb-powerkey.initd \
+		"$subpkgdir"/etc/init.d/guacamoleb-powerkey
 }
 
 sha512sums="
 614ac9790fb1cdd8a7e7dc54a6d68827da5db60528b1aecbbc135db0663c00134d6994c335735b8a08f8f3bf9f3a42b6cd6715fc109c7b34d54da61da7a97a27  deviceinfo
-3b28dfb00660a81ca7a2ee070d991518f6c212c03830c5c556b183b8207c1744eec0c7f6d8a3c290529e7a98b29837b6464f251a6199439af74d4097ad9cf3be  device-oneplus-guacamoleb-openrc.post-install
+29f6616dd37749cecc4c63c105974842328de0ba91352dce0480712005233411c3bd3c734a2673bd36439bf5861348ec2f793aa8cf4aabf49ebef5e57f79188b  device-oneplus-guacamoleb-openrc.post-install
 dac7b62b18a0573a7b600de9847610283035b206585ec153b3d0cfa882649c854c9a148759fbf1a098e377c0961aebeb03133293cf66e5bfdeef2adcfc66fec2  HiFi.conf
-87e81fba8f53a0b23cb8120ddf365c382393b7d9b3583e33b11aaf08cd512abe4f5e3257536c48eb19cea540ee667028d6d536aa1db59d4edeaeff95b447aec5  guacamoleb.conf
+4e27aa7fe296d8b8750582dc79bd2afe8b12d1af7b469463ed992b6b4d5dc65647e0b748de4f59477af41a6cfb4ca71b55220af50db42fc4456f0093c4c44422  guacamoleb.conf
 bbccdbccc293d46160b4a7fb53f9d5d4a7e295ca745e9ad6153b579aa3323364f8ad88e87d69c6091dd8bb09e0cfe34c0af10a9aadb4eee5e6da53b5ee982c7b  hexagonrpcd-sdsp.conf
 597ea4af63747906c9b703176b988de1aefba77a2dd3b871eef039cd8dcf8036d2c11185e229713538dbc98463b0ed5099886a968739eaba32ebaa56adbe106e  guacamoleb-sensors.initd
 e447287cdb7f1508978482b18f8bf61649f2e693a403f5bb69779bfd5aeb9ab9673d00ed604a101c5b7672e62f042e29698e4e663200815f5a47c437632b8f21  guacamoleb-sensors-registry
@@ -251,4 +276,9 @@ b4f2d62b514d869f05cf447539ae546464e476c3f19c5775781c7e608e9d6bc879b620f4f58a339b
 387b44ce78cacd9fb2906b2c9f1f88a8f9f732140f7e99e7e9f94936de62fdd8fdb616b1139f198ff23e1c9ae9917b38600b1052f90319ed2ae1e850dcad920b  README.md
 fe223999d5dff1a9c086a3f1964987f95cc480f84ab2b565f9bab757f3fcf0a44c0aaaa4fdb5ac9d577272b6fdd7df5de74374a4cce62689634ece19bd6bd4e0  guacamoleb-sensors-20261115.VERSIONS
 2b2cff180b3b1cc0afcd8bfe1c4b4d609ed55cb63094f22adbca02f3900a02504917aae466852299aaccab9e1244e08376427a77ed31ad120ab648ceede270cf  guacamoleb-sensors-20261115.tar.gz
+f55051f3005ff6403238e5ed39afcd77a25f4527bdb165d653d0b65922a42c56d3c72423c7f7b9aeed3090b169ac2d6724497b200f2c6db0fe60fd0b0abf2e30  90-guacamoleb-logind.conf
+367b95b448c3c04774e643e28db34d85dfb34a1f88cc95374012313a601abdb5f68f16b2062a43e358dc67c1b6df208f762c827f0c8f1ae1eed13119797b32e5  guacamoleb-session-fix.initd
+ebe0bba4c09e7769c1705076540a2c90afe16e69583f1e87a4642530481e59e3860e3ec488e9ddf6b2894586a23f3a0a775b0879df9adcb1ea53afe04ab0e2fe  guacamoleb-powerkey
+a3ac8b2952cdd49fe8d02f56bb25d8a55da240ca7400b24e8f03640e4bda2762cbae6144ad194fbdf047d3fa740613639b31a0d2462eae559bd9d8050cf9a232  guacamoleb-powerkey.initd
+0a48fb1947134614506db728f2879f1db6019109af0dee550687ea3d247eafde735f552846ce92fad133cba0f9cfca94b24a3b67df8908cd2521e04f843080c9  guacamoleb-session-fix
 "

@@ -2664,3 +2664,112 @@ dropped to a console and the input/display peripherals looked dead.
   source (GPU/GMU okay, RMI4 touchscreen, gpio-keys, DP) instead of the DP-2p
   baseline DTB, and validated with `fastboot boot` only until the desktop,
   touchscreen, volume keys, Bluetooth and HDMI are re-verified on that base.
+
+## 2026-11-26 — M2-based subsystem candidate boots with desktop (session 003)
+
+- **No flash:** candidate started with `fastboot boot`; `boot_a` still holds the
+  validated M2 SXMO image (`fe0896ec…`).
+- **Image:** kernel `7.0.0-sm8150-subsys-m2` (Image.gz `e109f8de…`) built from
+  the M2 kernel config `build/hardware-gm1901/config-combined.aarch64` plus the
+  subsystem fragment and all 24 patches (the M2 RMI4 I²C reset patch is now
+  `patches/kernel/panel/0001-input-rmi4-add-i2c-reset-gpio.patch`); DTB
+  `e161f6c7…` built on the **M2 SXMO DTB source** (`base-m2-sxmo.dts`) with the
+  subsystem nodes; boot image `6e99ee94…` assembled on the M2 baseline.
+- **OBSERVED:** M2-class display/desktop (DSI-1 connected, backlight, SXMO/sway
+  running), Synaptics touchscreen + gpio-keys input devices, Bluetooth hci0 up
+  with paired devices, DP-1 connector present, IMX586 raw capture
+  (4000x3000 SRGGB10), IPA/modem up and ModemManager listing the modem, audio
+  card with `QUAT_MI2S_RX` mixer controls and TFA9874 unmuted on a quiet
+  playback test.
+- **FAILED:** sensors (SSC service 400 up, but hexagonrpcd stops and libssc
+  enumerates nothing) — same blocker as session 002.
+- **Fixes learned:** the kernel needs `/lib/firmware/qcom/a630_sqe.fw` +
+  `a640_gmu.bin` + `a640_zap.*` (M2 image keeps them in its own environment);
+  the panel driver must be built for the `-subsys-m2` localversion and listed
+  in `/etc/modules`. Move the panel driver into the kernel patch series and
+  ship the Adreno firmware in the device package before any permanent flash.
+- Evidence: [hardware session 003](evidence/2026-11-26-hardware-session-003/README.md).
+- **Next:** owner confirms screen/touch/volume/audio; then fix sensors, fold the
+  panel driver and firmware into packages, and only after a full re-validation
+  authorise a permanent slot-A image.
+
+## 2026-11-26 — session 003 follow-up: audio confirmed, status bar fixed
+
+- **Audio OBSERVED (owner-confirmed audible):** a 20 s 1 kHz tone at amplitude
+  14 000/32 767 on `hw:0,0` is clearly audible through the speakers with the
+  `QUAT_MI2S_RX Audio Mixer MultiMedia1` route on and both TFA9874 unmuted.
+  Earlier 600-amplitude 440 Hz trials were simply below audibility.
+- **Status bar:** at session start `swaybar` showed
+  `[error reading from status command]` because its `sxmobar -w -o pango`
+  status child died (zombie). `swaymsg reload` respawned `swaybar` + `sxmobar`
+  and the bar now shows workspace, battery, Wi-Fi and the clock. Root cause of
+  the initial child death is still unknown; a session-start reload hook or a
+  fix in the sxmobar invocation is the follow-up.
+- **Volume keys:** they are SXMO menu Up/Down keys, not system volume keys
+  (deliberate SXMO design), and the current audio route has no software volume
+  control (`Master` absent, TFA9874 gain fixed). Adding a softvol/software
+  volume path is a separate task.
+- Screenshots: `docs/evidence/2026-11-26-hardware-session-003/screen-bar-error.png`
+  and `screen-bar-ok.png`.
+- **Sensors:** narrowed further offline — `hexagonrpcd` builds the DSP namespace
+  itself (`rpcd_builder.c`: `/vendor/etc/sensors/sns_reg_config`,
+  `/mnt/vendor/persist/sensors/registry/registry`, `/sys/devices/soc0`, …), so
+  the served-root layout is correct; the crash happens while the DSP processes
+  the registry. Next probe is a debug build with a backtrace, not another blind
+  boot.
+
+## 2026-11-26 — power-key shutdown fix and black-screen recovery
+
+- **Owner report:** a single short power press powered the phone off during a
+  session (elogind default `HandlePowerKey=poweroff`), then after power-on the
+  phone booted the M2 image but the screen stayed black.
+- **Power key:** this rootfs had no `/etc/elogind/logind.conf` at all. Created
+  it with `[Login] HandlePowerKey=ignore / HandleSuspendKey=ignore /
+  HandleLidSwitch=ignore`, plus the same values in
+  `/etc/elogind/logind.conf.d/90-guacamoleb-logind.conf`, then restarted
+  elogind. The device package now ships the drop-in
+  (`90-guacamoleb-logind.conf`), so a rebuild/upgrade keeps the behaviour, and
+  the openrc post-install also patches the main config as a fallback.
+- **Black screen:** the panel was fine (`DSI-1 connected/enabled`, backlight
+  1023) but fbcon had blanked the framebuffer (`/sys/class/graphics/fb0/blank`
+  = 4), and the session was stale after the elogind restart (no Wayland socket,
+  dead `sxmobar` child in the bar). Unblanking fb0 and restarting tinydm
+  brought the SXMO lock screen back (screenshot
+  `docs/evidence/2026-11-26-hardware-session-003/screen-m2-session-ok.png`).
+- **Permanent helper:** new OpenRC oneshot `guacamoleb-session-fix` waits for
+  the session's sway IPC socket, writes 0 to `fb0/blank` and runs
+  `swaymsg reload`, which also respawns a dead `sxmobar` status child. Added to
+  the device package (`guacamoleb-session-fix.initd`, enabled in the default
+  runlevel by the openrc post-install).
+- **Observed after the fix:** M2 image, battery 99 %, backlight 1023,
+  `fb0/blank` 0, sway + `sxmobar -w -o pango` alive, `HandlePowerKey=ignore`
+  in effect.
+- **Next:** re-enter fastboot to RAM-boot the saved M2-based subsystem
+  candidate (`build/bringup-kernel-m2/boot-subsystems-m2.img`, sha256
+  `6e99ee94…`) with the new rootfs fixes in place; sensors remain the only
+  failed subsystem (hexagonrpcd crash during registry processing).
+
+## 2026-11-26 — working M2 baseline snapshot (short test)
+
+- **Marked working, short test only (~30 min uptime).** Owner asked for a
+  backup of the current state as the present known-good fallback.
+- **Snapshot:** 2026-11-26T05:39:39Z, kernel `7.0.0-sm8150-panel` #6, slot A,
+  battery 99 %, SXMO on sway with a live status bar, DSI-1 connected, backlight
+  1023, `fb0/blank` 0.
+- **boot_a content** saved as `boot_a-m2-working.img`
+  (sha256 `fe0896ecb7be3067122f448b9a47d30584816fa8b4685f5d6d297d482bdd9244`,
+  25 853 952 B; whole 96 MiB partition hash `60d98243…`).
+- **Rootfs config snapshot** `rootfs-config-snapshot.tar.gz`
+  (sha256 `9ca9384c…`, 54 442 610 B) contains `~/.profile`, `~/.sxmo-session`,
+  `~/.session-mode`, `~/.config/sxmo`, `/etc/elogind`, the guacamoleb
+  OpenRC services/helpers, the served `/usr/share/qcom` SSC tree,
+  `/usr/share/hexagonrpcd`, `/etc/modules`, GPU firmware and the
+  `-subsys-m2` panel module. `apk-list.txt` records all 824 packages.
+- **Where:** `artifacts/backups/2026-11-26-working-m2/` with a `README.md`
+  describing restore steps; summary page
+  [evidence/2026-11-26-working-snapshot](evidence/2026-11-26-working-snapshot/README.md).
+- **Known caveats at snapshot time:** SXMO state file could get stuck empty
+  (watchdog now repairs it); a session restart must kill the stale sway that
+  holds `/dev/dri/card0`; the subsystem stack is *not* in this baseline (its
+  candidate image stays `build/bringup-kernel-m2/boot-subsystems-m2.img`,
+  `6e99ee94…`, for `fastboot boot` only).

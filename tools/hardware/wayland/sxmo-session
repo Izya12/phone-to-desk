@@ -34,4 +34,14 @@ export PATH="$HOME/.config/sxmo/hooks:$PATH"
     done
 ) &
 
-exec sxmo_swayinit.sh 2> "$HOME/.sxmo-session.log"
+# Crash logging: a session that exits is restarted by tinydm; the exit code
+# and (via the session-fix service) a core dump tell us why it died.
+ulimit -c unlimited 2>/dev/null
+
+sxmo_swayinit.sh 2> "$HOME/.sxmo-session.log"
+rc=$?
+{
+    echo "session exited rc=$rc at $(date '+%Y-%m-%d %H:%M:%S')"
+    echo "--- uptime: $(cat /proc/uptime)"
+} >> "$HOME/.sxmo-session.log"
+exit "$rc"

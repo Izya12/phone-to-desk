@@ -1,0 +1,49 @@
+=== identity ===
+Linux gm1901 7.0.0-sm8150-subsys-m2 #1 SMP PREEMPT Thu Nov 26 03:55:33 UTC 2026 aarch64 GNU/Linux
+pmos_boot_uuid=2c7390a1-0a2c-45ac-a723-457f7fd3dd65
+pmos_root_uuid=1068bfc7-40ba-43ec-89d3-d3be21571a70
+pmos_rootfsopts=defaults
+androidboot.slot_suffix=_a
+=== drm/backlight ===
+/sys/class/drm/card0-DSI-1/status=connected
+/sys/class/drm/card0-DSI-1/enabled=enabled
+/sys/class/drm/card0-DP-1/status=disconnected
+/sys/class/backlight/ae94000.dsi.0/brightness=1023
+/sys/class/backlight/ae94000.dsi.0/max_brightness=1023
+panel_oneplus_guacamoleb    16384  0
+=== session ===
+5061 sxmo_swayinit.s
+5192 sway
+swaybg
+[sxmobar]
+=== inputs ===
+event0: pm8941_pwrkey
+event1: gpio-keys
+event2: Synaptics S3706B
+event3: OnePlus 7 Headset Jack
+=== bt ===
+hci0:	Type: Primary  Bus: UART
+	BD Address: 02:00:37:F5:BA:28  ACL MTU: 1024:7  SCO MTU: 60:8
+	UP RUNNING 
+	RX bytes:3459 acl:0 sco:0 events:180 errors:0
+	TX bytes:483195 acl:0 sco:0 commands:2028 errors:0
+Device 13:05:AA:82:0A:0C Bluetooth Keyboard
+Device 13:05:AA:00:08:3D BT5.2 Mouse
+Device 13:05:AA:0B:D0:20 Bluetooth Keyboard
+=== subsystems ===
+remoteproc0: slpi running
+remoteproc1: modem running
+remoteproc2: adsp running
+ 0 [O7             ]: sm8150 - OnePlus 7
+                      OnePlus 7
+8
+[0:04:34.431048902] [6175]  INFO Camera camera_manager.cpp:223 Adding camera '/base/soc@0/cci@ac4a000/i2c-bus@1/camera@1a' for pipeline handler simple
+Available cameras:
+1: Internal back camera (/base/soc@0/cci@ac4a000/i2c-bus@1/camera@1a)
+    /org/freedesktop/ModemManager1/Modem/0 [QUALCOMM INCORPORATED] 0
+=== sensors ===
+ * status: stopped
+  Service Version Instance Node  Port
+      400       1        0    9    12 Snapdragon Sensor Core service
+=== errors ===
+187

@@ -1,0 +1,69 @@
+=== identity/uptime ===
+7.0.0-sm8150-panel
+ 05:25:17 up 13 min,  0 users,  load average: 0.36, 0.59, 0.43
+=== current session ===
+12842 sxmo_swayinit.s
+12974 sway
+13279 swaymsg
+12811 S    supervise-daemon tinydm --start --respawn-delay 2 --respawn-max 5 --respawn-period 1800 /usr/bin/autologin -- pmos tinydm-run-session
+12812 S    /usr/bin/autologin pmos tinydm-run-session
+12821 S    {tinydm-run-sess} /bin/sh /bin/tinydm-run-session
+14051 S    swaybar -b bar-0
+=== crash-ish dmesg ===
+[    1.378350] arm-smmu 15000000.iommu: FSYNR0 = 003b0021 [S1CBNDX=59 PNU PLVL=1]
+[    1.378378] arm-smmu 15000000.iommu: Unhandled context fault: fsr=0x402, iova=0x9c03ef00, fsynr=0x3b0021, cbfrsynra=0xc20, cb=10
+[    1.378391] arm-smmu 15000000.iommu: FSR    = 00000402 [Format=2 TF], SID=0xc20
+[    1.378404] arm-smmu 15000000.iommu: FSYNR0 = 003b0021 [S1CBNDX=59 PNU PLVL=1]
+[    1.378427] arm-smmu 15000000.iommu: Unhandled context fault: fsr=0x402, iova=0x9c049700, fsynr=0x3b0021, cbfrsynra=0xc20, cb=10
+[    1.378440] arm-smmu 15000000.iommu: FSR    = 00000402 [Format=2 TF], SID=0xc20
+[    1.378965] arm-smmu 15000000.iommu: FSYNR0 = 003b0021 [S1CBNDX=59 PNU PLVL=1]
+[    1.378990] arm-smmu 15000000.iommu: Unhandled context fault: fsr=0x402, iova=0x9c0a8800, fsynr=0x3b0021, cbfrsynra=0x800, cb=10
+[    1.379003] arm-smmu 15000000.iommu: FSR    = 00000402 [Format=2 TF], SID=0x800
+[    1.379015] arm-smmu 15000000.iommu: FSYNR0 = 003b0021 [S1CBNDX=59 PNU PLVL=1]
+[    1.379038] arm-smmu 15000000.iommu: Unhandled context fault: fsr=0x402, iova=0x9c0b0f00, fsynr=0x3b0021, cbfrsynra=0xc20, cb=10
+[    1.379050] arm-smmu 15000000.iommu: FSR    = 00000402 [Format=2 TF], SID=0xc20
+[    1.379063] arm-smmu 15000000.iommu: FSYNR0 = 003b0021 [S1CBNDX=59 PNU PLVL=1]
+[    1.379085] arm-smmu 15000000.iommu: Unhandled context fault: fsr=0x402, iova=0x9c0b8f00, fsynr=0x3b0021, cbfrsynra=0xc20, cb=10
+[    1.379097] arm-smmu 15000000.iommu: FSR    = 00000402 [Format=2 TF], SID=0xc20
+[    1.379110] arm-smmu 15000000.iommu: FSYNR0 = 003b0021 [S1CBNDX=59 PNU PLVL=1]
+[    1.379131] arm-smmu 15000000.iommu: Unhandled context fault: fsr=0x402, iova=0x9c0c0c00, fsynr=0x3b0021, cbfrsynra=0xc20, cb=10
+[    1.379143] arm-smmu 15000000.iommu: FSR    = 00000402 [Format=2 TF], SID=0xc20
+[    1.379155] arm-smmu 15000000.iommu: FSYNR0 = 003b0021 [S1CBNDX=59 PNU PLVL=1]
+[    1.379177] arm-smmu 15000000.iommu: Unhandled context fault: fsr=0x402, iova=0x9c0c8800, fsynr=0x3b0021, cbfrsynra=0x800, cb=10
+[    1.379189] arm-smmu 15000000.iommu: FSR    = 00000402 [Format=2 TF], SID=0x800
+[    1.379202] arm-smmu 15000000.iommu: FSYNR0 = 003b0021 [S1CBNDX=59 PNU PLVL=1]
+[    1.379516] arm-smmu 15000000.iommu: Unhandled context fault: fsr=0x402, iova=0x9c101600, fsynr=0x3b0021, cbfrsynra=0xc20, cb=10
+[    1.379528] arm-smmu 15000000.iommu: FSR    = 00000402 [Format=2 TF], SID=0xc20
+[    1.379541] arm-smmu 15000000.iommu: FSYNR0 = 003b0021 [S1CBNDX=59 PNU PLVL=1]
+[    1.379564] arm-smmu 15000000.iommu: Unhandled context fault: fsr=0x402, iova=0x9c109a00, fsynr=0x3b0021, cbfrsynra=0x800, cb=10
+[    1.379577] arm-smmu 15000000.iommu: FSR    = 00000402 [Format=2 TF], SID=0x800
+[    1.379590] arm-smmu 15000000.iommu: FSYNR0 = 003b0021 [S1CBNDX=59 PNU PLVL=1]
+[    4.764788] [pmOS-rd]: Mount root partition (/dev/loop0p2) to /sysroot (read-write) with options defaults
+[   16.827362] ath: EEPROM indicates default country code should be used
+=== tinydm log (restarts/exit codes) ===
+=== session log ===
+Sxmo is not running
+Unable to find suitable status led
+/usr/sbin/sxmo_swayinit.sh: /usr/sbin/sxmo_init.sh: line 18: xrdb: not found
+2026-11-26 05:24:29 - [main.c:328] Could not find config for output DSI-1 ((null) (null))
+cat: /run/user/10000/sxmo.state: No such file or directory
+Unable to read data file: File or directory not found
+Failed to get source information: No such entity
+cat: /run/user/10000/sxmo.state: No such file or directory
+05:24:31 sxmo_state.sh: transitioning to stage unlock
+05:24:31 sxmo_state.sh: this state is not suspendable
+error received from superd:
+failed to start
+05:24:33 sxmo_migrate.sh: All configuration files are up to date
+00:00:22.538 [ERROR] [sway/ipc-server.c:205] IPC Client socket error, removing client
+2026-11-26 05:24:51 - [main.c:328] Could not find config for output DSI-1 ((null) (null))
+=== sxmo state log ===
+05:24:31 sxmo_state.sh: transitioning to stage unlock
+05:24:31 sxmo_state.sh: this state is not suspendable
+05:24:33 sxmo_networkmonitor.sh: wlan0 initializing network tracking
+05:24:33 sxmo_migrate.sh: All configuration files are up to date
+05:24:36 sxmo_networkmonitor.sh: lo initializing network tracking
+05:24:36 sxmo_networkmonitor.sh: p2p-dev-wlan0 initializing network tracking
+=== login/last ===
+
+wtmp begins Fri Jan  2 17:41:26 1970

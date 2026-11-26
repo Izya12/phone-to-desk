@@ -8,10 +8,16 @@
 #   shell          -> drop to a console shell
 #
 # Escape hatches:
-#   * ~/.autostart-disabled present -> always a shell
+#   * ~/.autostart-disabled present -> always a shell (create it manually)
 #   * Ctrl+Alt+F2 -> another getty while a session runs
-#   * a failed session start creates ~/.autostart-disabled and drops to a shell,
-#     so the getty cannot respawn-loop.
+#
+# A failing session must NOT latch this file automatically: on 2026-11-26 a
+# single transient failure (elogind restart in the middle of a session) left
+# ~/.autostart-disabled behind, and every following boot dropped to a blank
+# console instead of SXMO. The loop protection is the session supervisor's
+# respawn limit; a persistent failure stays visible in the console/logs.
+# The console is always unblanked before dropping to the shell so the reason
+# is readable on the panel.
 #
 # Wayland compositors need the Adreno GPU. The installed baseline device tree
 # keeps gpu@2c00000 disabled, so on that baseline this profile falls back to a
@@ -30,28 +36,34 @@ session_script() {
     esac
 }
 
+show_console() {
+    [ -e /sys/class/graphics/fb0/blank ] && echo 0 > /sys/class/graphics/fb0/blank 2>/dev/null
+    exec /bin/sh -i
+}
+
 case "$(tty 2>/dev/null)" in
     /dev/tty1)
         if [ -n "${WAYLAND_DISPLAY:-}${DISPLAY:-}" ]; then
             :   # already inside a graphical session
         elif [ -e "$HOME/.autostart-disabled" ]; then
-            echo "Graphical autostart disabled ($HOME/.autostart-disabled present)."
-            exec /bin/sh -i
+            echo "Graphical autostart disabled by $HOME/.autostart-disabled (manual escape hatch)."
+            echo "Remove that file to start $(cat "$HOME/.session-mode" 2>/dev/null || echo phone) again."
+            show_console
         else
             script="$(session_script)"
             if [ -z "$script" ]; then
                 echo "Session mode is 'shell'; dropping to a console."
-                exec /bin/sh -i
+                show_console
             elif [ "$(gpu_status)" = "disabled" ]; then
                 echo "GPU is disabled in the device tree; Wayland sessions need it."
                 echo "Dropping to a console (remove ~/.session-mode to try again)."
-                exec /bin/sh -i
+                show_console
             else
                 echo "Starting $(cat "$HOME/.session-mode" 2>/dev/null || echo phone) session on tty1... (gpu: $(gpu_status))"
                 if ! "$script"; then
-                    echo "Session failed; see ~/.sxmo-session.log / ~/.sway-session.log" >&2
-                    : > "$HOME/.autostart-disabled"
-                    exec /bin/sh -i
+                    echo "Session failed (exit $?); see ~/.sxmo-session.log / ~/.sway-session.log" >&2
+                    echo "Not creating ~/.autostart-disabled automatically; fix the cause and reboot." >&2
+                    show_console
                 fi
             fi
         fi

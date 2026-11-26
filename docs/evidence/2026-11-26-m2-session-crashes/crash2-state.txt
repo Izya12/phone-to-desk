@@ -1,0 +1,91 @@
+=== uptime/session ===
+ 05:34:44 up 22 min,  0 users,  load average: 0.44, 0.34, 0.35
+12842 sxmo_swayinit.s
+12974 sway
+13279 swaymsg
+12811 S    supervise-daemon tinydm --start --respawn-delay 2 --respawn-max 5 --respawn-period 1800 /usr/bin/autologin -- pmos tinydm-run-session
+12812 S    /usr/bin/autologin pmos tinydm-run-session
+12821 S    {tinydm-run-sess} /bin/sh /bin/tinydm-run-session
+15601 S    swaybar -b bar-0
+=== sxmo-session.log (exit rc lines) ===
+14:00:00:22.538 [ERROR] [sway/ipc-server.c:205] IPC Client socket error, removing client
+16:00:01:49.759 [ERROR] [swaybar/bar.c:465] Wayland display poll error
+17:00:02:12.322 [ERROR] [sway/ipc-server.c:205] IPC Client socket error, removing client
+--- last 25 lines ---
+Sxmo is not running
+Unable to find suitable status led
+/usr/sbin/sxmo_swayinit.sh: /usr/sbin/sxmo_init.sh: line 18: xrdb: not found
+2026-11-26 05:24:29 - [main.c:328] Could not find config for output DSI-1 ((null) (null))
+cat: /run/user/10000/sxmo.state: No such file or directory
+Unable to read data file: File or directory not found
+Failed to get source information: No such entity
+cat: /run/user/10000/sxmo.state: No such file or directory
+05:24:31 sxmo_state.sh: transitioning to stage unlock
+05:24:31 sxmo_state.sh: this state is not suspendable
+error received from superd:
+failed to start
+05:24:33 sxmo_migrate.sh: All configuration files are up to date
+00:00:22.538 [ERROR] [sway/ipc-server.c:205] IPC Client socket error, removing client
+2026-11-26 05:24:51 - [main.c:328] Could not find config for output DSI-1 ((null) (null))
+00:01:49.759 [ERROR] [swaybar/bar.c:465] Wayland display poll error
+00:02:12.322 [ERROR] [sway/ipc-server.c:205] IPC Client socket error, removing client
+2026-11-26 05:26:41 - [main.c:328] Could not find config for output DSI-1 ((null) (null))
+=== watchdog log ===
+2026-11-26 05:26:41 session watchdog starting (core_pattern: /var/lib/coredumps/core.%e.%p.%t)
+2026-11-26 05:26:41 new sway session: /run/user/10000/sway-ipc.10000.12974.sock
+=== powerkey log ===
+2026-11-26 04:55:26 power key: waking the session
+2026-11-26 04:55:27 power key: wake handler finished
+=== tinydm log ===
+[
+  {
+    "success": true
+  }
+]
+[
+  {
+    "success": true
+  }
+]
+[
+  {
+    "success": true
+  }
+]
+[
+  {
+    "success": true
+  }
+]
+=== cores ===
+total 0
+=== sxmo state/log ===
+05:24:31 sxmo_state.sh: transitioning to stage unlock
+05:24:31 sxmo_state.sh: this state is not suspendable
+05:24:33 sxmo_networkmonitor.sh: wlan0 initializing network tracking
+05:24:33 sxmo_migrate.sh: All configuration files are up to date
+05:24:36 sxmo_networkmonitor.sh: lo initializing network tracking
+05:24:36 sxmo_networkmonitor.sh: p2p-dev-wlan0 initializing network tracking
+05:32:57 sxmo_state.sh: transitioning to stage 
+05:32:57 sxmo_state.sh: this state is not suspendable
+05:33:45 sxmo_state.sh: transitioning to stage 
+05:33:45 sxmo_state.sh: this state is not suspendable
+05:33:50 sxmo_state.sh: transitioning to stage 
+05:33:50 sxmo_state.sh: this state is not suspendable
+srwxr-xr-x 1 pmos pmos   0 Nov 26 05:24 sway-ipc.10000.12974.sock
+-rw-r--r-- 1 pmos pmos   0 Nov 26 05:24 sxmo.jobs.lock
+-rw-r--r-- 1 pmos pmos   4 Nov 26 05:33 sxmo.obsock
+-rw-r--r-- 1 pmos pmos   0 Nov 26 05:33 sxmo.state
+-rw-r--r-- 1 pmos pmos   0 Nov 26 05:32 sxmo.state.lock
+drwxr-xr-x 2 pmos pmos  40 Nov 26 05:25 sxmo_calls
+drwxr-xr-x 2 pmos pmos  60 Nov 26 05:24 sxmo_jobs
+-rw-r--r-- 1 pmos pmos   0 Nov 26 05:25 sxmo_modem.checkforfinishedcalls.lock
+-rw-r--r-- 1 pmos pmos   0 Nov 26 05:25 sxmo_modem.checkfornewtexts.lock
+-rw------- 1 pmos pmos 501 Nov 26 05:34 sxmobar
+-rw------- 1 pmos pmos   0 Nov 26 05:34 sxmobar.lock
+srwxr-xr-x 1 pmos pmos   0 Nov 26 05:24 wayland-1
+-rw-r----- 1 pmos pmos   0 Nov 26 05:24 wayland-1.lock
+=== display state ===
+0
+/sys/class/drm/card0-DSI-1/status=connected
+/sys/class/drm/card0-DSI-1/dpms=On

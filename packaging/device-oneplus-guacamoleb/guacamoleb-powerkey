@@ -1,0 +1,140 @@
+#!/usr/bin/env python3
+"""Wake the OnePlus 7 from SXMO screen-off on a power-button press.
+
+SXMO normally binds XF86PowerOff in sway to its power hook, but on this unit
+that binding has been unreliable after elogind was told to ignore the power key
+(HandlePowerKey=ignore). This daemon reads the PMIC power-key input device
+directly, so waking the screen never depends on sway or bonsai.
+
+On a short press it unblanks the framebuffer and runs SXMO's power hook as the
+session user (the hook toggles screen-off/menu state).
+"""
+
+import os
+import select
+import signal
+import struct
+import subprocess
+import sys
+import time
+
+EV_KEY = 1
+KEY_POWER = 116
+INPUT_EVENT = struct.Struct('<llHHI')
+
+
+def find_power_device() -> str:
+    base = '/sys/class/input'
+    try:
+        names = os.listdir(base)
+    except OSError:
+        names = []
+    for name in sorted(names):
+        if not name.startswith('event'):
+            continue
+        try:
+            with open(os.path.join(base, name, 'device', 'name'), encoding='utf-8') as fh:
+                dev_name = fh.read().strip()
+        except OSError:
+            continue
+        # pm8941_pwrkey is the PMIC power key on SM8150 OnePlus 7
+        if 'pwrkey' in dev_name or 'power' in dev_name.lower():
+            return os.path.join('/dev/input', name)
+    return '/dev/input/event0'
+
+
+def log(msg: str) -> None:
+    try:
+        with open('/var/log/guacamoleb-powerkey.log', 'a', encoding='utf-8') as fh:
+            fh.write('%s %s\n' % (time.strftime('%Y-%m-%d %H:%M:%S'), msg))
+    except OSError:
+        pass
+
+
+def _su(cmd: str) -> str:
+    try:
+        out = subprocess.run(['su', 'pmos', '-s', '/bin/sh', '-c', cmd],
+                             timeout=15, check=False,
+                             stdout=subprocess.PIPE, stderr=subprocess.DEVNULL,
+                             text=True)
+        return out.stdout or ''
+    except Exception:
+        return ''
+
+
+def display_is_on() -> bool:
+    # SXMO powers the panel with wlopm (wlr-output-power-management); the DRM
+    # sysfs dpms value stays "On" in both states, so ask wlopm itself.
+    out = _su('XDG_RUNTIME_DIR=/run/user/10000 WAYLAND_DISPLAY=wayland-1 wlopm')
+    for line in out.splitlines():
+        parts = line.split()
+        if len(parts) >= 2 and parts[-1] == 'on':
+            return True
+    return False
+
+
+def wake() -> None:
+    if display_is_on():
+        # The session is already awake; SXMO's own sway binding handles the
+        # menu/state transition. Do not run it a second time from here.
+        log('power key: display already on, handled by the session')
+        return
+    log('power key: display is off, waking it')
+    try:
+        with open('/sys/class/graphics/fb0/blank', 'w', encoding='ascii') as fh:
+            fh.write('0')
+    except OSError:
+        pass
+    sock = ''
+    try:
+        for name in os.listdir('/run/user/10000'):
+            if name.startswith('sway-ipc.') and name.endswith('.sock'):
+                sock = os.path.join('/run/user/10000', name)
+                break
+    except OSError:
+        pass
+    env = 'XDG_RUNTIME_DIR=/run/user/10000 WAYLAND_DISPLAY=wayland-1'
+    if sock:
+        env += ' SWAYSOCK=' + sock
+    env += ' PATH=/usr/share/sxmo/default_hooks:/usr/share/sxmo/appscripts:$PATH'
+    _su(env + ' sxmo_wm.sh display on')
+    log('power key: wake handler finished')
+
+
+def main() -> int:
+    signal.signal(signal.SIGUSR1, lambda *_: wake())
+    while True:
+        dev = find_power_device()
+        try:
+            fd = os.open(dev, os.O_RDONLY | os.O_NONBLOCK)
+        except OSError as exc:
+            time.sleep(2)
+            continue
+        last = 0.0
+        try:
+            while True:
+                ready, _, _ = select.select([fd], [], [], 5.0)
+                if not ready:
+                    continue
+                data = os.read(fd, INPUT_EVENT.size * 64)
+                for off in range(0, len(data) - INPUT_EVENT.size + 1,
+                                 INPUT_EVENT.size):
+                    _sec, _usec, typ, code, val = INPUT_EVENT.unpack_from(data, off)
+                    if typ == EV_KEY and code == KEY_POWER and val == 1:
+                        now = time.time()
+                        if now - last > 0.4:
+                            last = now
+                            log('power key: press received')
+                            wake()
+        except OSError:
+            pass
+        finally:
+            try:
+                os.close(fd)
+            except OSError:
+                pass
+        time.sleep(1)
+
+
+if __name__ == '__main__':
+    sys.exit(main())

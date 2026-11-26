@@ -1,0 +1,59 @@
+=== identity ===
+Linux gm1901 7.0.0-sm8150-panel #6 SMP PREEMPT Wed Nov 25 14:47:13 UTC 2026 aarch64 GNU/Linux
+ 05:13:26 up 1 min,  0 users,  load average: 0.57, 0.20, 0.07
+msm_drm.dsi_display0=dsi_samsung_s6e3fc2x01_cmd_display:
+androidboot.slot_suffix=_a
+panel_type=normal
+=== drm/backlight ===
+/sys/class/drm/card0-DSI-1/status=connected
+/sys/class/drm/card0-DSI-1/enabled=enabled
+/sys/class/drm/card0-DSI-1/dpms=On
+1023
+1023
+4
+=== wlopm (proper env) ===
+[sudo: authenticate] Password: 
+ERROR: Can not connect to wayland display.
+=== session ===
+ 2114 S    supervise-daemon tinydm --start --respawn-delay 2 --respawn-max 5 --respawn-period 1800 /usr/bin/autologin -- pmos tinydm-run-session
+=== panel dmesg ===
+[    0.000000] Linux version 7.0.0-sm8150-panel (root@213d4608fd8f) (Debian clang version 19.1.7 (3+b1), Debian LLD 19.1.7) #6 SMP PREEMPT Wed Nov 25 14:47:13 UTC 2026
+[    0.000000] Kernel command line: quiet splash plymouth.ignore-serial-consoles plymouth.prefer-fbcon pmos_boot_uuid=2c7390a1-0a2c-45ac-a723-457f7fd3dd65 pmos_root_uuid=1068bfc7-40ba-43ec-89d3-d3be21571a70 pmos_rootfsopts=defaults lk_version=V1.0 androidboot.startupmode=dc_charger androidboot.mode=reboot printk.disable_uart=1 phx_rus_conf.main_on=1 phx_rus_conf.recovery_method=2 phx_rus_conf.kernel_time=240 phx_rus_conf.android_time=250 smooth_soc_switch=0 simcardnum.doublesim=1 androidboot.prjname=18857 esim.status=0 androidboot.verifiedbootstate=orange androidboot.keymaster=1 root=PARTUUID=764f4c5b-a2ed-45b4-c3f4-0ddd12fc7187 androidboot.bootdevice=1d84000.ufshc androidboot.fstab_suffix=default androidboot.serialno=37d5a1f7 androidboot.baseband=msm msm_drm.dsi_display0=dsi_samsung_s6e3fc2x01_cmd_display: androidboot.slot_suffix=_a skip_initramfs rootwait ro init=/init panel_type=normal androidboot.mode=normal androidboot.recoveryreason=000 androidboot.project_codename=guacamoleb androidboot.hw_version=14 \
+[    0.000000] Unknown kernel command line parameters "pmos_boot_uuid=2c7390a1-0a2c-45ac-a723-457f7fd3dd65 pmos_root_uuid=1068bfc7-40ba-43ec-89d3-d3be21571a70 pmos_rootfsopts=defaults lk_version=V1.0 smooth_soc_switch=0 panel_type=normal", will be passed to user space.
+[    0.606198] /soc@0/display-subsystem@ae00000/dsi@ae94000: Fixed dependency cycle(s) with /soc@0/display-subsystem@ae00000/dsi@ae94000/panel@0/port
+[    0.606310] /soc@0/display-subsystem@ae00000/dsi@ae94000: Fixed dependency cycle(s) with /soc@0/display-subsystem@ae00000/display-controller@ae01000/ports/port@0
+[    0.675029]     panel_type=normal
+[    1.163600] /soc@0/display-subsystem@ae00000/dsi@ae94000/panel@0: Fixed dependency cycle(s) with /soc@0/display-subsystem@ae00000/dsi@ae94000/ports/port@1
+[    1.165362] /soc@0/display-subsystem@ae00000/dsi@ae94000: Fixed dependency cycle(s) with /soc@0/display-subsystem@ae00000/dsi@ae94000/panel@0
+[    1.246304] msm_dpu ae01000.display-controller: bound ae94000.dsi (ops dsi_ops)
+[    1.259233] msm_dpu ae01000.display-controller: bound ae90000.displayport-controller (ops msm_dp_display_comp_ops)
+[    1.264407] msm_dpu ae01000.display-controller: bound 2c00000.gpu (ops a3xx_ops)
+[    1.273088] msm_dpu ae01000.display-controller: [drm:adreno_request_fw] loaded qcom/a630_sqe.fw from new location
+[    1.273170] msm_dpu ae01000.display-controller: [drm:adreno_request_fw] loaded qcom/a640_gmu.bin from new location
+[    1.303936] msm_dpu ae01000.display-controller: [drm] fb0: msmdrmfb frame buffer device
+[    4.756101] [pmOS-rd]: modprobe: FATAL: Module ext4 not found in directory /lib/modules/7.0.0-sm8150-panel
+[    4.781331] [pmOS-rd]: modprobe: FATAL: Module ext4 not found in directory /lib/modules/7.0.0-sm8150-panel
+=== session log ===
+Sxmo is not running
+Unable to find suitable status led
+/usr/sbin/sxmo_swayinit.sh: /usr/sbin/sxmo_init.sh: line 18: xrdb: not found
+2026-11-26 04:46:00 - [main.c:328] Could not find config for output DSI-1 ((null) (null))
+cat: /run/user/10000/sxmo.state: No such file or directory
+Unable to read data file: File or directory not found
+Failed to get source information: No such entity
+cat: /run/user/10000/sxmo.state: No such file or directory
+04:46:02 sxmo_state.sh: transitioning to stage unlock
+04:46:02 sxmo_state.sh: this state is not suspendable
+error received from superd:
+failed to start
+04:46:04 sxmo_migrate.sh: All configuration files are up to date
+2026-11-26 04:46:18 - [main.c:328] Could not find config for output DSI-1 ((null) (null))
+00:01:26.581 [ERROR] [sway/ipc-server.c:205] IPC Client socket error, removing client
+2026-11-26 04:47:26 - [main.c:328] Could not find config for output DSI-1 ((null) (null))
+00:04:23.202 [ERROR] [swaybar/bar.c:465] Wayland display poll error
+2026-11-26 04:51:49 - [main.c:328] Could not find config for output DSI-1 ((null) (null))
+--- tinydm ---
+Sxmo is not running
+Graphical autostart disabled (/home/pmos/.autostart-disabled present).
+Sxmo is not running
+gm1901:~$ [6n

@@ -17,4 +17,28 @@ rc-update del hexagonrpcd-sdsp boot 2>/dev/null || true
 # tqftpserv and never fails the boot.
 rc-update add guacamoleb-radio default 2>/dev/null || true
 
+# Unblank the DSI panel and revive the SXMO status bar after the session starts.
+rc-update add guacamoleb-session-fix default 2>/dev/null || true
+rc-update add guacamoleb-powerkey default 2>/dev/null || true
+
+# Power/suspend keys belong to SXMO, not elogind.
+#
+# A single short power press on 2026-11-26 powered the phone off because
+# elogind's default HandlePowerKey=poweroff was still in effect. The drop-in
+# installed by the main package (/etc/elogind/logind.conf.d/
+# 90-guacamoleb-logind.conf) is the primary fix; this block also patches the
+# main configuration so the behaviour is fixed even if this elogind build does
+# not read drop-ins.
+LOGIND=/etc/elogind/logind.conf
+if [ -f "$LOGIND" ]; then
+	sed -i \
+		-e 's/^#\?HandlePowerKey=.*/HandlePowerKey=ignore/' \
+		-e 's/^#\?HandleSuspendKey=.*/HandleSuspendKey=ignore/' \
+		-e 's/^#\?HandleLidSwitch=.*/HandleLidSwitch=ignore/' \
+		"$LOGIND" 2>/dev/null || true
+	if ! grep -q '^HandlePowerKey=' "$LOGIND" 2>/dev/null; then
+		printf '\n[Login]\nHandlePowerKey=ignore\nHandleSuspendKey=ignore\nHandleLidSwitch=ignore\n' >> "$LOGIND" 2>/dev/null || true
+	fi
+fi
+
 exit 0

@@ -6,6 +6,14 @@
 # needs; every symbol here mirrors a Kconfig patch in patches/kernel/.
 # Format: CONFIG_X=y / CONFIG_X=m / "# CONFIG_X is not set".
 
+# --- Module compression ---------------------------------------------------
+# The build container has no zstd binary, so always request gzip modules;
+# otherwise a ZSTD base config makes modules_install fail with
+# "/bin/sh: zstd: not found".
+CONFIG_MODULE_COMPRESS=y
+CONFIG_MODULE_COMPRESS_GZIP=y
+# CONFIG_MODULE_COMPRESS_ZSTD is not set
+
 # --- Qualcomm remote processors and inter-processor transport -------------
 CONFIG_REMOTEPROC=y
 CONFIG_QCOM_Q6V5_PAS=m

@@ -1,0 +1,981 @@
+[    0.000000] Booting Linux on physical CPU 0x0000000000 [0x51df805e]
+[    0.000000] Linux version 7.0.0-sm8150-panel (root@213d4608fd8f) (Debian clang version 19.1.7 (3+b1), Debian LLD 19.1.7) #6 SMP PREEMPT Wed Nov 25 14:47:13 UTC 2026
+[    0.000000] KASLR enabled
+[    0.000000] random: crng init done
+[    0.000000] Machine model: OnePlus 7
+[    0.000000] efi: UEFI not found.
+[    0.000000] [Firmware Bug]: Kernel image misaligned at boot, please fix your bootloader!
+[    0.000000] OF: reserved mem: 0x00000000a9800000..0x00000000a9bfffff (4096 KiB) map non-reusable ramoops@a9800000
+[    0.000000] OF: reserved mem: 0x0000000085700000..0x0000000085cfffff (6144 KiB) nomap non-reusable memory@85700000
+[    0.000000] OF: reserved mem: 0x0000000085d00000..0x0000000085e3ffff (1280 KiB) nomap non-reusable memory@85d00000
+[    0.000000] OF: reserved mem: 0x0000000085f00000..0x0000000085f1ffff (128 KiB) nomap non-reusable memory@85f00000
+[    0.000000] OF: reserved mem: 0x0000000085f20000..0x0000000085f3ffff (128 KiB) nomap non-reusable memory@85f20000
+[    0.000000] OF: reserved mem: 0x0000000086000000..0x00000000861fffff (2048 KiB) nomap non-reusable memory@86000000
+[    0.000000] OF: reserved mem: 0x0000000086200000..0x0000000089afffff (58368 KiB) nomap non-reusable memory@86200000
+[    0.000000] OF: reserved mem: 0x000000008b700000..0x000000008bbfffff (5120 KiB) nomap non-reusable memory@8b700000
+[    0.000000] OF: reserved mem: 0x000000008bc00000..0x000000008bd7ffff (1536 KiB) nomap non-reusable memory@8bc00000
+[    0.000000] OF: reserved mem: 0x000000008bd80000..0x000000008bdfffff (512 KiB) nomap non-reusable memory@8bd80000
+[    0.000000] OF: reserved mem: 0x000000008be00000..0x000000008dbfffff (30720 KiB) nomap non-reusable memory@8be00000
+[    0.000000] OF: reserved mem: 0x000000008dc00000..0x00000000971fffff (153600 KiB) nomap non-reusable memory@8d800000
+[    0.000000] OF: reserved mem: 0x0000000097200000..0x00000000976fffff (5120 KiB) nomap non-reusable memory@96e00000
+[    0.000000] OF: reserved mem: 0x0000000097700000..0x0000000098afffff (20480 KiB) nomap non-reusable memory@97300000
+[    0.000000] OF: reserved mem: 0x0000000098b00000..0x0000000098b0ffff (64 KiB) nomap non-reusable memory@98700000
+[    0.000000] OF: reserved mem: 0x0000000098b10000..0x0000000098b14fff (20 KiB) nomap non-reusable memory@98710000
+[    0.000000] OF: reserved mem: 0x0000000098b15000..0x0000000098b16fff (8 KiB) nomap non-reusable memory@98715000
+[    0.000000] OF: reserved mem: 0x0000000098c00000..0x0000000098cfffff (1024 KiB) nomap non-reusable memory@98800000
+[    0.000000] OF: reserved mem: 0x0000000098d00000..0x000000009a0fffff (20480 KiB) nomap non-reusable memory@98900000
+[    0.000000] OF: reserved mem: 0x000000009e400000..0x000000009f7fffff (20480 KiB) nomap non-reusable memory@9e400000
+[    0.000000] OF: reserved mem: 0x00000000f2901000..0x00000000f2b00fff (2048 KiB) nomap non-reusable memory@f2901000
+[    0.000000] OF: reserved mem: 0x000000009c000000..0x000000009c9a3f7f (9871 KiB) nomap non-reusable memory@9c000000
+[    0.000000] NUMA: Faking a node at [mem 0x0000000080000000-0x000000027fffffff]
+[    0.000000] NODE_DATA(0) allocated [mem 0x27f01c800-0x27f01f5ff]
+[    0.000000] cma: Reserved 32 MiB at 0x00000000fe000000
+[    0.000000] psci: probing for conduit method from DT.
+[    0.000000] psci: PSCIv1.1 detected in firmware.
+[    0.000000] psci: Using standard PSCI v0.2 function IDs
+[    0.000000] psci: MIGRATE_INFO_TYPE not supported.
+[    0.000000] psci: SMC Calling Convention v1.1
+[    0.000000] psci: OSI mode supported.
+[    0.000000] psci: [Firmware Bug]: failed to set PC mode: -3
+[    0.000000] Zone ranges:
+[    0.000000]   DMA      [mem 0x0000000080000000-0x00000000ffffffff]
+[    0.000000]   DMA32    empty
+[    0.000000]   Normal   [mem 0x0000000100000000-0x000000027fffffff]
+[    0.000000] Movable zone start for each node
+[    0.000000] Early memory node ranges
+[    0.000000]   node   0: [mem 0x0000000080000000-0x00000000856fffff]
+[    0.000000]   node   0: [mem 0x0000000085700000-0x0000000085e3ffff]
+[    0.000000]   node   0: [mem 0x0000000085e40000-0x0000000085efffff]
+[    0.000000]   node   0: [mem 0x0000000085f00000-0x0000000085f3ffff]
+[    0.000000]   node   0: [mem 0x0000000085f40000-0x0000000085ffffff]
+[    0.000000]   node   0: [mem 0x0000000086000000-0x0000000089afffff]
+[    0.000000]   node   0: [mem 0x0000000089b00000-0x000000008b6fffff]
+[    0.000000]   node   0: [mem 0x000000008b700000-0x0000000098b16fff]
+[    0.000000]   node   0: [mem 0x0000000098b17000-0x0000000098bfffff]
+[    0.000000]   node   0: [mem 0x0000000098c00000-0x000000009a0fffff]
+[    0.000000]   node   0: [mem 0x000000009a100000-0x000000009bffffff]
+[    0.000000]   node   0: [mem 0x000000009c000000-0x000000009c9a2fff]
+[    0.000000]   node   0: [mem 0x000000009c9a4000-0x000000009e3fffff]
+[    0.000000]   node   0: [mem 0x000000009e400000-0x000000009f7fffff]
+[    0.000000]   node   0: [mem 0x000000009f800000-0x00000000bbafffff]
+[    0.000000]   node   0: [mem 0x00000000c0000000-0x00000000f2900fff]
+[    0.000000]   node   0: [mem 0x00000000f2901000-0x00000000f2b00fff]
+[    0.000000]   node   0: [mem 0x00000000f2b01000-0x000000027fffffff]
+[    0.000000] Initmem setup node 0 [mem 0x0000000080000000-0x000000027fffffff]
+[    0.000000] On node 0, zone DMA: 1 pages in unavailable ranges
+[    0.000000] On node 0, zone DMA: 17664 pages in unavailable ranges
+[    0.000000] percpu: Embedded 34 pages/cpu s100760 r8192 d30312 u139264
+[    0.000000] pcpu-alloc: s100760 r8192 d30312 u139264 alloc=34*4096
+[    0.000000] pcpu-alloc: [0] 0 [0] 1 [0] 2 [0] 3 [0] 4 [0] 5 [0] 6 [0] 7 
+[    0.000000] Detected VIPT I-cache on CPU0
+[    0.000000] CPU features: detected: GICv3 CPU interface
+[    0.000000] CPU features: kernel page table isolation forced ON by KASLR
+[    0.000000] CPU features: detected: Kernel page table isolation (KPTI)
+[    0.000000] CPU features: detected: ARM errata 1165522, 1319367, or 1530923
+[    0.000000] alternatives: applying boot alternatives
+[    0.000000] Kernel command line: quiet splash plymouth.ignore-serial-consoles plymouth.prefer-fbcon pmos_boot_uuid=2c7390a1-0a2c-45ac-a723-457f7fd3dd65 pmos_root_uuid=1068bfc7-40ba-43ec-89d3-d3be21571a70 pmos_rootfsopts=defaults lk_version=V1.0 androidboot.startupmode=dc_charger androidboot.mode=charger printk.disable_uart=1 phx_rus_conf.main_on=1 phx_rus_conf.recovery_method=2 phx_rus_conf.kernel_time=240 phx_rus_conf.android_time=250 smooth_soc_switch=0 simcardnum.doublesim=1 androidboot.prjname=18857 esim.status=0 androidboot.verifiedbootstate=orange androidboot.keymaster=1 root=PARTUUID=764f4c5b-a2ed-45b4-c3f4-0ddd12fc7187 androidboot.bootdevice=1d84000.ufshc androidboot.fstab_suffix=default androidboot.serialno=37d5a1f7 androidboot.baseband=msm msm_drm.dsi_display0=dsi_samsung_s6e3fc2x01_cmd_display: androidboot.slot_suffix=_a skip_initramfs rootwait ro init=/init panel_type=normal androidboot.mode=normal androidboot.recoveryreason=000 androidboot.project_codename=guacamoleb androidboot.hw_version=14 \
+[    0.000000] Kernel command line: androidboot.rf_version=1 androidboot.prj_version=18857 androidboot.platform_id=339 androidboot.platform_name=SM8150 androidboot.startupmode=dc_charger androidboot.enable_dm_verity=1 androidboot.at_location=factory androidboot.power_cut_test=1 androidboot.secboot=enabled androidboot.battery.absent=false androidboot.rpmb_enable=true androidboot.type=sdebug debug androidboot.prmec=true androidboot.opcarrier=none androidboot.oplus.brand=OnePlus androidboot.cust=0
+[    0.000000] Unknown kernel command line parameters "pmos_boot_uuid=2c7390a1-0a2c-45ac-a723-457f7fd3dd65 pmos_root_uuid=1068bfc7-40ba-43ec-89d3-d3be21571a70 pmos_rootfsopts=defaults lk_version=V1.0 smooth_soc_switch=0 panel_type=normal", will be passed to user space.
+[    0.000000] printk: log buffer data + meta data: 131072 + 458752 = 589824 bytes
+[    0.000000] Dentry cache hash table entries: 1048576 (order: 11, 8388608 bytes, linear)
+[    0.000000] Inode-cache hash table entries: 524288 (order: 10, 4194304 bytes, linear)
+[    0.000000] software IO TLB: area num 8.
+[    0.000000] software IO TLB: mapped [mem 0x00000000fa000000-0x00000000fe000000] (64MB)
+[    0.000000] Fallback order for Node 0: 0 
+[    0.000000] Built 1 zonelists, mobility grouping on.  Total pages: 2079487
+[    0.000000] Policy zone: Normal
+[    0.000000] mem auto-init: stack:all(zero), heap alloc:off, heap free:off
+[    0.000000] SLUB: HWalign=64, Order=0-3, MinObjects=0, CPUs=8, Nodes=1
+[    0.000000] rcu: Preemptible hierarchical RCU implementation.
+[    0.000000] rcu: 	RCU event tracing is enabled.
+[    0.000000] 	Trampoline variant of Tasks RCU enabled.
+[    0.000000] 	Tracing variant of Tasks RCU enabled.
+[    0.000000] rcu: RCU calculated value of scheduler-enlistment delay is 100 jiffies.
+[    0.000000] RCU Tasks: Setting shift to 3 and lim to 1 rcu_task_cb_adjust=1 rcu_task_cpu_ids=8.
+[    0.000000] NR_IRQS: 64, nr_irqs: 64, preallocated irqs: 0
+[    0.000000] GICv3: 928 SPIs implemented
+[    0.000000] GICv3: 0 Extended SPIs implemented
+[    0.000000] Root IRQ handler: gic_handle_irq
+[    0.000000] GICv3: GICv3 features: 16 PPIs
+[    0.000000] GICv3: GICD_CTLR.DS=0, SCR_EL3.FIQ=1
+[    0.000000] GICv3: CPU0: found redistributor 0 region 0:0x0000000017a60000
+[    0.000000] ITS: No ITS available, not enabling LPIs
+[    0.000000] rcu: srcu_init: Setting srcu_struct sizes based on contention.
+[    0.000000] arch_timer: cp15 timer running at 19.20MHz (virt).
+[    0.000000] clocksource: arch_sys_counter: mask: 0xffffffffffffff max_cycles: 0x46d987e47, max_idle_ns: 440795202767 ns
+[    0.000000] sched_clock: 56 bits at 19MHz, resolution 52ns, wraps every 4398046511078ns
+[    0.000359] Console: colour dummy device 80x25
+[    0.000370] printk: legacy console [tty0] enabled
+[    0.001316] Calibrating delay loop (skipped), value calculated using timer frequency.. 38.40 BogoMIPS (lpj=19200)
+[    0.001338] pid_max: default: 32768 minimum: 301
+[    0.001778] LSM support for eBPF active
+[    0.001899] Mount-cache hash table entries: 16384 (order: 5, 131072 bytes, linear)
+[    0.001928] Mountpoint-cache hash table entries: 16384 (order: 5, 131072 bytes, linear)
+[    0.002246] VFS: Finished mounting rootfs on nullfs
+[    0.004109] rcu: Hierarchical SRCU implementation.
+[    0.004121] rcu: 	Max phase no-delay instances is 400.
+[    0.004274] Timer migration: 1 hierarchy levels; 8 children per group; 1 crossnode level
+[    0.004954] EFI services will not be available.
+[    0.005216] smp: Bringing up secondary CPUs ...
+[    0.006414] Detected VIPT I-cache on CPU1
+[    0.006563] GICv3: CPU1: found redistributor 100 region 0:0x0000000017a80000
+[    0.006620] CPU1: Booted secondary processor 0x0000000100 [0x51df805e]
+[    0.007751] Detected VIPT I-cache on CPU2
+[    0.007883] GICv3: CPU2: found redistributor 200 region 0:0x0000000017aa0000
+[    0.007923] CPU2: Booted secondary processor 0x0000000200 [0x51df805e]
+[    0.009098] Detected VIPT I-cache on CPU3
+[    0.009216] GICv3: CPU3: found redistributor 300 region 0:0x0000000017ac0000
+[    0.009252] CPU3: Booted secondary processor 0x0000000300 [0x51df805e]
+[    0.010974] CPU features: detected: Spectre-v2
+[    0.011003] CPU features: detected: Spectre-v4
+[    0.011017] CPU features: detected: Spectre-BHB
+[    0.011025] CPU features: detected: ARM erratum 1418040
+[    0.011037] Detected PIPT I-cache on CPU4
+[    0.011301] GICv3: CPU4: found redistributor 400 region 0:0x0000000017ae0000
+[    0.011327] arch_timer: Enabling local workaround for ARM erratum 1418040
+[    0.011361] CPU4: Booted secondary processor 0x0000000400 [0x51df804e]
+[    0.012953] Detected PIPT I-cache on CPU5
+[    0.013103] GICv3: CPU5: found redistributor 500 region 0:0x0000000017b00000
+[    0.013121] arch_timer: Enabling local workaround for ARM erratum 1418040
+[    0.013144] CPU5: Booted secondary processor 0x0000000500 [0x51df804e]
+[    0.014699] Detected PIPT I-cache on CPU6
+[    0.014847] GICv3: CPU6: found redistributor 600 region 0:0x0000000017b20000
+[    0.014866] arch_timer: Enabling local workaround for ARM erratum 1418040
+[    0.014888] CPU6: Booted secondary processor 0x0000000600 [0x51df804e]
+[    0.016911] Detected PIPT I-cache on CPU7
+[    0.017042] GICv3: CPU7: found redistributor 700 region 0:0x0000000017b40000
+[    0.017059] arch_timer: Enabling local workaround for ARM erratum 1418040
+[    0.017081] CPU7: Booted secondary processor 0x0000000700 [0x51df804e]
+[    0.017156] smp: Brought up 1 node, 8 CPUs
+[    0.017346] SMP: Total of 8 processors activated.
+[    0.017356] CPU: All CPU(s) started at EL1
+[    0.017377] CPU features: detected: 32-bit EL0 Support
+[    0.017387] CPU features: detected: Data cache clean to the PoU not required for I/D coherence
+[    0.017399] CPU features: detected: Common not Private translations
+[    0.017409] CPU features: detected: CRC32 instructions
+[    0.017421] CPU features: detected: RCpc load-acquire (LDAPR)
+[    0.017431] CPU features: detected: LSE atomic instructions
+[    0.017440] CPU features: detected: Privileged Access Never
+[    0.017449] CPU features: detected: PMUv3
+[    0.017457] CPU features: detected: RAS Extension Support
+[    0.017467] CPU features: detected: XNX
+[    0.017558] alternatives: applying system-wide alternatives
+[    0.024386] CPU features: detected: Hardware dirty bit management on CPU4-7
+[    0.024720] Memory: 7655740K/8317948K available (19776K kernel code, 4506K rwdata, 17512K rodata, 1664K init, 485K bss, 623152K reserved, 32768K cma-reserved)
+[    0.027422] devtmpfs: initialized
+[    0.039472] clocksource: jiffies: mask: 0xffffffff max_cycles: 0xffffffff, max_idle_ns: 1911260446275000 ns
+[    0.039506] posixtimers hash table entries: 4096 (order: 4, 65536 bytes, linear)
+[    0.039567] futex hash table entries: 2048 (131072 bytes on 1 NUMA nodes, total 128 KiB, linear).
+[    0.039779] 2G module region forced by RANDOMIZE_MODULE_REGION_FULL
+[    0.039789] 0 pages in range for non-PLT usage
+[    0.039793] 513248 pages in range for PLT usage
+[    0.040707] DMI not present or invalid.
+[    0.042559] NET: Registered PF_NETLINK/PF_ROUTE protocol family
+[    0.043317] DMA: preallocated 1024 KiB GFP_KERNEL pool for atomic allocations
+[    0.043448] DMA: preallocated 1024 KiB GFP_KERNEL|GFP_DMA pool for atomic allocations
+[    0.043490] audit: initializing netlink subsys (disabled)
+[    0.043586] audit: type=2000 audit(0.037:1): state=initialized audit_enabled=0 res=1
+[    0.044974] thermal_sys: Registered thermal governor 'step_wise'
+[    0.044981] thermal_sys: Registered thermal governor 'power_allocator'
+[    0.045044] cpuidle: using governor menu
+[    0.045364] hw-breakpoint: found 6 breakpoint and 4 watchpoint registers.
+[    0.045525] ASID allocator initialised with 32768 entries
+[    0.046321] Serial: AMBA PL011 UART driver
+[    0.047182] pstore: Using crash dump compression: deflate
+[    0.047196] printk: legacy console [ramoops-1] enabled
+[    0.047899] pstore: Registered ramoops as persistent store backend
+[    0.047913] ramoops: using 0x400000@0xa9800000, ecc: 0
+[    0.050573] CPUidle PSCI: Initialized CPU PM domain topology using OSI mode
+[    0.058017] /soc@0/ufshc@1d84000: Fixed dependency cycle(s) with /soc@0/phy@1d87000
+[    0.058052] /soc@0/phy@1d87000: Fixed dependency cycle(s) with /soc@0/ufshc@1d84000
+[    0.058589] /soc@0/display-subsystem@ae00000/phy@ae94400: Fixed dependency cycle(s) with /soc@0/clock-controller@af00000
+[    0.058627] /soc@0/clock-controller@af00000: Fixed dependency cycle(s) with /soc@0/display-subsystem@ae00000/phy@ae94400
+[    0.058735] /soc@0/interrupt-controller@17a00000: Fixed dependency cycle(s) with /soc@0/interrupt-controller@17a00000
+[    0.061512] /soc@0/ufshc@1d84000: Fixed dependency cycle(s) with /soc@0/phy@1d87000
+[    0.061727] /soc@0/ufshc@1d84000: Fixed dependency cycle(s) with /soc@0/phy@1d87000
+[    0.061786] /soc@0/phy@1d87000: Fixed dependency cycle(s) with /soc@0/ufshc@1d84000
+[    0.064449] /soc@0/funnel@6041000: Fixed dependency cycle(s) with /soc@0/stm@6002000/out-ports/port
+[    0.064632] /soc@0/funnel@6045000: Fixed dependency cycle(s) with /soc@0/funnel@6043000/out-ports/port
+[    0.064660] /soc@0/funnel@6045000: Fixed dependency cycle(s) with /soc@0/funnel@6042000/out-ports/port
+[    0.064687] /soc@0/funnel@6045000: Fixed dependency cycle(s) with /soc@0/funnel@6041000/out-ports/port
+[    0.064832] /soc@0/etf@6047000: Fixed dependency cycle(s) with /soc@0/funnel@6045000/out-ports/port
+[    0.064859] /soc@0/etf@6047000: Fixed dependency cycle(s) with /soc@0/replicator@6046000/in-ports/port
+[    0.064949] /soc@0/etr@6048000: Fixed dependency cycle(s) with /soc@0/replicator@6046000/out-ports/port@0
+[    0.065043] /soc@0/replicator@604a000: Fixed dependency cycle(s) with /soc@0/replicator@6046000/out-ports/port@1
+[    0.065145] /soc@0/funnel@6b08000: Fixed dependency cycle(s) with /soc@0/replicator@604a000/out-ports/port@1
+[    0.065255] /soc@0/etf@6b09000: Fixed dependency cycle(s) with /soc@0/funnel@6b08000/out-ports/port
+[    0.065362] /soc@0/replicator@6b0a000: Fixed dependency cycle(s) with /soc@0/etf@6b09000/out-ports/port
+[    0.065415] /soc@0/replicator@6b0a000: Fixed dependency cycle(s) with /soc@0/funnel@6042000/in-ports/port@4
+[    0.065876] /soc@0/funnel@7800000: Fixed dependency cycle(s) with /soc@0/etm@7740000/out-ports/port
+[    0.065902] /soc@0/funnel@7800000: Fixed dependency cycle(s) with /soc@0/etm@7640000/out-ports/port
+[    0.065925] /soc@0/funnel@7800000: Fixed dependency cycle(s) with /soc@0/etm@7540000/out-ports/port
+[    0.065949] /soc@0/funnel@7800000: Fixed dependency cycle(s) with /soc@0/etm@7440000/out-ports/port
+[    0.065972] /soc@0/funnel@7800000: Fixed dependency cycle(s) with /soc@0/etm@7340000/out-ports/port
+[    0.065995] /soc@0/funnel@7800000: Fixed dependency cycle(s) with /soc@0/etm@7240000/out-ports/port
+[    0.066018] /soc@0/funnel@7800000: Fixed dependency cycle(s) with /soc@0/etm@7140000/out-ports/port
+[    0.066041] /soc@0/funnel@7800000: Fixed dependency cycle(s) with /soc@0/etm@7040000/out-ports/port
+[    0.066150] /soc@0/funnel@7810000: Fixed dependency cycle(s) with /soc@0/funnel@7800000/out-ports/port
+[    0.066228] /soc@0/funnel@7810000: Fixed dependency cycle(s) with /soc@0/funnel@6043000/in-ports/port@2
+[    0.068155] /soc@0/display-subsystem@ae00000: Fixed dependency cycle(s) with /soc@0/clock-controller@af00000
+[    0.068650] /soc@0/display-subsystem@ae00000/phy@ae94400: Fixed dependency cycle(s) with /soc@0/clock-controller@af00000
+[    0.068832] /soc@0/display-subsystem@ae00000/phy@ae94400: Fixed dependency cycle(s) with /soc@0/clock-controller@af00000
+[    0.068947] /soc@0/display-subsystem@ae00000: Fixed dependency cycle(s) with /soc@0/clock-controller@af00000
+[    0.069014] /soc@0/clock-controller@af00000: Fixed dependency cycle(s) with /soc@0/display-subsystem@ae00000/phy@ae94400
+[    0.077364] /soc@0/rsc@18200000/pm8150-rpmh-regulators: Fixed dependency cycle(s) with /soc@0/rsc@18200000/pm8150-rpmh-regulators/smps5
+[    0.077406] /soc@0/rsc@18200000/pm8150-rpmh-regulators: Fixed dependency cycle(s) with /soc@0/rsc@18200000/pm8150-rpmh-regulators/smps6
+[    0.077582] /soc@0/rsc@18200000/pm8150l-rpmh-regulators: Fixed dependency cycle(s) with /soc@0/rsc@18200000/pm8150l-rpmh-regulators/bob
+[    0.077609] /soc@0/rsc@18200000/pm8150l-rpmh-regulators: Fixed dependency cycle(s) with /soc@0/rsc@18200000/pm8150l-rpmh-regulators/smps8
+[    0.080945] HugeTLB: registered 1.00 GiB page size, pre-allocated 0 pages
+[    0.080963] HugeTLB: 0 KiB vmemmap can be freed for a 1.00 GiB page
+[    0.080976] HugeTLB: registered 32.0 MiB page size, pre-allocated 0 pages
+[    0.080986] HugeTLB: 0 KiB vmemmap can be freed for a 32.0 MiB page
+[    0.080998] HugeTLB: registered 2.00 MiB page size, pre-allocated 0 pages
+[    0.081008] HugeTLB: 0 KiB vmemmap can be freed for a 2.00 MiB page
+[    0.081019] HugeTLB: registered 64.0 KiB page size, pre-allocated 0 pages
+[    0.081029] HugeTLB: 0 KiB vmemmap can be freed for a 64.0 KiB page
+[    0.098659] raid6: neonx8   gen()  3757 MB/s
+[    0.115722] raid6: neonx4   gen()  3771 MB/s
+[    0.132787] raid6: neonx2   gen()  3344 MB/s
+[    0.149845] raid6: neonx1   gen()  2661 MB/s
+[    0.166911] raid6: int64x8  gen()  1450 MB/s
+[    0.183976] raid6: int64x4  gen()  1724 MB/s
+[    0.201040] raid6: int64x2  gen()  1444 MB/s
+[    0.218101] raid6: int64x1  gen()  1201 MB/s
+[    0.218111] raid6: using algorithm neonx4 gen() 3771 MB/s
+[    0.235145] raid6: .... xor() 2913 MB/s, rmw enabled
+[    0.235156] raid6: using neon recovery algorithm
+[    0.235294] ACPI: Interpreter disabled.
+[    0.238812] iommu: Default domain type: Translated
+[    0.238830] iommu: DMA domain TLB invalidation policy: strict mode
+[    0.240333] SCSI subsystem initialized
+[    0.240497] usbcore: registered new interface driver usbfs
+[    0.240532] usbcore: registered new interface driver hub
+[    0.240577] usbcore: registered new device driver usb
+[    0.240713] pps_core: LinuxPPS API ver. 1 registered
+[    0.240724] pps_core: Software ver. 5.3.6 - Copyright 2005-2007 Rodolfo Giometti <giometti@linux.it>
+[    0.240742] PTP clock support registered
+[    0.240787] EDAC MC: Ver: 3.0.0
+[    0.240994] scmi_core: SCMI protocol bus registered
+[    0.241170] qcom_scm firmware:scm: SHM Bridge not supported
+[    0.241202] qcom_scm: convention: smc arm 64
+[    0.241673] qcom_scm firmware:scm: qseecom: found qseecom with version 0x1400000
+[    0.241705] qcom_scm firmware:scm: qseecom: untested machine, skipping
+[    0.243136] vgaarb: loaded
+[    0.243624] clocksource: Switched to clocksource arch_sys_counter
+[    0.243930] VFS: Disk quotas dquot_6.6.0
+[    0.243957] VFS: Dquot-cache hash table entries: 512 (order 0, 4096 bytes)
+[    0.244221] pnp: PnP ACPI: disabled
+[    0.248850] NET: Registered PF_INET protocol family
+[    0.249029] IP idents hash table entries: 131072 (order: 8, 1048576 bytes, linear)
+[    0.253645] tcp_listen_portaddr_hash hash table entries: 4096 (order: 4, 65536 bytes, linear)
+[    0.253781] Table-perturb hash table entries: 65536 (order: 6, 262144 bytes, linear)
+[    0.253802] TCP established hash table entries: 65536 (order: 7, 524288 bytes, linear)
+[    0.254665] TCP bind hash table entries: 65536 (order: 9, 2097152 bytes, linear)
+[    0.258333] TCP: Hash tables configured (established 65536 bind 65536)
+[    0.258411] UDP hash table entries: 4096 (order: 6, 262144 bytes, linear)
+[    0.259045] UDP-Lite hash table entries: 4096 (order: 6, 262144 bytes, linear)
+[    0.259765] NET: Registered PF_UNIX/PF_LOCAL protocol family
+[    0.260152] RPC: Registered named UNIX socket transport module.
+[    0.260166] RPC: Registered udp transport module.
+[    0.260175] RPC: Registered tcp transport module.
+[    0.260184] RPC: Registered tcp-with-tls transport module.
+[    0.260194] RPC: Registered tcp NFSv4.1 backchannel transport module.
+[    0.260210] PCI: CLS 0 bytes, default 64
+[    0.260437] Trying to unpack rootfs image as initramfs...
+[    0.263812] kvm [1]: HYP mode not available
+[    0.264631] Initialise system trusted keyrings
+[    0.264747] workingset: timestamp_bits=42 max_order=21 bucket_order=0
+[    0.265043] squashfs: version 4.0 (2009/01/31) Phillip Lougher
+[    0.265245] NFS: Registering the id_resolver key type
+[    0.265271] Key type id_resolver registered
+[    0.265280] Key type id_legacy registered
+[    0.265303] nfs4filelayout_init: NFSv4 File Layout Driver Registering...
+[    0.265319] nfs4flexfilelayout_init: NFSv4 Flexfile Layout Driver Registering...
+[    0.265960] Key type cifs.idmap registered
+[    0.304795] NET: Registered PF_ALG protocol family
+[    0.304829] xor: measuring software checksum speed
+[    0.305433]    8regs           :  5514 MB/sec
+[    0.306044]    32regs          :  5479 MB/sec
+[    0.306612]    arm64_neon      :  5884 MB/sec
+[    0.306628] xor: using function: arm64_neon (5884 MB/sec)
+[    0.306644] Key type asymmetric registered
+[    0.306653] Asymmetric key parser 'x509' registered
+[    0.306664] Asymmetric key parser 'pkcs8' registered
+[    0.306732] Block layer SCSI generic (bsg) driver version 0.4 loaded (major 241)
+[    0.306913] io scheduler mq-deadline registered
+[    0.306932] io scheduler kyber registered
+[    0.306973] io scheduler bfq registered
+[    0.313015] ledtrig-cpu: registered to indicate activity on CPUs
+[    0.314038] simple-framebuffer 9c000000.framebuffer: framebuffer at 0x9c000000, 0x9a3f80 bytes
+[    0.314061] simple-framebuffer 9c000000.framebuffer: format=a8r8g8b8, mode=1080x2340x32, linelength=4320
+[    0.319848] Console: switching to colour frame buffer device 135x146
+[    0.325594] simple-framebuffer 9c000000.framebuffer: fb0: simplefb registered!
+[    0.335262] qcom-ice 1d90000.crypto: Found QC Inline Crypto Engine (ICE) v3.1.79
+[    0.335325] qcom-ice 1d90000.crypto: A supported HWKM is not present. Supporting raw keys only.
+[    0.339521] Serial: 8250/16550 driver, 4 ports, IRQ sharing enabled
+[    0.341207] msm_serial: driver initialized
+[    0.341363] STM32 USART driver initialized
+[    0.342533] arm-smmu 2ca0000.iommu: probing hardware configuration...
+[    0.342572] arm-smmu 2ca0000.iommu: SMMUv2 with:
+[    0.342641] arm-smmu 2ca0000.iommu: 	stage 1 translation
+[    0.342678] arm-smmu 2ca0000.iommu: 	non-coherent table walk
+[    0.342708] arm-smmu 2ca0000.iommu: 	(IDR0.CTTW overridden by FW configuration)
+[    0.342744] arm-smmu 2ca0000.iommu: 	stream matching with 6 register groups
+[    0.342801] arm-smmu 2ca0000.iommu: 	5 context banks (0 stage-2 only)
+[    0.342860] arm-smmu 2ca0000.iommu: 	Supported page sizes: 0x61311000
+[    0.342900] arm-smmu 2ca0000.iommu: 	Stage-1: 48-bit VA -> 48-bit IPA
+[    0.343007] arm-smmu 2ca0000.iommu: 	preserved 0 boot mappings
+[    0.344330] platform 2c00000.gpu: Adding to iommu group 0
+[    0.344562] platform 2c6a000.gmu: Adding to iommu group 1
+[    0.348229] arm-smmu 15000000.iommu: probing hardware configuration...
+[    0.348273] arm-smmu 15000000.iommu: SMMUv2 with:
+[    0.348311] arm-smmu 15000000.iommu: 	stage 1 translation
+[    0.348348] arm-smmu 15000000.iommu: 	coherent table walk
+[    0.348377] arm-smmu 15000000.iommu: 	stream matching with 94 register groups
+[    0.348442] arm-smmu 15000000.iommu: 	56 context banks (0 stage-2 only)
+[    0.349352] arm-smmu 15000000.iommu: 	Supported page sizes: 0x61311000
+[    0.349394] arm-smmu 15000000.iommu: 	Stage-1: 48-bit VA -> 48-bit IPA
+[    0.349491] arm-smmu 15000000.iommu: 	preserved 0 boot mappings
+[    0.353118] platform 8c0000.geniqup: Adding to iommu group 2
+[    0.353299] platform ac0000.geniqup: Adding to iommu group 3
+[    0.353491] platform c00000.dma-controller: Adding to iommu group 4
+[    0.353684] platform cc0000.geniqup: Adding to iommu group 5
+[    0.353875] platform 1d84000.ufshc: Adding to iommu group 6
+[    0.354302] platform 1dc4000.dma-controller: Adding to iommu group 7
+[    0.354730] platform 1dfa000.crypto: Adding to iommu group 7
+[    0.354938] platform ae00000.display-subsystem: Adding to iommu group 8
+[    0.355135] platform 17184000.dma-controller: Adding to iommu group 9
+[    0.355371] platform 18800000.wifi: Adding to iommu group 10
+[    0.357142] amba 6048000.etr: Adding to iommu group 11
+[    0.366513] brd: module loaded
+[    0.370086] loop: module loaded
+[    0.371036] spmi_pmic_arb c440000.spmi: PMIC arbiter version v5 (0x50000000)
+[    0.383241] tun: Universal TUN/TAP device driver, 1.6
+[    0.383531] thunder_xcv, ver 1.0
+[    0.383581] thunder_bgx, ver 1.0
+[    0.383634] nicpf, ver 1.0
+[    0.383681] e1000: Intel(R) PRO/1000 Network Driver
+[    0.383708] e1000: Copyright (c) 1999-2006 Intel Corporation.
+[    0.383758] e1000e: Intel(R) PRO/1000 Network Driver
+[    0.383784] e1000e: Copyright(c) 1999 - 2015 Intel Corporation.
+[    0.383921] sky2: driver version 1.30
+[    0.384249] VFIO - User Level meta-driver version: 0.3
+[    0.385421] usbcore: registered new interface driver usb-storage
+[    0.391967] i2c_dev: i2c /dev entries driver
+[    0.393475] input: pm8941_pwrkey as /devices/platform/soc@0/c440000.spmi/spmi-0/0-00/c440000.spmi:pmic@0:pon@800/c440000.spmi:pmic@0:pon@800:pwrkey/input/input0
+[    0.403167] device-mapper: ioctl: 4.50.0-ioctl (2025-04-28) initialised: dm-devel@lists.linux.dev
+[    0.404636] sdhci: Secure Digital Host Controller Interface driver
+[    0.404675] sdhci: Copyright(c) Pierre Ossman
+[    0.404763] Synopsys Designware Multimedia Card Interface Driver
+[    0.404893] sdhci-pltfm: SDHCI platform and OF driver helper
+[    0.406152] clocksource: arch_mmio_counter: mask: 0xffffffffffffff max_cycles: 0x46d987e47, max_idle_ns: 440795202767 ns
+[    0.406213] arch-timer-mmio 17c20000.timer: mmio timer running at 19.20MHz (virt)
+[    0.406476] hid: raw HID events driver (C) Jiri Kosina
+[    0.410039] hw perfevents: enabled with armv8_pmuv3 PMU driver, 7 (0,8000003f) counters available
+[    0.468604] NET: Registered PF_PACKET protocol family
+[    0.468720] Key type dns_resolver registered
+[    0.477059] registered taskstats version 1
+[    0.477533] Loading compiled-in X.509 certificates
+[    0.484773] Demotion targets for Node 0: null
+[    0.484907] Key type .fscrypt registered
+[    0.484932] Key type fscrypt-provisioning registered
+[    0.486248] Btrfs loaded, zoned=no, fsverity=no
+[    0.500672] cpu cpu0: EM: created perf domain
+[    0.523704] cpu cpu4: EM: created perf domain
+[    0.527477] Freeing initrd memory: 8496K
+[    0.545826] cpu cpu7: EM: created perf domain
+[    0.569319] geni_i2c c80000.i2c: Bus frequency not specified, default to 100kHz.
+[    0.571186] c8c000.serial: ttyHS0 at MMIO 0xc8c000 (irq = 135, base_baud = 0) is a MSM
+[    0.571320] serial serial0: tty port ttyHS0 registered
+[    0.575833] bob: Setting 3008000-4000000uV
+[    0.576322] smps8: Setting 1352000-1352000uV
+[    0.576495] ldo1: Setting 1800000-1800000uV
+[    0.576969] ldo2: Setting 1304000-1304000uV
+[    0.577411] ldo3: Setting 1200000-1200000uV
+[    0.577715] ldo4: Setting 1704000-2928000uV
+[    0.578048] ldo5: Setting 1704000-2928000uV
+[    0.578257] ldo6: Setting 1800000-2960000uV
+[    0.578465] ldo7: Setting 2856000-3104000uV
+[    0.578681] ldo8: Setting 1800000-1800000uV
+[    0.578871] ldo9: Setting 2704000-2960000uV
+[    0.579073] ldo10: Setting 3000000-3312000uV
+[    0.579271] ldo11: Setting 3000000-3312000uV
+[    0.599577] /soc@0/display-subsystem@ae00000/displayport-controller@ae90000: Fixed dependency cycle(s) with /soc@0/phy@88e8000/ports/port@2
+[    0.599698] /soc@0/display-subsystem@ae00000/displayport-controller@ae90000: Fixed dependency cycle(s) with /soc@0/display-subsystem@ae00000/display-controller@ae01000/ports/port@2
+[    0.599868] /soc@0/display-subsystem@ae00000/displayport-controller@ae90000: Fixed dependency cycle(s) with /soc@0/phy@88e8000
+[    0.602858] /soc@0/display-subsystem@ae00000/dsi@ae94000: Fixed dependency cycle(s) with /soc@0/display-subsystem@ae00000/dsi@ae94000/panel@0/port
+[    0.602991] /soc@0/display-subsystem@ae00000/dsi@ae94000: Fixed dependency cycle(s) with /soc@0/display-subsystem@ae00000/display-controller@ae01000/ports/port@0
+[    0.613406] platform a600000.usb: Adding to iommu group 12
+[    0.613675] /soc@0/usb@a6f8800/usb@a600000: Fixed dependency cycle(s) with /soc@0/phy@88e8000/ports/port@1
+[    0.613746] /soc@0/usb@a6f8800/usb@a600000: Fixed dependency cycle(s) with /soc@0/phy@88e8000
+[    0.616215] qcom-smbx-charger c440000.spmi:pmic@2:charger@1000: Generation SMB5
+[    0.634055] smps5: Setting 1904000-2040000uV
+[    0.634190] smps6: Setting 920000-1128000uV
+[    0.634376] ldo1: Setting 752000-752000uV
+[    0.634581] qcom-rpmh-regulator 18200000.rsc:pm8009-rpmh-regulators: ldo2: could not find RPMh address for resource ldof2
+[    0.634955] ldo2: Setting 3072000-3072000uV
+[    0.635099] ldo3: Setting 480000-932000uV
+[    0.635245] ldo5: Setting 880000-880000uV
+[    0.635356] ldo6: Setting 1200000-1200000uV
+[    0.635732] ldo7: Setting 1800000-1800000uV
+[    0.635900] ldo9: Setting 1200000-1200000uV
+[    0.636047] ldo10: Setting 2504000-2960000uV
+[    0.637134] ldo11: Setting 800000-800000uV
+[    0.638199] ldo12: Setting 1800000-1800000uV
+[    0.639256] ldo13: Setting 2704000-2704000uV
+[    0.640205] ldo14: Setting 1800000-1880000uV
+[    0.640914] ldo15: Setting 1704000-1704000uV
+[    0.642067] ldo16: Setting 2704000-2960000uV
+[    0.643264] ldo17: Setting 3008000-3008000uV
+[    0.760075] rmi4_i2c 1-0020: registering I2C-connected sensor
+[    0.932717] rmi4_f01 rmi4-00.fn01: found RMI device, manufacturer: Synaptics, product: S3706B, fw id: 2941235
+[    0.996914] input: Synaptics S3706B as /devices/platform/soc@0/cc0000.geniqup/c80000.i2c/i2c-1/1-0020/rmi4-00/input/input1
+[    1.039086] ufshcd-qcom 1d84000.ufshc: ufshcd_populate_vreg: Unable to find vdd-hba-supply regulator, assuming enabled
+[    1.055262] scsi host0: ufshcd
+[    1.162860] scsi 0:0:0:49488: Well-known LUN    SAMSUNG  KLUEG8UHDB-C2D1  0400 PQ: 0 ANSI: 6
+[    1.176686] /soc@0/display-subsystem@ae00000/dsi@ae94000/panel@0: Fixed dependency cycle(s) with /soc@0/display-subsystem@ae00000/dsi@ae94000/ports/port@1
+[    1.182196] /soc@0/display-subsystem@ae00000/dsi@ae94000: Fixed dependency cycle(s) with /soc@0/display-subsystem@ae00000/dsi@ae94000/panel@0
+[    1.187819] scsi 0:0:0:49476: Well-known LUN    SAMSUNG  KLUEG8UHDB-C2D1  0400 PQ: 0 ANSI: 6
+[    1.191490] scsi 0:0:0:49456: Well-known LUN    SAMSUNG  KLUEG8UHDB-C2D1  0400 PQ: 0 ANSI: 6
+[    1.194430] scsi 0:0:0:0: Direct-Access     SAMSUNG  KLUEG8UHDB-C2D1  0400 PQ: 0 ANSI: 6
+[    1.196634] scsi 0:0:0:1: Direct-Access     SAMSUNG  KLUEG8UHDB-C2D1  0400 PQ: 0 ANSI: 6
+[    1.199929] scsi 0:0:0:2: Direct-Access     SAMSUNG  KLUEG8UHDB-C2D1  0400 PQ: 0 ANSI: 6
+[    1.201954] scsi 0:0:0:3: Direct-Access     SAMSUNG  KLUEG8UHDB-C2D1  0400 PQ: 0 ANSI: 6
+[    1.204166] scsi 0:0:0:4: Direct-Access     SAMSUNG  KLUEG8UHDB-C2D1  0400 PQ: 0 ANSI: 6
+[    1.206567] scsi 0:0:0:5: Direct-Access     SAMSUNG  KLUEG8UHDB-C2D1  0400 PQ: 0 ANSI: 6
+[    1.209490] sd 0:0:0:0: [sda] 61409280 4096-byte logical blocks: (252 GB/234 GiB)
+[    1.209708] sd 0:0:0:1: [sdb] 2048 4096-byte logical blocks: (8.39 MB/8.00 MiB)
+[    1.209789] sd 0:0:0:2: [sdc] 2048 4096-byte logical blocks: (8.39 MB/8.00 MiB)
+[    1.209836] sd 0:0:0:2: [sdc] Write Protect is off
+[    1.209838] sd 0:0:0:2: [sdc] Mode Sense: 00 32 00 10
+[    1.209919] sd 0:0:0:2: [sdc] Write cache: enabled, read cache: enabled, supports DPO and FUA
+[    1.209957] sd 0:0:0:2: [sdc] Preferred minimum I/O size 524288 bytes
+[    1.209959] sd 0:0:0:2: [sdc] Optimal transfer size 524288 bytes
+[    1.210679] sd 0:0:0:0: [sda] Write Protect is off
+[    1.210762] sd 0:0:0:3: [sdd] 8192 4096-byte logical blocks: (33.6 MB/32.0 MiB)
+[    1.210855] sd 0:0:0:3: [sdd] Write Protect is off
+[    1.210858] sd 0:0:0:3: [sdd] Mode Sense: 00 32 00 10
+[    1.210953] sd 0:0:0:3: [sdd] Write cache: enabled, read cache: enabled, supports DPO and FUA
+[    1.211017] sd 0:0:0:5: [sdf] 8192 4096-byte logical blocks: (33.6 MB/32.0 MiB)
+[    1.211027] sd 0:0:0:4: [sde] 1048576 4096-byte logical blocks: (4.29 GB/4.00 GiB)
+[    1.211038] sd 0:0:0:1: [sdb] Write Protect is off
+[    1.211041] sd 0:0:0:1: [sdb] Mode Sense: 00 32 00 10
+[    1.211100] sd 0:0:0:3: [sdd] Preferred minimum I/O size 524288 bytes
+[    1.211102] sd 0:0:0:3: [sdd] Optimal transfer size 524288 bytes
+[    1.211116] sd 0:0:0:4: [sde] Write Protect is off
+[    1.211118] sd 0:0:0:4: [sde] Mode Sense: 00 32 00 10
+[    1.211150] sd 0:0:0:1: [sdb] Write cache: enabled, read cache: enabled, supports DPO and FUA
+[    1.211197] sd 0:0:0:1: [sdb] Preferred minimum I/O size 524288 bytes
+[    1.211199] sd 0:0:0:1: [sdb] Optimal transfer size 524288 bytes
+[    1.211257] sd 0:0:0:4: [sde] Write cache: enabled, read cache: enabled, supports DPO and FUA
+[    1.211737] sd 0:0:0:4: [sde] Preferred minimum I/O size 524288 bytes
+[    1.211740] sd 0:0:0:4: [sde] Optimal transfer size 524288 bytes
+[    1.213074] sd 0:0:0:0: [sda] Mode Sense: 00 32 00 10
+[    1.213910] sd 0:0:0:5: [sdf] Write Protect is off
+[    1.216936] sd 0:0:0:0: [sda] Write cache: enabled, read cache: enabled, supports DPO and FUA
+[    1.217636] sd 0:0:0:5: [sdf] Mode Sense: 00 32 00 10
+[    1.218954] sd 0:0:0:0: [sda] Preferred minimum I/O size 524288 bytes
+[    1.220319] sd 0:0:0:5: [sdf] Write cache: enabled, read cache: enabled, supports DPO and FUA
+[    1.221026] sd 0:0:0:0: [sda] Optimal transfer size 524288 bytes
+[    1.222292] sd 0:0:0:5: [sdf] Preferred minimum I/O size 524288 bytes
+[    1.231941]  sdb: sdb1 sdb2
+[    1.232031] sd 0:0:0:5: [sdf] Optimal transfer size 524288 bytes
+[    1.233058]  sdd: sdd1 sdd2 sdd3 sdd4
+[    1.235381]  sde: sde1 sde2 sde3 sde4 sde5 sde6 sde7 sde8 sde9 sde10 sde11 sde12 sde13 sde14 sde15 sde16 sde17 sde18 sde19 sde20 sde21 sde22 sde23 sde24 sde25 sde26 sde27 sde28 sde29 sde30 sde31 sde32 sde33 sde34 sde35 sde36 sde37 sde38 sde39 sde40 sde41 sde42 sde43 sde44 sde45 sde46 sde47 sde48 sde49 sde50 sde51 sde52 sde53 sde54 sde55 sde56 sde57 sde58 sde59 sde60 sde61 sde62 sde63 sde64 sde65 sde66 sde67 sde68 sde69 sde70 sde71 sde72 sde73 sde74 sde75 sde76 sde77 sde78 sde79 sde80
+[    1.235747] sd 0:0:0:1: [sdb] Attached SCSI disk
+[    1.239209]  sda: sda1 sda2 sda3 sda4 sda5 sda6 sda7 sda8 sda9 sda10 sda11 sda12 sda13 sda14 sda15 sda16 sda17 sda18 sda19
+[    1.240306]  sdc: sdc1 sdc2
+[    1.240468] sd 0:0:0:3: [sdd] Attached SCSI disk
+[    1.245838] sd 0:0:0:0: [sda] Attached SCSI disk
+[    1.247718] sd 0:0:0:2: [sdc] Attached SCSI disk
+[    1.250068] sd 0:0:0:4: [sde] Attached SCSI disk
+[    1.255180]  sdf: sdf1 sdf2 sdf3 sdf4 sdf5 sdf6 sdf7 sdf8 sdf9
+[    1.260885] msm_dpu ae01000.display-controller: bound ae94000.dsi (ops dsi_ops)
+[    1.278159] sd 0:0:0:5: [sdf] Attached SCSI disk
+[    1.279332] msm_dpu ae01000.display-controller: bound ae90000.displayport-controller (ops msm_dp_display_comp_ops)
+[    1.281037] adreno 2c00000.gpu: supply vdd not found, using dummy regulator
+[    1.282273] adreno 2c00000.gpu: supply vddcx not found, using dummy regulator
+[    1.290856] msm_dpu ae01000.display-controller: bound 2c00000.gpu (ops a3xx_ops)
+[    1.292173] Console: switching to colour dummy device 80x25
+[    1.295493] [drm:dpu_kms_hw_init:1173] dpu hardware revision:0x50000001
+[    1.304119] [drm] Initialized msm 1.13.0 for ae01000.display-controller on minor 0
+[    1.304256] msm_dpu ae01000.display-controller: [drm:adreno_request_fw] loaded qcom/a630_sqe.fw from new location
+[    1.304309] msm_dpu ae01000.display-controller: [drm:adreno_request_fw] loaded qcom/a640_gmu.bin from new location
+[    1.305009] [drm] Loaded GMU firmware v2.0.261
+[    1.329548] ------------[ cut here ]------------
+[    1.329552] disp_cc_mdss_pclk0_clk_src: rcg didn't update its configuration.
+[    1.329575] WARNING: drivers/clk/qcom/clk-rcg2.c:136 at update_config+0xd4/0xe8, CPU#6: kworker/u32:6/94
+[    1.329588] Modules linked in:
+[    1.329593] CPU: 6 UID: 0 PID: 94 Comm: kworker/u32:6 Not tainted 7.0.0-sm8150-panel #6 PREEMPT 
+[    1.329598] Hardware name: OnePlus 7 (DT)
+[    1.329600] Workqueue: events_unbound deferred_probe_work_func
+[    1.329608] pstate: 60400005 (nZCv daif +PAN -UAO -TCO -DIT -SSBS BTYPE=--)
+[    1.329612] pc : update_config+0xd4/0xe8
+[    1.329615] lr : update_config+0xd0/0xe8
+[    1.329619] sp : ffff800080acaba0
+[    1.329621] x29: ffff800080acabb0 x28: 0000000000000000 x27: 0000000000000001
+[    1.329626] x26: ffff00008015c418 x25: 0000000000000040 x24: 0000000000000005
+[    1.329630] x23: 0000000000000003 x22: 0000000000000001 x21: 0000000000000001
+[    1.329634] x20: ffffa7b1b0ac16d3 x19: ffffa7b1b17802a8 x18: ffff800080aca798
+[    1.329639] x17: 0000000000000255 x16: 0000000000017290 x15: 0000000000000004
+[    1.329643] x14: 0000000000000011 x13: 2e6e6f6974617275 x12: 0000000000000001
+[    1.329648] x11: 40000000fffff1f9 x10: 00000000ffffffff x9 : 0d9d9ff13e1d4200
+[    1.329652] x8 : 0d9d9ff13e1d4200 x7 : 6470752074276e64 x6 : 696420676372203a
+[    1.329657] x5 : ffffa7b1b192e2a8 x4 : ffffa7b1b0a89902 x3 : ffffffffffff0a00
+[    1.329661] x2 : 0000000000000026 x1 : 0000000000000000 x0 : 00000000fffffff0
+[    1.329666] Call trace:
+[    1.329667]  update_config+0xd4/0xe8 (P)
+[    1.329672]  clk_rcg2_configure+0xe4/0xec
+[    1.329677]  clk_pixel_set_rate+0x1a4/0x204
+[    1.329681]  clk_change_rate+0x1c4/0x5d0
+[    1.329691]  clk_change_rate+0x314/0x5d0
+[    1.329695]  clk_change_rate+0x314/0x5d0
+[    1.329700]  clk_change_rate+0x314/0x5d0
+[    1.329704]  clk_change_rate+0x314/0x5d0
+[    1.329708]  clk_change_rate+0x314/0x5d0
+[    1.329712]  clk_change_rate+0x314/0x5d0
+[    1.329715]  clk_core_set_rate_nolock+0x1dc/0x264
+[    1.329720]  clk_set_rate+0x90/0x130
+[    1.329723]  _opp_config_clk_single+0x38/0x88
+[    1.329730]  _set_opp+0x224/0x498
+[    1.329734]  dev_pm_opp_set_rate+0x12c/0x1d4
+[    1.329738]  dsi_link_clk_set_rate_6g+0x44/0xb8
+[    1.329746]  msm_dsi_host_power_on+0xe8/0xa60
+[    1.329749]  dsi_mgr_bridge_pre_enable+0x1e0/0x428
+[    1.329753]  drm_atomic_bridge_chain_pre_enable+0xe0/0x164
+[    1.329760]  drm_atomic_helper_commit_encoder_bridge_pre_enable+0x7c/0xf8
+[    1.329767]  drm_atomic_helper_commit_modeset_enables+0xf8/0x19c
+[    1.329772]  msm_atomic_commit_tail+0x1f0/0x5dc
+[    1.329776]  commit_tail+0xa8/0x168
+[    1.329781]  drm_atomic_helper_commit+0x244/0x25c
+[    1.329785]  drm_atomic_commit+0xb0/0xdc
+[    1.329789]  drm_client_modeset_commit_atomic+0x284/0x358
+[    1.329796]  drm_client_modeset_commit_locked+0x50/0x168
+[    1.329802]  drm_client_modeset_commit+0x2c/0x54
+[    1.329807]  __drm_fb_helper_restore_fbdev_mode_unlocked+0x58/0xb0
+[    1.329813]  drm_fb_helper_set_par+0x30/0x40
+[    1.329817]  fbcon_init+0x31c/0x550
+[    1.329822]  visual_init+0xb4/0x104
+[    1.329828]  do_bind_con_driver+0x39c/0x458
+[    1.329833]  do_take_over_console+0x3e8/0x430
+[    1.329838]  fbcon_fb_registered+0x1cc/0x314
+[    1.329841]  register_framebuffer+0x194/0x1f4
+[    1.329847]  __drm_fb_helper_initial_config_and_unlock+0x48c/0x5f8
+[    1.329852]  drm_fb_helper_initial_config+0x34/0x4c
+[    1.329857]  drm_fbdev_client_hotplug+0x70/0xc8
+[    1.329860]  drm_client_register+0x50/0x94
+[    1.329865]  drm_fbdev_client_setup+0xc0/0x1b4
+[    1.329871]  drm_client_setup+0x8c/0xdc
+[    1.329877]  msm_drm_kms_post_init+0x2c/0x3c
+[    1.329881]  msm_drm_init+0x1b8/0x1c0
+[    1.329886]  msm_drm_bind+0x34/0x40
+[    1.329892]  try_to_bring_up_aggregate_device+0x14c/0x1a4
+[    1.329897]  __component_add+0xbc/0x164
+[    1.329902]  component_add+0x14/0x20
+[    1.329907]  msm_dp_display_probe_tail+0x68/0x98
+[    1.329912]  msm_dp_display_probe+0x548/0x588
+[    1.329917]  platform_probe+0x5c/0x9c
+[    1.329923]  really_probe+0x144/0x2e8
+[    1.329927]  __driver_probe_device+0xa0/0x12c
+[    1.329933]  driver_probe_device+0x3c/0x1ec
+[    1.329937]  __device_attach_driver+0x120/0x148
+[    1.329942]  bus_for_each_drv+0xf4/0x14c
+[    1.329946]  __device_attach+0xf8/0x180
+[    1.329950]  device_initial_probe+0x38/0x54
+[    1.329954]  bus_probe_device+0x8c/0xf8
+[    1.329958]  deferred_probe_work_func+0x88/0xc4
+[    1.329963]  process_scheduled_works+0x188/0x4f0
+[    1.329970]  worker_thread+0x25c/0x3d4
+[    1.329976]  kthread+0x104/0x130
+[    1.329980]  ret_from_fork+0x10/0x20
+[    1.329988] ---[ end trace 0000000000000000 ]---
+[    1.403670] arm-smmu 15000000.iommu: Unhandled context fault: fsr=0x402, iova=0x9c000400, fsynr=0x3b0021, cbfrsynra=0xc20, cb=10
+[    1.403688] arm-smmu 15000000.iommu: FSR    = 00000402 [Format=2 TF], SID=0xc20
+[    1.403702] arm-smmu 15000000.iommu: FSYNR0 = 003b0021 [S1CBNDX=59 PNU PLVL=1]
+[    1.403727] arm-smmu 15000000.iommu: Unhandled context fault: fsr=0x402, iova=0x9c027b00, fsynr=0x3b0021, cbfrsynra=0x800, cb=10
+[    1.403738] arm-smmu 15000000.iommu: FSR    = 00000402 [Format=2 TF], SID=0x800
+[    1.403750] arm-smmu 15000000.iommu: FSYNR0 = 003b0021 [S1CBNDX=59 PNU PLVL=1]
+[    1.403772] arm-smmu 15000000.iommu: Unhandled context fault: fsr=0x402, iova=0x9c030e00, fsynr=0x3b0021, cbfrsynra=0xc20, cb=10
+[    1.403783] arm-smmu 15000000.iommu: FSR    = 00000402 [Format=2 TF], SID=0xc20
+[    1.403795] arm-smmu 15000000.iommu: FSYNR0 = 003b0021 [S1CBNDX=59 PNU PLVL=1]
+[    1.403817] arm-smmu 15000000.iommu: Unhandled context fault: fsr=0x402, iova=0x9c039b00, fsynr=0x3b0021, cbfrsynra=0x800, cb=10
+[    1.403828] arm-smmu 15000000.iommu: FSR    = 00000402 [Format=2 TF], SID=0x800
+[    1.403840] arm-smmu 15000000.iommu: FSYNR0 = 003b0021 [S1CBNDX=59 PNU PLVL=1]
+[    1.403862] arm-smmu 15000000.iommu: Unhandled context fault: fsr=0x402, iova=0x9c042800, fsynr=0x3b0021, cbfrsynra=0x800, cb=10
+[    1.403873] arm-smmu 15000000.iommu: FSR    = 00000402 [Format=2 TF], SID=0x800
+[    1.403886] arm-smmu 15000000.iommu: FSYNR0 = 003b0021 [S1CBNDX=59 PNU PLVL=1]
+[    1.403907] arm-smmu 15000000.iommu: Unhandled context fault: fsr=0x402, iova=0x9c04b600, fsynr=0x3b0021, cbfrsynra=0xc20, cb=10
+[    1.403918] arm-smmu 15000000.iommu: FSR    = 00000402 [Format=2 TF], SID=0xc20
+[    1.403930] arm-smmu 15000000.iommu: FSYNR0 = 003b0021 [S1CBNDX=59 PNU PLVL=1]
+[    1.403952] arm-smmu 15000000.iommu: Unhandled context fault: fsr=0x402, iova=0x9c053200, fsynr=0x3b0021, cbfrsynra=0x800, cb=10
+[    1.403963] arm-smmu 15000000.iommu: FSR    = 00000402 [Format=2 TF], SID=0x800
+[    1.403975] arm-smmu 15000000.iommu: FSYNR0 = 003b0021 [S1CBNDX=59 PNU PLVL=1]
+[    1.403997] arm-smmu 15000000.iommu: Unhandled context fault: fsr=0x402, iova=0x9c05ab00, fsynr=0x3b0021, cbfrsynra=0x800, cb=10
+[    1.404008] arm-smmu 15000000.iommu: FSR    = 00000402 [Format=2 TF], SID=0x800
+[    1.404020] arm-smmu 15000000.iommu: FSYNR0 = 003b0021 [S1CBNDX=59 PNU PLVL=1]
+[    1.404041] arm-smmu 15000000.iommu: Unhandled context fault: fsr=0x402, iova=0x9c062300, fsynr=0x3b0021, cbfrsynra=0x800, cb=10
+[    1.404052] arm-smmu 15000000.iommu: FSR    = 00000402 [Format=2 TF], SID=0x800
+[    1.404064] arm-smmu 15000000.iommu: FSYNR0 = 003b0021 [S1CBNDX=59 PNU PLVL=1]
+[    1.404085] arm-smmu 15000000.iommu: Unhandled context fault: fsr=0x402, iova=0x9c069a00, fsynr=0x3b0021, cbfrsynra=0x800, cb=10
+[    1.404097] arm-smmu 15000000.iommu: FSR    = 00000402 [Format=2 TF], SID=0x800
+[    1.404109] arm-smmu 15000000.iommu: FSYNR0 = 003b0021 [S1CBNDX=59 PNU PLVL=1]
+[    1.405206] dsi_err_worker: status=4
+[    1.454770] dsi_err_worker: status=4
+[    1.502377] dsi_err_worker: status=4
+[    1.502558] dsi_err_worker: status=4
+[    1.502917] dsi_err_worker: status=4
+[    1.503225] dsi_err_worker: status=4
+[    1.503524] dsi_err_worker: status=4
+[    1.585721] dsi_err_worker: status=4
+[    1.585896] dsi_err_worker: status=4
+[    1.586113] dsi_err_worker: status=4
+[    1.639753] fb0: sys_fillrect: framebuffer is not in virtual address space.
+[    1.639789] fb0: sys_imageblit: framebuffer is not in virtual address space.
+[    1.676296] Console: switching to colour frame buffer device 135x146
+[    1.728354] msm_dpu ae01000.display-controller: [drm] fb0: msmdrmfb frame buffer device
+[    1.731266] input: gpio-keys as /devices/platform/gpio-keys/input/input2
+[    1.731979] clk: Disabling unused clocks
+[    1.732659] PM: genpd: Disabling unused power domains
+[    1.733502] Freeing unused kernel memory: 1664K
+[    1.734037] Run /init as init process
+[    1.734481]   with arguments:
+[    1.734920]     /init
+[    1.735359]   with environment:
+[    1.735810]     HOME=/
+[    1.736265]     TERM=linux
+[    1.736690]     pmos_boot_uuid=2c7390a1-0a2c-45ac-a723-457f7fd3dd65
+[    1.737120]     pmos_root_uuid=1068bfc7-40ba-43ec-89d3-d3be21571a70
+[    1.737561]     pmos_rootfsopts=defaults
+[    1.738005]     lk_version=V1.0
+[    1.738443]     smooth_soc_switch=0
+[    1.738880]     panel_type=normal
+[    1.787899] syslogd started: BusyBox v1.38.0
+[    1.789395] [pmOS-rd]:   ❬❬ PMOS STAGE 1 ❭❭
+[    1.790719] [pmOS-rd]: initramfs version: 3.12.7-r0
+[    1.792034] [pmOS-rd]:   ❬❬ PMOS STAGE 2 ❭❭
+[    1.796384] udevd[215]: starting version 3.2.14
+[    1.800277] udevd[216]: starting eudev-3.2.14
+[    2.045524] [pmOS-rd]:   Setting up USB gadget through configfs
+[    2.053437] configfs-gadget.g1 gadget.0: HOST MAC 42:3e:be:5e:05:8a
+[    2.054127] configfs-gadget.g1 gadget.0: MAC 86:b4:4a:08:d7:f0
+[    2.140171] [pmOS-rd]: Trying to start server with parameters: Server IP addr: 172.16.42.1:67, client IP addr: 172.16.42.2, interface: usb0
+[    2.145279] [pmOS-rd]: Setting framebuffer mode to: U:1080x2340p-0
+[    2.604897] [pmOS-rd]: couldn't open /dev/input/: No such file or directory
+[    2.605652] [pmOS-rd]: couldn't open /dev/input/: No such file or directory
+[    2.927039] qcom,pmic-typec c440000.spmi:pmic@2:typec@1500: isr: tx_sig
+[    3.610428] [pmOS-rd]: Trying to mount subpartitions for 10 seconds...
+[    3.993155] qcom,pmic-typec c440000.spmi:pmic@2:typec@1500: isr: tx_sig
+[    4.981648] [pmOS-rd]: Mount subpartitions of /dev/sda19
+[    4.983069] loop0: detected capacity change from 0 to 475706264
+[    4.984922]  loop0: p1 p2
+[    6.674213] [pmOS-rd]: Not resizing root partition (/dev/loop0p2): no free space left
+[    6.679070] [pmOS-rd]: Auto-repair and check 'ext' filesystem (/dev/loop0p2)
+[    6.688379] [pmOS-rd]: pmOS_root: clean, 28302/26715872 files, 2855320/59338350 blocks
+[    6.768749] [pmOS-rd]: Resize 'ext4' root filesystem (/dev/loop0p2)
+[    6.772369] [pmOS-rd]: modprobe: FATAL: Module ext4 not found in directory /lib/modules/7.0.0-sm8150-panel
+[    6.773333] [pmOS-rd]: resize2fs 1.47.4 (6-Mar-2025)
+[    6.775777] [pmOS-rd]: The filesystem is already 59338350 (4k) blocks long.  Nothing to do!
+[    6.779103] [pmOS-rd]: Mount root partition (/dev/loop0p2) to /sysroot (read-write) with options defaults
+[    6.795403] [pmOS-rd]: modprobe: FATAL: Module ext4 not found in directory /lib/modules/7.0.0-sm8150-panel
+[    6.816715] EXT4-fs (loop0p2): mounted filesystem 1068bfc7-40ba-43ec-89d3-d3be21571a70 r/w with ordered data mode. Quota mode: none.
+[    6.833401] [pmOS-rd]: Switching root
+[    6.903165] syslogd exiting
+[    7.400315] udevd[967]: starting version 3.2.14
+[    7.456680] udevd[967]: starting eudev-3.2.14
+[    7.531302] Kernel module BTF mismatch detected, BTF debug info may be unavailable for some modules
+[    7.573406] cfg80211: Loading compiled-in X.509 certificates for regulatory database
+[    7.581935] Loaded X.509 cert 'sforshee: 00b28ddf47aef9cea7'
+[    7.582111] Loaded X.509 cert 'wens: 61c038651aabdcf94bd0ac7ff06c7248db18c600'
+[    7.593751]  cs_system_cfg: CoreSight Configuration manager initialised
+[    7.610361] coresight stm0: STM32 initialized
+[    7.613770] NET: Registered PF_QIPCRTR protocol family
+[    7.615363] remoteproc remoteproc0: modem is available
+[    7.636474] ath10k_snoc 18800000.wifi: supply vdd-3.3-ch1 not found, using dummy regulator
+[    7.671410] EXT4-fs (loop0p2): re-mounted 1068bfc7-40ba-43ec-89d3-d3be21571a70.
+[    7.740219] EXT4-fs (loop0p1): mounting ext2 file system using the ext4 subsystem
+[    7.742367] EXT4-fs (loop0p1): warning: mounting unchecked fs, running e2fsck is recommended
+[    7.743052] EXT4-fs (loop0p1): mounted filesystem 2c7390a1-0a2c-45ac-a723-457f7fd3dd65 r/w without journal. Quota mode: none.
+[    7.772376] rtc-pm8xxx c440000.spmi:pmic@0:rtc@6000: registered as rtc0
+[    7.772428] rtc-pm8xxx c440000.spmi:pmic@0:rtc@6000: setting system clock to 1970-01-07T17:05:54 UTC (579954)
+[    7.795447] Bluetooth: Core ver 2.22
+[    7.795607] NET: Registered PF_BLUETOOTH protocol family
+[    7.795615] Bluetooth: HCI device and connection manager initialized
+[    7.795662] Bluetooth: HCI socket layer initialized
+[    7.795669] Bluetooth: L2CAP socket layer initialized
+[    7.795683] Bluetooth: SCO socket layer initialized
+[    7.801212] Bluetooth: HCI UART driver ver 2.3
+[    7.801220] Bluetooth: HCI UART protocol H4 registered
+[    7.801250] Bluetooth: HCI UART protocol LL registered
+[    7.801348] Bluetooth: HCI UART protocol Broadcom registered
+[    7.801371] Bluetooth: HCI UART protocol QCA registered
+[    7.801381] Bluetooth: HCI UART protocol Marvell registered
+[    7.803990] Bluetooth: hci0: setting up wcn399x
+[    7.879151] Bluetooth: hci0: Frame reassembly failed (-84)
+[    7.932772] Bluetooth: hci0: QCA Product ID   :0x0000000a
+[    7.932801] Bluetooth: hci0: QCA SOC Version  :0x40010224
+[    7.932805] Bluetooth: hci0: QCA ROM Version  :0x00001001
+[    7.932808] Bluetooth: hci0: QCA Patch Version:0x00006699
+[    7.942856] Bluetooth: hci0: QCA controller version 0x02241001
+[    7.942874] Bluetooth: hci0: QCA Downloading qca/crbtfw21.tlv
+[    8.967097] Bluetooth: hci0: QCA Downloading qca/crnv21.bin
+[    9.125473] Bluetooth: hci0: QCA setup on UART is completed
+[    9.909281] Bluetooth: MGMT ver 1.23
+[    9.910446] Bluetooth: hci0: setting up wcn399x
+[    9.976902] Bluetooth: hci0: Frame reassembly failed (-84)
+[   10.036674] Bluetooth: hci0: QCA Product ID   :0x0000000a
+[   10.036701] Bluetooth: hci0: QCA SOC Version  :0x40010224
+[   10.036713] Bluetooth: hci0: QCA ROM Version  :0x00001001
+[   10.036726] Bluetooth: hci0: QCA Patch Version:0x00006699
+[   10.047779] Bluetooth: hci0: Frame reassembly failed (-84)
+[   10.151446] Bluetooth: hci0: Failed to change controller baudrate
+
+[   10.165713] Bluetooth: hci0: Retry BT power ON:0
+[   10.178114] NET: Registered PF_INET6 protocol family
+[   10.179634] Segment Routing with IPv6
+[   10.179649] In-situ OAM (IOAM) with IPv6
+[   10.232630] Bluetooth: hci0: Frame reassembly failed (-84)
+[   10.290966] Bluetooth: hci0: QCA Product ID   :0x0000000a
+[   10.290975] Bluetooth: hci0: QCA SOC Version  :0x40010224
+[   10.290977] Bluetooth: hci0: QCA ROM Version  :0x00001001
+[   10.290980] Bluetooth: hci0: QCA Patch Version:0x00006699
+[   10.300834] Bluetooth: hci0: QCA controller version 0x02241001
+[   10.300845] Bluetooth: hci0: QCA Downloading qca/crbtfw21.tlv
+[   11.206538] zram: Added device: zram0
+[   11.212163] zram0: detected capacity change from 0 to 23113728
+[   11.223416] Adding 11556860k swap on /dev/zram0.  Priority:300 extents:1 across:11556860k SS
+[   11.298637] Bluetooth: hci0: QCA Downloading qca/crnv21.bin
+[   11.440420] Bluetooth: hci0: QCA setup on UART is completed
+[   11.451169] Bluetooth: BNEP (Ethernet Emulation) ver 1.3
+[   11.451178] Bluetooth: BNEP filters: protocol multicast
+[   11.451185] Bluetooth: BNEP socket layer initialized
+[   11.648707] remoteproc remoteproc0: powering up modem
+[   11.651152] remoteproc remoteproc0: Booting fw image qcom/sm8150/oneplus7/modem.mdt, size 9260
+[   11.947452] missing module BTF, cannot register kfunc
+[   11.947468] missing module BTF, cannot register kfunc
+[   12.211694] remoteproc remoteproc0: remote processor modem is now up
+[   13.136556] elogind[2458]: New seat seat0.
+[   13.141206] elogind[2458]: Watching system buttons on /dev/input/event0 (pm8941_pwrkey)
+[   13.248158] elogind[2458]: New session c1 of user pmos.
+[   14.091356] ath10k_snoc 18800000.wifi: qmi chip_id 0x30224 chip_family 0x4001 board_id 0xff soc_id 0x40060000
+[   14.091396] ath10k_snoc 18800000.wifi: qmi fw_version 0x300180e8 fw_build_timestamp 2022-08-03 05:34 fw_build_id QC_IMAGE_VERSION_STRING=WLAN.HL.3.0.c8-00232-QCAHLSWMTPLZ-1.513311.2.516802.1
+[   16.535816] Bluetooth: RFCOMM TTY layer initialized
+[   16.535831] Bluetooth: RFCOMM socket layer initialized
+[   16.535844] Bluetooth: RFCOMM ver 1.11
+[   17.710734] ath10k_snoc 18800000.wifi: wcn3990 hw1.0 target 0x00000008 chip_id 0x00000000 sub 0000:0000
+[   17.710758] ath10k_snoc 18800000.wifi: kconfig debug 1 debugfs 1 tracing 0 dfs 0 testmode 0
+[   17.710766] ath10k_snoc 18800000.wifi: firmware ver  api 5 features wowlan,mgmt-tx-by-reference,non-bmi crc32 b3d4b790
+[   17.747390] ath10k_snoc 18800000.wifi: htt-ver 3.70 wmi-op 4 htt-op 3 cal file max-sta 32 raw 0 hwcrypto 1
+[   17.842171] ath10k_snoc 18800000.wifi: invalid MAC address; choosing random
+[   17.842373] ath: EEPROM regdomain: 0x0
+[   17.842382] ath: EEPROM indicates default country code should be used
+[   17.842386] ath: doing EEPROM country->regdmn map search
+[   17.842393] ath: country maps to regdmn code: 0x3a
+[   17.842399] ath: Country alpha2 being used: US
+[   17.842404] ath: Regpair used: 0x3a
+[   18.935668] ath10k_snoc 18800000.wifi: chan info: invalid frequency 0 (idx 41 out of bounds)
+[   19.963726] elogind[2458]: Removed session c1.
+[   20.794529] ath10k_snoc 18800000.wifi: chan info: invalid frequency 0 (idx 41 out of bounds)
+[   21.078526] wlan0: regulatory prevented using AP config, downgraded
+[   21.101801] wlan0: authenticate with d6:0d:ab:34:43:e7 (local address=da:13:4c:9a:2f:82)
+[   21.101814] wlan0: send auth to d6:0d:ab:34:43:e7 (try 1/3)
+[   21.103871] wlan0: authenticated
+[   21.104636] wlan0: associate with d6:0d:ab:34:43:e7 (try 1/3)
+[   21.107946] wlan0: RX AssocResp from d6:0d:ab:34:43:e7 (capab=0x1111 status=0 aid=5)
+[   21.177581] wlan0: associated
+[   21.177659] wlan0: Limiting TX power to 30 (30 - 0) dBm as advertised by d6:0d:ab:34:43:e7
+[   22.116857] elogind[2458]: New session c3 of user pmos.
+[   22.502780] gcc-sm8150 100000.clock-controller: sync_state() pending due to 2c6a000.gmu
+[   22.502801] sm8150-gpucc 2c90000.clock-controller: sync_state() pending due to 2c6a000.gmu
+[   22.502812] gcc-sm8150 100000.clock-controller: sync_state() pending due to ad00000.clock-controller
+[   22.502831] qcom-rpmhpd 18200000.rsc:power-controller: sync_state() pending due to ad00000.clock-controller
+[   30.996868] Bluetooth: hci0: Opcode 0x2013 failed: -38
+[   31.569630] input: BT5.2 Mouse as /devices/virtual/misc/uhid/0005:1235:AA22.0001/input/input3
+[   31.570250] input: BT5.2 Mouse Keyboard as /devices/virtual/misc/uhid/0005:1235:AA22.0001/input/input4
+[   31.601921] hid-generic 0005:1235:AA22.0001: input,hidraw0: BLUETOOTH HID v0.01 Mouse [BT5.2 Mouse] on 02:00:37:f5:ba:28
+[   31.628386] elogind[2458]: Watching system buttons on /dev/input/event4 (BT5.2 Mouse Keyboard)
+[   46.909719] ath10k_snoc 18800000.wifi: chan info: invalid frequency 0 (idx 41 out of bounds)
+[   77.014764] ath10k_snoc 18800000.wifi: chan info: invalid frequency 0 (idx 41 out of bounds)
+[   93.273045] elogind[2458]: Removed session c3.
+[   95.561286] elogind[2458]: New session c5 of user pmos.
+[  100.572721] elogind[2458]: New session c7 of user pmos.
+[  100.599897] elogind[2458]: Removed session c7.
+[  115.934008] elogind[2458]: New session c8 of user pmos.
+[  116.194080] elogind[2458]: Received signal 15 [TERM]
+[  116.316507] elogind[7162]: New seat seat0.
+[  116.320719] elogind[7162]: Watching system buttons on /dev/input/event0 (pm8941_pwrkey)
+[  116.320779] elogind[7162]: Watching system buttons on /dev/input/event4 (BT5.2 Mouse Keyboard)
+[  116.322183] elogind[7162]: New session c5 of user pmos.
+[  116.325459] elogind[7162]: New session c8 of user pmos.
+[  128.359876] elogind[7162]: New session c1 of user pmos.
+[  128.505490] elogind[7162]: Received signal 15 [TERM]
+[  128.609531] elogind[7517]: New seat seat0.
+[  128.611058] elogind[7517]: Session enumeration failed: No such process
+[  128.614713] elogind[7517]: Watching system buttons on /dev/input/event0 (pm8941_pwrkey)
+[  128.614884] elogind[7517]: Watching system buttons on /dev/input/event4 (BT5.2 Mouse Keyboard)
+[  128.628258] elogind[7517]: New session c1 of user pmos.
+[  128.629512] elogind[7517]: New session c5 of user pmos.
+[  128.700032] elogind[7517]: Removed session c1.
+[  130.365330] ath10k_snoc 18800000.wifi: chan info: invalid frequency 0 (idx 41 out of bounds)
+[  136.580120] elogind[7517]: New session c1 of user pmos.
+[  137.722115] elogind[7517]: Removed session c1.
+[  137.895118] elogind[7517]: New session c2 of user pmos.
+[  137.924736] elogind[7517]: Removed session c2.
+[  143.607078] elogind[7517]: New session c3 of user pmos.
+[  143.738307] elogind[7517]: Removed session c3.
+[  153.514097] elogind[7517]: New session c4 of user pmos.
+[  155.687299] elogind[7517]: Removed session c5.
+[  156.805174] elogind[7517]: New session c5 of user pmos.
+[  159.650581] ath10k_snoc 18800000.wifi: chan info: invalid frequency 0 (idx 41 out of bounds)
+[  164.863083] elogind[7517]: Removed session c4.
+[  171.364322] elogind[7517]: New session c7 of user pmos.
+[  181.016692] elogind[7517]: Removed session c7.
+[  181.208106] elogind[7517]: New session c8 of user pmos.
+[  181.392891] elogind[7517]: Removed session c8.
+[  218.770010] ath10k_snoc 18800000.wifi: chan info: invalid frequency 0 (idx 41 out of bounds)
+[  220.595752] ath10k_snoc 18800000.wifi: chan info: invalid frequency 0 (idx 41 out of bounds)
+[  226.757218] ath10k_snoc 18800000.wifi: chan info: invalid frequency 0 (idx 41 out of bounds)
+[  228.575181] ath10k_snoc 18800000.wifi: chan info: invalid frequency 0 (idx 41 out of bounds)
+[  231.384909] elogind[7517]: New session c9 of user pmos.
+[  232.103159] elogind[7517]: Removed session c9.
+[  232.341412] elogind[7517]: New session c10 of user pmos.
+[  233.074375] ath10k_snoc 18800000.wifi: chan info: invalid frequency 0 (idx 41 out of bounds)
+[  234.498985] elogind[7517]: Removed session c10.
+[  242.400786] elogind[7517]: New session c11 of user pmos.
+[  242.455911] elogind[7517]: Removed session c11.
+[  242.627166] elogind[7517]: New session c12 of user pmos.
+[  245.908587] elogind[7517]: Removed session c12.
+[  278.674018] ath10k_snoc 18800000.wifi: chan info: invalid frequency 0 (idx 41 out of bounds)
+[  280.420635] ath10k_snoc 18800000.wifi: chan info: invalid frequency 0 (idx 41 out of bounds)
+[  281.406298] ath10k_snoc 18800000.wifi: chan info: invalid frequency 0 (idx 41 out of bounds)
+[  286.661214] ath10k_snoc 18800000.wifi: chan info: invalid frequency 0 (idx 41 out of bounds)
+[  288.258248] elogind[7517]: New session c13 of user pmos.
+[  288.406961] ath10k_snoc 18800000.wifi: chan info: invalid frequency 0 (idx 41 out of bounds)
+[  288.591492] elogind[7517]: Removed session c13.
+[  302.013248] elogind[7517]: New session c14 of user pmos.
+[  302.051661] elogind[7517]: Removed session c14.
+[  311.499428] ath10k_snoc 18800000.wifi: chan info: invalid frequency 0 (idx 41 out of bounds)
+[  321.477066] ath10k_snoc 18800000.wifi: chan info: invalid frequency 0 (idx 41 out of bounds)
+[  323.220672] ath10k_snoc 18800000.wifi: chan info: invalid frequency 0 (idx 41 out of bounds)
+[  340.800110] ath10k_snoc 18800000.wifi: chan info: invalid frequency 0 (idx 41 out of bounds)
+[  348.812592] elogind[7517]: New session c15 of user pmos.
+[  353.842105] elogind[7517]: Removed session c15.
+[  369.187469] elogind[7517]: Power key pressed short.
+[  376.945783] ath10k_snoc 18800000.wifi: chan info: invalid frequency 0 (idx 41 out of bounds)
+[  424.787225] elogind[7517]: New session c16 of user pmos.
+[  424.890379] elogind[7517]: Removed session c16.
+[  435.435830] elogind[7517]: New session c17 of user pmos.
+[  438.706054] elogind[7517]: Removed session c17.
+[  438.901123] elogind[7517]: New session c18 of user pmos.
+[  439.049993] elogind[7517]: Removed session c18.
+[  454.894703] elogind[7517]: New session c19 of user pmos.
+[  455.033406] elogind[7517]: Removed session c19.
+[  458.693498] ath10k_snoc 18800000.wifi: chan info: invalid frequency 0 (idx 41 out of bounds)
+[  460.438694] ath10k_snoc 18800000.wifi: chan info: invalid frequency 0 (idx 41 out of bounds)
+[  463.815648] elogind[7517]: New session c20 of user pmos.
+[  463.937578] elogind[7517]: Removed session c20.
+[  466.681619] ath10k_snoc 18800000.wifi: chan info: invalid frequency 0 (idx 41 out of bounds)
+[  468.425181] ath10k_snoc 18800000.wifi: chan info: invalid frequency 0 (idx 41 out of bounds)
+[  473.049346] elogind[7517]: New session c21 of user pmos.
+[  473.214781] elogind[7517]: Removed session c21.
+[  487.482397] elogind[7517]: New session c22 of user pmos.
+[  487.515614] elogind[7517]: Removed session c22.
+[  505.594818] elogind[7517]: New session c23 of user pmos.
+[  505.652693] elogind[7517]: Removed session c23.
+[  505.844760] elogind[7517]: New session c24 of user pmos.
+[  506.740146] ath10k_snoc 18800000.wifi: chan info: invalid frequency 0 (idx 41 out of bounds)
+[  510.174038] elogind[7517]: Removed session c24.
+[  545.629816] elogind[7517]: Power key pressed short.
+[  547.679820] ath10k_snoc 18800000.wifi: chan info: invalid frequency 0 (idx 41 out of bounds)
+[  549.423931] ath10k_snoc 18800000.wifi: chan info: invalid frequency 0 (idx 41 out of bounds)
+[  570.176534] ath10k_snoc 18800000.wifi: chan info: invalid frequency 0 (idx 41 out of bounds)
+[  600.383914] ath10k_snoc 18800000.wifi: chan info: invalid frequency 0 (idx 41 out of bounds)
+[  618.225425] elogind[7517]: New session c25 of user pmos.
+[  618.294521] elogind[7517]: Removed session c25.
+[  618.455320] elogind[7517]: New session c26 of user pmos.
+[  624.378458] ath10k_snoc 18800000.wifi: chan info: invalid frequency 0 (idx 41 out of bounds)
+[  625.303320] elogind[7517]: Removed session c26.
+[  626.121845] ath10k_snoc 18800000.wifi: chan info: invalid frequency 0 (idx 41 out of bounds)
+[  629.569755] ath10k_snoc 18800000.wifi: chan info: invalid frequency 0 (idx 41 out of bounds)
+[  633.972890] elogind[7517]: New session c27 of user pmos.
+[  634.005871] elogind[7517]: Removed session c27.
+[  645.348195] elogind[7517]: New session c28 of user pmos.
+[  645.411664] elogind[7517]: Removed session c28.
+[  653.353020] elogind[7517]: New session c29 of user pmos.
+[  653.395893] elogind[7517]: Removed session c29.
+[  658.873074] elogind[7517]: New session c30 of user pmos.
+[  658.922679] elogind[7517]: Removed session c30.
+[  664.107836] elogind[7517]: New session c31 of user pmos.
+[  664.148550] elogind[7517]: Removed session c31.
+[  668.890319] elogind[7517]: New session c32 of user pmos.
+[  668.913050] elogind[7517]: Removed session c32.
+[  686.514533] elogind[7517]: New session c33 of user pmos.
+[  686.569067] elogind[7517]: Removed session c33.
+[  686.753299] elogind[7517]: New session c34 of user pmos.
+[  690.529077] ath10k_snoc 18800000.wifi: chan info: invalid frequency 0 (idx 41 out of bounds)
+[  692.273281] ath10k_snoc 18800000.wifi: chan info: invalid frequency 0 (idx 41 out of bounds)
+[  694.259618] elogind[7517]: Removed session c34.
+[  694.487212] elogind[7517]: New session c35 of user pmos.
+[  694.646629] elogind[7517]: Removed session c35.
+[  701.355207] elogind[7517]: New session c36 of user pmos.
+[  701.524451] elogind[7517]: Removed session c36.
+[  721.890312] elogind[7517]: New session c37 of user pmos.
+[  721.955107] elogind[7517]: Removed session c37.
+[  722.148154] elogind[7517]: New session c38 of user pmos.
+[  723.160646] ath10k_snoc 18800000.wifi: chan info: invalid frequency 0 (idx 41 out of bounds)
+[  727.450570] elogind[7517]: Removed session c38.
+[  748.681240] elogind[7517]: New session c39 of user pmos.
+[  748.726543] elogind[7517]: Removed session c39.
+[  758.727465] ath10k_snoc 18800000.wifi: chan info: invalid frequency 0 (idx 41 out of bounds)
+[  760.471002] ath10k_snoc 18800000.wifi: chan info: invalid frequency 0 (idx 41 out of bounds)
+[  766.713571] ath10k_snoc 18800000.wifi: chan info: invalid frequency 0 (idx 41 out of bounds)
+[  768.459240] ath10k_snoc 18800000.wifi: chan info: invalid frequency 0 (idx 41 out of bounds)
+[  769.447037] ath10k_snoc 18800000.wifi: chan info: invalid frequency 0 (idx 41 out of bounds)
+[  798.633264] ath10k_snoc 18800000.wifi: chan info: invalid frequency 0 (idx 41 out of bounds)
+[  836.930684] ath10k_snoc 18800000.wifi: chan info: invalid frequency 0 (idx 41 out of bounds)
+[  878.638880] ath10k_snoc 18800000.wifi: chan info: invalid frequency 0 (idx 41 out of bounds)
+[  880.383388] ath10k_snoc 18800000.wifi: chan info: invalid frequency 0 (idx 41 out of bounds)
+[  886.728477] ath10k_snoc 18800000.wifi: chan info: invalid frequency 0 (idx 41 out of bounds)
+[  888.470997] ath10k_snoc 18800000.wifi: chan info: invalid frequency 0 (idx 41 out of bounds)
+[  927.278877] ath10k_snoc 18800000.wifi: chan info: invalid frequency 0 (idx 41 out of bounds)
+[  929.022994] ath10k_snoc 18800000.wifi: chan info: invalid frequency 0 (idx 41 out of bounds)
+[  998.652806] ath10k_snoc 18800000.wifi: chan info: invalid frequency 0 (idx 41 out of bounds)
+[ 1000.396193] ath10k_snoc 18800000.wifi: chan info: invalid frequency 0 (idx 41 out of bounds)
+[ 1006.742391] ath10k_snoc 18800000.wifi: chan info: invalid frequency 0 (idx 41 out of bounds)
+[ 1008.486247] ath10k_snoc 18800000.wifi: chan info: invalid frequency 0 (idx 41 out of bounds)
+[ 1058.659290] ath10k_snoc 18800000.wifi: chan info: invalid frequency 0 (idx 41 out of bounds)
+[ 1060.403358] ath10k_snoc 18800000.wifi: chan info: invalid frequency 0 (idx 41 out of bounds)
+[ 1066.748806] ath10k_snoc 18800000.wifi: chan info: invalid frequency 0 (idx 41 out of bounds)
+[ 1068.492502] ath10k_snoc 18800000.wifi: chan info: invalid frequency 0 (idx 41 out of bounds)
+[ 1088.527668] ath10k_snoc 18800000.wifi: chan info: invalid frequency 0 (idx 41 out of bounds)
+[ 1136.861156] ath10k_snoc 18800000.wifi: chan info: invalid frequency 0 (idx 41 out of bounds)
+[ 1178.672875] ath10k_snoc 18800000.wifi: chan info: invalid frequency 0 (idx 41 out of bounds)
+[ 1180.417290] ath10k_snoc 18800000.wifi: chan info: invalid frequency 0 (idx 41 out of bounds)
+[ 1186.658981] ath10k_snoc 18800000.wifi: chan info: invalid frequency 0 (idx 41 out of bounds)
+[ 1188.404298] ath10k_snoc 18800000.wifi: chan info: invalid frequency 0 (idx 41 out of bounds)
+[ 1226.359559] ath10k_snoc 18800000.wifi: chan info: invalid frequency 0 (idx 41 out of bounds)
+[ 1230.180273] ath10k_snoc 18800000.wifi: chan info: invalid frequency 0 (idx 41 out of bounds)
+[ 1231.924084] ath10k_snoc 18800000.wifi: chan info: invalid frequency 0 (idx 41 out of bounds)
+[ 1298.686948] ath10k_snoc 18800000.wifi: chan info: invalid frequency 0 (idx 41 out of bounds)
+[ 1300.431205] ath10k_snoc 18800000.wifi: chan info: invalid frequency 0 (idx 41 out of bounds)
+[ 1306.673939] ath10k_snoc 18800000.wifi: chan info: invalid frequency 0 (idx 41 out of bounds)
+[ 1308.418351] ath10k_snoc 18800000.wifi: chan info: invalid frequency 0 (idx 41 out of bounds)
+[ 1358.693289] ath10k_snoc 18800000.wifi: chan info: invalid frequency 0 (idx 41 out of bounds)
+[ 1360.437840] ath10k_snoc 18800000.wifi: chan info: invalid frequency 0 (idx 41 out of bounds)
+[ 1366.679681] ath10k_snoc 18800000.wifi: chan info: invalid frequency 0 (idx 41 out of bounds)
+[ 1368.423932] ath10k_snoc 18800000.wifi: chan info: invalid frequency 0 (idx 41 out of bounds)
+[ 1409.555157] ath10k_snoc 18800000.wifi: chan info: invalid frequency 0 (idx 41 out of bounds)
+[ 1418.456286] elogind[7517]: Power key pressed short.
+[ 1426.070026] qcom,pmic-typec c440000.spmi:pmic@2:typec@1500: isr: tx_sig
+[ 1427.136149] qcom,pmic-typec c440000.spmi:pmic@2:typec@1500: isr: tx_sig
+[ 1439.760201] ath10k_snoc 18800000.wifi: chan info: invalid frequency 0 (idx 41 out of bounds)
+[ 1478.707169] ath10k_snoc 18800000.wifi: chan info: invalid frequency 0 (idx 41 out of bounds)
+[ 1480.451465] ath10k_snoc 18800000.wifi: chan info: invalid frequency 0 (idx 41 out of bounds)
+[ 1486.694418] ath10k_snoc 18800000.wifi: chan info: invalid frequency 0 (idx 41 out of bounds)
+[ 1488.438232] ath10k_snoc 18800000.wifi: chan info: invalid frequency 0 (idx 41 out of bounds)
+[ 1527.315033] ath10k_snoc 18800000.wifi: chan info: invalid frequency 0 (idx 41 out of bounds)
+[ 1533.081557] ath10k_snoc 18800000.wifi: chan info: invalid frequency 0 (idx 41 out of bounds)
+[ 1534.825887] ath10k_snoc 18800000.wifi: chan info: invalid frequency 0 (idx 41 out of bounds)
+[ 1576.712709] elogind[7517]: New session c40 of user pmos.
+[ 1576.944811] elogind[7517]: Removed session c40.
+[ 1577.696734] ath10k_snoc 18800000.wifi: chan info: invalid frequency 0 (idx 41 out of bounds)
+[ 1592.585309] elogind[7517]: New session c41 of user pmos.

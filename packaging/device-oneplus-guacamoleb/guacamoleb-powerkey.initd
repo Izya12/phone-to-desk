@@ -1,0 +1,17 @@
+#!/sbin/openrc-run
+# guacamoleb-powerkey - wake from SXMO screen-off on a power-button press.
+#
+# Owner-observed 2026-11-26: with elogind's HandlePowerKey=ignore the power key
+# must be handled by the session, but the sway/SXMO binding did not always
+# exist, so a short press did nothing and a screen-off could not be woken.
+# This daemon reads the PMIC power key directly, independent of sway/bonsai.
+
+description="OnePlus 7 power-key wake daemon for SXMO"
+supervisor=supervise-daemon
+name="guacamoleb-powerkey"
+command=/usr/libexec/guacamoleb-powerkey
+respawn_delay=2
+respawn_max=0
+depend() {
+	after tinydm elogind
+}

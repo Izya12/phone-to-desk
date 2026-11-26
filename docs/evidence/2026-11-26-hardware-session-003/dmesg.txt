@@ -1,0 +1,903 @@
+[    0.000000] Booting Linux on physical CPU 0x0000000000 [0x51df805e]
+[    0.000000] Linux version 7.0.0-sm8150-subsys-m2 (root@8df53344f0b9) (Debian clang version 19.1.7 (3+b1), Debian LLD 19.1.7) #1 SMP PREEMPT Thu Nov 26 03:55:33 UTC 2026
+[    0.000000] KASLR enabled
+[    0.000000] random: crng init done
+[    0.000000] Machine model: OnePlus 7
+[    0.000000] efi: UEFI not found.
+[    0.000000] [Firmware Bug]: Kernel image misaligned at boot, please fix your bootloader!
+[    0.000000] Reserved memory: created CMA memory pool at 0x00000000fec00000, size 16 MiB
+[    0.000000] OF: reserved mem: initialized node fastrpc-shared-pool, compatible id shared-dma-pool
+[    0.000000] OF: reserved mem: 0x00000000fec00000..0x00000000ffbfffff (16384 KiB) map reusable fastrpc-shared-pool
+[    0.000000] OF: reserved mem: 0x00000000a9800000..0x00000000a9bfffff (4096 KiB) map non-reusable ramoops@a9800000
+[    0.000000] OF: reserved mem: 0x0000000085700000..0x0000000085cfffff (6144 KiB) nomap non-reusable memory@85700000
+[    0.000000] OF: reserved mem: 0x0000000085d00000..0x0000000085e3ffff (1280 KiB) nomap non-reusable memory@85d00000
+[    0.000000] OF: reserved mem: 0x0000000085f00000..0x0000000085f1ffff (128 KiB) nomap non-reusable memory@85f00000
+[    0.000000] OF: reserved mem: 0x0000000085f20000..0x0000000085f3ffff (128 KiB) nomap non-reusable memory@85f20000
+[    0.000000] OF: reserved mem: 0x0000000086000000..0x00000000861fffff (2048 KiB) nomap non-reusable memory@86000000
+[    0.000000] OF: reserved mem: 0x0000000086200000..0x0000000089afffff (58368 KiB) nomap non-reusable memory@86200000
+[    0.000000] OF: reserved mem: 0x000000008b700000..0x000000008bbfffff (5120 KiB) nomap non-reusable memory@8b700000
+[    0.000000] OF: reserved mem: 0x000000008bc00000..0x000000008bd7ffff (1536 KiB) nomap non-reusable memory@8bc00000
+[    0.000000] OF: reserved mem: 0x000000008bd80000..0x000000008bdfffff (512 KiB) nomap non-reusable memory@8bd80000
+[    0.000000] OF: reserved mem: 0x000000008be00000..0x000000008dbfffff (30720 KiB) nomap non-reusable memory@8be00000
+[    0.000000] OF: reserved mem: 0x000000008dc00000..0x00000000971fffff (153600 KiB) nomap non-reusable memory@8d800000
+[    0.000000] OF: reserved mem: 0x0000000097200000..0x00000000976fffff (5120 KiB) nomap non-reusable memory@96e00000
+[    0.000000] OF: reserved mem: 0x0000000097700000..0x0000000098afffff (20480 KiB) nomap non-reusable memory@97300000
+[    0.000000] OF: reserved mem: 0x0000000098b00000..0x0000000098b0ffff (64 KiB) nomap non-reusable memory@98700000
+[    0.000000] OF: reserved mem: 0x0000000098b10000..0x0000000098b14fff (20 KiB) nomap non-reusable memory@98710000
+[    0.000000] OF: reserved mem: 0x0000000098b15000..0x0000000098b16fff (8 KiB) nomap non-reusable memory@98715000
+[    0.000000] OF: reserved mem: 0x0000000098c00000..0x0000000098cfffff (1024 KiB) nomap non-reusable memory@98800000
+[    0.000000] OF: reserved mem: 0x0000000098d00000..0x000000009a0fffff (20480 KiB) nomap non-reusable memory@98900000
+[    0.000000] OF: reserved mem: 0x000000009e400000..0x000000009f7fffff (20480 KiB) nomap non-reusable memory@9e400000
+[    0.000000] OF: reserved mem: 0x00000000f2901000..0x00000000f2b00fff (2048 KiB) nomap non-reusable memory@f2901000
+[    0.000000] OF: reserved mem: 0x000000009c000000..0x000000009c9a3f7f (9871 KiB) nomap non-reusable memory@9c000000
+[    0.000000] NUMA: Faking a node at [mem 0x0000000080000000-0x000000027fffffff]
+[    0.000000] NODE_DATA(0) allocated [mem 0x27f009740-0x27f00c53f]
+[    0.000000] cma: Reserved 32 MiB at 0x00000000fcc00000
+[    0.000000] psci: probing for conduit method from DT.
+[    0.000000] psci: PSCIv1.1 detected in firmware.
+[    0.000000] psci: Using standard PSCI v0.2 function IDs
+[    0.000000] psci: MIGRATE_INFO_TYPE not supported.
+[    0.000000] psci: SMC Calling Convention v1.1
+[    0.000000] psci: OSI mode supported.
+[    0.000000] psci: [Firmware Bug]: failed to set PC mode: -3
+[    0.000000] Zone ranges:
+[    0.000000]   DMA      [mem 0x0000000080000000-0x00000000ffffffff]
+[    0.000000]   DMA32    empty
+[    0.000000]   Normal   [mem 0x0000000100000000-0x000000027fffffff]
+[    0.000000] Movable zone start for each node
+[    0.000000] Early memory node ranges
+[    0.000000]   node   0: [mem 0x0000000080000000-0x00000000856fffff]
+[    0.000000]   node   0: [mem 0x0000000085700000-0x0000000085e3ffff]
+[    0.000000]   node   0: [mem 0x0000000085e40000-0x0000000085efffff]
+[    0.000000]   node   0: [mem 0x0000000085f00000-0x0000000085f3ffff]
+[    0.000000]   node   0: [mem 0x0000000085f40000-0x0000000085ffffff]
+[    0.000000]   node   0: [mem 0x0000000086000000-0x0000000089afffff]
+[    0.000000]   node   0: [mem 0x0000000089b00000-0x000000008b6fffff]
+[    0.000000]   node   0: [mem 0x000000008b700000-0x0000000098b16fff]
+[    0.000000]   node   0: [mem 0x0000000098b17000-0x0000000098bfffff]
+[    0.000000]   node   0: [mem 0x0000000098c00000-0x000000009a0fffff]
+[    0.000000]   node   0: [mem 0x000000009a100000-0x000000009bffffff]
+[    0.000000]   node   0: [mem 0x000000009c000000-0x000000009c9a2fff]
+[    0.000000]   node   0: [mem 0x000000009c9a4000-0x000000009e3fffff]
+[    0.000000]   node   0: [mem 0x000000009e400000-0x000000009f7fffff]
+[    0.000000]   node   0: [mem 0x000000009f800000-0x00000000bbafffff]
+[    0.000000]   node   0: [mem 0x00000000c0000000-0x00000000f2900fff]
+[    0.000000]   node   0: [mem 0x00000000f2901000-0x00000000f2b00fff]
+[    0.000000]   node   0: [mem 0x00000000f2b01000-0x000000027fffffff]
+[    0.000000] Initmem setup node 0 [mem 0x0000000080000000-0x000000027fffffff]
+[    0.000000] On node 0, zone DMA: 1 pages in unavailable ranges
+[    0.000000] On node 0, zone DMA: 17664 pages in unavailable ranges
+[    0.000000] percpu: Embedded 34 pages/cpu s100760 r8192 d30312 u139264
+[    0.000000] pcpu-alloc: s100760 r8192 d30312 u139264 alloc=34*4096
+[    0.000000] pcpu-alloc: [0] 0 [0] 1 [0] 2 [0] 3 [0] 4 [0] 5 [0] 6 [0] 7 
+[    0.000000] Detected VIPT I-cache on CPU0
+[    0.000000] CPU features: detected: GICv3 CPU interface
+[    0.000000] CPU features: kernel page table isolation forced ON by KASLR
+[    0.000000] CPU features: detected: Kernel page table isolation (KPTI)
+[    0.000000] CPU features: detected: ARM errata 1165522, 1319367, or 1530923
+[    0.000000] alternatives: applying boot alternatives
+[    0.000000] Kernel command line: quiet splash plymouth.ignore-serial-consoles plymouth.prefer-fbcon pmos_boot_uuid=2c7390a1-0a2c-45ac-a723-457f7fd3dd65 pmos_root_uuid=1068bfc7-40ba-43ec-89d3-d3be21571a70 pmos_rootfsopts=defaults lk_version=V1.0 oplus_ftm_mode=ftmrecovery androidboot.startupmode=dc_charger androidboot.mode=recovery printk.disable_uart=1 phx_rus_conf.main_on=1 phx_rus_conf.recovery_method=2 phx_rus_conf.kernel_time=240 phx_rus_conf.android_time=250 smooth_soc_switch=0 simcardnum.doublesim=1 androidboot.prjname=18857 esim.status=0 androidboot.verifiedbootstate=orange androidboot.keymaster=1 root=PARTUUID=764f4c5b-a2ed-45b4-c3f4-0ddd12fc7187 androidboot.bootdevice=1d84000.ufshc androidboot.fstab_suffix=default androidboot.serialno=37d5a1f7 androidboot.baseband=msm msm_drm.dsi_display0=dsi_samsung_s6e3fc2x01_cmd_display: androidboot.slot_suffix=_a skip_initramfs rootwait ro init=/init panel_type=normal androidboot.mode=recovery androidboot.recoveryreason=000 androidboot.project_codename=guacamoleb \
+[    0.000000] Kernel command line: androidboot.hw_version=14 androidboot.rf_version=1 androidboot.prj_version=18857 androidboot.platform_id=339 androidboot.platform_name=SM8150 androidboot.startupmode=dc_charger androidboot.enable_dm_verity=1 androidboot.at_location=factory androidboot.power_cut_test=1 androidboot.secboot=enabled androidboot.battery.absent=false androidboot.rpmb_enable=true androidboot.type=sdebug debug androidboot.prmec=true androidboot.opcarrier=none androidboot.oplus.brand=OnePlus androidboot.cust=0
+[    0.000000] Unknown kernel command line parameters "pmos_boot_uuid=2c7390a1-0a2c-45ac-a723-457f7fd3dd65 pmos_root_uuid=1068bfc7-40ba-43ec-89d3-d3be21571a70 pmos_rootfsopts=defaults lk_version=V1.0 oplus_ftm_mode=ftmrecovery smooth_soc_switch=0 panel_type=normal", will be passed to user space.
+[    0.000000] printk: log buffer data + meta data: 131072 + 458752 = 589824 bytes
+[    0.000000] Dentry cache hash table entries: 1048576 (order: 11, 8388608 bytes, linear)
+[    0.000000] Inode-cache hash table entries: 524288 (order: 10, 4194304 bytes, linear)
+[    0.000000] software IO TLB: area num 8.
+[    0.000000] software IO TLB: mapped [mem 0x00000000f8c00000-0x00000000fcc00000] (64MB)
+[    0.000000] Fallback order for Node 0: 0 
+[    0.000000] Built 1 zonelists, mobility grouping on.  Total pages: 2079487
+[    0.000000] Policy zone: Normal
+[    0.000000] mem auto-init: stack:all(zero), heap alloc:off, heap free:off
+[    0.000000] SLUB: HWalign=64, Order=0-3, MinObjects=0, CPUs=8, Nodes=1
+[    0.000000] rcu: Preemptible hierarchical RCU implementation.
+[    0.000000] rcu: 	RCU event tracing is enabled.
+[    0.000000] 	Trampoline variant of Tasks RCU enabled.
+[    0.000000] 	Tracing variant of Tasks RCU enabled.
+[    0.000000] rcu: RCU calculated value of scheduler-enlistment delay is 100 jiffies.
+[    0.000000] RCU Tasks: Setting shift to 3 and lim to 1 rcu_task_cb_adjust=1 rcu_task_cpu_ids=8.
+[    0.000000] NR_IRQS: 64, nr_irqs: 64, preallocated irqs: 0
+[    0.000000] GICv3: 928 SPIs implemented
+[    0.000000] GICv3: 0 Extended SPIs implemented
+[    0.000000] Root IRQ handler: gic_handle_irq
+[    0.000000] GICv3: GICv3 features: 16 PPIs
+[    0.000000] GICv3: GICD_CTLR.DS=0, SCR_EL3.FIQ=1
+[    0.000000] GICv3: CPU0: found redistributor 0 region 0:0x0000000017a60000
+[    0.000000] ITS: No ITS available, not enabling LPIs
+[    0.000000] rcu: srcu_init: Setting srcu_struct sizes based on contention.
+[    0.000000] arch_timer: cp15 timer running at 19.20MHz (virt).
+[    0.000000] clocksource: arch_sys_counter: mask: 0xffffffffffffff max_cycles: 0x46d987e47, max_idle_ns: 440795202767 ns
+[    0.000000] sched_clock: 56 bits at 19MHz, resolution 52ns, wraps every 4398046511078ns
+[    0.000365] Console: colour dummy device 80x25
+[    0.000377] printk: legacy console [tty0] enabled
+[    0.001352] Calibrating delay loop (skipped), value calculated using timer frequency.. 38.40 BogoMIPS (lpj=19200)
+[    0.001374] pid_max: default: 32768 minimum: 301
+[    0.001818] LSM support for eBPF active
+[    0.001939] Mount-cache hash table entries: 16384 (order: 5, 131072 bytes, linear)
+[    0.001968] Mountpoint-cache hash table entries: 16384 (order: 5, 131072 bytes, linear)
+[    0.002276] VFS: Finished mounting rootfs on nullfs
+[    0.004136] rcu: Hierarchical SRCU implementation.
+[    0.004148] rcu: 	Max phase no-delay instances is 400.
+[    0.004302] Timer migration: 1 hierarchy levels; 8 children per group; 1 crossnode level
+[    0.004997] EFI services will not be available.
+[    0.005259] smp: Bringing up secondary CPUs ...
+[    0.006468] Detected VIPT I-cache on CPU1
+[    0.006624] GICv3: CPU1: found redistributor 100 region 0:0x0000000017a80000
+[    0.006680] CPU1: Booted secondary processor 0x0000000100 [0x51df805e]
+[    0.007819] Detected VIPT I-cache on CPU2
+[    0.007951] GICv3: CPU2: found redistributor 200 region 0:0x0000000017aa0000
+[    0.007992] CPU2: Booted secondary processor 0x0000000200 [0x51df805e]
+[    0.009167] Detected VIPT I-cache on CPU3
+[    0.009290] GICv3: CPU3: found redistributor 300 region 0:0x0000000017ac0000
+[    0.009326] CPU3: Booted secondary processor 0x0000000300 [0x51df805e]
+[    0.011040] CPU features: detected: Spectre-v2
+[    0.011070] CPU features: detected: Spectre-v4
+[    0.011084] CPU features: detected: Spectre-BHB
+[    0.011092] CPU features: detected: ARM erratum 1418040
+[    0.011103] Detected PIPT I-cache on CPU4
+[    0.011341] GICv3: CPU4: found redistributor 400 region 0:0x0000000017ae0000
+[    0.011368] arch_timer: Enabling local workaround for ARM erratum 1418040
+[    0.011400] CPU4: Booted secondary processor 0x0000000400 [0x51df804e]
+[    0.012984] Detected PIPT I-cache on CPU5
+[    0.013121] GICv3: CPU5: found redistributor 500 region 0:0x0000000017b00000
+[    0.013140] arch_timer: Enabling local workaround for ARM erratum 1418040
+[    0.013163] CPU5: Booted secondary processor 0x0000000500 [0x51df804e]
+[    0.014715] Detected PIPT I-cache on CPU6
+[    0.014852] GICv3: CPU6: found redistributor 600 region 0:0x0000000017b20000
+[    0.014871] arch_timer: Enabling local workaround for ARM erratum 1418040
+[    0.014892] CPU6: Booted secondary processor 0x0000000600 [0x51df804e]
+[    0.016925] Detected PIPT I-cache on CPU7
+[    0.017046] GICv3: CPU7: found redistributor 700 region 0:0x0000000017b40000
+[    0.017064] arch_timer: Enabling local workaround for ARM erratum 1418040
+[    0.017085] CPU7: Booted secondary processor 0x0000000700 [0x51df804e]
+[    0.017159] smp: Brought up 1 node, 8 CPUs
+[    0.017358] SMP: Total of 8 processors activated.
+[    0.017366] CPU: All CPU(s) started at EL1
+[    0.017388] CPU features: detected: 32-bit EL0 Support
+[    0.017398] CPU features: detected: Data cache clean to the PoU not required for I/D coherence
+[    0.017411] CPU features: detected: Common not Private translations
+[    0.017420] CPU features: detected: CRC32 instructions
+[    0.017433] CPU features: detected: RCpc load-acquire (LDAPR)
+[    0.017442] CPU features: detected: LSE atomic instructions
+[    0.017452] CPU features: detected: Privileged Access Never
+[    0.017461] CPU features: detected: PMUv3
+[    0.017468] CPU features: detected: RAS Extension Support
+[    0.017479] CPU features: detected: XNX
+[    0.017566] alternatives: applying system-wide alternatives
+[    0.024439] CPU features: detected: Hardware dirty bit management on CPU4-7
+[    0.024773] Memory: 7639264K/8317948K available (19776K kernel code, 4506K rwdata, 17508K rodata, 1664K init, 485K bss, 623244K reserved, 49152K cma-reserved)
+[    0.027473] devtmpfs: initialized
+[    0.040152] clocksource: jiffies: mask: 0xffffffff max_cycles: 0xffffffff, max_idle_ns: 1911260446275000 ns
+[    0.040186] posixtimers hash table entries: 4096 (order: 4, 65536 bytes, linear)
+[    0.040246] futex hash table entries: 2048 (131072 bytes on 1 NUMA nodes, total 128 KiB, linear).
+[    0.040530] 2G module region forced by RANDOMIZE_MODULE_REGION_FULL
+[    0.040541] 0 pages in range for non-PLT usage
+[    0.040544] 513248 pages in range for PLT usage
+[    0.041419] DMI not present or invalid.
+[    0.043417] NET: Registered PF_NETLINK/PF_ROUTE protocol family
+[    0.044208] DMA: preallocated 1024 KiB GFP_KERNEL pool for atomic allocations
+[    0.044339] DMA: preallocated 1024 KiB GFP_KERNEL|GFP_DMA pool for atomic allocations
+[    0.044385] audit: initializing netlink subsys (disabled)
+[    0.044480] audit: type=2000 audit(0.037:1): state=initialized audit_enabled=0 res=1
+[    0.046195] thermal_sys: Registered thermal governor 'step_wise'
+[    0.046201] thermal_sys: Registered thermal governor 'power_allocator'
+[    0.046257] cpuidle: using governor menu
+[    0.046592] hw-breakpoint: found 6 breakpoint and 4 watchpoint registers.
+[    0.046745] ASID allocator initialised with 32768 entries
+[    0.047496] Serial: AMBA PL011 UART driver
+[    0.048070] pstore: Using crash dump compression: deflate
+[    0.048085] printk: legacy console [ramoops-1] enabled
+[    0.048786] pstore: Registered ramoops as persistent store backend
+[    0.048799] ramoops: using 0x400000@0xa9800000, ecc: 0
+[    0.051284] CPUidle PSCI: Initialized CPU PM domain topology using OSI mode
+[    0.059905] /soc@0/ufshc@1d84000: Fixed dependency cycle(s) with /soc@0/phy@1d87000
+[    0.059940] /soc@0/phy@1d87000: Fixed dependency cycle(s) with /soc@0/ufshc@1d84000
+[    0.060476] /soc@0/display-subsystem@ae00000/phy@ae94400: Fixed dependency cycle(s) with /soc@0/clock-controller@af00000
+[    0.060512] /soc@0/clock-controller@af00000: Fixed dependency cycle(s) with /soc@0/display-subsystem@ae00000/phy@ae94400
+[    0.060641] /soc@0/interrupt-controller@17a00000: Fixed dependency cycle(s) with /soc@0/interrupt-controller@17a00000
+[    0.063222] /soc@0/ufshc@1d84000: Fixed dependency cycle(s) with /soc@0/phy@1d87000
+[    0.063419] /soc@0/ufshc@1d84000: Fixed dependency cycle(s) with /soc@0/phy@1d87000
+[    0.063474] /soc@0/phy@1d87000: Fixed dependency cycle(s) with /soc@0/ufshc@1d84000
+[    0.066353] /soc@0/funnel@6041000: Fixed dependency cycle(s) with /soc@0/stm@6002000/out-ports/port
+[    0.066527] /soc@0/funnel@6045000: Fixed dependency cycle(s) with /soc@0/funnel@6043000/out-ports/port
+[    0.066554] /soc@0/funnel@6045000: Fixed dependency cycle(s) with /soc@0/funnel@6042000/out-ports/port
+[    0.066581] /soc@0/funnel@6045000: Fixed dependency cycle(s) with /soc@0/funnel@6041000/out-ports/port
+[    0.066715] /soc@0/etf@6047000: Fixed dependency cycle(s) with /soc@0/funnel@6045000/out-ports/port
+[    0.066741] /soc@0/etf@6047000: Fixed dependency cycle(s) with /soc@0/replicator@6046000/in-ports/port
+[    0.066829] /soc@0/etr@6048000: Fixed dependency cycle(s) with /soc@0/replicator@6046000/out-ports/port@0
+[    0.066917] /soc@0/replicator@604a000: Fixed dependency cycle(s) with /soc@0/replicator@6046000/out-ports/port@1
+[    0.067011] /soc@0/funnel@6b08000: Fixed dependency cycle(s) with /soc@0/replicator@604a000/out-ports/port@1
+[    0.067118] /soc@0/etf@6b09000: Fixed dependency cycle(s) with /soc@0/funnel@6b08000/out-ports/port
+[    0.067220] /soc@0/replicator@6b0a000: Fixed dependency cycle(s) with /soc@0/etf@6b09000/out-ports/port
+[    0.067272] /soc@0/replicator@6b0a000: Fixed dependency cycle(s) with /soc@0/funnel@6042000/in-ports/port@4
+[    0.067688] /soc@0/funnel@7800000: Fixed dependency cycle(s) with /soc@0/etm@7740000/out-ports/port
+[    0.067712] /soc@0/funnel@7800000: Fixed dependency cycle(s) with /soc@0/etm@7640000/out-ports/port
+[    0.067735] /soc@0/funnel@7800000: Fixed dependency cycle(s) with /soc@0/etm@7540000/out-ports/port
+[    0.067758] /soc@0/funnel@7800000: Fixed dependency cycle(s) with /soc@0/etm@7440000/out-ports/port
+[    0.067781] /soc@0/funnel@7800000: Fixed dependency cycle(s) with /soc@0/etm@7340000/out-ports/port
+[    0.067804] /soc@0/funnel@7800000: Fixed dependency cycle(s) with /soc@0/etm@7240000/out-ports/port
+[    0.067827] /soc@0/funnel@7800000: Fixed dependency cycle(s) with /soc@0/etm@7140000/out-ports/port
+[    0.067849] /soc@0/funnel@7800000: Fixed dependency cycle(s) with /soc@0/etm@7040000/out-ports/port
+[    0.067943] /soc@0/funnel@7810000: Fixed dependency cycle(s) with /soc@0/funnel@7800000/out-ports/port
+[    0.068021] /soc@0/funnel@7810000: Fixed dependency cycle(s) with /soc@0/funnel@6043000/in-ports/port@2
+[    0.069855] /soc@0/display-subsystem@ae00000: Fixed dependency cycle(s) with /soc@0/clock-controller@af00000
+[    0.070322] /soc@0/display-subsystem@ae00000/phy@ae94400: Fixed dependency cycle(s) with /soc@0/clock-controller@af00000
+[    0.070492] /soc@0/display-subsystem@ae00000/phy@ae94400: Fixed dependency cycle(s) with /soc@0/clock-controller@af00000
+[    0.070609] /soc@0/display-subsystem@ae00000: Fixed dependency cycle(s) with /soc@0/clock-controller@af00000
+[    0.070675] /soc@0/clock-controller@af00000: Fixed dependency cycle(s) with /soc@0/display-subsystem@ae00000/phy@ae94400
+[    0.079134] /soc@0/rsc@18200000/pm8150-rpmh-regulators: Fixed dependency cycle(s) with /soc@0/rsc@18200000/pm8150-rpmh-regulators/smps5
+[    0.079173] /soc@0/rsc@18200000/pm8150-rpmh-regulators: Fixed dependency cycle(s) with /soc@0/rsc@18200000/pm8150-rpmh-regulators/smps6
+[    0.079341] /soc@0/rsc@18200000/pm8150l-rpmh-regulators: Fixed dependency cycle(s) with /soc@0/rsc@18200000/pm8150l-rpmh-regulators/bob
+[    0.079368] /soc@0/rsc@18200000/pm8150l-rpmh-regulators: Fixed dependency cycle(s) with /soc@0/rsc@18200000/pm8150l-rpmh-regulators/smps8
+[    0.084816] HugeTLB: registered 1.00 GiB page size, pre-allocated 0 pages
+[    0.084835] HugeTLB: 0 KiB vmemmap can be freed for a 1.00 GiB page
+[    0.084848] HugeTLB: registered 32.0 MiB page size, pre-allocated 0 pages
+[    0.084859] HugeTLB: 0 KiB vmemmap can be freed for a 32.0 MiB page
+[    0.084870] HugeTLB: registered 2.00 MiB page size, pre-allocated 0 pages
+[    0.084881] HugeTLB: 0 KiB vmemmap can be freed for a 2.00 MiB page
+[    0.084892] HugeTLB: registered 64.0 KiB page size, pre-allocated 0 pages
+[    0.084902] HugeTLB: 0 KiB vmemmap can be freed for a 64.0 KiB page
+[    0.102726] raid6: neonx8   gen()  3757 MB/s
+[    0.119782] raid6: neonx4   gen()  3771 MB/s
+[    0.136841] raid6: neonx2   gen()  3401 MB/s
+[    0.153897] raid6: neonx1   gen()  2658 MB/s
+[    0.170958] raid6: int64x8  gen()  1450 MB/s
+[    0.188007] raid6: int64x4  gen()  1724 MB/s
+[    0.205076] raid6: int64x2  gen()  1444 MB/s
+[    0.222121] raid6: int64x1  gen()  1201 MB/s
+[    0.222132] raid6: using algorithm neonx4 gen() 3771 MB/s
+[    0.239178] raid6: .... xor() 2915 MB/s, rmw enabled
+[    0.239191] raid6: using neon recovery algorithm
+[    0.239336] ACPI: Interpreter disabled.
+[    0.243042] iommu: Default domain type: Translated
+[    0.243059] iommu: DMA domain TLB invalidation policy: strict mode
+[    0.244463] SCSI subsystem initialized
+[    0.244591] usbcore: registered new interface driver usbfs
+[    0.244616] usbcore: registered new interface driver hub
+[    0.244648] usbcore: registered new device driver usb
+[    0.244757] pps_core: LinuxPPS API ver. 1 registered
+[    0.244767] pps_core: Software ver. 5.3.6 - Copyright 2005-2007 Rodolfo Giometti <giometti@linux.it>
+[    0.244782] PTP clock support registered
+[    0.244820] EDAC MC: Ver: 3.0.0
+[    0.245006] scmi_core: SCMI protocol bus registered
+[    0.245175] qcom_scm firmware:scm: SHM Bridge not supported
+[    0.245204] qcom_scm: convention: smc arm 64
+[    0.245651] qcom_scm firmware:scm: qseecom: found qseecom with version 0x1400000
+[    0.245677] qcom_scm firmware:scm: qseecom: untested machine, skipping
+[    0.246913] vgaarb: loaded
+[    0.247271] clocksource: Switched to clocksource arch_sys_counter
+[    0.247515] VFS: Disk quotas dquot_6.6.0
+[    0.247538] VFS: Dquot-cache hash table entries: 512 (order 0, 4096 bytes)
+[    0.247766] pnp: PnP ACPI: disabled
+[    0.251879] NET: Registered PF_INET protocol family
+[    0.252033] IP idents hash table entries: 131072 (order: 8, 1048576 bytes, linear)
+[    0.256084] tcp_listen_portaddr_hash hash table entries: 4096 (order: 4, 65536 bytes, linear)
+[    0.256206] Table-perturb hash table entries: 65536 (order: 6, 262144 bytes, linear)
+[    0.256223] TCP established hash table entries: 65536 (order: 7, 524288 bytes, linear)
+[    0.256969] TCP bind hash table entries: 65536 (order: 9, 2097152 bytes, linear)
+[    0.260082] TCP: Hash tables configured (established 65536 bind 65536)
+[    0.260148] UDP hash table entries: 4096 (order: 6, 262144 bytes, linear)
+[    0.260695] UDP-Lite hash table entries: 4096 (order: 6, 262144 bytes, linear)
+[    0.261317] NET: Registered PF_UNIX/PF_LOCAL protocol family
+[    0.261597] RPC: Registered named UNIX socket transport module.
+[    0.261609] RPC: Registered udp transport module.
+[    0.261617] RPC: Registered tcp transport module.
+[    0.261625] RPC: Registered tcp-with-tls transport module.
+[    0.261634] RPC: Registered tcp NFSv4.1 backchannel transport module.
+[    0.261649] PCI: CLS 0 bytes, default 64
+[    0.261811] Trying to unpack rootfs image as initramfs...
+[    0.266412] kvm [1]: HYP mode not available
+[    0.267319] Initialise system trusted keyrings
+[    0.267453] workingset: timestamp_bits=42 max_order=21 bucket_order=0
+[    0.267767] squashfs: version 4.0 (2009/01/31) Phillip Lougher
+[    0.267965] NFS: Registering the id_resolver key type
+[    0.267986] Key type id_resolver registered
+[    0.267996] Key type id_legacy registered
+[    0.268017] nfs4filelayout_init: NFSv4 File Layout Driver Registering...
+[    0.268034] nfs4flexfilelayout_init: NFSv4 Flexfile Layout Driver Registering...
+[    0.268623] Key type cifs.idmap registered
+[    0.308288] NET: Registered PF_ALG protocol family
+[    0.308317] xor: measuring software checksum speed
+[    0.308922]    8regs           :  5511 MB/sec
+[    0.309532]    32regs          :  5481 MB/sec
+[    0.310100]    arm64_neon      :  5890 MB/sec
+[    0.310109] xor: using function: arm64_neon (5890 MB/sec)
+[    0.310125] Key type asymmetric registered
+[    0.310135] Asymmetric key parser 'x509' registered
+[    0.310145] Asymmetric key parser 'pkcs8' registered
+[    0.310213] Block layer SCSI generic (bsg) driver version 0.4 loaded (major 241)
+[    0.310341] io scheduler mq-deadline registered
+[    0.310359] io scheduler kyber registered
+[    0.310401] io scheduler bfq registered
+[    0.316724] ledtrig-cpu: registered to indicate activity on CPUs
+[    0.317685] simple-framebuffer 9c000000.framebuffer: framebuffer at 0x9c000000, 0x9a3f80 bytes
+[    0.317709] simple-framebuffer 9c000000.framebuffer: format=a8r8g8b8, mode=1080x2340x32, linelength=4320
+[    0.322662] Console: switching to colour frame buffer device 135x146
+[    0.327618] simple-framebuffer 9c000000.framebuffer: fb0: simplefb registered!
+[    0.336742] qcom-ice 1d90000.crypto: Found QC Inline Crypto Engine (ICE) v3.1.79
+[    0.336807] qcom-ice 1d90000.crypto: A supported HWKM is not present. Supporting raw keys only.
+[    0.340917] Serial: 8250/16550 driver, 4 ports, IRQ sharing enabled
+[    0.342545] msm_serial: driver initialized
+[    0.342712] STM32 USART driver initialized
+[    0.343832] arm-smmu 2ca0000.iommu: probing hardware configuration...
+[    0.343872] arm-smmu 2ca0000.iommu: SMMUv2 with:
+[    0.343920] arm-smmu 2ca0000.iommu: 	stage 1 translation
+[    0.343957] arm-smmu 2ca0000.iommu: 	non-coherent table walk
+[    0.343986] arm-smmu 2ca0000.iommu: 	(IDR0.CTTW overridden by FW configuration)
+[    0.344022] arm-smmu 2ca0000.iommu: 	stream matching with 6 register groups
+[    0.344079] arm-smmu 2ca0000.iommu: 	5 context banks (0 stage-2 only)
+[    0.344138] arm-smmu 2ca0000.iommu: 	Supported page sizes: 0x61311000
+[    0.344179] arm-smmu 2ca0000.iommu: 	Stage-1: 48-bit VA -> 48-bit IPA
+[    0.344322] arm-smmu 2ca0000.iommu: 	preserved 0 boot mappings
+[    0.345637] platform 2c00000.gpu: Adding to iommu group 0
+[    0.345857] platform 2c6a000.gmu: Adding to iommu group 1
+[    0.349303] arm-smmu 15000000.iommu: probing hardware configuration...
+[    0.349348] arm-smmu 15000000.iommu: SMMUv2 with:
+[    0.349386] arm-smmu 15000000.iommu: 	stage 1 translation
+[    0.349423] arm-smmu 15000000.iommu: 	coherent table walk
+[    0.349452] arm-smmu 15000000.iommu: 	stream matching with 94 register groups
+[    0.349517] arm-smmu 15000000.iommu: 	56 context banks (0 stage-2 only)
+[    0.350445] arm-smmu 15000000.iommu: 	Supported page sizes: 0x61311000
+[    0.350488] arm-smmu 15000000.iommu: 	Stage-1: 48-bit VA -> 48-bit IPA
+[    0.350578] arm-smmu 15000000.iommu: 	preserved 0 boot mappings
+[    0.354171] platform 8c0000.geniqup: Adding to iommu group 2
+[    0.354372] platform ac0000.geniqup: Adding to iommu group 3
+[    0.354548] platform c00000.dma-controller: Adding to iommu group 4
+[    0.354721] platform cc0000.geniqup: Adding to iommu group 5
+[    0.354904] platform 1d84000.ufshc: Adding to iommu group 6
+[    0.355336] platform 1dc4000.dma-controller: Adding to iommu group 7
+[    0.355729] platform 1dfa000.crypto: Adding to iommu group 7
+[    0.355949] platform 1e40000.ipa: Adding to iommu group 8
+[    0.356160] platform ae00000.display-subsystem: Adding to iommu group 9
+[    0.356372] platform 17184000.dma-controller: Adding to iommu group 10
+[    0.356541] platform 171c0000.slim-ngd: Adding to iommu group 10
+[    0.356769] platform 18800000.wifi: Adding to iommu group 11
+[    0.357197] platform acb3000.camss: Adding to iommu group 12
+[    0.359449] amba 6048000.etr: Adding to iommu group 13
+[    0.368262] brd: module loaded
+[    0.371111] loop: module loaded
+[    0.371993] spmi_pmic_arb c440000.spmi: PMIC arbiter version v5 (0x50000000)
+[    0.382930] tun: Universal TUN/TAP device driver, 1.6
+[    0.383178] thunder_xcv, ver 1.0
+[    0.383218] thunder_bgx, ver 1.0
+[    0.383253] nicpf, ver 1.0
+[    0.383297] e1000: Intel(R) PRO/1000 Network Driver
+[    0.383320] e1000: Copyright (c) 1999-2006 Intel Corporation.
+[    0.383362] e1000e: Intel(R) PRO/1000 Network Driver
+[    0.383384] e1000e: Copyright(c) 1999 - 2015 Intel Corporation.
+[    0.383506] sky2: driver version 1.30
+[    0.383807] VFIO - User Level meta-driver version: 0.3
+[    0.384768] usbcore: registered new interface driver usb-storage
+[    0.391015] i2c_dev: i2c /dev entries driver
+[    0.392229] input: pm8941_pwrkey as /devices/platform/soc@0/c440000.spmi/spmi-0/0-00/c440000.spmi:pmic@0:pon@800/c440000.spmi:pmic@0:pon@800:pwrkey/input/input0
+[    0.400803] device-mapper: ioctl: 4.50.0-ioctl (2025-04-28) initialised: dm-devel@lists.linux.dev
+[    0.401977] sdhci: Secure Digital Host Controller Interface driver
+[    0.402011] sdhci: Copyright(c) Pierre Ossman
+[    0.402085] Synopsys Designware Multimedia Card Interface Driver
+[    0.402195] sdhci-pltfm: SDHCI platform and OF driver helper
+[    0.403250] clocksource: arch_mmio_counter: mask: 0xffffffffffffff max_cycles: 0x46d987e47, max_idle_ns: 440795202767 ns
+[    0.403314] arch-timer-mmio 17c20000.timer: mmio timer running at 19.20MHz (virt)
+[    0.403544] hid: raw HID events driver (C) Jiri Kosina
+[    0.407114] hw perfevents: enabled with armv8_pmuv3 PMU driver, 7 (0,8000003f) counters available
+[    0.466036] NET: Registered PF_PACKET protocol family
+[    0.466151] Key type dns_resolver registered
+[    0.474105] registered taskstats version 1
+[    0.474606] Loading compiled-in X.509 certificates
+[    0.481724] Demotion targets for Node 0: null
+[    0.481859] Key type .fscrypt registered
+[    0.481881] Key type fscrypt-provisioning registered
+[    0.483177] Btrfs loaded, zoned=no, fsverity=no
+[    0.496313] cpu cpu0: EM: created perf domain
+[    0.521777] cpu cpu4: EM: created perf domain
+[    0.526453] Freeing initrd memory: 8496K
+[    0.542775] cpu cpu7: EM: created perf domain
+[    0.558487] regulator-cam1-vdig GPIO handle specifies active low - ignored
+[    0.566688] geni_i2c c80000.i2c: Bus frequency not specified, default to 100kHz.
+[    0.568957] c8c000.serial: ttyHS0 at MMIO 0xc8c000 (irq = 135, base_baud = 0) is a MSM
+[    0.569126] serial serial0: tty port ttyHS0 registered
+[    0.574008] bob: Setting 3008000-4000000uV
+[    0.574425] smps8: Setting 1352000-1352000uV
+[    0.574587] ldo1: Setting 1800000-1800000uV
+[    0.575032] ldo2: Setting 1304000-1304000uV
+[    0.575437] ldo3: Setting 1200000-1200000uV
+[    0.575855] ldo4: Setting 1704000-2928000uV
+[    0.576347] ldo5: Setting 1704000-2928000uV
+[    0.576770] ldo6: Setting 1800000-2960000uV
+[    0.577065] ldo7: Setting 2856000-3104000uV
+[    0.577387] ldo8: Setting 1800000-1800000uV
+[    0.577597] ldo9: Setting 2704000-2960000uV
+[    0.577805] ldo10: Setting 3000000-3312000uV
+[    0.578009] ldo11: Setting 3000000-3312000uV
+[    0.596881] /soc@0/display-subsystem@ae00000/displayport-controller@ae90000: Fixed dependency cycle(s) with /soc@0/phy@88e8000/ports/port@2
+[    0.596951] /soc@0/display-subsystem@ae00000/displayport-controller@ae90000: Fixed dependency cycle(s) with /soc@0/display-subsystem@ae00000/display-controller@ae01000/ports/port@2
+[    0.597067] /soc@0/display-subsystem@ae00000/displayport-controller@ae90000: Fixed dependency cycle(s) with /soc@0/phy@88e8000
+[    0.599136] /soc@0/display-subsystem@ae00000/dsi@ae94000: Fixed dependency cycle(s) with /soc@0/display-subsystem@ae00000/dsi@ae94000/panel@0/port
+[    0.599225] /soc@0/display-subsystem@ae00000/dsi@ae94000: Fixed dependency cycle(s) with /soc@0/display-subsystem@ae00000/display-controller@ae01000/ports/port@0
+[    0.608318] platform a600000.usb: Adding to iommu group 14
+[    0.608568] /soc@0/usb@a6f8800/usb@a600000: Fixed dependency cycle(s) with /soc@0/phy@88e8000/ports/port@1
+[    0.608638] /soc@0/usb@a6f8800/usb@a600000: Fixed dependency cycle(s) with /soc@0/phy@88e8000
+[    0.610619] qcom-smbx-charger c440000.spmi:pmic@2:charger@1000: Generation SMB5
+[    0.626105] regulator-cam2-vdig GPIO handle specifies active low - ignored
+[    0.627001] smps5: Setting 1904000-2040000uV
+[    0.627114] smps6: Setting 920000-1128000uV
+[    0.627220] ldo1: Setting 752000-752000uV
+[    0.627313] qcom-rpmh-regulator 18200000.rsc:pm8009-rpmh-regulators: ldo2: could not find RPMh address for resource ldof2
+[    0.627500] ldo2: Setting 3072000-3072000uV
+[    0.627632] ldo3: Setting 480000-932000uV
+[    0.628896] ldo5: Setting 880000-880000uV
+[    0.630212] ldo6: Setting 1200000-1200000uV
+[    0.631498] ldo7: Setting 1800000-1800000uV
+[    0.632563] ldo9: Setting 1200000-1200000uV
+[    0.633936] ldo10: Setting 2504000-2960000uV
+[    0.635061] ldo11: Setting 800000-800000uV
+[    0.635795] ldo12: Setting 1800000-1800000uV
+[    0.636984] ldo13: Setting 2704000-2704000uV
+[    0.637894] input: gpio-keys as /devices/platform/gpio-keys/input/input1
+[    0.637987] ldo14: Setting 1800000-1880000uV
+[    0.639548] ldo15: Setting 1704000-1704000uV
+[    0.640858] ldo16: Setting 2704000-2960000uV
+[    0.642057] ldo17: Setting 3008000-3008000uV
+[    0.644292] ufshcd-qcom 1d84000.ufshc: ufshcd_populate_vreg: Unable to find vdd-hba-supply regulator, assuming enabled
+[    0.670195] clk: Disabling unused clocks
+[    0.671045] PM: genpd: Disabling unused power domains
+[    0.671943] Freeing unused kernel memory: 1664K
+[    0.672536] Run /init as init process
+[    0.673083]   with arguments:
+[    0.673628]     /init
+[    0.674167]   with environment:
+[    0.674704]     HOME=/
+[    0.675235]     TERM=linux
+[    0.675764]     pmos_boot_uuid=2c7390a1-0a2c-45ac-a723-457f7fd3dd65
+[    0.676297]     pmos_root_uuid=1068bfc7-40ba-43ec-89d3-d3be21571a70
+[    0.676825]     pmos_rootfsopts=defaults
+[    0.677350]     lk_version=V1.0
+[    0.677869]     oplus_ftm_mode=ftmrecovery
+[    0.678388]     smooth_soc_switch=0
+[    0.678902]     panel_type=normal
+[    0.718854] syslogd started: BusyBox v1.38.0
+[    0.721174] [pmOS-rd]:   ❬❬ PMOS STAGE 1 ❭❭
+[    0.723325] [pmOS-rd]: initramfs version: 3.12.7-r0
+[    0.725459] [pmOS-rd]:   ❬❬ PMOS STAGE 2 ❭❭
+[    0.734740] udevd[150]: starting version 3.2.14
+[    0.743034] udevd[152]: starting eudev-3.2.14
+[    0.776244] rmi4_i2c 1-0020: registering I2C-connected sensor
+[    0.922378] rmi4_f01 rmi4-00.fn01: found RMI device, manufacturer: Synaptics, product: S3706B, fw id: 2941235
+[    0.952213] [pmOS-rd]: Setting framebuffer mode to: U:1080x2340p-0
+[    0.957638] input: Synaptics S3706B as /devices/platform/soc@0/cc0000.geniqup/c80000.i2c/i2c-1/1-0020/rmi4-00/input/input2
+[    0.965096] ufshcd-qcom 1d84000.ufshc: ufshcd_populate_vreg: Unable to find vdd-hba-supply regulator, assuming enabled
+[    0.975203] scsi host0: ufshcd
+[    0.996540] [pmOS-rd]: couldn't open /dev/input/: No such file or directory
+[    0.997292] [pmOS-rd]: couldn't open /dev/input/: No such file or directory
+[    1.156738] scsi 0:0:0:49488: Well-known LUN    SAMSUNG  KLUEG8UHDB-C2D1  0400 PQ: 0 ANSI: 6
+[    1.158638] scsi 0:0:0:49476: Well-known LUN    SAMSUNG  KLUEG8UHDB-C2D1  0400 PQ: 0 ANSI: 6
+[    1.160095] scsi 0:0:0:49456: Well-known LUN    SAMSUNG  KLUEG8UHDB-C2D1  0400 PQ: 0 ANSI: 6
+[    1.162015] scsi 0:0:0:0: Direct-Access     SAMSUNG  KLUEG8UHDB-C2D1  0400 PQ: 0 ANSI: 6
+[    1.164773] scsi 0:0:0:1: Direct-Access     SAMSUNG  KLUEG8UHDB-C2D1  0400 PQ: 0 ANSI: 6
+[    1.167606] scsi 0:0:0:2: Direct-Access     SAMSUNG  KLUEG8UHDB-C2D1  0400 PQ: 0 ANSI: 6
+[    1.169900] scsi 0:0:0:3: Direct-Access     SAMSUNG  KLUEG8UHDB-C2D1  0400 PQ: 0 ANSI: 6
+[    1.170462] /soc@0/display-subsystem@ae00000/dsi@ae94000/panel@0: Fixed dependency cycle(s) with /soc@0/display-subsystem@ae00000/dsi@ae94000/ports/port@1
+[    1.171559] scsi 0:0:0:4: Direct-Access     SAMSUNG  KLUEG8UHDB-C2D1  0400 PQ: 0 ANSI: 6
+[    1.173118] scsi 0:0:0:5: Direct-Access     SAMSUNG  KLUEG8UHDB-C2D1  0400 PQ: 0 ANSI: 6
+[    1.174843] sd 0:0:0:0: [sda] 61409280 4096-byte logical blocks: (252 GB/234 GiB)
+[    1.174900] sd 0:0:0:0: [sda] Write Protect is off
+[    1.174906] sd 0:0:0:0: [sda] Mode Sense: 00 32 00 10
+[    1.175021] sd 0:0:0:0: [sda] Write cache: enabled, read cache: enabled, supports DPO and FUA
+[    1.175068] sd 0:0:0:0: [sda] Preferred minimum I/O size 524288 bytes
+[    1.175073] sd 0:0:0:0: [sda] Optimal transfer size 524288 bytes
+[    1.175225] sd 0:0:0:1: [sdb] 2048 4096-byte logical blocks: (8.39 MB/8.00 MiB)
+[    1.175312] sd 0:0:0:1: [sdb] Write Protect is off
+[    1.175326] sd 0:0:0:1: [sdb] Mode Sense: 00 32 00 10
+[    1.175494] sd 0:0:0:1: [sdb] Write cache: enabled, read cache: enabled, supports DPO and FUA
+[    1.175572] sd 0:0:0:1: [sdb] Preferred minimum I/O size 524288 bytes
+[    1.175580] sd 0:0:0:1: [sdb] Optimal transfer size 524288 bytes
+[    1.176341] sd 0:0:0:2: [sdc] 2048 4096-byte logical blocks: (8.39 MB/8.00 MiB)
+[    1.176395] sd 0:0:0:2: [sdc] Write Protect is off
+[    1.176399] sd 0:0:0:2: [sdc] Mode Sense: 00 32 00 10
+[    1.176504] sd 0:0:0:2: [sdc] Write cache: enabled, read cache: enabled, supports DPO and FUA
+[    1.176554] sd 0:0:0:2: [sdc] Preferred minimum I/O size 524288 bytes
+[    1.176557] sd 0:0:0:2: [sdc] Optimal transfer size 524288 bytes
+[    1.176736] sd 0:0:0:3: [sdd] 8192 4096-byte logical blocks: (33.6 MB/32.0 MiB)
+[    1.176816] sd 0:0:0:3: [sdd] Write Protect is off
+[    1.176829] sd 0:0:0:3: [sdd] Mode Sense: 00 32 00 10
+[    1.176986] sd 0:0:0:3: [sdd] Write cache: enabled, read cache: enabled, supports DPO and FUA
+[    1.177066] sd 0:0:0:3: [sdd] Preferred minimum I/O size 524288 bytes
+[    1.177077] sd 0:0:0:3: [sdd] Optimal transfer size 524288 bytes
+[    1.177208] sd 0:0:0:4: [sde] 1048576 4096-byte logical blocks: (4.29 GB/4.00 GiB)
+[    1.177273] sd 0:0:0:4: [sde] Write Protect is off
+[    1.177278] sd 0:0:0:4: [sde] Mode Sense: 00 32 00 10
+[    1.177414] sd 0:0:0:4: [sde] Write cache: enabled, read cache: enabled, supports DPO and FUA
+[    1.177468] sd 0:0:0:4: [sde] Preferred minimum I/O size 524288 bytes
+[    1.177473] sd 0:0:0:4: [sde] Optimal transfer size 524288 bytes
+[    1.177676] sd 0:0:0:5: [sdf] 8192 4096-byte logical blocks: (33.6 MB/32.0 MiB)
+[    1.177733] sd 0:0:0:5: [sdf] Write Protect is off
+[    1.177737] sd 0:0:0:5: [sdf] Mode Sense: 00 32 00 10
+[    1.177826] sd 0:0:0:5: [sdf] Write cache: enabled, read cache: enabled, supports DPO and FUA
+[    1.177866] sd 0:0:0:5: [sdf] Preferred minimum I/O size 524288 bytes
+[    1.177870] sd 0:0:0:5: [sdf] Optimal transfer size 524288 bytes
+[    1.195994]  sdb: sdb1 sdb2
+[    1.196022]  sdd: sdd1 sdd2 sdd3 sdd4
+[    1.196046]  sdc: sdc1 sdc2
+[    1.196671] sd 0:0:0:2: [sdc] Attached SCSI disk
+[    1.196684] sd 0:0:0:1: [sdb] Attached SCSI disk
+[    1.196992]  sda: sda1 sda2 sda3 sda4 sda5 sda6 sda7 sda8 sda9 sda10 sda11 sda12 sda13 sda14 sda15 sda16 sda17 sda18 sda19
+[    1.197132] sd 0:0:0:3: [sdd] Attached SCSI disk
+[    1.197495]  sdf: sdf1 sdf2 sdf3 sdf4 sdf5 sdf6 sdf7 sdf8 sdf9
+[    1.198237]  sde: sde1 sde2 sde3 sde4 sde5 sde6 sde7 sde8 sde9 sde10 sde11 sde12 sde13 sde14 sde15 sde16 sde17 sde18 sde19 sde20 sde21 sde22 sde23 sde24 sde25 sde26 sde27 sde28 sde29 sde30 sde31 sde32 sde33 sde34 sde35 sde36 sde37 sde38 sde39 sde40 sde41 sde42 sde43 sde44 sde45 sde46 sde47 sde48 sde49 sde50 sde51 sde52 sde53 sde54 sde55 sde56 sde57 sde58 sde59 sde60 sde61 sde62 sde63 sde64 sde65 sde66 sde67 sde68 sde69 sde70 sde71 sde72 sde73 sde74 sde75 sde76 sde77 sde78 sde79 sde80
+[    1.199788] sd 0:0:0:5: [sdf] Attached SCSI disk
+[    1.201897] sd 0:0:0:0: [sda] Attached SCSI disk
+[    1.205317] sd 0:0:0:4: [sde] Attached SCSI disk
+[    2.003466] [pmOS-rd]: Trying to mount subpartitions for 10 seconds...
+[    2.809155] [pmOS-rd]: Mount subpartitions of /dev/sda19
+[    2.810781] loop0: detected capacity change from 0 to 475706264
+[    2.812702]  loop0: p1 p2
+[    2.912801] qcom,pmic-typec c440000.spmi:pmic@2:typec@1500: isr: tx_sig
+[    3.975477] qcom,pmic-typec c440000.spmi:pmic@2:typec@1500: isr: tx_sig
+[    4.570011] [pmOS-rd]: Not resizing root partition (/dev/loop0p2): no free space left
+[    4.573800] [pmOS-rd]: Auto-repair and check 'ext' filesystem (/dev/loop0p2)
+[    4.582874] [pmOS-rd]: pmOS_root: clean, 28291/26715872 files, 2854640/59338350 blocks
+[    4.624889] [pmOS-rd]: Resize 'ext4' root filesystem (/dev/loop0p2)
+[    4.629330] [pmOS-rd]: modprobe: FATAL: Module ext4 not found in directory /lib/modules/7.0.0-sm8150-subsys-m2
+[    4.631186] [pmOS-rd]: resize2fs 1.47.4 (6-Mar-2025)
+[    4.633287] [pmOS-rd]: The filesystem is already 59338350 (4k) blocks long.  Nothing to do!
+[    4.636887] [pmOS-rd]: Mount root partition (/dev/loop0p2) to /sysroot (read-write) with options defaults
+[    4.652148] [pmOS-rd]: modprobe: FATAL: Module ext4 not found in directory /lib/modules/7.0.0-sm8150-subsys-m2
+[    4.689088] EXT4-fs (loop0p2): mounted filesystem 1068bfc7-40ba-43ec-89d3-d3be21571a70 r/w with ordered data mode. Quota mode: none.
+[    4.705227] [pmOS-rd]: Switching root
+[    4.751215] syslogd exiting
+[    5.245626] udevd[564]: starting version 3.2.14
+[    5.288306] udevd[564]: starting eudev-3.2.14
+[    5.463813] NET: Registered PF_QIPCRTR protocol family
+[    5.464945] remoteproc remoteproc0: slpi is available
+[    5.466006] remoteproc remoteproc1: modem is available
+[    5.467975] remoteproc remoteproc2: adsp is available
+[    5.508063] remoteproc remoteproc2: powering up adsp
+[    5.508073] remoteproc remoteproc2: Booting fw image qcom/sm8150/oneplus7/adsp.mdt, size 7820
+[    5.508104] remoteproc remoteproc0: powering up slpi
+[    5.508115] remoteproc remoteproc0: Booting fw image qcom/sm8150/oneplus7/slpi.mdt, size 8380
+[    5.537417] EXT4-fs (loop0p2): re-mounted 1068bfc7-40ba-43ec-89d3-d3be21571a70.
+[    5.593231] cfg80211: Loading compiled-in X.509 certificates for regulatory database
+[    5.603744] Loaded X.509 cert 'sforshee: 00b28ddf47aef9cea7'
+[    5.603923] Loaded X.509 cert 'wens: 61c038651aabdcf94bd0ac7ff06c7248db18c600'
+[    5.605881] EXT4-fs (loop0p1): mounting ext2 file system using the ext4 subsystem
+[    5.608051] EXT4-fs (loop0p1): warning: mounting unchecked fs, running e2fsck is recommended
+[    5.631457] EXT4-fs (loop0p1): mounted filesystem 2c7390a1-0a2c-45ac-a723-457f7fd3dd65 r/w without journal. Quota mode: none.
+[    5.651229] remoteproc remoteproc2: remote processor adsp is now up
+[    5.652548] qcom,apr 17300000.remoteproc:glink-edge.apr_audio_svc.-1.-1: Adding APR/GPR dev: aprsvc:apr-service:4:3
+[    5.652741] qcom,apr 17300000.remoteproc:glink-edge.apr_audio_svc.-1.-1: Adding APR/GPR dev: aprsvc:apr-service:4:4
+[    5.652820] qcom,apr 17300000.remoteproc:glink-edge.apr_audio_svc.-1.-1: Adding APR/GPR dev: aprsvc:apr-service:4:7
+[    5.652900] qcom,apr 17300000.remoteproc:glink-edge.apr_audio_svc.-1.-1: Adding APR/GPR dev: aprsvc:apr-service:4:8
+[    5.653421] ipa 1e40000.ipa: IPA driver initialized
+[    5.691626]  cs_system_cfg: CoreSight Configuration manager initialised
+[    5.704686] /soc@0/cci@ac4a000/i2c-bus@1/camera@1a: Fixed dependency cycle(s) with /soc@0/camss@acb3000/ports/port@1
+[    5.708220] ipa 1e40000.ipa: IPA driver setup completed successfully
+[    5.714573] remoteproc remoteproc0: remote processor slpi is now up
+[    5.732329] mc: Linux media interface: v0.10
+[    5.763548] videodev: Linux video capture interface: v2.00
+[    5.783186] coresight stm0: STM32 initialized
+[    5.811930] rtc-pm8xxx c440000.spmi:pmic@0:rtc@6000: registered as rtc0
+[    5.811986] rtc-pm8xxx c440000.spmi:pmic@0:rtc@6000: setting system clock to 1970-01-07T16:23:13 UTC (577393)
+[    5.829291] tfa9874 0-0034: TFA9874 revision 0x0c74 detected on TDM slot 0; amplifier remains disabled
+[    5.830181] tfa9874 0-0035: TFA9874 revision 0x0c74 detected on TDM slot 1; amplifier remains disabled
+[    5.860803] ath10k_snoc 18800000.wifi: supply vdd-3.3-ch1 not found, using dummy regulator
+[    5.873389] qcom-camss acb3000.camss: supply vdda-phy not found, using dummy regulator
+[    5.873472] qcom-camss acb3000.camss: supply vdda-pll not found, using dummy regulator
+[    5.873540] qcom-camss acb3000.camss: supply vdda-phy not found, using dummy regulator
+[    5.873547] qcom-camss acb3000.camss: supply vdda-pll not found, using dummy regulator
+[    5.897770] qcom,fastrpc 17300000.remoteproc:glink-edge.fastrpcglink-apps-dsp.-1.-1: no reserved DMA memory for FASTRPC
+[    5.898081] platform 17300000.remoteproc:glink-edge:fastrpc:compute-cb@3: Adding to iommu group 15
+[    5.902729] platform 17300000.remoteproc:glink-edge:fastrpc:compute-cb@4: Adding to iommu group 16
+[    5.911844] platform 17300000.remoteproc:glink-edge:fastrpc:compute-cb@5: Adding to iommu group 17
+[    5.912514] qcom,fastrpc 2400000.remoteproc:glink-edge.fastrpcglink-apps-dsp.-1.-1: assigned reserved memory node fastrpc-shared-pool
+[    5.914037] Bluetooth: Core ver 2.22
+[    5.914574] NET: Registered PF_BLUETOOTH protocol family
+[    5.914579] Bluetooth: HCI device and connection manager initialized
+[    5.914586] Bluetooth: HCI socket layer initialized
+[    5.914590] Bluetooth: L2CAP socket layer initialized
+[    5.914597] Bluetooth: SCO socket layer initialized
+[    5.915799] platform 2400000.remoteproc:glink-edge:fastrpc:compute-cb@1: Adding to iommu group 18
+[    5.917274] platform 17300000.remoteproc:glink-edge:apr:apr-service@7:dais: Adding to iommu group 19
+[    5.919759] qcom,slim-ngd-ctrl 171c0000.slim-ngd: SLIM SAT: Rcvd master capability
+[    5.921144] platform 2400000.remoteproc:glink-edge:fastrpc:compute-cb@2: Adding to iommu group 20
+[    5.923327] qcom,slim-ngd-ctrl 171c0000.slim-ngd: SLIM controller Registered
+[    5.925178] platform 2400000.remoteproc:glink-edge:fastrpc:compute-cb@3: Adding to iommu group 21
+[    5.948965] Bluetooth: HCI UART driver ver 2.3
+[    5.948973] Bluetooth: HCI UART protocol H4 registered
+[    5.949002] Bluetooth: HCI UART protocol LL registered
+[    5.949137] Bluetooth: HCI UART protocol Broadcom registered
+[    5.949159] Bluetooth: HCI UART protocol QCA registered
+[    5.949169] Bluetooth: HCI UART protocol Marvell registered
+[    5.952754] Bluetooth: hci0: setting up wcn399x
+[    6.000535] lc898217xc 3-0072: LC898217XC actuator ready
+[    6.007286] wcd934x-slim 217:250:1:0: WCD934x chip id major 0x108, minor 0x1
+[    6.010562] wcd934x-gpio: Failed to locate of_node [id: -2]
+[    6.010793] wcd934x-soundwire: Failed to locate of_node [id: -2]
+[    6.027918] Bluetooth: hci0: Frame reassembly failed (-84)
+[    6.030075] wcd934x-slim 217:250:1:0: missing qcom,mbhc-buttons-vthreshold-microvolt entry
+[    6.047238] wcd934x-codec wcd934x-codec.1.auto: WCD934X Minor:0x1 Version:0x411
+[    6.075936] Bluetooth: hci0: QCA Product ID   :0x0000000a
+[    6.075955] Bluetooth: hci0: QCA SOC Version  :0x40010224
+[    6.075962] Bluetooth: hci0: QCA ROM Version  :0x00001001
+[    6.075968] Bluetooth: hci0: QCA Patch Version:0x00006699
+[    6.080044] wcd934x-codec wcd934x-codec.1.auto: ASoC: mux RX INT0 MIX2 INP has no paths
+[    6.080580] wcd934x-codec wcd934x-codec.1.auto: ASoC: mux RX INT1 MIX2 INP has no paths
+[    6.080635] wcd934x-codec wcd934x-codec.1.auto: ASoC: mux RX INT2 MIX2 INP has no paths
+[    6.080689] wcd934x-codec wcd934x-codec.1.auto: ASoC: mux RX INT3 MIX2 INP has no paths
+[    6.080742] wcd934x-codec wcd934x-codec.1.auto: ASoC: mux RX INT4 MIX2 INP has no paths
+[    6.080794] wcd934x-codec wcd934x-codec.1.auto: ASoC: mux RX INT7 MIX2 INP has no paths
+[    6.084564] wcd934x-codec wcd934x-codec.1.auto: ASoC: mux CDC_IF TX9 MUX has no paths
+[    6.084570] wcd934x-codec wcd934x-codec.1.auto: ASoC: mux CDC_IF TX10 MUX has no paths
+[    6.084574] wcd934x-codec wcd934x-codec.1.auto: ASoC: mux CDC_IF TX11 MUX has no paths
+[    6.084578] wcd934x-codec wcd934x-codec.1.auto: ASoC: mux CDC_IF TX11 INP1 MUX has no paths
+[    6.084581] wcd934x-codec wcd934x-codec.1.auto: ASoC: mux CDC_IF TX13 MUX has no paths
+[    6.084585] wcd934x-codec wcd934x-codec.1.auto: ASoC: mux CDC_IF TX13 INP1 MUX has no paths
+[    6.087234] Bluetooth: hci0: QCA controller version 0x02241001
+[    6.087242] Bluetooth: hci0: QCA Downloading qca/crbtfw21.tlv
+[    6.088412] input: OnePlus 7 Headset Jack as /devices/platform/sound/sound/card0/input3
+[    6.951253] qcom,slim-ngd-ctrl 171c0000.slim-ngd: QMI wait timeout
+[    7.135327] Bluetooth: hci0: QCA Downloading qca/crnv21.bin
+[    7.286509] Bluetooth: hci0: QCA setup on UART is completed
+[    8.046146] Bluetooth: MGMT ver 1.23
+[    8.046609] Bluetooth: hci0: setting up wcn399x
+[    8.114960] Bluetooth: hci0: Frame reassembly failed (-84)
+[    8.171125] Bluetooth: hci0: QCA Product ID   :0x0000000a
+[    8.171135] Bluetooth: hci0: QCA SOC Version  :0x40010224
+[    8.171138] Bluetooth: hci0: QCA ROM Version  :0x00001001
+[    8.171141] Bluetooth: hci0: QCA Patch Version:0x00006699
+[    8.181555] Bluetooth: hci0: QCA controller version 0x02241001
+[    8.181563] Bluetooth: hci0: QCA Downloading qca/crbtfw21.tlv
+[    8.405351] NET: Registered PF_INET6 protocol family
+[    8.407446] Segment Routing with IPv6
+[    8.407454] In-situ OAM (IOAM) with IPv6
+[    9.186537] Bluetooth: hci0: QCA Downloading qca/crnv21.bin
+[    9.339250] Bluetooth: hci0: QCA setup on UART is completed
+[    9.347742] zram: Added device: zram0
+[    9.353602] zram0: detected capacity change from 0 to 23113728
+[    9.363100] Adding 11556860k swap on /dev/zram0.  Priority:300 extents:1 across:11556860k SS
+[    9.601015] Bluetooth: BNEP (Ethernet Emulation) ver 1.3
+[    9.601025] Bluetooth: BNEP filters: protocol multicast
+[    9.601034] Bluetooth: BNEP socket layer initialized
+[    9.774252] remoteproc remoteproc1: powering up modem
+[    9.774634] remoteproc remoteproc1: Booting fw image qcom/sm8150/oneplus7/modem.mdt, size 9260
+[    9.775932] ipa 1e40000.ipa: received modem starting event
+[   10.302318] ipa 1e40000.ipa: received modem running event
+[   10.302327] remoteproc remoteproc1: remote processor modem is now up
+[   12.209336] ath10k_snoc 18800000.wifi: qmi chip_id 0x30224 chip_family 0x4001 board_id 0xff soc_id 0x40060000
+[   12.209385] ath10k_snoc 18800000.wifi: qmi fw_version 0x300180e8 fw_build_timestamp 2022-08-03 05:34 fw_build_id QC_IMAGE_VERSION_STRING=WLAN.HL.3.0.c8-00232-QCAHLSWMTPLZ-1.513311.2.516802.1
+[   15.832951] ath10k_snoc 18800000.wifi: wcn3990 hw1.0 target 0x00000008 chip_id 0x00000000 sub 0000:0000
+[   15.833012] ath10k_snoc 18800000.wifi: kconfig debug 1 debugfs 1 tracing 0 dfs 0 testmode 0
+[   15.833043] ath10k_snoc 18800000.wifi: firmware ver  api 5 features wowlan,mgmt-tx-by-reference,non-bmi crc32 b3d4b790
+[   15.874803] ath10k_snoc 18800000.wifi: htt-ver 3.70 wmi-op 4 htt-op 3 cal file max-sta 32 raw 0 hwcrypto 1
+[   15.989351] ath10k_snoc 18800000.wifi: invalid MAC address; choosing random
+[   15.989776] ath: EEPROM regdomain: 0x0
+[   15.989791] ath: EEPROM indicates default country code should be used
+[   15.989800] ath: doing EEPROM country->regdmn map search
+[   15.989810] ath: country maps to regdmn code: 0x3a
+[   15.989819] ath: Country alpha2 being used: US
+[   15.989828] ath: Regpair used: 0x3a
+[   16.358621] gcc-sm8150 100000.clock-controller: sync_state() pending due to 2c6a000.gmu
+[   16.358632] sm8150-gpucc 2c90000.clock-controller: sync_state() pending due to 2c6a000.gmu
+[   17.069754] ath10k_snoc 18800000.wifi: chan info: invalid frequency 0 (idx 41 out of bounds)
+[   18.930674] ath10k_snoc 18800000.wifi: chan info: invalid frequency 0 (idx 41 out of bounds)
+[   19.211524] wlan0: regulatory prevented using AP config, downgraded
+[   19.235953] wlan0: authenticate with d6:0d:ab:34:43:e7 (local address=da:13:4c:9a:2f:82)
+[   19.235992] wlan0: send auth to d6:0d:ab:34:43:e7 (try 1/3)
+[   19.238368] wlan0: authenticated
+[   19.242133] wlan0: associate with d6:0d:ab:34:43:e7 (try 1/3)
+[   19.244945] wlan0: RX AssocResp from d6:0d:ab:34:43:e7 (capab=0x1111 status=0 aid=5)
+[   19.318470] wlan0: associated
+[   19.331116] wlan0: Limiting TX power to 30 (30 - 0) dBm as advertised by d6:0d:ab:34:43:e7
+[   20.760053] ath10k_snoc 18800000.wifi: chan info: invalid frequency 0 (idx 41 out of bounds)
+[   41.672245] qcom,slim-ngd-ctrl 171c0000.slim-ngd: SLIM SAT: Rcvd master capability
+[   49.991755] ath10k_snoc 18800000.wifi: chan info: invalid frequency 0 (idx 41 out of bounds)
+[   69.883916] panel_oneplus_guacamoleb: loading out-of-tree module taints kernel.
+[   69.902090] msm_dpu ae01000.display-controller: bound ae94000.dsi (ops dsi_ops)
+[   69.904178] msm_dpu ae01000.display-controller: bound ae90000.displayport-controller (ops msm_dp_display_comp_ops)
+[   69.905057] adreno 2c00000.gpu: supply vdd not found, using dummy regulator
+[   69.905370] adreno 2c00000.gpu: supply vddcx not found, using dummy regulator
+[   69.911352] msm_dpu ae01000.display-controller: bound 2c00000.gpu (ops a3xx_ops)
+[   69.911738] Console: switching to colour dummy device 80x25
+[   69.912637] [drm:dpu_kms_hw_init:1173] dpu hardware revision:0x50000001
+[   69.923985] [drm] Initialized msm 1.13.0 for ae01000.display-controller on minor 0
+[   69.924162] msm_dpu ae01000.display-controller: Direct firmware load for qcom/a630_sqe.fw failed with error -2
+[   69.924169] msm_dpu ae01000.display-controller: [drm:adreno_request_fw] *ERROR* failed to load a630_sqe.fw
+[   70.021878] Console: switching to colour frame buffer device 135x146
+[   70.021918] fb0: sys_imageblit: framebuffer is not in virtual address space.
+[   70.054834] fb0: sys_fillrect: framebuffer is not in virtual address space.
+[   70.063109] msm_dpu ae01000.display-controller: [drm] fb0: msmdrmfb frame buffer device
+[   81.302311] msm_dpu ae01000.display-controller: loading /lib/firmware/postmarketos/qcom/a630_sqe.fw.xz failed with error -40
+[   81.302352] msm_dpu ae01000.display-controller: loading /lib/firmware/updates/7.0.0-sm8150-subsys-m2/qcom/a630_sqe.fw.xz failed with error -40
+[   81.302376] msm_dpu ae01000.display-controller: loading /lib/firmware/updates/qcom/a630_sqe.fw.xz failed with error -40
+[   81.302399] msm_dpu ae01000.display-controller: loading /lib/firmware/7.0.0-sm8150-subsys-m2/qcom/a630_sqe.fw.xz failed with error -40
+[   81.302421] msm_dpu ae01000.display-controller: loading /lib/firmware/qcom/a630_sqe.fw.xz failed with error -40
+[   81.302436] msm_dpu ae01000.display-controller: Direct firmware load for qcom/a630_sqe.fw failed with error -40
+[   81.302454] msm_dpu ae01000.display-controller: [drm:adreno_request_fw] *ERROR* failed to load a630_sqe.fw
+[   81.305510] msm_dpu ae01000.display-controller: loading /lib/firmware/postmarketos/qcom/a630_sqe.fw.xz failed with error -40
+[   81.305516] msm_dpu ae01000.display-controller: loading /lib/firmware/updates/7.0.0-sm8150-subsys-m2/qcom/a630_sqe.fw.xz failed with error -40
+[   81.305519] msm_dpu ae01000.display-controller: loading /lib/firmware/updates/qcom/a630_sqe.fw.xz failed with error -40
+[   81.305521] msm_dpu ae01000.display-controller: loading /lib/firmware/7.0.0-sm8150-subsys-m2/qcom/a630_sqe.fw.xz failed with error -40
+[   81.305524] msm_dpu ae01000.display-controller: loading /lib/firmware/qcom/a630_sqe.fw.xz failed with error -40
+[   81.305526] msm_dpu ae01000.display-controller: Direct firmware load for qcom/a630_sqe.fw failed with error -40
+[   81.305529] msm_dpu ae01000.display-controller: [drm:adreno_request_fw] *ERROR* failed to load a630_sqe.fw
+[   81.328868] msm_dpu ae01000.display-controller: loading /lib/firmware/postmarketos/qcom/a630_sqe.fw.xz failed with error -40
+[   81.328875] msm_dpu ae01000.display-controller: loading /lib/firmware/updates/7.0.0-sm8150-subsys-m2/qcom/a630_sqe.fw.xz failed with error -40
+[   81.328878] msm_dpu ae01000.display-controller: loading /lib/firmware/updates/qcom/a630_sqe.fw.xz failed with error -40
+[   81.328881] msm_dpu ae01000.display-controller: loading /lib/firmware/7.0.0-sm8150-subsys-m2/qcom/a630_sqe.fw.xz failed with error -40
+[   81.328883] msm_dpu ae01000.display-controller: loading /lib/firmware/qcom/a630_sqe.fw.xz failed with error -40
+[   81.328886] msm_dpu ae01000.display-controller: Direct firmware load for qcom/a630_sqe.fw failed with error -40
+[   81.328888] msm_dpu ae01000.display-controller: [drm:adreno_request_fw] *ERROR* failed to load a630_sqe.fw
+[   81.343584] msm_dpu ae01000.display-controller: loading /lib/firmware/postmarketos/qcom/a630_sqe.fw.xz failed with error -40
+[   81.343589] msm_dpu ae01000.display-controller: loading /lib/firmware/updates/7.0.0-sm8150-subsys-m2/qcom/a630_sqe.fw.xz failed with error -40
+[   81.343592] msm_dpu ae01000.display-controller: loading /lib/firmware/updates/qcom/a630_sqe.fw.xz failed with error -40
+[   81.343595] msm_dpu ae01000.display-controller: loading /lib/firmware/7.0.0-sm8150-subsys-m2/qcom/a630_sqe.fw.xz failed with error -40
+[   81.343597] msm_dpu ae01000.display-controller: loading /lib/firmware/qcom/a630_sqe.fw.xz failed with error -40
+[   81.343600] msm_dpu ae01000.display-controller: Direct firmware load for qcom/a630_sqe.fw failed with error -40
+[   81.343603] msm_dpu ae01000.display-controller: [drm:adreno_request_fw] *ERROR* failed to load a630_sqe.fw
+[   81.409487] msm_dpu ae01000.display-controller: loading /lib/firmware/postmarketos/qcom/a630_sqe.fw.xz failed with error -40
+[   81.409498] msm_dpu ae01000.display-controller: loading /lib/firmware/updates/7.0.0-sm8150-subsys-m2/qcom/a630_sqe.fw.xz failed with error -40
+[   81.409503] msm_dpu ae01000.display-controller: loading /lib/firmware/updates/qcom/a630_sqe.fw.xz failed with error -40
+[   81.409507] msm_dpu ae01000.display-controller: loading /lib/firmware/7.0.0-sm8150-subsys-m2/qcom/a630_sqe.fw.xz failed with error -40
+[   81.409511] msm_dpu ae01000.display-controller: loading /lib/firmware/qcom/a630_sqe.fw.xz failed with error -40
+[   81.409515] msm_dpu ae01000.display-controller: Direct firmware load for qcom/a630_sqe.fw failed with error -40
+[   81.409520] msm_dpu ae01000.display-controller: [drm:adreno_request_fw] *ERROR* failed to load a630_sqe.fw
+[   98.345054] ath10k_snoc 18800000.wifi: chan info: invalid frequency 0 (idx 41 out of bounds)
+[  101.809850] msm_dpu ae01000.display-controller: loading /lib/firmware/postmarketos/qcom/a630_sqe.fw.xz failed with error -40
+[  101.809862] msm_dpu ae01000.display-controller: loading /lib/firmware/updates/7.0.0-sm8150-subsys-m2/qcom/a630_sqe.fw.xz failed with error -40
+[  101.809867] msm_dpu ae01000.display-controller: loading /lib/firmware/updates/qcom/a630_sqe.fw.xz failed with error -40
+[  101.809871] msm_dpu ae01000.display-controller: loading /lib/firmware/7.0.0-sm8150-subsys-m2/qcom/a630_sqe.fw.xz failed with error -40
+[  101.809876] msm_dpu ae01000.display-controller: loading /lib/firmware/qcom/a630_sqe.fw.xz failed with error -40
+[  101.809879] msm_dpu ae01000.display-controller: Direct firmware load for qcom/a630_sqe.fw failed with error -40
+[  101.809884] msm_dpu ae01000.display-controller: [drm:adreno_request_fw] *ERROR* failed to load a630_sqe.fw
+[  101.817960] msm_dpu ae01000.display-controller: loading /lib/firmware/postmarketos/qcom/a630_sqe.fw.xz failed with error -40
+[  101.817967] msm_dpu ae01000.display-controller: loading /lib/firmware/updates/7.0.0-sm8150-subsys-m2/qcom/a630_sqe.fw.xz failed with error -40
+[  101.817972] msm_dpu ae01000.display-controller: loading /lib/firmware/updates/qcom/a630_sqe.fw.xz failed with error -40
+[  101.817976] msm_dpu ae01000.display-controller: loading /lib/firmware/7.0.0-sm8150-subsys-m2/qcom/a630_sqe.fw.xz failed with error -40
+[  101.817980] msm_dpu ae01000.display-controller: loading /lib/firmware/qcom/a630_sqe.fw.xz failed with error -40
+[  101.817983] msm_dpu ae01000.display-controller: Direct firmware load for qcom/a630_sqe.fw failed with error -40
+[  101.817987] msm_dpu ae01000.display-controller: [drm:adreno_request_fw] *ERROR* failed to load a630_sqe.fw
+[  101.843353] msm_dpu ae01000.display-controller: loading /lib/firmware/postmarketos/qcom/a630_sqe.fw.xz failed with error -40
+[  101.843361] msm_dpu ae01000.display-controller: loading /lib/firmware/updates/7.0.0-sm8150-subsys-m2/qcom/a630_sqe.fw.xz failed with error -40
+[  101.843366] msm_dpu ae01000.display-controller: loading /lib/firmware/updates/qcom/a630_sqe.fw.xz failed with error -40
+[  101.843370] msm_dpu ae01000.display-controller: loading /lib/firmware/7.0.0-sm8150-subsys-m2/qcom/a630_sqe.fw.xz failed with error -40
+[  101.843375] msm_dpu ae01000.display-controller: loading /lib/firmware/qcom/a630_sqe.fw.xz failed with error -40
+[  101.843379] msm_dpu ae01000.display-controller: Direct firmware load for qcom/a630_sqe.fw failed with error -40
+[  101.843382] msm_dpu ae01000.display-controller: [drm:adreno_request_fw] *ERROR* failed to load a630_sqe.fw
+[  101.850456] msm_dpu ae01000.display-controller: loading /lib/firmware/postmarketos/qcom/a630_sqe.fw.xz failed with error -40
+[  101.850463] msm_dpu ae01000.display-controller: loading /lib/firmware/updates/7.0.0-sm8150-subsys-m2/qcom/a630_sqe.fw.xz failed with error -40
+[  101.850467] msm_dpu ae01000.display-controller: loading /lib/firmware/updates/qcom/a630_sqe.fw.xz failed with error -40
+[  101.850471] msm_dpu ae01000.display-controller: loading /lib/firmware/7.0.0-sm8150-subsys-m2/qcom/a630_sqe.fw.xz failed with error -40
+[  101.850475] msm_dpu ae01000.display-controller: loading /lib/firmware/qcom/a630_sqe.fw.xz failed with error -40
+[  101.850478] msm_dpu ae01000.display-controller: Direct firmware load for qcom/a630_sqe.fw failed with error -40
+[  101.850481] msm_dpu ae01000.display-controller: [drm:adreno_request_fw] *ERROR* failed to load a630_sqe.fw
+[  101.871916] msm_dpu ae01000.display-controller: loading /lib/firmware/postmarketos/qcom/a630_sqe.fw.xz failed with error -40
+[  101.871923] msm_dpu ae01000.display-controller: loading /lib/firmware/updates/7.0.0-sm8150-subsys-m2/qcom/a630_sqe.fw.xz failed with error -40
+[  101.871927] msm_dpu ae01000.display-controller: loading /lib/firmware/updates/qcom/a630_sqe.fw.xz failed with error -40
+[  101.871931] msm_dpu ae01000.display-controller: loading /lib/firmware/7.0.0-sm8150-subsys-m2/qcom/a630_sqe.fw.xz failed with error -40
+[  101.871935] msm_dpu ae01000.display-controller: loading /lib/firmware/qcom/a630_sqe.fw.xz failed with error -40
+[  101.871938] msm_dpu ae01000.display-controller: Direct firmware load for qcom/a630_sqe.fw failed with error -40
+[  101.871941] msm_dpu ae01000.display-controller: [drm:adreno_request_fw] *ERROR* failed to load a630_sqe.fw
+[  101.878137] msm_dpu ae01000.display-controller: loading /lib/firmware/postmarketos/qcom/a630_sqe.fw.xz failed with error -40
+[  101.878144] msm_dpu ae01000.display-controller: loading /lib/firmware/updates/7.0.0-sm8150-subsys-m2/qcom/a630_sqe.fw.xz failed with error -40
+[  101.878148] msm_dpu ae01000.display-controller: loading /lib/firmware/updates/qcom/a630_sqe.fw.xz failed with error -40
+[  101.878152] msm_dpu ae01000.display-controller: loading /lib/firmware/7.0.0-sm8150-subsys-m2/qcom/a630_sqe.fw.xz failed with error -40
+[  101.878156] msm_dpu ae01000.display-controller: loading /lib/firmware/qcom/a630_sqe.fw.xz failed with error -40
+[  101.878159] msm_dpu ae01000.display-controller: Direct firmware load for qcom/a630_sqe.fw failed with error -40
+[  101.878162] msm_dpu ae01000.display-controller: [drm:adreno_request_fw] *ERROR* failed to load a630_sqe.fw
+[  101.936534] qcom-camss acb3000.camss: CAMNOC quality-of-service programmed
+[  102.065257] imx586 3-001a: streaming 4000x3000 RAW10 over three-trio C-PHY
+[  102.069099] qcom-camss acb3000.camss: vfe0 wm0: addr=7b000000 stride=5008 height=3000
+[  102.102836] qcom-camss acb3000.camss: vfe0 irq: status0=08000220 status1=00000000 bus_rdi0=00000004 bus_rdi1=00000000
+[  102.135968] qcom-camss acb3000.camss: vfe0 irq: status0=08000200 status1=00000000 bus_rdi0=00000000 bus_rdi1=00000001
+[  147.201978] msm_dpu ae01000.display-controller: loading /lib/firmware/postmarketos/qcom/a630_sqe.fw.xz failed with error -40
+[  147.202042] msm_dpu ae01000.display-controller: loading /lib/firmware/updates/7.0.0-sm8150-subsys-m2/qcom/a630_sqe.fw.xz failed with error -40
+[  147.202081] msm_dpu ae01000.display-controller: loading /lib/firmware/updates/qcom/a630_sqe.fw.xz failed with error -40
+[  147.202118] msm_dpu ae01000.display-controller: loading /lib/firmware/7.0.0-sm8150-subsys-m2/qcom/a630_sqe.fw.xz failed with error -40
+[  147.202154] msm_dpu ae01000.display-controller: loading /lib/firmware/qcom/a630_sqe.fw.xz failed with error -40
+[  147.202179] msm_dpu ae01000.display-controller: Direct firmware load for qcom/a630_sqe.fw failed with error -40
+[  147.202209] msm_dpu ae01000.display-controller: [drm:adreno_request_fw] *ERROR* failed to load a630_sqe.fw
+[  147.205609] msm_dpu ae01000.display-controller: loading /lib/firmware/postmarketos/qcom/a630_sqe.fw.xz failed with error -40
+[  147.205613] msm_dpu ae01000.display-controller: loading /lib/firmware/updates/7.0.0-sm8150-subsys-m2/qcom/a630_sqe.fw.xz failed with error -40
+[  147.205616] msm_dpu ae01000.display-controller: loading /lib/firmware/updates/qcom/a630_sqe.fw.xz failed with error -40
+[  147.205619] msm_dpu ae01000.display-controller: loading /lib/firmware/7.0.0-sm8150-subsys-m2/qcom/a630_sqe.fw.xz failed with error -40
+[  147.205621] msm_dpu ae01000.display-controller: loading /lib/firmware/qcom/a630_sqe.fw.xz failed with error -40
+[  147.205623] msm_dpu ae01000.display-controller: Direct firmware load for qcom/a630_sqe.fw failed with error -40
+[  147.205624] msm_dpu ae01000.display-controller: [drm:adreno_request_fw] *ERROR* failed to load a630_sqe.fw
+[  147.219606] msm_dpu ae01000.display-controller: loading /lib/firmware/postmarketos/qcom/a630_sqe.fw.xz failed with error -40
+[  147.219610] msm_dpu ae01000.display-controller: loading /lib/firmware/updates/7.0.0-sm8150-subsys-m2/qcom/a630_sqe.fw.xz failed with error -40
+[  147.219612] msm_dpu ae01000.display-controller: loading /lib/firmware/updates/qcom/a630_sqe.fw.xz failed with error -40
+[  147.219614] msm_dpu ae01000.display-controller: loading /lib/firmware/7.0.0-sm8150-subsys-m2/qcom/a630_sqe.fw.xz failed with error -40
+[  147.219616] msm_dpu ae01000.display-controller: loading /lib/firmware/qcom/a630_sqe.fw.xz failed with error -40
+[  147.219618] msm_dpu ae01000.display-controller: Direct firmware load for qcom/a630_sqe.fw failed with error -40
+[  147.219620] msm_dpu ae01000.display-controller: [drm:adreno_request_fw] *ERROR* failed to load a630_sqe.fw
+[  147.231741] msm_dpu ae01000.display-controller: loading /lib/firmware/postmarketos/qcom/a630_sqe.fw.xz failed with error -40
+[  147.231745] msm_dpu ae01000.display-controller: loading /lib/firmware/updates/7.0.0-sm8150-subsys-m2/qcom/a630_sqe.fw.xz failed with error -40
+[  147.231748] msm_dpu ae01000.display-controller: loading /lib/firmware/updates/qcom/a630_sqe.fw.xz failed with error -40
+[  147.231750] msm_dpu ae01000.display-controller: loading /lib/firmware/7.0.0-sm8150-subsys-m2/qcom/a630_sqe.fw.xz failed with error -40
+[  147.231752] msm_dpu ae01000.display-controller: loading /lib/firmware/qcom/a630_sqe.fw.xz failed with error -40
+[  147.231754] msm_dpu ae01000.display-controller: Direct firmware load for qcom/a630_sqe.fw failed with error -40
+[  147.231756] msm_dpu ae01000.display-controller: [drm:adreno_request_fw] *ERROR* failed to load a630_sqe.fw
+[  147.243001] msm_dpu ae01000.display-controller: loading /lib/firmware/postmarketos/qcom/a630_sqe.fw.xz failed with error -40
+[  147.243007] msm_dpu ae01000.display-controller: loading /lib/firmware/updates/7.0.0-sm8150-subsys-m2/qcom/a630_sqe.fw.xz failed with error -40
+[  147.243009] msm_dpu ae01000.display-controller: loading /lib/firmware/updates/qcom/a630_sqe.fw.xz failed with error -40
+[  147.243012] msm_dpu ae01000.display-controller: loading /lib/firmware/7.0.0-sm8150-subsys-m2/qcom/a630_sqe.fw.xz failed with error -40
+[  147.243014] msm_dpu ae01000.display-controller: loading /lib/firmware/qcom/a630_sqe.fw.xz failed with error -40
+[  147.243015] msm_dpu ae01000.display-controller: Direct firmware load for qcom/a630_sqe.fw failed with error -40
+[  147.243018] msm_dpu ae01000.display-controller: [drm:adreno_request_fw] *ERROR* failed to load a630_sqe.fw
+[  154.878994] msm_dpu ae01000.display-controller: loading /lib/firmware/postmarketos/qcom/a630_sqe.fw.xz failed with error -40
+[  154.879056] msm_dpu ae01000.display-controller: loading /lib/firmware/updates/7.0.0-sm8150-subsys-m2/qcom/a630_sqe.fw.xz failed with error -40
+[  154.879133] msm_dpu ae01000.display-controller: loading /lib/firmware/updates/qcom/a630_sqe.fw.xz failed with error -40
+[  154.879172] msm_dpu ae01000.display-controller: loading /lib/firmware/7.0.0-sm8150-subsys-m2/qcom/a630_sqe.fw.xz failed with error -40
+[  154.879209] msm_dpu ae01000.display-controller: loading /lib/firmware/qcom/a630_sqe.fw.xz failed with error -40
+[  154.879234] msm_dpu ae01000.display-controller: Direct firmware load for qcom/a630_sqe.fw failed with error -40
+[  154.879263] msm_dpu ae01000.display-controller: [drm:adreno_request_fw] *ERROR* failed to load a630_sqe.fw
+[  154.882960] msm_dpu ae01000.display-controller: loading /lib/firmware/postmarketos/qcom/a630_sqe.fw.xz failed with error -40
+[  154.882966] msm_dpu ae01000.display-controller: loading /lib/firmware/updates/7.0.0-sm8150-subsys-m2/qcom/a630_sqe.fw.xz failed with error -40
+[  154.882969] msm_dpu ae01000.display-controller: loading /lib/firmware/updates/qcom/a630_sqe.fw.xz failed with error -40
+[  154.882972] msm_dpu ae01000.display-controller: loading /lib/firmware/7.0.0-sm8150-subsys-m2/qcom/a630_sqe.fw.xz failed with error -40
+[  154.882976] msm_dpu ae01000.display-controller: loading /lib/firmware/qcom/a630_sqe.fw.xz failed with error -40
+[  154.882978] msm_dpu ae01000.display-controller: Direct firmware load for qcom/a630_sqe.fw failed with error -40
+[  154.882981] msm_dpu ae01000.display-controller: [drm:adreno_request_fw] *ERROR* failed to load a630_sqe.fw
+[  154.901741] msm_dpu ae01000.display-controller: loading /lib/firmware/postmarketos/qcom/a630_sqe.fw.xz failed with error -40
+[  154.901746] msm_dpu ae01000.display-controller: loading /lib/firmware/updates/7.0.0-sm8150-subsys-m2/qcom/a630_sqe.fw.xz failed with error -40
+[  154.901750] msm_dpu ae01000.display-controller: loading /lib/firmware/updates/qcom/a630_sqe.fw.xz failed with error -40
+[  154.901753] msm_dpu ae01000.display-controller: loading /lib/firmware/7.0.0-sm8150-subsys-m2/qcom/a630_sqe.fw.xz failed with error -40
+[  154.901757] msm_dpu ae01000.display-controller: loading /lib/firmware/qcom/a630_sqe.fw.xz failed with error -40
+[  154.901759] msm_dpu ae01000.display-controller: Direct firmware load for qcom/a630_sqe.fw failed with error -40
+[  154.901762] msm_dpu ae01000.display-controller: [drm:adreno_request_fw] *ERROR* failed to load a630_sqe.fw
+[  154.917219] msm_dpu ae01000.display-controller: loading /lib/firmware/postmarketos/qcom/a630_sqe.fw.xz failed with error -40
+[  154.917224] msm_dpu ae01000.display-controller: loading /lib/firmware/updates/7.0.0-sm8150-subsys-m2/qcom/a630_sqe.fw.xz failed with error -40
+[  154.917227] msm_dpu ae01000.display-controller: loading /lib/firmware/updates/qcom/a630_sqe.fw.xz failed with error -40
+[  154.917229] msm_dpu ae01000.display-controller: loading /lib/firmware/7.0.0-sm8150-subsys-m2/qcom/a630_sqe.fw.xz failed with error -40
+[  154.917232] msm_dpu ae01000.display-controller: loading /lib/firmware/qcom/a630_sqe.fw.xz failed with error -40
+[  154.917235] msm_dpu ae01000.display-controller: Direct firmware load for qcom/a630_sqe.fw failed with error -40
+[  154.917237] msm_dpu ae01000.display-controller: [drm:adreno_request_fw] *ERROR* failed to load a630_sqe.fw
+[  154.929914] msm_dpu ae01000.display-controller: loading /lib/firmware/postmarketos/qcom/a630_sqe.fw.xz failed with error -40
+[  154.929920] msm_dpu ae01000.display-controller: loading /lib/firmware/updates/7.0.0-sm8150-subsys-m2/qcom/a630_sqe.fw.xz failed with error -40
+[  154.929923] msm_dpu ae01000.display-controller: loading /lib/firmware/updates/qcom/a630_sqe.fw.xz failed with error -40
+[  154.929925] msm_dpu ae01000.display-controller: loading /lib/firmware/7.0.0-sm8150-subsys-m2/qcom/a630_sqe.fw.xz failed with error -40
+[  154.929928] msm_dpu ae01000.display-controller: loading /lib/firmware/qcom/a630_sqe.fw.xz failed with error -40
+[  154.929929] msm_dpu ae01000.display-controller: Direct firmware load for qcom/a630_sqe.fw failed with error -40
+[  154.929931] msm_dpu ae01000.display-controller: [drm:adreno_request_fw] *ERROR* failed to load a630_sqe.fw
+[  204.193212] msm_dpu ae01000.display-controller: loading /lib/firmware/postmarketos/qcom/a630_sqe.fw.xz failed with error -40
+[  204.193273] msm_dpu ae01000.display-controller: loading /lib/firmware/updates/7.0.0-sm8150-subsys-m2/qcom/a630_sqe.fw.xz failed with error -40
+[  204.193312] msm_dpu ae01000.display-controller: loading /lib/firmware/updates/qcom/a630_sqe.fw.xz failed with error -40
+[  204.193349] msm_dpu ae01000.display-controller: loading /lib/firmware/7.0.0-sm8150-subsys-m2/qcom/a630_sqe.fw.xz failed with error -40
+[  204.193385] msm_dpu ae01000.display-controller: loading /lib/firmware/qcom/a630_sqe.fw.xz failed with error -40
+[  204.193410] msm_dpu ae01000.display-controller: Direct firmware load for qcom/a630_sqe.fw failed with error -40
+[  204.193439] msm_dpu ae01000.display-controller: [drm:adreno_request_fw] *ERROR* failed to load a630_sqe.fw
+[  204.197602] msm_dpu ae01000.display-controller: loading /lib/firmware/postmarketos/qcom/a630_sqe.fw.xz failed with error -40
+[  204.197609] msm_dpu ae01000.display-controller: loading /lib/firmware/updates/7.0.0-sm8150-subsys-m2/qcom/a630_sqe.fw.xz failed with error -40
+[  204.197614] msm_dpu ae01000.display-controller: loading /lib/firmware/updates/qcom/a630_sqe.fw.xz failed with error -40
+[  204.197618] msm_dpu ae01000.display-controller: loading /lib/firmware/7.0.0-sm8150-subsys-m2/qcom/a630_sqe.fw.xz failed with error -40
+[  204.197622] msm_dpu ae01000.display-controller: loading /lib/firmware/qcom/a630_sqe.fw.xz failed with error -40
+[  204.197625] msm_dpu ae01000.display-controller: Direct firmware load for qcom/a630_sqe.fw failed with error -40
+[  204.197628] msm_dpu ae01000.display-controller: [drm:adreno_request_fw] *ERROR* failed to load a630_sqe.fw
+[  204.222415] msm_dpu ae01000.display-controller: loading /lib/firmware/postmarketos/qcom/a630_sqe.fw.xz failed with error -40
+[  204.222421] msm_dpu ae01000.display-controller: loading /lib/firmware/updates/7.0.0-sm8150-subsys-m2/qcom/a630_sqe.fw.xz failed with error -40
+[  204.222424] msm_dpu ae01000.display-controller: loading /lib/firmware/updates/qcom/a630_sqe.fw.xz failed with error -40
+[  204.222428] msm_dpu ae01000.display-controller: loading /lib/firmware/7.0.0-sm8150-subsys-m2/qcom/a630_sqe.fw.xz failed with error -40
+[  204.222432] msm_dpu ae01000.display-controller: loading /lib/firmware/qcom/a630_sqe.fw.xz failed with error -40
+[  204.222434] msm_dpu ae01000.display-controller: Direct firmware load for qcom/a630_sqe.fw failed with error -40
+[  204.222437] msm_dpu ae01000.display-controller: [drm:adreno_request_fw] *ERROR* failed to load a630_sqe.fw
+[  204.237903] msm_dpu ae01000.display-controller: loading /lib/firmware/postmarketos/qcom/a630_sqe.fw.xz failed with error -40
+[  204.237909] msm_dpu ae01000.display-controller: loading /lib/firmware/updates/7.0.0-sm8150-subsys-m2/qcom/a630_sqe.fw.xz failed with error -40
+[  204.237912] msm_dpu ae01000.display-controller: loading /lib/firmware/updates/qcom/a630_sqe.fw.xz failed with error -40
+[  204.237954] msm_dpu ae01000.display-controller: loading /lib/firmware/7.0.0-sm8150-subsys-m2/qcom/a630_sqe.fw.xz failed with error -40
+[  204.237957] msm_dpu ae01000.display-controller: loading /lib/firmware/qcom/a630_sqe.fw.xz failed with error -40
+[  204.237959] msm_dpu ae01000.display-controller: Direct firmware load for qcom/a630_sqe.fw failed with error -40
+[  204.237961] msm_dpu ae01000.display-controller: [drm:adreno_request_fw] *ERROR* failed to load a630_sqe.fw
+[  204.250462] msm_dpu ae01000.display-controller: loading /lib/firmware/postmarketos/qcom/a630_sqe.fw.xz failed with error -40
+[  204.250469] msm_dpu ae01000.display-controller: loading /lib/firmware/updates/7.0.0-sm8150-subsys-m2/qcom/a630_sqe.fw.xz failed with error -40
+[  204.250472] msm_dpu ae01000.display-controller: loading /lib/firmware/updates/qcom/a630_sqe.fw.xz failed with error -40
+[  204.250474] msm_dpu ae01000.display-controller: loading /lib/firmware/7.0.0-sm8150-subsys-m2/qcom/a630_sqe.fw.xz failed with error -40
+[  204.250477] msm_dpu ae01000.display-controller: loading /lib/firmware/qcom/a630_sqe.fw.xz failed with error -40
+[  204.250479] msm_dpu ae01000.display-controller: Direct firmware load for qcom/a630_sqe.fw failed with error -40
+[  204.250481] msm_dpu ae01000.display-controller: [drm:adreno_request_fw] *ERROR* failed to load a630_sqe.fw
+[  223.246678] msm_dpu ae01000.display-controller: [drm:adreno_request_fw] loaded qcom/a630_sqe.fw from new location
+[  223.247040] msm_dpu ae01000.display-controller: [drm:adreno_request_fw] loaded qcom/a640_gmu.bin from new location
+[  223.249313] [drm] Loaded GMU firmware v2.0.261
+[  244.305777] qcom,slim-ngd-ctrl 171c0000.slim-ngd: SLIM SAT: Rcvd master capability
+[  245.177605] tfa9874 0-0034: OxygenOS speaker profile prepared on TDM slot 0; output muted
+[  245.347606] tfa9874 0-0035: OxygenOS speaker profile prepared on TDM slot 1; output muted
+[  245.390498] tfa9874 0-0034: unmuted status0=0017 status1=e2c0 status3=850f temp=0022
+[  245.417200] tfa9874 0-0035: unmuted status0=0017 status1=e2c0 status3=850f temp=0023
+[  246.522372] tfa9874 0-0034: pre-mute status0=0016 status1=e2c0 status3=850f temp=0022
+[  246.544691] tfa9874 0-0035: pre-mute status0=0016 status1=e2c0 status3=850f temp=0021
