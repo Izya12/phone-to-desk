@@ -3001,3 +3001,27 @@ dropped to a console and the input/display peripherals looked dead.
   revert.
 - The Phosh session was restarted to pick up the restored gsd components; PIN,
   the power-wake helper and the other fixes stayed in place.
+
+## 2026-11-26 — OSK is a manual toggle in Phosh 0.59; power key now locks/wakes
+
+- **Owner report:** in the Console app the on-screen keyboard could not be
+  invoked, and the power button did not react.
+- **OBSERVED:** Phosh 0.59 does **not** pop the OSK up by itself; the only
+  callers of `phosh_osk_manager_set_visible()` are the home-bar **powerbar
+  pill** (tap toggles the OSK, `src/home.c:on_powerbar_pressed` in phosh
+  v0.59.0), the lock screen (hides it) and the overview (hides it). The
+  keyboard itself works: `gdbus … sm.puri.OSK0.SetVisible true` shows it and it
+  stays visible while a focused app (foot, Text Editor) is in front
+  ([osk-focus1.png](evidence/2026-11-26-phosh-install/osk-focus1.png)).
+  Also set `mobi.phosh.osk ignore-hw-keyboards=true`: the paired "BT5.2 Mouse"
+  exposes a keyboard interface and a hardware keyboard normally suppresses the
+  OSK.
+- **Power button:** the helper now gives it a deterministic action instead of
+  the broken blank/wake path: panel off → wake (`phosh-wake.sh`), unlocked →
+  lock (`phosh-lock.sh`, verified: `ScreenSaver.GetActive=true`, DPMS off),
+  locked → nothing. A long power hold still resets the phone at the PMIC level.
+  Limitation: waking goes through `ScreenSaver.SetActive(false)`, which also
+  dismisses the lock without a PAM prompt.
+- New/changed files:
+  [tools/userspace/phosh-lock.sh](../tools/userspace/phosh-lock.sh),
+  [tools/userspace/guacamoleb-wake-key.py](../tools/userspace/guacamoleb-wake-key.py).

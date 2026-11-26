@@ -1,13 +1,12 @@
 #!/usr/bin/env python3
-"""GM1901 power-key wake helper.
+"""GM1901 power-key helper.
 
-The PMIC power key (pm8941_pwrkey) is grabbed so Phosh does not see it: in this
-session (tinydm autologin, no logind session) a power press locks the screen and
-phoc then blanks the DSI panel, and nothing can wake it again (touch/power do
-not unblank). Instead, this helper turns the power key into a wake-only button:
-if the panel is off it asks phosh to unblank it (org.gnome.ScreenSaver.SetActive
-false); if the panel is on it does nothing. A long power hold still resets the
-phone at the PMIC level (hardware, independent of evdev).
+Grabs the PMIC power key (/dev/input/event0) so Phosh does not use it with its
+broken blank/wake path on this build, and gives it a predictable action:
+  * panel off -> wake the panel (phosh-wake.sh);
+  * unlocked  -> lock the screen (phosh-lock.sh);
+  * locked    -> do nothing (PIN keypad is already shown).
+A long power hold still resets the phone at the PMIC level (hardware).
 """
 import fcntl
 import os
@@ -30,16 +29,30 @@ def panel_on() -> bool:
         return True
 
 
-def wake() -> None:
+def user_script(path: str) -> None:
     subprocess.call(
-        ["su", "-s", "/bin/sh", "pmos", "-c", "sh /home/pmos/phosh-wake.sh"],
+        ["su", "-s", "/bin/sh", "pmos", "-c", "sh %s" % path],
         stdout=subprocess.DEVNULL,
         stderr=subprocess.DEVNULL,
     )
 
 
+def screensaver_locked() -> bool:
+    try:
+        out = subprocess.run(
+            ["su", "-s", "/bin/sh", "pmos", "-c",
+             "sh -c 'eval $(tr \"\\\\0\" \"\\\\n\" < /proc/$(pgrep -x phosh)/environ | "
+             "grep -m1 DBUS_SESSION_BUS_ADDRESS); "
+             "gdbus call --session --dest org.gnome.ScreenSaver "
+             "--object-path /org/gnome/ScreenSaver --method org.gnome.ScreenSaver.GetActive'"],
+            capture_output=True, text=True, timeout=8,
+        )
+        return "true" in out.stdout
+    except Exception:
+        return False
+
+
 def main() -> None:
-    # Wait for the device and for the session to come up.
     for _ in range(120):
         if os.path.exists(DEV):
             break
@@ -53,7 +66,9 @@ def main() -> None:
             _s, _us, etype, code, value = struct.unpack("llHHi", data[off:off + 24])
             if etype == EV_KEY and code == KEY_POWER and value == 1:
                 if not panel_on():
-                    wake()
+                    user_script("/home/pmos/phosh-wake.sh")
+                elif not screensaver_locked():
+                    user_script("/home/pmos/phosh-lock.sh")
         time.sleep(0.05)
 
 
