@@ -2801,3 +2801,253 @@ dropped to a console and the input/display peripherals looked dead.
 - **Next:** run the installed `gdb` on hexagonrpcd (`tools/bringup/debug-hexagonrpcd-backtrace.sh`)
   during a candidate boot to get the crashing function/line; keep the device on
   the M2 baseline otherwise.
+
+## 2026-11-26 — Phosh desktop installed (owner request); first attempt interrupted by a reboot
+
+- **Owner request:** install Phosh with all components for comfortable work.
+  Plan, result table and rollback: [docs/phosh-install-plan.md](phosh-install-plan.md).
+- **OBSERVED (final state):** 1274 packages (from 843), rootfs 6.2 GiB used;
+  `~/.session-mode=phosh`, tinydm default session `phosh.desktop`;
+  `phoc`, `phosh`, `gnome-session-binary`, `phosh-osk-stevia` and the GNOME
+  app set running; internal DSI-1 enabled and the 1080×2340 Phosh lock screen
+  rendered (screenshot:
+  [evidence/2026-11-26-phosh-install/phosh-1.png](evidence/2026-11-26-phosh-install/phosh-1.png)).
+  bluez 5.87→5.88, dbus 1.16.4-r0→r1, `polkit`→`polkit-elogind`. SXMO on sway
+  stays installed as the fallback session.
+- **OBSERVED (first attempt, INTERRUPTED):** on the RAM-booted
+  `7.0.0-sm8150-subsys-m2` kernel the device rebooted at ~08:43 during
+  `apk add` (~step 353/440). apk rolled back (db stayed at 843 packages);
+  partial files remained and `greetd` had been added to the default runlevel
+  (removed manually). `boot_a` fingerprint unchanged (`0e064b96…aa20c6`);
+  pstore console buffer had no panic/Oops line, so the reboot cause is
+  UNTESTED. The install was redone on the validated M2 `boot_a` kernel
+  `7.0.0-sm8150-panel #6`.
+- **OBSERVED (solver):** plain install is blocked by stale bluez 5.87 world
+  pins (`gnome-bluetooth` → `obexd-enhanced` → `bluez~5.88`); fixed by pinning
+  bluez 5.88 in the same transaction. The real transaction then hit a file
+  conflict on `usr/share/applications/mimeapps.list` (owned by `sxmo-utils`),
+  repaired with `--force-overwrite` + `apk fix --force-overwrite
+  postmarketos-ui-phosh`.
+- **OBSERVED (runtime):** the lock screen blanked the panel ~65 s after session
+  start (DPMS off, connector disabled, backlight 1023). Agent set
+  `gsettings set org.gnome.desktop.session idle-delay 0`; the screen then stayed
+  on (>75 s verified). gnome-session logs benign non-systemd fallback warnings;
+  phoc logs a 3 s layout-transaction timeout at startup but renders correctly.
+- **OBSERVED (subsystems on the M2 kernel, not a Phosh regression):** no modem
+  (`mmcli -L` → "No modems were found") and no ALSA card (`/proc/asound/cards`
+  empty) — PipeWire/WirePlumber/pipewire-pulse and callaudiod run without
+  hardware, so Calls/Chatty have no backend and phosh logs Gvc-CRITICALs;
+  Bluetooth `hci0` and Wi-Fi work. Audio/telephony require the subsystem
+  candidate kernel (`build/bringup-kernel-m2/boot-subsystems-m2.img`, RAM-boot
+  only) under its own authorization.
+- **OBSERVED (safety):** `boot_a` 64 MiB fingerprint identical before/after all
+  runs (`0e064b96d44dc9c9856f13fd6c9a6f55a0dab26776d5c1fb0022ea8589aa20c6`);
+  `/boot/boot.img` unchanged (`f45f8b2a…`). No partition write.
+- **Scripts:** [tools/userspace/install-phosh.sh](../tools/userspace/install-phosh.sh),
+  [tools/userspace/phosh-rollback.sh](../tools/userspace/phosh-rollback.sh);
+  both staged on the device at `/home/pmos/`.
+- **NEXT:** owner unlocks the lock screen and checks touch, keyboard, audio,
+  Calls/SMS and the browser; decide the idle/blank policy; test the SXMO
+  rollback (UNTESTED); decide whether the SXMO-only OpenRC helpers
+  (`guacamoleb-session-fix`, `guacamoleb-powerkey`) should be retuned for Phosh.
+
+## 2026-11-26 — Phosh lockscreen keyboard defect; numeric PIN workaround
+
+- **Owner report:** after swiping up, the Phosh lock screen shows only the
+  numeric "Enter Passcode" keypad; its keyboard button does nothing, so the
+  alphanumeric account password could not be entered.
+- **OBSERVED:** the OSK stack is healthy outside the lock screen. phoc provides
+  `zwp_input_method_v2`; Stevia owns `sm.puri.OSK0`; `SetVisible(true)` flips
+  its `Visible` property. With `gnome-text-editor` focused, Stevia presented the
+  full keyboard (evidence:
+  [evidence/2026-11-26-phosh-install/osk4.png](evidence/2026-11-26-phosh-install/osk4.png)).
+  The lockscreen button (`btn_keyboard`, bottom row left of `0`) only resets the
+  PIN entry's `im-module` and focuses it (`src/lockscreen.c`,
+  `osk_button_clicked_cb` → `focus_pin_entry`), and in Phosh 0.59.0-r1 + Stevia
+  0.59.0 that does not raise the OSK. Remaining defect is specific to the
+  lockscreen path; needs upstream investigation.
+- **Workaround applied:** `pmos` password set to a temporary 6-digit PIN
+  **`123456`** (`chpasswd`, verified via `sudo`); `require-unlock=true`,
+  `idle-delay=0`. The numeric keypad now unlocks, and the on-screen keyboard
+  works inside applications. Change the PIN with `passwd` (old PIN `123456`).
+- **OBSERVED side effect (own goal):** installing `py3-atspi` for remote
+  AT-SPI diagnostics re-solved the world and upgraded ~50 packages —
+  openrc 0.63.2→0.64.1, apk-tools 3.0.10→3.0.11, `postmarketos-base-ui` 66→67,
+  `sxmo-utils` r5→r6, glib, dbus-libs, gstreamer, ffmpeg libs, yt-dlp — 1274 →
+  1279 packages. `py3-atspi` was removed afterwards; the running Phosh session
+  stayed up. `apk fix --simulate` only wants to reinstall `sxmo-utils` (the
+  known `mimeapps.list` ownership conflict with `postmarketos-ui-phosh`). A
+  cold boot after this upgrade is UNTESTED.
+- **SAFETY:** `boot_a` 64 MiB fingerprint still
+  `0e064b96d44dc9c9856f13fd6c9a6f55a0dab26776d5c1fb0022ea8589aa20c6`; the
+  mkinitfs/boot-deploy triggers rebuilt only `/boot` (`/boot/boot.img`
+  `37f53566…`), no partition was written.
+- **NEXT:** investigate the lockscreen OSK issue upstream; decide the final
+  PIN/password; test cold reboot and the SXMO rollback under their own
+  authorization.
+
+## 2026-11-26 — Power button blanked Phosh and could not be woken; blanking disabled
+
+- **Owner report:** keyboard worked once and the system was unlocked with the
+  password, then pressing the power button locked the screen and the phone
+  stopped reacting (black panel).
+- **OBSERVED:** the running session was locked with `DPMS Off` /
+  `card0-DSI-1 enabled=disabled` while phosh/phoc were alive; gsd-power's
+  `power-button-action` was `suspend`, so the power button blanked and locked
+  the session. Wake did not work because the session is launched by tinydm
+  autologin, which does not create a logind session (gnome-session:
+  "Could not get session path for session"), so Phosh/gsd-power idle handling
+  cannot turn the output back on.
+- **Recovery OBSERVED:** `rc-service tinydm restart` alone is not enough — the
+  old phoc keeps the DRM master and the respawned session fails ("can't access
+  tty", phosh exits); tinydm then hits its respawn limit and stops. The working
+  sequence is: `rc-service tinydm stop`, kill the leftover
+  phosh/phoc/stevia/phosh-session/autologin processes, `rc-service tinydm
+  start`; the fresh session comes up unlocked with the panel on.
+- **Mitigation applied (persistent):** gsd-power `power-button-action='nothing'`,
+  `idle-dim=false`, `sleep-inactive-{ac,battery}-type='nothing'` and timeouts
+  0, `org.gnome.desktop.session idle-delay=0`; the SXMO-only
+  `guacamoleb-powerkey` daemon was stopped and removed from the default
+  runlevel. The panel no longer blanks by itself and the power button no longer
+  locks/suspends.
+- **Proper fix (follow-up):** start Phosh through greetd+Phrog (PAM/logind
+  session) instead of tinydm, so systemd-logind idle/blank/wake works as
+  designed; requires its own test window.
+- Evidence: [evidence/2026-11-26-phosh-install/desk-now.png](evidence/2026-11-26-phosh-install/desk-now.png)
+  (lockscreen keypad with the new numeric PIN being entered, touch responsive
+  again).
+
+## 2026-11-26 — Second spontaneous reboot; post-reboot Phosh blocked by a lingering plymouthd
+
+- **OBSERVED:** the phone rebooted by itself while in use at ~10:00 UTC. The
+  previous shutdown was unclean (pmsg: ext4 `recovering journal`, orphaned
+  inodes); the boot after it logs 10 `arm-smmu … Unhandled context fault`
+  entries (~1.38 s) and a `[dpu error] … frame done timeout` (~8.9 s); the
+  pre-reboot session log ends with Firefox's GPU `Detect DeviceReset`. This is
+  the known kernel/GPU/display instability, not a Phosh defect.
+- **OBSERVED (post-reboot session failure):** `plymouthd` (boot splash, pid
+  174) stayed alive and kept `/dev/dri/card0` + DRM master. phoc then logged
+  `connector DSI-1: Failed to set DPMS property: Permission denied` and
+  gnome-session/phosh never came up; one attempt also failed with
+  `No backend was able to open a seat` (seatd not ready).
+- **FIXED:** killed the lingering `plymouthd`; added OpenRC service
+  `guacamoleb-phosh-prep` ([tools/userspace/guacamoleb-phosh-prep.initd](../tools/userspace/guacamoleb-phosh-prep.initd))
+  that kills a leftover plymouthd before tinydm (in the default runlevel), and
+  `rc_need=seatd` in `/etc/conf.d/tinydm`. Session recovered with the usual
+  clean sequence: stop tinydm, kill leftover phosh/phoc/stevia/autologin,
+  start tinydm. phosh/phoc/stevia/gnome-session up, panel on, lock screen
+  showing.
+- **SAFETY:** `boot_a` fingerprint still `0e064b96…aa20c6`; no flash, no
+  partition writes.
+- **NEXT:** if the spontaneous reboot repeats, capture the panic with a
+  non-quiet console or a persistent pstore dmesg record; consider software
+  rendering for Firefox to reduce GPU resets. Evidence:
+  [docs/evidence/2026-11-26-reboot-2](evidence/2026-11-26-reboot-2/README.md).
+
+## 2026-11-26 — Power key blanked the panel; power turned into a wake-only button
+
+- **Owner report:** screen black, phone does not react to power/V+/V-/touch.
+  **OBSERVED:** the phone was alive (uptime unchanged, phosh/phoc/stevia
+  running) with `DPMS Off` / `card0-DSI-1 enabled=disabled`; the only way to
+  get the panel back was `org.gnome.ScreenSaver.SetActive(false)`
+  (`tools/userspace/phosh-wake.sh`).
+- **Root cause (OBSERVED/INFERRED):** a short power press makes Phosh lock the
+  screen; 26–30 s later phoc logs `connector DSI-1: Turning off`. Touch, the
+  volume keys and further power presses do not unblank it — the tinydm session
+  has no logind session, so Phosh/gsd-power cannot run idle/wake handling.
+  `/sys/class/drm/card0-DSI-1/dpms` is read-only (0444) for root, so the panel
+  cannot be forced on from userspace either.
+- **Fix applied:** new OpenRC service `guacamoleb-wake-key`
+  ([tools/userspace/guacamoleb-wake-key.py](../tools/userspace/guacamoleb-wake-key.py),
+  [initd](../tools/userspace/guacamoleb-wake-key.initd)) grabs
+  `/dev/input/event0` (pm8941_pwrkey) with `EVIOCGRAB`, so Phosh never sees the
+  power key; on a press it runs `/home/pmos/phosh-wake.sh` if the panel is off.
+  The power button is now wake-only (pressing it with the panel on does
+  nothing). A long power hold still resets the phone at the PMIC level.
+- **Limitation:** the wake call uses Phosh's screen-saver interface which also
+  dismisses the lock without a PAM prompt; proper fix is a real logind session
+  (greetd+Phrog). Remote wake: `sh /home/pmos/phosh-wake.sh` over SSH.
+- Evidence: [docs/evidence/2026-11-26-phosh-install/wake-test.png](evidence/2026-11-26-phosh-install/wake-test.png)
+  (panel back on after the remote wake).
+
+## 2026-11-26 — Settings Bluetooth fixed (truncated autostart files); Firefox on software rendering
+
+- **OBSERVED:** BlueZ 5.88 was running, the controller was powered and paired
+  devices worked, but Settings → Bluetooth showed "No Bluetooth Found" and no
+  device list. `gnome-bluetooth`/the BT panel need
+  `org.gnome.SettingsDaemon.Rfkill`, which was not running.
+- **Cause (OBSERVED):** **20 files under `/etc/xdg/autostart` were 0 bytes**
+  (all `org.gnome.SettingsDaemon.*` plus `gcr-ssh-agent`, `udiskie`,
+  `user-dirs-update-gtk`, `localsearch-3`). The interrupted install left the old
+  files truncated and the correct content in adjacent `.apk-new` files, so
+  gnome-session logged "could not be parsed or references a missing TryExec
+  binary" and started none of the gsd components.
+- **FIXED:** new
+  [tools/userspace/repair-broken-autostart.sh](../tools/userspace/repair-broken-autostart.sh)
+  restores every 0-byte `.desktop` from its `.apk-new` copy (20 files). After a
+  session restart all 18 gsd components start and Settings → Bluetooth shows
+  the adapter and the paired devices
+  ([before](evidence/2026-11-26-phosh-install/cc-bt2.png),
+  [after](evidence/2026-11-26-phosh-install/cc-bt5.png)); the gnome-session
+  warnings are gone.
+- **Firefox:** no profile existed. Created `user.js` with software-rendering
+  prefs in `~/.mozilla/firefox/hkjf1hs2.default-release/` (copy also in
+  `software.default`; template in
+  [tools/userspace/firefox-software-user.js](../tools/userspace/firefox-software-user.js)):
+  `gfx.webrender.software=true`, `gfx.canvas.accelerated=false`,
+  `layers.acceleration.disabled=true`, `webgl.disabled=true`, hardware video
+  decoding off. Verified: `prefs.js` contains those prefs after a headless
+  start. Slower, but keeps Firefox off the unstable GPU; delete `user.js` to
+  revert.
+- The Phosh session was restarted to pick up the restored gsd components; PIN,
+  the power-wake helper and the other fixes stayed in place.
+
+## 2026-11-26 — OSK is a manual toggle in Phosh 0.59; power key now locks/wakes
+
+- **Owner report:** in the Console app the on-screen keyboard could not be
+  invoked, and the power button did not react.
+- **OBSERVED:** Phosh 0.59 does **not** pop the OSK up by itself; the only
+  callers of `phosh_osk_manager_set_visible()` are the home-bar **powerbar
+  pill** (tap toggles the OSK, `src/home.c:on_powerbar_pressed` in phosh
+  v0.59.0), the lock screen (hides it) and the overview (hides it). The
+  keyboard itself works: `gdbus … sm.puri.OSK0.SetVisible true` shows it and it
+  stays visible while a focused app (foot, Text Editor) is in front
+  ([osk-focus1.png](evidence/2026-11-26-phosh-install/osk-focus1.png)).
+  Also set `mobi.phosh.osk ignore-hw-keyboards=true`: the paired "BT5.2 Mouse"
+  exposes a keyboard interface and a hardware keyboard normally suppresses the
+  OSK.
+- **Power button:** the helper now gives it a deterministic action instead of
+  the broken blank/wake path: panel off → wake (`phosh-wake.sh`), unlocked →
+  lock (`phosh-lock.sh`, verified: `ScreenSaver.GetActive=true`, DPMS off),
+  locked → nothing. A long power hold still resets the phone at the PMIC level.
+  Limitation: waking goes through `ScreenSaver.SetActive(false)`, which also
+  dismisses the lock without a PAM prompt.
+- New/changed files:
+  [tools/userspace/phosh-lock.sh](../tools/userspace/phosh-lock.sh),
+  [tools/userspace/guacamoleb-wake-key.py](../tools/userspace/guacamoleb-wake-key.py).
+
+## 2026-11-26 — No sound: the running M2 kernel has no audio subsystem; BT audio is the only software workaround
+
+- **Owner report:** volume keys work (Phosh shows the volume slider) but there is
+  no sound; a video in Firefox is silent.
+- **OBSERVED (current boot, kernel `7.0.0-sm8150-panel`):**
+  `/proc/asound/cards` = `--- no soundcards ---`; `/dev/snd` has only `timer`;
+  dmesg has no WCD934x/SLIMbus/ADSP probes; ALSA/PipeWire/WirePlumber run fine
+  (wireplumber, pipewire-pulse, Firefox are PipeWire clients) but there are no
+  sinks. In the M2 device tree the audio nodes are **disabled**:
+  `/sys/firmware/devicetree/base/soc@0/slim-ngd@171c0000/status` = `disabled`,
+  the ADSP remoteproc nodes are `disabled`, and `/sound` has no
+  `compatible`/`status`. Loading `snd-soc-sm8150` cannot help because the codec
+  (WCD934x) and SLIMbus/ADSP nodes are not enabled.
+- **UPSTREAM/OBSERVED (previous hardware session):** audio works only on the
+  test kernel `7.0.0-sm8150-subsys-m2` (RAM-booted image
+  `build/bringup-kernel-m2/boot-subsystems-m2.img`, 25 862 144 B,
+  sha256 `6e99ee94…`): a 20 s 1 kHz tone was owner-confirmed audible through the
+  speakers (`QUAT_MI2S_RX Audio Mixer MultiMedia1` + both TFA9874 unmuted).
+  Restoring built-in sound therefore means another `fastboot boot` hardware
+  session with the subsystem image (RAM boot only, no flash, explicit owner
+  authorization required) — and that test kernel/config still needs work before
+  it can be a permanent boot image.
+- **Workaround available now:** PipeWire's `bluez5` SPA plugin and WirePlumber
+  are installed and running, so Bluetooth headphones/speakers can provide the
+  audio sink without any kernel change (A2DP). Not yet tried on this unit.

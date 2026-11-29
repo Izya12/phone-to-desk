@@ -1,0 +1,19 @@
+#!/sbin/openrc-run
+# GM1901 power-key wake helper: grabs the PMIC power key and turns it into a
+# wake-only button (see /usr/local/bin/guacamoleb-wake-key.py).
+description="GM1901 power-key wake helper"
+command="/usr/bin/python3"
+command_args="/usr/local/bin/guacamoleb-wake-key.py"
+command_background=true
+pidfile="/run/guacamoleb-wake-key.pid"
+output_log="/var/log/guacamoleb-wake-key.log"
+error_log="/var/log/guacamoleb-wake-key.log"
+
+depend() {
+    after tinydm
+    use localmount
+}
+
+start_pre() {
+    checkpath --file --owner root:root /var/log/guacamoleb-wake-key.log
+}

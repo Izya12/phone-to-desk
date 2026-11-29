@@ -1,0 +1,59 @@
+== Phosh install on gm1901 at 2026-11-26T08:50:24Z
+== log: /home/pmos/phosh-install/20261126T085024Z/install.log
+== preflight
+== free on /: 207293 MiB
+== battery: 99% (no partition write expected; install only)
+== recording before state
+== apk update
+2026-11-25 14:43:51.384328+00:00 [https://ftp.halifax.rwth-aachen.de/postmarketos/main]
+v20260805-7472-g8426635ac1d [https://mirror.yandex.ru/mirrors/alpine/edge/main]
+v20260805-7477-ga80494df89a [https://mirror.yandex.ru/mirrors/alpine/edge/community]
+v20260805-7483-g2b0cc37bdc3 [https://mirror.yandex.ru/mirrors/alpine/edge/testing]
+OK: 36764 distinct packages available
+== bluez pin bump to 5.88-r0 (required by gnome-bluetooth -> obexd-enhanced)
+== installing Phosh, GNOME apps and bluez 5.88-r0
+OK: 2492.2 MiB in 1274 packages
+== configuring the session
+ * rc-update: service `greetd' is not in the runlevel `default'
+== session mode: phosh
+== tinydm session: /usr/share/wayland-sessions/phosh.desktop
+== fallback: set ~/.session-mode to 'phone' or run /home/pmos/phosh-rollback.sh
+== recording after state
+== boot_a unchanged: 0e064b96d44dc9c9856f13fd6c9a6f55a0dab26776d5c1fb0022ea8589aa20c6
+== /boot/boot.img: f45f8b2a2274913f4ce4073088e44a3424ceed591d97e2bfcf23b6a03ef6e3c5
+/boot/boot.img (rebuilt in /boot only; no flash)
+== restarting the display manager into Phosh
+Error: swap is the name of a real and virtual service.
+ * Caching service dependencies ... [ ok ]
+ * Stopping tinydm ... [ ok ]
+ * Starting tinydm ... [ ok ]
+== Phosh is running: phosh=17950  phoc=17824 
+Runlevel: default
+ swapfile                                                          [  started  ]
+ postmarketos-zram-swap                                            [  started  ]
+ dbus                                                              [  started  ]
+ rmtfs                                                 [  started 00:07:01 (0) ]
+ modemmanager                                                         [ failed ]
+ cgroups                                                           [  started  ]
+ elogind                                               [  started 00:07:00 (0) ]
+ tinydm                                                [  started 00:00:02 (0) ]
+ guacamoleb-powerkey                                   [  started 00:07:00 (0) ]
+ rfkill                                                            [  started  ]
+ haveged                                                           [  started  ]
+ wpa_supplicant                                        [  started 00:07:01 (0) ]
+ udev-postmount                                                    [  started  ]
+ bluetooth                                             [  started 00:07:01 (0) ]
+ iio-sensor-proxy                                                     [ failed ]
+ nftables                                                          [  started  ]
+ networkmanager                                        [  started 00:07:01 (0) ]
+ routewrangler                                         [  started 00:07:00 (0) ]
+ call_audio_idle_suspend_workaround                    [  started 00:07:01 (0) ]
+ seatd                                                             [  started  ]
+ chronyd                                                           [  started  ]
+ apk-polkit-server                                     [  started 00:07:01 (0) ]
+ guacamoleb-session-fix                                [  started 00:07:00 (0) ]
+ sleep-inhibitor                                       [  started 00:07:00 (0) ]
+ sshd                                                              [  started  ]
+ local                                                             [  started  ]
+== installed packages: 1274
+== DONE — Phosh session active; SXMO stays available as the fallback.

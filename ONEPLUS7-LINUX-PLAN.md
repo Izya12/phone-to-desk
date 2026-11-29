@@ -4,6 +4,14 @@ Installation plan for device `37d5a1f7`, 20 November 2026. The goal is a phone t
 
 The candidate is the postmarketOS port for `guacamoleb`. Its author reports a working headless system on a GM1903. Boot and external DisplayPort output under native Linux still need testing on this GM1901. The first milestone is a visible test pattern on the physical monitor. Xfce and permanent installation follow that test. [Port author’s report](https://github.com/regueiroangel/oneplus7-postmarketos/blob/ca85c2a02549be25db542186e1cb4ee3bd7a12d7/README.md)
 
+**2026-11-26: Phosh desktop installed and active.** 1274 packages (from 843),
+session `~/.session-mode=phosh` via tinydm autologin, internal DSI panel renders
+the 1080×2340 Phosh lock screen, SXMO on sway kept as the fallback session. No
+boot partition was written; `boot_a` fingerprint unchanged before/after the
+install. Plan, result, deviations and rollback:
+[docs/phosh-install-plan.md](docs/phosh-install-plan.md); journal entry:
+[docs/bringup-journal.md](docs/bringup-journal.md).
+
 **Latest state (2026-11-22 16:05 local) → [docs/SESSION_HANDOFF.md](docs/SESSION_HANDOFF.md).**
 M2 has been **flashed to `boot_a` and booted successfully**: GATE A executed once
 (fastboot exit 0, `f92c067e…`), the owner rebooted manually and the running
@@ -283,7 +291,14 @@ Use an administrative shell in the test environment if device permissions requir
 
 ## Phase 5 — Desktop and peripherals
 
-Use **Xfce** for the first full session. Once DRM/KMS produces a picture, build an Xfce profile from the compatible pmaports revision or add its packages to the verified system. Configure a regular user, graphical login, keyboard layouts and networking. Keep Wi-Fi SSH available. If the graphical build exceeds the RAM boot limit, save the minimal test results and develop a volatile or external-root desktop test that keeps the dock available. Keep Phase 6 pending until the desktop gate passes.
+Use **Phosh** for the full session (owner decision 2026-11-26; Xfce was the
+earlier candidate and is superseded). Phosh is the phone-native GNOME shell and
+matches the 1080×2340 touch panel and on-screen keyboard. The prepared install
+(package set, solver fix, session wiring, rollback) is
+[docs/phosh-install-plan.md](docs/phosh-install-plan.md); SXMO on sway remains
+the validated fallback session. Once DRM/KMS produces a picture, add the Phosh
+profile to the verified system. Configure a regular user, graphical login,
+keyboard layouts and networking. Keep Wi-Fi SSH available. If the graphical build exceeds the RAM boot limit, save the minimal test results and develop a volatile or external-root desktop test that keeps the dock available. Keep Phase 6 pending until the desktop gate passes.
 
 On the monitor, open a terminal and editor, type and save text in Russian and English, and check mouse movement and scrolling. Run normal networked applications for an hour while recording battery charge and temperature. Disconnect and reconnect the dock. If HDMI audio is required, play a test file through the selected HDMI output.
 
