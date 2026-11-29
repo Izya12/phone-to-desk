@@ -14,3 +14,8 @@ usb_driver/
 # Python bytecode
 __pycache__/
 *.pyc
+
+# Node/pnpm build artifacts (from gitnexus install attempt)
+node_modules/
+package.json
+pnpm-lock.yaml
